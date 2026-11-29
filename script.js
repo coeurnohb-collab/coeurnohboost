@@ -4096,6 +4096,18 @@ function renderPostCard(item, isLiked, isSaved, hideFollowBtn) {
      personnes (avec Profil / Suivre / Écrire), comme sur Facebook.
    - Les vues sont comptées côté serveur (action « post_views ») : UNE vue par personne et par publication, jamais sur sa propre
      publication. Une publication compte comme vue quand elle reste affichée à plus de 60 % pendant 1,2 seconde, ou quand on ouvre sa fiche. */
+const CN_VIEW_ONE = { fr: 'vue', en: 'view', es: 'visita', it: 'visualizzazione', pt: 'visualização', de: 'Aufruf', sw: 'mtazamo', ln: 'vue' };
+function cnViewsLabel(n) { return n === 1 && CN_VIEW_ONE[currentLang] ? CN_VIEW_ONE[currentLang] : t('site_views_label'); }
+// Affiche un nombre de vues partout où la publication est visible (fil, fiche plein écran) : jamais de retour en arrière.
+function cnSetViews(id, n) {
+  const v = safeCount(n);
+  document.querySelectorAll(`[data-views-count="${id}"]`).forEach((el) => {
+    el.dataset.raw = String(v);
+    el.textContent = formatCompactCount(v);
+    const lab = el.nextElementSibling;
+    if (lab && lab.hasAttribute('data-views-label')) lab.textContent = cnViewsLabel(v);
+  });
+}
 function postStatsHtml(item) {
   const likes = safeCount(item.likesCount);
   const views = safeCount(item.viewsCount);
@@ -4103,7 +4115,7 @@ function postStatsHtml(item) {
     <button type="button" class="post-stats-likes" onclick="openLikersSheet('${item.id}')" aria-label="${escapeHtml(t('stat_likes'))}">
       <span class="post-stats-ic">${ICON_HEART_FILLED}</span><span data-likers-count="${item.id}" data-raw="${likes}">${formatCompactCount(likes)}</span><span>${escapeHtml(t('stat_likes'))}</span>
     </button>
-    <span class="post-stats-views">${ICON_EYE}<span data-views-count="${item.id}" data-raw="${views}">${formatCompactCount(views)}</span><span>${escapeHtml(t('site_views_label'))}</span></span>
+    <span class="post-stats-views" title="${escapeHtml(t('site_views_label'))}">${ICON_EYE}<span data-views-count="${item.id}" data-raw="${views}">${formatCompactCount(views)}</span><span data-views-label="${item.id}">${escapeHtml(cnViewsLabel(views))}</span></span>
   </div>`;
 }
 
@@ -4131,11 +4143,11 @@ async function cnViewFlush() {
     const d = await r.json().catch(() => null);
     if (d && d.success && Array.isArray(d.counted)) {
       d.counted.forEach((id) => {
-        document.querySelectorAll(`[data-views-count="${id}"]`).forEach((el) => {
-          const n = safeCount(el.dataset.raw) + 1;
-          el.dataset.raw = String(n);
-          el.textContent = formatCompactCount(n);
-        });
+        // Le serveur renvoie le total ; on ne descend jamais (le temps réel peut être arrivé avant la réponse).
+        const el0 = document.querySelector(`[data-views-count="${id}"]`);
+        const known = el0 ? safeCount(el0.dataset.raw) : 0;
+        const srv = d.totals && d.totals[id] != null ? safeCount(d.totals[id]) : known + 1;
+        cnSetViews(id, Math.max(known, srv));
       });
     }
   } catch (e) { /* non bloquant : la vue sera recomptée à la prochaine ouverture */ }
@@ -4334,10 +4346,7 @@ function watchPostCounts(pubId) {
         el.dataset.raw = String(safeCount(d.likesCount));
         el.textContent = formatCompactCount(safeCount(d.likesCount));
       });
-      document.querySelectorAll(`[data-views-count="${pubId}"]`).forEach(el => {
-        el.dataset.raw = String(safeCount(d.viewsCount));
-        el.textContent = formatCompactCount(safeCount(d.viewsCount));
-      });
+      cnSetViews(pubId, d.viewsCount);
     }, (err) => {
       console.log('[compteurs temps reel] non bloquant :', err.message);
     });

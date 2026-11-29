@@ -1041,7 +1041,7 @@ html[data-theme="dark"] body .state-card.state-gone .state-ico{background-image:
 .post-stats-ic{display:inline-flex;color:var(--tint-red-ink,#b42318)}
 .post-stats-ic svg{width:14px;height:14px}
 .post-stats-views svg{width:15px;height:15px;color:var(--act-soft)}
-.post-stats-likes:has([data-raw="0"]),.post-stats-views:has([data-raw="0"]){display:none}
+.post-stats-likes:has([data-raw="0"]){display:none}
 .post-stats-views{margin-left:auto}
 .cnl-sheet{max-height:78vh;display:flex;flex-direction:column;padding-top:6px}
 .cnl-grip{width:38px;height:4px;border-radius:99px;background:var(--line-2);margin:4px auto 6px}

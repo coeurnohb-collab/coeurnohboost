@@ -22,6 +22,11 @@
       progT: 'Ma progression', progS: '{a} chapitre(s) sur {b} terminé(s)', quizzesS: 'Quiz validés', finalS: 'Examen final', finalTodo: 'À passer', finalDone: 'Validé : {n} %', finalLocked: 'Termine d\'abord tous les chapitres', nextStep: 'Prochaine étape', nextChapter: 'Continue le chapitre « {t} »', nextQuiz: 'Passe le quiz du chapitre « {t} »', nextFinal: 'Passe l\'examen final', nextCert: 'Récupère ton certificat ci-dessous', allDone: 'Cours terminé, félicitations !',
       finalBoxT: 'Examen final', finalBoxS: '{n} questions · seuil {p} %', takeFinal: 'Passer l\'examen final', editFinal: 'Gérer l\'examen final', createFinal: 'Créer un examen final', finalNone: 'Pas encore d\'examen final. Crée-en un pour valider les acquis de tes élèves.', finalReqCert: 'Obligatoire pour obtenir le certificat.',
       qaT: 'Questions au formateur', qaS: 'Une question sur le cours ? Le formateur te répond ici.', qaPh: 'Pose ta question (5 caractères minimum)', qaAsk: 'Envoyer ma question', qaSent: 'Question envoyée', qaNone: 'Aucune question pour le moment.', qaWait: 'En attente de réponse', qaAns: 'Réponse du formateur', qaReply: 'Écrire la réponse', qaSend: 'Publier la réponse', qaDel: 'Supprimer', qaPending: '{n} en attente', qaChapter: 'Chapitre : {t}', qaAnswered: 'Réponse publiée',
+      aiT: 'Assistant du cours', aiS: 'Tu ne comprends pas un passage ? Pose ta question : la réponse arrive tout de suite.', aiWhere: 'Sur quel chapitre ?', aiAll: 'Tout le cours', aiPh: 'Écris ta question ici…', aiAsk: 'Demander', aiThink: 'L’assistant réfléchit…',
+      aiYou: 'Toi', aiBot: 'Assistant', aiListen: 'Écouter', aiStop: 'Arrêter', aiCopy: 'Copier', aiCopied: 'Copié', aiTeacher: 'Demander au formateur', aiTeacherDone: 'Ta question est prête plus bas : relis-la puis envoie-la au formateur.', aiMic: 'Dicter ma question', aiMicOn: 'Je t’écoute…', aiVoice: 'Voix', aiNoTts: 'La lecture vocale n’est pas disponible sur ce navigateur.',
+      aiNote: 'Réponse automatique : elle peut contenir des erreurs. Pour une réponse du formateur, utilise « Questions au formateur » plus bas.', aiNew: 'Nouvelle conversation', aiEmpty: 'Écris ta question (3 caractères minimum).', aiLogin: 'Connecte-toi pour poser une question.',
+      aiChip1: 'Explique plus simplement', aiQ1: 'Explique-moi cela plus simplement, avec des mots faciles et un exemple de la vie courante.', aiChip2: 'Donne un exemple', aiQ2: 'Donne-moi un exemple concret pour bien comprendre.', aiChip3: 'Résume l’essentiel', aiQ3: 'Résume en 5 lignes ce que je dois retenir.', aiChip4: 'Teste-moi', aiQ4: 'Pose-moi une question pour vérifier que j’ai compris, puis corrige ma réponse.',
+      aiTeaserT: 'Assistant inclus dans ce cours', aiTeaserS: 'Une fois inscrit, pose tes questions sur chaque chapitre : la réponse arrive tout de suite, et tu peux l’écouter avec la voix de ton choix.',
       celebT: 'Félicitations !', celebS: 'Tu as terminé tous les chapitres et réussi tous les quiz. Tu peux maintenant obtenir ton certificat.', fail: 'Action impossible pour le moment.'
     },
     en: {
@@ -35,6 +40,11 @@
       progT: 'My progress', progS: '{a} of {b} chapter(s) completed', quizzesS: 'Quizzes passed', finalS: 'Final exam', finalTodo: 'To take', finalDone: 'Passed: {n} %', finalLocked: 'Finish all chapters first', nextStep: 'Next step', nextChapter: 'Continue chapter "{t}"', nextQuiz: 'Take the quiz of chapter "{t}"', nextFinal: 'Take the final exam', nextCert: 'Get your certificate below', allDone: 'Course completed, congratulations!',
       finalBoxT: 'Final exam', finalBoxS: '{n} questions · pass mark {p} %', takeFinal: 'Take the final exam', editFinal: 'Manage the final exam', createFinal: 'Create a final exam', finalNone: 'No final exam yet. Create one to validate what your students learned.', finalReqCert: 'Required to earn the certificate.',
       qaT: 'Questions to the instructor', qaS: 'A question about the course? The instructor answers here.', qaPh: 'Ask your question (5 characters minimum)', qaAsk: 'Send my question', qaSent: 'Question sent', qaNone: 'No questions yet.', qaWait: 'Waiting for an answer', qaAns: 'Instructor\'s answer', qaReply: 'Write the answer', qaSend: 'Publish the answer', qaDel: 'Delete', qaPending: '{n} pending', qaChapter: 'Chapter: {t}', qaAnswered: 'Answer published',
+      aiT: 'Course assistant', aiS: 'Stuck on a passage? Ask your question: the answer comes right away.', aiWhere: 'Which chapter?', aiAll: 'Whole course', aiPh: 'Type your question here…', aiAsk: 'Ask', aiThink: 'The assistant is thinking…',
+      aiYou: 'You', aiBot: 'Assistant', aiListen: 'Listen', aiStop: 'Stop', aiCopy: 'Copy', aiCopied: 'Copied', aiTeacher: 'Ask the instructor', aiTeacherDone: 'Your question is ready below: read it again, then send it to the instructor.', aiMic: 'Dictate my question', aiMicOn: 'Listening…', aiVoice: 'Voice', aiNoTts: 'Voice playback is not available in this browser.',
+      aiNote: 'Automatic answer: it may contain mistakes. For an answer from the instructor, use “Questions to the instructor” below.', aiNew: 'New conversation', aiEmpty: 'Type your question (3 characters minimum).', aiLogin: 'Sign in to ask a question.',
+      aiChip1: 'Explain more simply', aiQ1: 'Explain this more simply, with easy words and an everyday example.', aiChip2: 'Give an example', aiQ2: 'Give me a concrete example so I really understand.', aiChip3: 'Summarise the essentials', aiQ3: 'Summarise in 5 lines what I need to remember.', aiChip4: 'Quiz me', aiQ4: 'Ask me a question to check I understood, then correct my answer.',
+      aiTeaserT: 'Assistant included in this course', aiTeaserS: 'Once enrolled, ask your questions on any chapter: the answer comes right away, and you can listen to it with the voice of your choice.',
       celebT: 'Congratulations!', celebS: 'You finished every chapter and passed every quiz. You can now get your certificate.', fail: 'Could not do this right now.'
     }
   };
@@ -296,14 +306,157 @@
     return b;
   }
 
+
+  /* ---------- Assistant du cours : on pose une question, la réponse arrive tout de suite ---------- */
+  var AI_IC = {
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    vol: '<path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    stop: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>'
+  };
+  function aiIco(n, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 16) + '" height="' + (s || 16) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (AI_IC[n] || '') + '</svg>'; }
+  var AI_TAGS = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', it: 'it-IT', pt: 'pt-PT', de: 'de-DE', sw: 'sw-KE', ln: 'fr-CD' };
+  function uiLang() { try { if (typeof currentLang !== 'undefined' && AI_TAGS[currentLang]) return currentLang; } catch (e) { /* ignore */ } return 'fr'; }
+  function withVoice(cb) {
+    if (window.CNVoice) { cb(window.CNVoice); return; }
+    var sc = document.querySelector('script[data-cn-voice]');
+    if (!sc) { sc = document.createElement('script'); sc.src = 'academy-voice.js?v=20261128'; sc.async = true; sc.setAttribute('data-cn-voice', '1'); document.head.appendChild(sc); }
+    sc.addEventListener('load', function () { cb(window.CNVoice || null); });
+    sc.addEventListener('error', function () { cb(null); });
+  }
+  // Mini Markdown SÛR : tout est échappé d'abord, seuls **gras**, `code`, listes et paragraphes sont recréés.
+  function aiInline(t) { return t.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`\n]+)`/g, '<code>$1</code>'); }
+  function aiMd(s) {
+    var out = [], list = false;
+    esc(s).split('\n').forEach(function (ln) {
+      var m = /^\s*(?:[-*•]|\d+[.)])\s+(.*)$/.exec(ln);
+      if (m) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + aiInline(m[1]) + '</li>'); return; }
+      if (list) { out.push('</ul>'); list = false; }
+      if (ln.trim()) out.push('<p>' + aiInline(ln.replace(/^#{1,4}\s+/, '')) + '</p>');
+    });
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+  function assistTeaser() {
+    return el('<div class="cnh-root cnh-card cn-st-box cna cna-teaser"><div class="cna-h"><span class="cna-badge">' + aiIco('spark', 20) + '</span><div><b class="cnh-h cnh-h2">' + esc(tx('aiTeaserT')) + '</b><p class="cnh-sub" style="margin-top:4px">' + esc(tx('aiTeaserS')) + '</p></div></div></div>');
+  }
+  function assistBox(courseId, data, isOwner) {
+    var chapters = (data && data.chapters || []).filter(function (c) { return c && c.id; });
+    var hist = [], busy = false, ctl = null, rec = null;
+    var opts = '<option value="">' + esc(tx('aiAll')) + '</option>' + chapters.map(function (c, i) { return '<option value="' + esc(c.id) + '">' + esc((i + 1) + '. ' + String(c.title || '').slice(0, 70)) + '</option>'; }).join('');
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var b = el('<div class="cnh-root cnh-card cn-st-box cna"><div class="cna-h"><span class="cna-badge">' + aiIco('spark', 20) + '</span><div class="cnh-grow"><b class="cnh-h cnh-h2">' + esc(tx('aiT')) + '</b><p class="cnh-sub" style="margin-top:4px">' + esc(tx('aiS')) + '</p></div></div>' +
+      (chapters.length ? '<label class="cna-sel"><span>' + esc(tx('aiWhere')) + '</span><select class="cnh-input">' + opts + '</select></label>' : '') +
+      '<div class="cna-chips"></div><div class="cna-log" aria-live="polite"></div>' +
+      '<form class="cna-form"><textarea class="cnh-input" maxlength="600" rows="2" placeholder="' + esc(tx('aiPh')) + '" aria-label="' + esc(tx('aiPh')) + '"></textarea>' +
+      '<div class="cna-act">' + (SR ? '<button type="button" class="cnh-btn soft cna-mic" aria-label="' + esc(tx('aiMic')) + '" title="' + esc(tx('aiMic')) + '">' + aiIco('mic', 18) + '</button>' : '') +
+      '<button type="button" class="cnh-btn soft cna-voice" aria-label="' + esc(tx('aiVoice')) + '" title="' + esc(tx('aiVoice')) + '" hidden>' + aiIco('sliders', 18) + '</button>' +
+      '<button type="submit" class="cnh-btn primary cna-go">' + esc(tx('aiAsk')) + '</button></div></form>' +
+      '<p class="cnh-hint cna-note">' + esc(tx('aiNote')) + '</p><div class="cna-new" hidden><button type="button" class="cnh-btn ghost sm">' + esc(tx('aiNew')) + '</button></div></div>');
+    var sel = b.querySelector('select'), chipsEl = b.querySelector('.cna-chips'), log = b.querySelector('.cna-log'), form = b.querySelector('.cna-form'), ta = form.querySelector('textarea');
+    var go = b.querySelector('.cna-go'), mic = b.querySelector('.cna-mic'), vbtn = b.querySelector('.cna-voice'), newWrap = b.querySelector('.cna-new');
+    [['aiChip1', 'aiQ1'], ['aiChip2', 'aiQ2'], ['aiChip3', 'aiQ3'], ['aiChip4', 'aiQ4']].forEach(function (p) {
+      var c = document.createElement('button'); c.type = 'button'; c.className = 'cnh-chip'; c.textContent = tx(p[0]); c.setAttribute('data-q', tx(p[1])); chipsEl.appendChild(c);
+    });
+    chipsEl.addEventListener('click', function (e) { var c = e.target.closest('[data-q]'); if (c) ask(c.getAttribute('data-q')); });
+    withVoice(function (CV) { if (CV && CV.ok() && vbtn) vbtn.hidden = false; });
+    if (vbtn) vbtn.addEventListener('click', function () { withVoice(function (CV) { if (CV) CV.open({ tags: [AI_TAGS[uiLang()]] }); }); });
+
+    function reset(btn) { if (!btn) return; btn.classList.remove('on'); btn.innerHTML = aiIco('vol', 15) + '<span>' + esc(tx('aiListen')) + '</span>'; btn.setAttribute('aria-pressed', 'false'); }
+    function stopVoice() { if (ctl) { var c = ctl; ctl = null; try { c.c.stop(); } catch (e) { /* ignore */ } reset(c.btn); } }
+    function listen(btn, text) {
+      if (ctl && ctl.btn === btn) { stopVoice(); return; }
+      stopVoice();
+      withVoice(function (CV) {
+        if (!CV || !CV.ok()) { toast(tx('aiNoTts')); return; }
+        btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = aiIco('stop', 15) + '<span>' + esc(tx('aiStop')) + '</span>';
+        var mine = { btn: btn, c: null };
+        mine.c = CV.speak(text, AI_TAGS[uiLang()], { onend: function () { reset(btn); if (ctl === mine) ctl = null; } });
+        ctl = mine;
+      });
+    }
+    function actions(text) {
+      var a = document.createElement('div'); a.className = 'cna-acts';
+      var l = document.createElement('button'); l.type = 'button'; reset(l); l.addEventListener('click', function () { listen(l, text); }); a.appendChild(l);
+      var cp = document.createElement('button'); cp.type = 'button'; cp.innerHTML = aiIco('copy', 15) + '<span>' + esc(tx('aiCopy')) + '</span>';
+      cp.addEventListener('click', function () {
+        var done = function () { cp.querySelector('span').textContent = tx('aiCopied'); setTimeout(function () { cp.querySelector('span').textContent = tx('aiCopy'); }, 1600); };
+        try { navigator.clipboard.writeText(text).then(done, function () { /* ignore */ }); } catch (e) { /* ignore */ }
+      });
+      a.appendChild(cp);
+      if (!isOwner) {
+        var tb = document.createElement('button'); tb.type = 'button'; tb.innerHTML = aiIco('chat', 15) + '<span>' + esc(tx('aiTeacher')) + '</span>';
+        tb.addEventListener('click', function () {
+          var qa = document.querySelector('.cn-learn-qa textarea'); if (!qa) return;
+          var lastQ = ''; for (var i = hist.length - 1; i >= 0; i--) if (hist[i].role === 'user') { lastQ = hist[i].text; break; }
+          qa.value = String(lastQ).slice(0, 500); toast(tx('aiTeacherDone'), 'info');
+          try { qa.scrollIntoView({ behavior: 'smooth', block: 'center' }); qa.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+        });
+        a.appendChild(tb);
+      }
+      return a;
+    }
+    function bubble(kind, text) {
+      var d = el('<div class="cna-m ' + kind + '"><div class="cna-who">' + esc(tx(kind === 'user' ? 'aiYou' : 'aiBot')) + '</div><div class="cna-b"></div></div>');
+      var body = d.querySelector('.cna-b');
+      if (kind === 'bot') { body.innerHTML = aiMd(text); d.appendChild(actions(text)); } else body.textContent = text;
+      log.appendChild(d);
+      try { d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+      newWrap.hidden = false;
+      return d;
+    }
+    function setBusy(v) { busy = v; go.disabled = v; ta.readOnly = v; b.classList.toggle('busy', v); }
+    async function ask(text) {
+      text = String(text == null ? ta.value : text).trim();
+      if (busy) return;
+      if (text.length < 3) { toast(tx('aiEmpty'), 'info'); return; }
+      var logged = false; try { logged = !!(auth && auth.currentUser); } catch (e) { /* ignore */ }
+      if (!logged) { toast(tx('aiLogin'), 'error'); return; }
+      stopVoice(); setBusy(true);
+      var mineBubble = bubble('user', text);
+      var wait = el('<div class="cna-m bot cna-wait" role="status"><div class="cna-who">' + esc(tx('aiBot')) + '</div><div class="cna-b"><span class="cna-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cna-sr">' + esc(tx('aiThink')) + '</span></div></div>');
+      log.appendChild(wait); try { wait.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+      try {
+        var r = await call('academy_study', { op: 'course_tutor', courseId: courseId, chapterId: sel ? sel.value : '', message: text, history: hist.slice(-8), lang: uiLang() });
+        hist.push({ role: 'user', text: text }, { role: 'assistant', text: r.reply }); hist = hist.slice(-12);
+        wait.remove(); bubble('bot', r.reply); ta.value = '';
+      } catch (e) {
+        wait.remove(); if (mineBubble && mineBubble.parentNode) mineBubble.remove();
+        ta.value = text;
+        var er = el('<div class="cnh-notice bad cna-err" role="alert"><span></span></div>'); er.querySelector('span').textContent = errMsg(e);
+        log.appendChild(er); setTimeout(function () { if (er.parentNode) er.remove(); }, 9000);
+      }
+      setBusy(false);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); ask(); });
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(); } });
+    newWrap.querySelector('button').addEventListener('click', function () { stopVoice(); hist = []; log.innerHTML = ''; newWrap.hidden = true; });
+    if (mic) mic.addEventListener('click', function () {
+      if (rec) { try { rec.stop(); } catch (e) { /* ignore */ } return; }
+      try {
+        var r = new SR(), base = ta.value ? ta.value.trim() + ' ' : '';
+        r.lang = AI_TAGS[uiLang()]; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+        r.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ta.value = (base + t).trim().slice(0, 600); };
+        r.onend = r.onerror = function () { mic.classList.remove('on'); mic.setAttribute('aria-label', tx('aiMic')); rec = null; };
+        rec = r; mic.classList.add('on'); mic.setAttribute('aria-label', tx('aiMicOn')); toast(tx('aiMicOn'), 'info'); r.start();
+      } catch (e) { rec = null; mic.classList.remove('on'); }
+    });
+    b.addEventListener('cnvoice-cleanup', stopVoice);
+    return b;
+  }
+
   // Assemble les blocs d'un cours : appelé par academy-studio.js
   async function blocks(courseId, data, isOwner, enrolled, refresh) {
     var out = [];
-    if (!isOwner && !enrolled) return out;
+    if (!isOwner && !enrolled) { try { out.push(assistTeaser()); } catch (e) { /* ignore */ } return out; }
     var info = null, st = null;
     try { info = await call('academy_quiz', { op: 'info', courseId: courseId }); } catch (e) { /* ignore */ }
     if (!isOwner) { try { st = await call('academy_cert', { op: 'status', courseId: courseId }); } catch (e) { /* ignore */ } }
     if (!isOwner && st) { try { out.push(await progressBox(courseId, data, info, st)); } catch (e) { /* ignore */ } }
+    try { out.push(assistBox(courseId, data, isOwner)); } catch (e) { /* ignore */ }
     try { out.push(finalBox(courseId, isOwner, info, st, refresh)); } catch (e) { /* ignore */ }
     try { out.push(qaBox(courseId, data, isOwner)); } catch (e) { /* ignore */ }
     return out.filter(Boolean);

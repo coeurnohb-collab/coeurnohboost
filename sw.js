@@ -236,7 +236,7 @@ self.addEventListener('notificationclick', (event) => {
   })());
 });
 
-const CACHE_NAME = 'coeurnohboost-v45';
+const CACHE_NAME = 'coeurnohboost-v46';
 const APP_SHELL = [
   '/',
   '/index.html',

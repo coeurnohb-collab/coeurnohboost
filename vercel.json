@@ -279,6 +279,18 @@
       "destination": "/api/render-site?sitemap=pages"
     },
     {
+      "source": "/sitemap-media.xml",
+      "destination": "/api/render-site?media=sitemap"
+    },
+    {
+      "source": "/galerie",
+      "destination": "/api/render-site?media=gallery"
+    },
+    {
+      "source": "/galerie/:id",
+      "destination": "/api/render-site?media=item&id=:id"
+    },
+    {
       "source": "/services",
       "destination": "/api/render-site?landing=index"
     },

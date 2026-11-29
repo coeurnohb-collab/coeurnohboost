@@ -100,7 +100,7 @@ function uploadFileToStorage(file, folder, options = {}) {
       let data;
       try { data = JSON.parse(xhr.responseText); } catch (e) { data = null; }
       if (xhr.status >= 200 && xhr.status < 300 && data && data.secure_url) {
-        resolve({ url: data.secure_url, path: data.public_id });
+        resolve({ url: data.secure_url, path: data.public_id, width: Number(data.width) || 0, height: Number(data.height) || 0, duration: Number(data.duration) || 0, format: data.format || '', bytes: Number(data.bytes) || 0 });
       } else {
         const msg = (data && data.error && data.error.message) || "Échec de l'envoi du fichier.";
         reject(new Error(msg));
@@ -242,7 +242,8 @@ const ADMIN_GROUPS = [
     { id: "users", label: "Utilisateurs", icon: "👤" },
     { id: "shop", label: "Boutique", icon: "🏪" },
     { id: "reports", label: "Signalements", icon: "🚩" },
-    { id: "announcements", label: "Annonces", icon: "📢" } ] },
+    { id: "announcements", label: "Annonces", icon: "📢" },
+    { id: "media", label: "Vitrine & médias", icon: "🖼️" } ] },
   { title: "Système", tabs: [
     { id: "automation", label: "Automatisation", icon: "🤖" },
     { id: "errors", label: "Erreurs", icon: "🐞" } ] }
@@ -301,6 +302,7 @@ function showAdminTab(tab) {
   if (tab === 'errors') loadErrorsAdmin();
   if (tab === 'announcements') { loadAnnouncementsAdmin(); loadScheduledBroadcastsAdmin(); updateSchedRecurrenceFields(); }
   if (tab === 'users') loadUsersAdmin();
+  if (tab === 'media' && window.loadMediaAdmin) window.loadMediaAdmin();
   if (tab === 'automation') { loadAutomationStatus(); loadServiceMapAdmin(); }
 }
 
