@@ -4094,8 +4094,11 @@ function renderPostCard(item, isLiked, isSaved, hideFollowBtn) {
 /* ================= « QUI A AIMÉ » + NOMBRE DE VUES (v44) =================
    - Sous chaque publication (photo, vidéo, texte), une ligne « ♥ 12 J'aime · 340 vues » : toucher les J'aime ouvre la liste des
      personnes (avec Profil / Suivre / Écrire), comme sur Facebook.
-   - Les vues sont comptées côté serveur (action « post_views ») : UNE vue par personne et par publication, jamais sur sa propre
-     publication. Une publication compte comme vue quand elle reste affichée à plus de 60 % pendant 1,2 seconde, ou quand on ouvre sa fiche. */
+   - Les vues sont comptées côté serveur (action « post_views ») : UNE vue par personne et par publication.
+     Une publication compte comme VUE dès qu'elle est simplement visible : au moins la moitié de la carte à l'écran, OU la carte
+     occupe au moins la moitié de la hauteur de l'écran (grandes photos), pendant 1 seconde, onglet actif ; ou quand on ouvre sa fiche.
+     Un identifiant anonyme d'appareil (« did », aléatoire, gardé sur le téléphone) évite de recompter une personne déjà comptée
+     via un lien partagé (page publique /p/pub/…). */
 const CN_VIEW_ONE = { fr: 'vue', en: 'view', es: 'visita', it: 'visualizzazione', pt: 'visualização', de: 'Aufruf', sw: 'mtazamo', ln: 'vue' };
 function cnViewsLabel(n) { return n === 1 && CN_VIEW_ONE[currentLang] ? CN_VIEW_ONE[currentLang] : t('site_views_label'); }
 // Affiche un nombre de vues partout où la publication est visible (fil, fiche plein écran) : jamais de retour en arrière.
@@ -4125,6 +4128,19 @@ function openLikersSheet(pubId) {
 }
 
 const cnViews = { seen: new Set(), queue: new Set(), timer: 0, flushTimer: 0, io: null, pending: new Map() };
+// Identifiant anonyme de l'appareil (jamais lié à un compte ni à une personne) : sert seulement à ne pas compter deux fois la même vue.
+function cnDeviceId() {
+  try {
+    let d = localStorage.getItem('cn_did') || '';
+    if (!/^[A-Za-z0-9]{8,64}$/.test(d)) {
+      const a = new Uint8Array(12);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      d = Array.from(a, (b) => (b % 36).toString(36)).join('') + Date.now().toString(36);
+      localStorage.setItem('cn_did', d);
+    }
+    return d;
+  } catch (e) { return ''; }
+}
 function cnViewEnqueue(pubId) {
   if (!currentUser || !pubId || cnViews.seen.has(pubId)) return;
   cnViews.seen.add(pubId);
@@ -4139,7 +4155,7 @@ async function cnViewFlush() {
   ids.forEach((id) => cnViews.queue.delete(id));
   try {
     const idToken = await auth.currentUser.getIdToken();
-    const r = await fetch('/api/payments-actions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken, action: 'post_views', ids }) });
+    const r = await fetch('/api/payments-actions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken, action: 'post_views', ids, did: cnDeviceId() }) });
     const d = await r.json().catch(() => null);
     if (d && d.success && Array.isArray(d.counted)) {
       d.counted.forEach((id) => {
@@ -4153,21 +4169,35 @@ async function cnViewFlush() {
   } catch (e) { /* non bloquant : la vue sera recomptée à la prochaine ouverture */ }
   if (cnViews.queue.size) cnViews.flushTimer = setTimeout(cnViewFlush, 1500);
 }
+// « Vu » : au moins la moitié de la carte est à l'écran, OU la carte occupe au moins la moitié de la hauteur de l'écran (grande photo).
+function cnViewVisible(en) {
+  if (!en.isIntersecting) return false;
+  if (en.intersectionRatio >= 0.5) return true;
+  const vh = (en.rootBounds && en.rootBounds.height) || window.innerHeight || 0;
+  return !!(vh && en.intersectionRect && en.intersectionRect.height >= vh * 0.5);
+}
 function cnViewsWatchCards() {
   if (!('IntersectionObserver' in window)) return;
   if (!cnViews.io) {
+    const arm = (el, id) => {
+      if (cnViews.pending.has(el)) return;
+      cnViews.pending.set(el, setTimeout(function fire() {
+        // Onglet caché : on attend qu'il redevienne actif (la carte est toujours « en cours » tant qu'elle reste visible).
+        if (document.hidden && cnViews.pending.has(el)) { cnViews.pending.set(el, setTimeout(fire, 1000)); return; }
+        cnViews.pending.delete(el); cnViewEnqueue(id);
+      }, 1000));
+    };
     cnViews.io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         const el = en.target;
         const id = String(el.id || '').replace('shop-card-', '');
-        if (en.isIntersecting && en.intersectionRatio >= 0.6) {
-          if (!cnViews.pending.has(el)) cnViews.pending.set(el, setTimeout(() => { cnViews.pending.delete(el); cnViewEnqueue(id); }, 1200));
-        } else if (cnViews.pending.has(el)) {
+        if (cnViewVisible(en)) arm(el, id);
+        else if (cnViews.pending.has(el)) {
           clearTimeout(cnViews.pending.get(el));
           cnViews.pending.delete(el);
         }
       });
-    }, { threshold: [0, 0.6] });
+    }, { threshold: [0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 1] });
   }
   document.querySelectorAll('.post-card[id^="shop-card-"]:not([data-vw])').forEach((el) => {
     el.setAttribute('data-vw', '1');

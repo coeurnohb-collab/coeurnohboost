@@ -236,7 +236,7 @@ self.addEventListener('notificationclick', (event) => {
   })());
 });
 
-const CACHE_NAME = 'coeurnohboost-v46';
+const CACHE_NAME = 'coeurnohboost-v47';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -266,7 +266,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== 'cn-pending').map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== 'cn-pending' && k !== 'cn-tts-v1').map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();

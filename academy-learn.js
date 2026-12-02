@@ -61,6 +61,44 @@
     if (!j.success) throw new Error(j.error || tx('fail'));
     return j;
   }
+  // Réponse de l'assistant en direct : le serveur envoie le texte au fur et à mesure (lignes JSON). Si le serveur répond d'un bloc,
+  // on lit simplement la réponse complète.
+  async function callStream(action, payload, onDelta) {
+    var u = auth.currentUser; if (!u) throw new Error('login');
+    var token = await u.getIdToken();
+    var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 70000);
+    try {
+      var r = await fetch('/api/payments-actions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ idToken: token, action: action, stream: true }, payload)), signal: ctl.signal });
+      var type = String((r.headers && r.headers.get && r.headers.get('content-type')) || '');
+      if (!/ndjson/i.test(type) || !r.body || !r.body.getReader) {
+        var j = null; try { j = await r.json(); } catch (e) { /* corps vide */ }
+        if (!j) throw new Error(tx('fail'));
+        if (!j.success) throw new Error(j.error || tx('fail'));
+        return j;
+      }
+      var rd = r.body.getReader(), dec = new TextDecoder(), buf = '', fin = null;
+      function line(t) {
+        t = t.trim(); if (!t) return;
+        var o = null; try { o = JSON.parse(t); } catch (e) { return; }
+        if (o && o.t === 'd' && typeof o.x === 'string') { if (onDelta) onDelta(o.x); }
+        else if (o && o.t === 'end') fin = o;
+      }
+      for (;;) {
+        var x = await rd.read();
+        if (x.done) break;
+        buf += dec.decode(x.value, { stream: true });
+        var parts = buf.split('\n'); buf = parts.pop();
+        parts.forEach(line);
+      }
+      line(buf + dec.decode());
+      if (!fin) throw new Error(tx('fail'));
+      if (!fin.success) throw new Error(fin.error || tx('fail'));
+      return fin;
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw new Error(tx('fail'));
+      throw e;
+    } finally { clearTimeout(tm); }
+  }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
   function shuffle(a) { var x = a.slice(); for (var i = x.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = x[i]; x[i] = x[j]; x[j] = t; } return x; }
   var CX = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
@@ -323,7 +361,7 @@
   function withVoice(cb) {
     if (window.CNVoice) { cb(window.CNVoice); return; }
     var sc = document.querySelector('script[data-cn-voice]');
-    if (!sc) { sc = document.createElement('script'); sc.src = 'academy-voice.js?v=20261128'; sc.async = true; sc.setAttribute('data-cn-voice', '1'); document.head.appendChild(sc); }
+    if (!sc) { sc = document.createElement('script'); sc.src = 'academy-voice.js?v=20261202'; sc.async = true; sc.setAttribute('data-cn-voice', '1'); document.head.appendChild(sc); }
     sc.addEventListener('load', function () { cb(window.CNVoice || null); });
     sc.addEventListener('error', function () { cb(null); });
   }
@@ -347,12 +385,11 @@
     var chapters = (data && data.chapters || []).filter(function (c) { return c && c.id; });
     var hist = [], busy = false, ctl = null, rec = null;
     var opts = '<option value="">' + esc(tx('aiAll')) + '</option>' + chapters.map(function (c, i) { return '<option value="' + esc(c.id) + '">' + esc((i + 1) + '. ' + String(c.title || '').slice(0, 70)) + '</option>'; }).join('');
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     var b = el('<div class="cnh-root cnh-card cn-st-box cna"><div class="cna-h"><span class="cna-badge">' + aiIco('spark', 20) + '</span><div class="cnh-grow"><b class="cnh-h cnh-h2">' + esc(tx('aiT')) + '</b><p class="cnh-sub" style="margin-top:4px">' + esc(tx('aiS')) + '</p></div></div>' +
       (chapters.length ? '<label class="cna-sel"><span>' + esc(tx('aiWhere')) + '</span><select class="cnh-input">' + opts + '</select></label>' : '') +
       '<div class="cna-chips"></div><div class="cna-log" aria-live="polite"></div>' +
       '<form class="cna-form"><textarea class="cnh-input" maxlength="600" rows="2" placeholder="' + esc(tx('aiPh')) + '" aria-label="' + esc(tx('aiPh')) + '"></textarea>' +
-      '<div class="cna-act">' + (SR ? '<button type="button" class="cnh-btn soft cna-mic" aria-label="' + esc(tx('aiMic')) + '" title="' + esc(tx('aiMic')) + '">' + aiIco('mic', 18) + '</button>' : '') +
+      '<div class="cna-act">' + '<button type="button" class="cnh-btn soft cna-mic" aria-label="' + esc(tx('aiMic')) + '" title="' + esc(tx('aiMic')) + '" hidden>' + aiIco('mic', 18) + '</button>' +
       '<button type="button" class="cnh-btn soft cna-voice" aria-label="' + esc(tx('aiVoice')) + '" title="' + esc(tx('aiVoice')) + '" hidden>' + aiIco('sliders', 18) + '</button>' +
       '<button type="submit" class="cnh-btn primary cna-go">' + esc(tx('aiAsk')) + '</button></div></form>' +
       '<p class="cnh-hint cna-note">' + esc(tx('aiNote')) + '</p><div class="cna-new" hidden><button type="button" class="cnh-btn ghost sm">' + esc(tx('aiNew')) + '</button></div></div>');
@@ -362,7 +399,7 @@
       var c = document.createElement('button'); c.type = 'button'; c.className = 'cnh-chip'; c.textContent = tx(p[0]); c.setAttribute('data-q', tx(p[1])); chipsEl.appendChild(c);
     });
     chipsEl.addEventListener('click', function (e) { var c = e.target.closest('[data-q]'); if (c) ask(c.getAttribute('data-q')); });
-    withVoice(function (CV) { if (CV && CV.ok() && vbtn) vbtn.hidden = false; });
+    withVoice(function (CV) { if (!CV) return; if (CV.can() && vbtn) vbtn.hidden = false; if (CV.micOk() && mic) mic.hidden = false; });
     if (vbtn) vbtn.addEventListener('click', function () { withVoice(function (CV) { if (CV) CV.open({ tags: [AI_TAGS[uiLang()]] }); }); });
 
     function reset(btn) { if (!btn) return; btn.classList.remove('on'); btn.innerHTML = aiIco('vol', 15) + '<span>' + esc(tx('aiListen')) + '</span>'; btn.setAttribute('aria-pressed', 'false'); }
@@ -371,10 +408,10 @@
       if (ctl && ctl.btn === btn) { stopVoice(); return; }
       stopVoice();
       withVoice(function (CV) {
-        if (!CV || !CV.ok()) { toast(tx('aiNoTts')); return; }
+        if (!CV || !CV.can()) { toast(tx('aiNoTts')); return; }
         btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = aiIco('stop', 15) + '<span>' + esc(tx('aiStop')) + '</span>';
         var mine = { btn: btn, c: null };
-        mine.c = CV.speak(text, AI_TAGS[uiLang()], { onend: function () { reset(btn); if (ctl === mine) ctl = null; } });
+        mine.c = CV.speak(text, AI_TAGS[uiLang()], { src: 'learn', cache: false, onend: function () { reset(btn); if (ctl === mine) ctl = null; } });
         ctl = mine;
       });
     }
@@ -419,11 +456,28 @@
       var mineBubble = bubble('user', text);
       var wait = el('<div class="cna-m bot cna-wait" role="status"><div class="cna-who">' + esc(tx('aiBot')) + '</div><div class="cna-b"><span class="cna-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cna-sr">' + esc(tx('aiThink')) + '</span></div></div>');
       log.appendChild(wait); try { wait.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+      var live = null, acc = '', raf = 0;
+      // La réponse s'écrit mot après mot dès que l'assistant commence (aiMd() échappe tout le texte avant de l'afficher).
+      function onDelta(d) {
+        acc += d;
+        if (!live) { wait.remove(); live = el('<div class="cna-m bot"><div class="cna-who">' + esc(tx('aiBot')) + '</div><div class="cna-b"></div></div>'); log.appendChild(live); }
+        if (!raf) raf = requestAnimationFrame(function () { raf = 0; if (live) { live.querySelector('.cna-b').innerHTML = aiMd(acc); try { live.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ignore */ } } });
+      }
+      var body = { op: 'course_tutor', courseId: courseId, chapterId: sel ? sel.value : '', message: text, history: hist.slice(-6), lang: uiLang() };
       try {
-        var r = await call('academy_study', { op: 'course_tutor', courseId: courseId, chapterId: sel ? sel.value : '', message: text, history: hist.slice(-8), lang: uiLang() });
+        var r;
+        try { r = await callStream('academy_study', body, onDelta); }
+        catch (e1) {
+          // Panne passagère avant le premier mot : un seul nouvel essai en mode classique (le serveur n'a rien décompté).
+          if (acc || !/sollicit|incompl|indisponible|pas pu r|trop de temps/i.test(String(e1 && e1.message))) throw e1;
+          r = await call('academy_study', body);
+        }
         hist.push({ role: 'user', text: text }, { role: 'assistant', text: r.reply }); hist = hist.slice(-12);
-        wait.remove(); bubble('bot', r.reply); ta.value = '';
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (live) live.remove(); wait.remove(); bubble('bot', r.reply); ta.value = '';
       } catch (e) {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (live) live.remove();
         wait.remove(); if (mineBubble && mineBubble.parentNode) mineBubble.remove();
         ta.value = text;
         var er = el('<div class="cnh-notice bad cna-err" role="alert"><span></span></div>'); er.querySelector('span').textContent = errMsg(e);
@@ -436,13 +490,19 @@
     newWrap.querySelector('button').addEventListener('click', function () { stopVoice(); hist = []; log.innerHTML = ''; newWrap.hidden = true; });
     if (mic) mic.addEventListener('click', function () {
       if (rec) { try { rec.stop(); } catch (e) { /* ignore */ } return; }
-      try {
-        var r = new SR(), base = ta.value ? ta.value.trim() + ' ' : '';
-        r.lang = AI_TAGS[uiLang()]; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
-        r.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ta.value = (base + t).trim().slice(0, 600); };
-        r.onend = r.onerror = function () { mic.classList.remove('on'); mic.setAttribute('aria-label', tx('aiMic')); rec = null; };
-        rec = r; mic.classList.add('on'); mic.setAttribute('aria-label', tx('aiMicOn')); toast(tx('aiMicOn'), 'info'); r.start();
-      } catch (e) { rec = null; mic.classList.remove('on'); }
+      withVoice(function (CV) {
+        if (!CV || !CV.micOk()) { toast(CV ? CV.T('eUnsupported') : tx('fail'), 'info'); return; }
+        var base = ta.value ? ta.value.trim() + ' ' : '';
+        mic.classList.add('on'); mic.setAttribute('aria-label', tx('aiMicOn'));
+        function clear() { mic.classList.remove('on'); mic.setAttribute('aria-label', tx('aiMic')); rec = null; }
+        rec = CV.listen({
+          lang: AI_TAGS[uiLang()],
+          onState: function (st) { if (st === 'listening') toast(tx('aiMicOn'), 'info'); else if (st === 'analyzing') toast(CV.T('micWork'), 'info'); },
+          onInterim: function (t) { if (t) ta.value = (base + t).trim().slice(0, 600); },
+          onDone: function (res) { clear(); ta.value = (base + (res.text || '')).trim().slice(0, 600); try { ta.focus({ preventScroll: true }); } catch (e) { /* ignore */ } },
+          onError: function (err) { clear(); toast(err && err.message || tx('fail'), 'error'); }
+        });
+      });
     });
     b.addEventListener('cnvoice-cleanup', stopVoice);
     return b;

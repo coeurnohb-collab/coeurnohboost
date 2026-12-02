@@ -2343,7 +2343,7 @@ var MOCKUP_AI_ENABLED = false;
     document.head.appendChild(s);
   }
   function loadAuthGuard() {
-    loadHelper('auth-guard.js?v=20261128', 'data-cn-ag');   // connexion plus stable
+    loadHelper('auth-guard.js?v=20261202', 'data-cn-ag');   // connexion plus stable
     loadHelper('login-pro.js?v=20261107', 'data-cn-lp');   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
     loadHelper('messaging-pro.js?v=20261125', 'data-cn-ms');   // messagerie privée en temps réel (chargée à part : jamais bloquante)
   }

@@ -14,14 +14,14 @@
 
   /* ---------------------------- Textes ---------------------------- */
   var DICT = {
-    fr: { voiceBtn: 'Voix', voiceT: 'Choisir ma voix', listenAll: 'Écouter la leçon', practice: 'Écouter et répéter', pause: 'Pause', resume: 'Reprendre', close: 'Fermer', prev: 'Précédent', next: 'Suivant', speed: 'Vitesse', slow: 'Lent', normal: 'Normal', fast: 'Rapide', part: '{a} sur {b}', secListen: 'Écouter cette partie', yourTurn: 'À toi : répète à voix haute…', done: 'Lecture terminée', ttsNo: 'La lecture vocale n’est pas disponible sur ce navigateur.', noVoice: 'Aucune voix « {l} » sur cet appareil : la prononciation peut être approximative.', figT: 'Schéma de la leçon', figAuto: 'Schéma des points essentiels', imgSrc: 'Image : Wikipédia', imgsSrc: 'Images : Wikipédia', chipSimple: 'Explique plus simplement', chipExample: 'Un exemple de la vie courante', chipSum: 'Résume en 5 lignes', qSimple: 'Explique cette leçon plus simplement, avec des mots faciles et un exemple.', qExample: 'Donne-moi un exemple concret de la vie courante pour cette leçon.', qSum: 'Résume cette leçon en 5 lignes.', textSize: 'Taille du texte', kTitle: 'Titre', kObj: 'Objectif', kCourse: 'Cours', kKey: 'À retenir', kWords: 'Mots', kPhr: 'Phrases', kSum: 'Résumé', plTitle: 'Lecture de la leçon' },
-    en: { voiceBtn: 'Voice', voiceT: 'Choose my voice', listenAll: 'Listen to the lesson', practice: 'Listen and repeat', pause: 'Pause', resume: 'Resume', close: 'Close', prev: 'Previous', next: 'Next', speed: 'Speed', slow: 'Slow', normal: 'Normal', fast: 'Fast', part: '{a} of {b}', secListen: 'Listen to this part', yourTurn: 'Your turn: say it out loud…', done: 'Reading finished', ttsNo: 'Voice playback is not available in this browser.', noVoice: 'No “{l}” voice on this device: pronunciation may be approximate.', figT: 'Lesson diagram', figAuto: 'Diagram of the key points', imgSrc: 'Image: Wikipedia', imgsSrc: 'Images: Wikipedia', chipSimple: 'Explain more simply', chipExample: 'An everyday example', chipSum: 'Summarise in 5 lines', qSimple: 'Explain this lesson more simply, with easy words and an example.', qExample: 'Give me a concrete everyday example for this lesson.', qSum: 'Summarise this lesson in 5 lines.', textSize: 'Text size', kTitle: 'Title', kObj: 'Goal', kCourse: 'Lesson', kKey: 'Key points', kWords: 'Words', kPhr: 'Phrases', kSum: 'Summary', plTitle: 'Lesson audio' },
-    es: { voiceBtn: 'Voz', voiceT: 'Elegir mi voz', listenAll: 'Escuchar la lección', practice: 'Escuchar y repetir', pause: 'Pausa', resume: 'Reanudar', close: 'Cerrar', prev: 'Anterior', next: 'Siguiente', speed: 'Velocidad', slow: 'Lento', normal: 'Normal', fast: 'Rápido', part: '{a} de {b}', secListen: 'Escuchar esta parte', yourTurn: 'Tu turno: repite en voz alta…', done: 'Lectura terminada', ttsNo: 'La lectura en voz alta no está disponible en este navegador.', noVoice: 'No hay voz «{l}» en este dispositivo: la pronunciación puede ser aproximada.', figT: 'Esquema de la lección', figAuto: 'Esquema de los puntos clave', imgSrc: 'Imagen: Wikipedia', imgsSrc: 'Imágenes: Wikipedia', chipSimple: 'Explícalo más sencillo', chipExample: 'Un ejemplo de la vida diaria', chipSum: 'Resume en 5 líneas', qSimple: 'Explica esta lección de forma más sencilla, con palabras fáciles y un ejemplo.', qExample: 'Dame un ejemplo concreto de la vida diaria para esta lección.', qSum: 'Resume esta lección en 5 líneas.', textSize: 'Tamaño del texto', kTitle: 'Título', kObj: 'Objetivo', kCourse: 'Lección', kKey: 'A recordar', kWords: 'Palabras', kPhr: 'Frases', kSum: 'Resumen', plTitle: 'Lectura de la lección' },
-    it: { voiceBtn: 'Voce', voiceT: 'Scegli la mia voce', listenAll: 'Ascolta la lezione', practice: 'Ascolta e ripeti', pause: 'Pausa', resume: 'Riprendi', close: 'Chiudi', prev: 'Precedente', next: 'Successivo', speed: 'Velocità', slow: 'Lento', normal: 'Normale', fast: 'Veloce', part: '{a} di {b}', secListen: 'Ascolta questa parte', yourTurn: 'Tocca a te: ripeti ad alta voce…', done: 'Lettura terminata', ttsNo: 'La lettura vocale non è disponibile in questo browser.', noVoice: 'Nessuna voce «{l}» su questo dispositivo: la pronuncia può essere approssimativa.', figT: 'Schema della lezione', figAuto: 'Schema dei punti chiave', imgSrc: 'Immagine: Wikipedia', imgsSrc: 'Immagini: Wikipedia', chipSimple: 'Spiega più semplicemente', chipExample: 'Un esempio di vita quotidiana', chipSum: 'Riassumi in 5 righe', qSimple: 'Spiega questa lezione in modo più semplice, con parole facili e un esempio.', qExample: 'Dammi un esempio concreto di vita quotidiana per questa lezione.', qSum: 'Riassumi questa lezione in 5 righe.', textSize: 'Dimensione del testo', kTitle: 'Titolo', kObj: 'Obiettivo', kCourse: 'Lezione', kKey: 'Da ricordare', kWords: 'Parole', kPhr: 'Frasi', kSum: 'Riepilogo', plTitle: 'Lettura della lezione' },
-    pt: { voiceBtn: 'Voz', voiceT: 'Escolher a minha voz', listenAll: 'Ouvir a lição', practice: 'Ouvir e repetir', pause: 'Pausa', resume: 'Retomar', close: 'Fechar', prev: 'Anterior', next: 'Seguinte', speed: 'Velocidade', slow: 'Lento', normal: 'Normal', fast: 'Rápido', part: '{a} de {b}', secListen: 'Ouvir esta parte', yourTurn: 'A tua vez: repete em voz alta…', done: 'Leitura terminada', ttsNo: 'A leitura em voz alta não está disponível neste navegador.', noVoice: 'Não há voz «{l}» neste dispositivo: a pronúncia pode ser aproximada.', figT: 'Esquema da lição', figAuto: 'Esquema dos pontos principais', imgSrc: 'Imagem: Wikipédia', imgsSrc: 'Imagens: Wikipédia', chipSimple: 'Explica mais simples', chipExample: 'Um exemplo do dia a dia', chipSum: 'Resume em 5 linhas', qSimple: 'Explica esta lição de forma mais simples, com palavras fáceis e um exemplo.', qExample: 'Dá-me um exemplo concreto do dia a dia para esta lição.', qSum: 'Resume esta lição em 5 linhas.', textSize: 'Tamanho do texto', kTitle: 'Título', kObj: 'Objetivo', kCourse: 'Lição', kKey: 'A reter', kWords: 'Palavras', kPhr: 'Frases', kSum: 'Resumo', plTitle: 'Leitura da lição' },
-    de: { voiceBtn: 'Stimme', voiceT: 'Meine Stimme wählen', listenAll: 'Lektion anhören', practice: 'Anhören und nachsprechen', pause: 'Pause', resume: 'Fortsetzen', close: 'Schließen', prev: 'Zurück', next: 'Weiter', speed: 'Tempo', slow: 'Langsam', normal: 'Normal', fast: 'Schnell', part: '{a} von {b}', secListen: 'Diesen Abschnitt anhören', yourTurn: 'Du bist dran: sprich laut nach…', done: 'Vorlesen beendet', ttsNo: 'Das Vorlesen ist in diesem Browser nicht verfügbar.', noVoice: 'Keine Stimme „{l}“ auf diesem Gerät: Die Aussprache kann ungenau sein.', figT: 'Schaubild zur Lektion', figAuto: 'Schaubild der wichtigsten Punkte', imgSrc: 'Bild: Wikipedia', imgsSrc: 'Bilder: Wikipedia', chipSimple: 'Einfacher erklären', chipExample: 'Ein Alltagsbeispiel', chipSum: 'In 5 Zeilen zusammenfassen', qSimple: 'Erkläre diese Lektion einfacher, mit leichten Wörtern und einem Beispiel.', qExample: 'Gib mir ein konkretes Alltagsbeispiel zu dieser Lektion.', qSum: 'Fasse diese Lektion in 5 Zeilen zusammen.', textSize: 'Textgröße', kTitle: 'Titel', kObj: 'Ziel', kCourse: 'Lektion', kKey: 'Merken', kWords: 'Wörter', kPhr: 'Sätze', kSum: 'Zusammenfassung', plTitle: 'Lektion vorlesen' },
-    sw: { voiceBtn: 'Sauti', voiceT: 'Chagua sauti yangu', listenAll: 'Sikiliza somo', practice: 'Sikiliza na kurudia', pause: 'Simama kidogo', resume: 'Endelea', close: 'Funga', prev: 'Iliyotangulia', next: 'Inayofuata', speed: 'Kasi', slow: 'Polepole', normal: 'Kawaida', fast: 'Haraka', part: '{a} kati ya {b}', secListen: 'Sikiliza sehemu hii', yourTurn: 'Zamu yako: rudia kwa sauti…', done: 'Usomaji umekwisha', ttsNo: 'Usomaji kwa sauti haupatikani kwenye kivinjari hiki.', noVoice: 'Hakuna sauti ya «{l}» kwenye kifaa hiki: matamshi yanaweza kutofautiana.', figT: 'Mchoro wa somo', figAuto: 'Mchoro wa mambo muhimu', imgSrc: 'Picha: Wikipedia', imgsSrc: 'Picha: Wikipedia', chipSimple: 'Eleza kwa urahisi zaidi', chipExample: 'Mfano wa maisha ya kila siku', chipSum: 'Fupisha kwa mistari 5', qSimple: 'Eleza somo hili kwa urahisi zaidi, kwa maneno rahisi na mfano.', qExample: 'Nipe mfano halisi wa maisha ya kila siku kwa somo hili.', qSum: 'Fupisha somo hili kwa mistari 5.', textSize: 'Ukubwa wa maandishi', kTitle: 'Kichwa', kObj: 'Lengo', kCourse: 'Somo', kKey: 'Ya kukumbuka', kWords: 'Maneno', kPhr: 'Sentensi', kSum: 'Muhtasari', plTitle: 'Usomaji wa somo' },
-    ln: { voiceBtn: 'Mongongo', voiceT: 'Pona mongongo na ngai', listenAll: 'Yoka lisolo', practice: 'Yoka mpe pesa lisusu', pause: 'Telema', resume: 'Koba', close: 'Kanga', prev: 'Ya liboso', next: 'Oyo elandi', speed: 'Mbangu', slow: 'Malembe', normal: 'Ya ntango nyonso', fast: 'Noki', part: '{a} na {b}', secListen: 'Yoka eteni oyo', yourTurn: 'Ezali mokolo na yo: pesa lisusu na mingongo makasi…', done: 'Kotánga esili', ttsNo: 'Kotánga na mingongo ezali te na navigateur oyo.', noVoice: 'Mingongo ya « {l} » ezali te na appareil oyo: kolobela ekoki kozala pembeni.', figT: 'Elilingi ya lisolo', figAuto: 'Elilingi ya makambo ya ntina', imgSrc: 'Elilingi: Wikipédia', imgsSrc: 'Bilili: Wikipédia', chipSimple: 'Limbola na pɛtɛɛ', chipExample: 'Ndakisa ya bomoi ya mokolo na mokolo', chipSum: 'Pesa mokuse na milongo 5', qSimple: 'Limbola lisolo oyo na pɛtɛɛ, na maloba ya pɛtɛɛ mpe ndakisa moko.', qExample: 'Pesa ngai ndakisa ya solo ya bomoi ya mokolo na mokolo mpo na lisolo oyo.', qSum: 'Pesa mokuse ya lisolo oyo na milongo 5.', textSize: 'Monene ya makomi', kTitle: 'Titre', kObj: 'Mokano', kCourse: 'Cours', kKey: 'Oyo ya kobosana te', kWords: 'Maloba', kPhr: 'Ba phrases', kSum: 'Mokuse', plTitle: 'Kotánga lisolo' }
+    fr: { voiceBtn: 'Voix', voiceT: 'Choisir ma voix', listenAll: 'Écouter la leçon', practice: 'Écouter et répéter', pause: 'Pause', resume: 'Reprendre', close: 'Fermer', prev: 'Précédent', next: 'Suivant', speed: 'Vitesse', slow: 'Lent', normal: 'Normal', fast: 'Rapide', part: '{a} sur {b}', secListen: 'Écouter cette partie', yourTurn: 'À toi : répète à voix haute…', done: 'Lecture terminée', ttsNo: 'La lecture vocale n’est pas disponible sur ce navigateur.', noVoice: 'Aucune voix « {l} » sur cet appareil : la prononciation peut être approximative.', figT: 'Schéma de la leçon', figAuto: 'Schéma des points essentiels', imgSrc: 'Image : Wikipédia', imgsSrc: 'Images : Wikipédia', chipSimple: 'Explique plus simplement', chipExample: 'Un exemple de la vie courante', chipSum: 'Résume en 5 lignes', qSimple: 'Explique cette leçon plus simplement, avec des mots faciles et un exemple.', qExample: 'Donne-moi un exemple concret de la vie courante pour cette leçon.', qSum: 'Résume cette leçon en 5 lignes.', textSize: 'Taille du texte', kTitle: 'Titre', kObj: 'Objectif', kCourse: 'Cours', kKey: 'À retenir', kWords: 'Mots', kPhr: 'Phrases', kSum: 'Résumé', plTitle: 'Lecture de la leçon', micT: 'Dire la phrase' },
+    en: { voiceBtn: 'Voice', voiceT: 'Choose my voice', listenAll: 'Listen to the lesson', practice: 'Listen and repeat', pause: 'Pause', resume: 'Resume', close: 'Close', prev: 'Previous', next: 'Next', speed: 'Speed', slow: 'Slow', normal: 'Normal', fast: 'Fast', part: '{a} of {b}', secListen: 'Listen to this part', yourTurn: 'Your turn: say it out loud…', done: 'Reading finished', ttsNo: 'Voice playback is not available in this browser.', noVoice: 'No “{l}” voice on this device: pronunciation may be approximate.', figT: 'Lesson diagram', figAuto: 'Diagram of the key points', imgSrc: 'Image: Wikipedia', imgsSrc: 'Images: Wikipedia', chipSimple: 'Explain more simply', chipExample: 'An everyday example', chipSum: 'Summarise in 5 lines', qSimple: 'Explain this lesson more simply, with easy words and an example.', qExample: 'Give me a concrete everyday example for this lesson.', qSum: 'Summarise this lesson in 5 lines.', textSize: 'Text size', kTitle: 'Title', kObj: 'Goal', kCourse: 'Lesson', kKey: 'Key points', kWords: 'Words', kPhr: 'Phrases', kSum: 'Summary', plTitle: 'Lesson audio', micT: 'Say the phrase' },
+    es: { voiceBtn: 'Voz', voiceT: 'Elegir mi voz', listenAll: 'Escuchar la lección', practice: 'Escuchar y repetir', pause: 'Pausa', resume: 'Reanudar', close: 'Cerrar', prev: 'Anterior', next: 'Siguiente', speed: 'Velocidad', slow: 'Lento', normal: 'Normal', fast: 'Rápido', part: '{a} de {b}', secListen: 'Escuchar esta parte', yourTurn: 'Tu turno: repite en voz alta…', done: 'Lectura terminada', ttsNo: 'La lectura en voz alta no está disponible en este navegador.', noVoice: 'No hay voz «{l}» en este dispositivo: la pronunciación puede ser aproximada.', figT: 'Esquema de la lección', figAuto: 'Esquema de los puntos clave', imgSrc: 'Imagen: Wikipedia', imgsSrc: 'Imágenes: Wikipedia', chipSimple: 'Explícalo más sencillo', chipExample: 'Un ejemplo de la vida diaria', chipSum: 'Resume en 5 líneas', qSimple: 'Explica esta lección de forma más sencilla, con palabras fáciles y un ejemplo.', qExample: 'Dame un ejemplo concreto de la vida diaria para esta lección.', qSum: 'Resume esta lección en 5 líneas.', textSize: 'Tamaño del texto', kTitle: 'Título', kObj: 'Objetivo', kCourse: 'Lección', kKey: 'A recordar', kWords: 'Palabras', kPhr: 'Frases', kSum: 'Resumen', plTitle: 'Lectura de la lección', micT: 'Decir la frase' },
+    it: { voiceBtn: 'Voce', voiceT: 'Scegli la mia voce', listenAll: 'Ascolta la lezione', practice: 'Ascolta e ripeti', pause: 'Pausa', resume: 'Riprendi', close: 'Chiudi', prev: 'Precedente', next: 'Successivo', speed: 'Velocità', slow: 'Lento', normal: 'Normale', fast: 'Veloce', part: '{a} di {b}', secListen: 'Ascolta questa parte', yourTurn: 'Tocca a te: ripeti ad alta voce…', done: 'Lettura terminata', ttsNo: 'La lettura vocale non è disponibile in questo browser.', noVoice: 'Nessuna voce «{l}» su questo dispositivo: la pronuncia può essere approssimativa.', figT: 'Schema della lezione', figAuto: 'Schema dei punti chiave', imgSrc: 'Immagine: Wikipedia', imgsSrc: 'Immagini: Wikipedia', chipSimple: 'Spiega più semplicemente', chipExample: 'Un esempio di vita quotidiana', chipSum: 'Riassumi in 5 righe', qSimple: 'Spiega questa lezione in modo più semplice, con parole facili e un esempio.', qExample: 'Dammi un esempio concreto di vita quotidiana per questa lezione.', qSum: 'Riassumi questa lezione in 5 righe.', textSize: 'Dimensione del testo', kTitle: 'Titolo', kObj: 'Obiettivo', kCourse: 'Lezione', kKey: 'Da ricordare', kWords: 'Parole', kPhr: 'Frasi', kSum: 'Riepilogo', plTitle: 'Lettura della lezione', micT: 'Dire la frase' },
+    pt: { voiceBtn: 'Voz', voiceT: 'Escolher a minha voz', listenAll: 'Ouvir a lição', practice: 'Ouvir e repetir', pause: 'Pausa', resume: 'Retomar', close: 'Fechar', prev: 'Anterior', next: 'Seguinte', speed: 'Velocidade', slow: 'Lento', normal: 'Normal', fast: 'Rápido', part: '{a} de {b}', secListen: 'Ouvir esta parte', yourTurn: 'A tua vez: repete em voz alta…', done: 'Leitura terminada', ttsNo: 'A leitura em voz alta não está disponível neste navegador.', noVoice: 'Não há voz «{l}» neste dispositivo: a pronúncia pode ser aproximada.', figT: 'Esquema da lição', figAuto: 'Esquema dos pontos principais', imgSrc: 'Imagem: Wikipédia', imgsSrc: 'Imagens: Wikipédia', chipSimple: 'Explica mais simples', chipExample: 'Um exemplo do dia a dia', chipSum: 'Resume em 5 linhas', qSimple: 'Explica esta lição de forma mais simples, com palavras fáceis e um exemplo.', qExample: 'Dá-me um exemplo concreto do dia a dia para esta lição.', qSum: 'Resume esta lição em 5 linhas.', textSize: 'Tamanho do texto', kTitle: 'Título', kObj: 'Objetivo', kCourse: 'Lição', kKey: 'A reter', kWords: 'Palavras', kPhr: 'Frases', kSum: 'Resumo', plTitle: 'Leitura da lição', micT: 'Dizer a frase' },
+    de: { voiceBtn: 'Stimme', voiceT: 'Meine Stimme wählen', listenAll: 'Lektion anhören', practice: 'Anhören und nachsprechen', pause: 'Pause', resume: 'Fortsetzen', close: 'Schließen', prev: 'Zurück', next: 'Weiter', speed: 'Tempo', slow: 'Langsam', normal: 'Normal', fast: 'Schnell', part: '{a} von {b}', secListen: 'Diesen Abschnitt anhören', yourTurn: 'Du bist dran: sprich laut nach…', done: 'Vorlesen beendet', ttsNo: 'Das Vorlesen ist in diesem Browser nicht verfügbar.', noVoice: 'Keine Stimme „{l}“ auf diesem Gerät: Die Aussprache kann ungenau sein.', figT: 'Schaubild zur Lektion', figAuto: 'Schaubild der wichtigsten Punkte', imgSrc: 'Bild: Wikipedia', imgsSrc: 'Bilder: Wikipedia', chipSimple: 'Einfacher erklären', chipExample: 'Ein Alltagsbeispiel', chipSum: 'In 5 Zeilen zusammenfassen', qSimple: 'Erkläre diese Lektion einfacher, mit leichten Wörtern und einem Beispiel.', qExample: 'Gib mir ein konkretes Alltagsbeispiel zu dieser Lektion.', qSum: 'Fasse diese Lektion in 5 Zeilen zusammen.', textSize: 'Textgröße', kTitle: 'Titel', kObj: 'Ziel', kCourse: 'Lektion', kKey: 'Merken', kWords: 'Wörter', kPhr: 'Sätze', kSum: 'Zusammenfassung', plTitle: 'Lektion vorlesen', micT: 'Den Satz sprechen' },
+    sw: { voiceBtn: 'Sauti', voiceT: 'Chagua sauti yangu', listenAll: 'Sikiliza somo', practice: 'Sikiliza na kurudia', pause: 'Simama kidogo', resume: 'Endelea', close: 'Funga', prev: 'Iliyotangulia', next: 'Inayofuata', speed: 'Kasi', slow: 'Polepole', normal: 'Kawaida', fast: 'Haraka', part: '{a} kati ya {b}', secListen: 'Sikiliza sehemu hii', yourTurn: 'Zamu yako: rudia kwa sauti…', done: 'Usomaji umekwisha', ttsNo: 'Usomaji kwa sauti haupatikani kwenye kivinjari hiki.', noVoice: 'Hakuna sauti ya «{l}» kwenye kifaa hiki: matamshi yanaweza kutofautiana.', figT: 'Mchoro wa somo', figAuto: 'Mchoro wa mambo muhimu', imgSrc: 'Picha: Wikipedia', imgsSrc: 'Picha: Wikipedia', chipSimple: 'Eleza kwa urahisi zaidi', chipExample: 'Mfano wa maisha ya kila siku', chipSum: 'Fupisha kwa mistari 5', qSimple: 'Eleza somo hili kwa urahisi zaidi, kwa maneno rahisi na mfano.', qExample: 'Nipe mfano halisi wa maisha ya kila siku kwa somo hili.', qSum: 'Fupisha somo hili kwa mistari 5.', textSize: 'Ukubwa wa maandishi', kTitle: 'Kichwa', kObj: 'Lengo', kCourse: 'Somo', kKey: 'Ya kukumbuka', kWords: 'Maneno', kPhr: 'Sentensi', kSum: 'Muhtasari', plTitle: 'Usomaji wa somo', micT: 'Sema sentensi' },
+    ln: { voiceBtn: 'Mongongo', voiceT: 'Pona mongongo na ngai', listenAll: 'Yoka lisolo', practice: 'Yoka mpe pesa lisusu', pause: 'Telema', resume: 'Koba', close: 'Kanga', prev: 'Ya liboso', next: 'Oyo elandi', speed: 'Mbangu', slow: 'Malembe', normal: 'Ya ntango nyonso', fast: 'Noki', part: '{a} na {b}', secListen: 'Yoka eteni oyo', yourTurn: 'Ezali mokolo na yo: pesa lisusu na mingongo makasi…', done: 'Kotánga esili', ttsNo: 'Kotánga na mingongo ezali te na navigateur oyo.', noVoice: 'Mingongo ya « {l} » ezali te na appareil oyo: kolobela ekoki kozala pembeni.', figT: 'Elilingi ya lisolo', figAuto: 'Elilingi ya makambo ya ntina', imgSrc: 'Elilingi: Wikipédia', imgsSrc: 'Bilili: Wikipédia', chipSimple: 'Limbola na pɛtɛɛ', chipExample: 'Ndakisa ya bomoi ya mokolo na mokolo', chipSum: 'Pesa mokuse na milongo 5', qSimple: 'Limbola lisolo oyo na pɛtɛɛ, na maloba ya pɛtɛɛ mpe ndakisa moko.', qExample: 'Pesa ngai ndakisa ya solo ya bomoi ya mokolo na mokolo mpo na lisolo oyo.', qSum: 'Pesa mokuse ya lisolo oyo na milongo 5.', textSize: 'Monene ya makomi', kTitle: 'Titre', kObj: 'Mokano', kCourse: 'Cours', kKey: 'Oyo ya kobosana te', kWords: 'Maloba', kPhr: 'Ba phrases', kSum: 'Mokuse', plTitle: 'Kotánga lisolo', micT: 'Loba nsango' }
   };
   var UI_TAGS = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', it: 'it-IT', pt: 'pt-PT', de: 'de-DE', sw: 'sw-KE', ln: 'fr-CD' };
 
@@ -263,12 +263,14 @@
     if (window.CNVoice) { if (cb) cb(window.CNVoice); return; }
     try {
       var sc = document.querySelector('script[data-cn-voice]');
-      if (!sc) { sc = document.createElement('script'); sc.src = 'academy-voice.js?v=20261128'; sc.async = true; sc.setAttribute('data-cn-voice', '1'); document.head.appendChild(sc); }
+      if (!sc) { sc = document.createElement('script'); sc.src = 'academy-voice.js?v=20261202'; sc.async = true; sc.setAttribute('data-cn-voice', '1'); document.head.appendChild(sc); }
       if (cb) { sc.addEventListener('load', function () { cb(window.CNVoice || null); }); sc.addEventListener('error', function () { cb(null); }); }
     } catch (e) { if (cb) cb(null); /* sans le moteur partagé, la voix du téléphone reste utilisable */ }
   }
   loadVoice();
-  function ttsOk() { try { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); } catch (e) { return false; } }
+  // La lecture est proposée partout : voix professionnelle (lecteur audio) ou, à défaut, voix du téléphone.
+  function devTts() { try { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); } catch (e) { return false; } }
+  function ttsOk() { return devTts() || typeof Audio === 'function'; }
   function pickVoice(tag) {
     if (window.CNVoice) return window.CNVoice.pick(tag);
     try {
@@ -299,13 +301,29 @@
   }
   function chunks(t) { return sentences(t, 170); }
   function say(text, tag, rate, token, done) {
+    var CV = window.CNVoice;
+    if (CV && CV.can()) {
+      var clean = cleanSpeech(text);
+      if (!clean) { done(); return; }
+      CV.speak(clean, tag || UI_TAGS[lang()], {
+        src: 'visual', rate: rate, cache: clean.length <= 90,
+        onplan: function (engine) {
+          if (engine !== 'device' || !tag || V.warned[tag] || token !== V.tok) return;
+          var pv = CV.pick(tag);
+          if (pv.any && !pv.voice) { V.warned[tag] = 1; toast(T('noVoice', { l: tag })); }
+        },
+        onend: function () { if (token === V.tok) done(); }
+      });
+      return;
+    }
+    if (!devTts()) { done(); return; }
     var parts = chunks(text), i = 0, pv = pickVoice(tag);
     if (!parts.length) { done(); return; }
     if (tag && pv.any && !pv.voice && !V.warned[tag]) { V.warned[tag] = 1; toast(T('noVoice', { l: tag })); }
     (function next() {
       if (token !== V.tok) return;
       if (i >= parts.length) { done(); return; }
-      var CV = window.CNVoice, txt = CV ? CV.speakable(parts[i++], tag || UI_TAGS[lang()]) : parts[i++];
+      var txt = parts[i++];
       if (!txt) { next(); return; }
       var u = new SpeechSynthesisUtterance(txt);
       u.lang = pv.voice && pv.voice.lang ? pv.voice.lang : (tag || UI_TAGS[lang()]); u.rate = rate;
@@ -338,6 +356,16 @@
     });
     return out;
   }
+  // Quelle image montrer pour un mot ? { code, term, strict } ou null (mot abstrait, ou pas de photo fiable).
+  function picSpec(v, l) {
+    if (!v) return null;
+    if (v.img) return { code: 'en', term: v.img, strict: false };
+    if (v.img === '') return null; // l'IA a décidé : mot abstrait ou non photographiable
+    // Leçons créées avant les images : on ne montre une photo que si le sens est UN mot courant ET que la page porte exactement ce nom.
+    var m = String(v.meaning || '').trim();
+    if (!l || !l.speechLang || !/^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’ -]{1,23}$/.test(m) || m.split(' ').length > 2) return null;
+    return { code: WIKI_CODES[lang()] ? lang() : 'en', term: m, strict: true };
+  }
   function lessonItems(l) {
     var ui = UI_TAGS[lang()], sp = l.speechLang || '', out = [], slow = RATES[0];
     if (l.title) out.push(item('title', T('kTitle'), cleanSpeech(l.title), '', [{ text: cleanSpeech(l.title), tag: ui }]));
@@ -346,11 +374,16 @@
     (l.keyPoints || []).forEach(function (k, i) { var x = cleanSpeech(k); if (x) out.push(item('key', T('kKey'), x, '', i === 0 ? [{ text: T('kKey') + '.', tag: ui }, { text: x, tag: ui }] : [{ text: x, tag: ui }])); });
     (l.vocabulary || []).forEach(function (v) {
       if (!v.term) return;
-      out.push(item('words', T('kWords'), v.term, v.meaning || '', sp ? [{ text: v.term, tag: sp, rate: slow }, { text: v.meaning || '', tag: ui }] : [{ text: v.term + '. ' + (v.meaning || ''), tag: ui }]));
+      var wi = item('words', T('kWords'), v.term, v.meaning || '', sp ? [{ text: v.term, tag: sp, rate: slow }, { text: v.meaning || '', tag: ui }] : [{ text: v.term + '. ' + (v.meaning || ''), tag: ui }]);
+      if (sp) { wi.exp = v.term; wi.expTag = sp; }
+      wi.pic = picSpec(v, l);
+      out.push(wi);
     });
     (l.phrases || []).forEach(function (p) {
       if (!p.text) return;
-      out.push(item('phr', T('kPhr'), p.text, p.translation || '', [{ text: p.text, tag: sp || ui, rate: sp ? slow : undefined }, { text: p.translation || '', tag: ui }]));
+      var pi2 = item('phr', T('kPhr'), p.text, p.translation || '', [{ text: p.text, tag: sp || ui, rate: sp ? slow : undefined }, { text: p.translation || '', tag: ui }]);
+      if (sp) { pi2.exp = p.text; pi2.expTag = sp; }
+      out.push(pi2);
     });
     if (l.summary) sentences(l.summary, 230).forEach(function (x, i) { out.push(item('sum', T('kSum'), x, '', i === 0 ? [{ text: T('kSum') + '.', tag: ui }, { text: x, tag: ui }] : [{ text: x, tag: ui }])); });
     return out;
@@ -361,13 +394,17 @@
     if (!sp) return out;
     (l.phrases || []).forEach(function (p) {
       if (!p.text) return;
-      out.push(item('phr', T('kPhr'), p.text, [p.phonetic, p.translation].filter(Boolean).join(' — '), [
-        { text: p.text, tag: sp, rate: 0.7 }, { pause: pauseFor(p.text), repeat: true }, { text: p.text, tag: sp, rate: 0.95 }, { text: p.translation || '', tag: ui }]));
+      var pr = item('phr', T('kPhr'), p.text, [p.phonetic, p.translation].filter(Boolean).join(' — '), [
+        { text: p.text, tag: sp, rate: 0.7 }, { pause: pauseFor(p.text), repeat: true }, { text: p.text, tag: sp, rate: 0.95 }, { text: p.translation || '', tag: ui }]);
+      pr.exp = p.text; pr.expTag = sp;
+      out.push(pr);
     });
     (l.vocabulary || []).forEach(function (v) {
       if (!v.term) return;
-      out.push(item('words', T('kWords'), v.term, [v.phonetic ? '/' + v.phonetic + '/' : '', v.meaning].filter(Boolean).join(' — '), [
-        { text: v.term, tag: sp, rate: 0.7 }, { pause: pauseFor(v.term), repeat: true }, { text: v.term, tag: sp, rate: 0.95 }, { text: v.meaning || '', tag: ui }]));
+      var pw = item('words', T('kWords'), v.term, [v.phonetic ? '/' + v.phonetic + '/' : '', v.meaning].filter(Boolean).join(' — '), [
+        { text: v.term, tag: sp, rate: 0.7 }, { pause: pauseFor(v.term), repeat: true }, { text: v.term, tag: sp, rate: 0.95 }, { text: v.meaning || '', tag: ui }]);
+      pw.exp = v.term; pw.expTag = sp; pw.pic = picSpec(v, l);
+      out.push(pw);
     });
     return out;
   }
@@ -375,11 +412,12 @@
   function el(id) { return document.getElementById(id); }
   function playerHtml() {
     return '<div class="cnv-pl-top"><span class="cnv-pl-kind" id="cnv-kind"></span><span class="cnv-pl-n" id="cnv-n"></span><button type="button" class="cnv-pl-x" data-cnv="stop" aria-label="' + esc(T('close')) + '">' + ico('x', 18) + '</button></div>' +
-      '<p class="cnv-pl-txt" id="cnv-txt" aria-live="polite"></p><p class="cnv-pl-sub" id="cnv-sub"></p>' +
+      '<figure class="cnv-pl-pic" id="cnv-pic" hidden></figure><p class="cnv-pl-txt" id="cnv-txt" aria-live="polite"></p><p class="cnv-pl-sub" id="cnv-sub"></p>' +
       '<div class="cnv-pl-bar"><i id="cnv-bar"></i></div>' +
       '<div class="cnv-pl-ctl"><button type="button" class="cnv-pl-b" data-cnv="prev" aria-label="' + esc(T('prev')) + '">' + ico('prev', 20) + '</button>' +
       '<button type="button" class="cnv-pl-b big" id="cnv-pp" data-cnv="pp" aria-label="' + esc(T('pause')) + '">' + ico('pause', 24) + '</button>' +
       '<button type="button" class="cnv-pl-b" data-cnv="next" aria-label="' + esc(T('next')) + '">' + ico('next', 20) + '</button>' +
+      '<button type="button" class="cnv-pl-b" id="cnv-mic" data-cnv="mic" hidden aria-label="' + esc(T('micT')) + '">' + ico('mic', 20) + '</button>' +
       '<button type="button" class="cnv-pl-b" data-cnv="voice" aria-label="' + esc(T('voiceT')) + '">' + ico('voice', 20) + '</button>' +
       '<button type="button" class="cnv-pl-rate" id="cnv-rate" data-cnv="rate" aria-label="' + esc(T('speed')) + '"></button></div>';
   }
@@ -394,8 +432,24 @@
     if (sb) sb.textContent = P.repeat ? T('yourTurn') : (it.sub || '');
     if (bar) bar.style.width = Math.round((P.i + 1) / P.items.length * 100) + '%';
     if (rt) rt.textContent = rateLabel();
+    var mc = el('cnv-mic'); if (mc) mc.hidden = !(it.exp && window.CNVoice ? window.CNVoice.micOk() : (it.exp && micFallbackOk()));
     if (pp) { pp.innerHTML = ico(P.playing ? 'pause' : 'play', 24); pp.setAttribute('aria-label', T(P.playing ? 'pause' : 'resume')); }
     if (P.el) P.el.classList.toggle('repeat', !!P.repeat);
+    showPic(it);
+  }
+  // Image de l'objet : elle apparaît pendant que le mot est lu. Les deux suivantes sont préparées à l'avance (une seule requête par mot, gardée sur l'appareil).
+  function showPic(it) {
+    var box = el('cnv-pic'); if (!box || !P || P.picFor === it) return;
+    P.picFor = it; box.hidden = true; box.innerHTML = '';
+    var saver = false; try { saver = !!(navigator.connection && navigator.connection.saveData); } catch (e) { /* ignore */ }
+    if (!saver) for (var k = 1; k <= 2; k++) { var nx = P.items[P.i + k]; if (nx && nx.pic) photo(nx.pic.term, nx.pic.code, nx.pic.strict); }
+    if (!it || !it.pic) return;
+    photo(it.pic.term, it.pic.code, it.pic.strict).then(function (r) {
+      if (!P || P.picFor !== it || !r || !okPage(r.page, r.code)) return;
+      box.innerHTML = imgTag(r.url, it.show, 'cnv-pl-img') + '<figcaption><a href="' + esc(r.page) + '" target="_blank" rel="noopener noreferrer">' + esc(T('imgSrc')) + '</a></figcaption>';
+      var im = box.querySelector('img'); if (im) im.addEventListener('error', function () { box.hidden = true; box.innerHTML = ''; });
+      box.hidden = false;
+    });
   }
   function finish() {
     if (!P) return;
@@ -405,6 +459,40 @@
     if (sb) sb.textContent = '';
     if (pp) { pp.innerHTML = ico('repeat', 22); pp.setAttribute('aria-label', T('resume')); }
     if (P.el) P.el.classList.remove('repeat');
+  }
+  function micFallbackOk() {
+    try { return !!(window.SpeechRecognition || window.webkitSpeechRecognition || (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext))); } catch (e) { return false; }
+  }
+  // Prépare à l'avance la partie suivante pendant que celle-ci est lue : avec les voix professionnelles, l'enchaînement se fait sans attente.
+  function warmAhead(it, k) {
+    try {
+      var CV = window.CNVoice; if (!CV || !CV.warm || !P) return;
+      var nx = null, j, ni;
+      for (j = k; j < it.parts.length; j++) if (it.parts[j].text) { nx = it.parts[j]; break; }
+      if (!nx) { ni = P.items[P.i + 1]; if (ni) for (j = 0; j < ni.parts.length; j++) if (ni.parts[j].text) { nx = ni.parts[j]; break; } }
+      if (!nx) return;
+      var clean = cleanSpeech(nx.text);
+      CV.warm(clean, nx.tag || UI_TAGS[lang()], { rate: nx.rate ? nx.rate * (V.rate / RATES[1]) : V.rate, cache: clean.length <= 90 });
+    } catch (e) { /* sans conséquence */ }
+  }
+  // Micro du lecteur : l'élève dit la phrase ou le mot affiché, le lecteur le note (reconnaissance du navigateur, ou serveur en secours).
+  function micPlayer() {
+    if (!P) return;
+    var it = P.items[P.i]; if (!it || !it.exp) return;
+    var CV = window.CNVoice;
+    if (!CV) { loadVoice(function (cv) { if (cv) micPlayer(); }); return; }
+    if (V.listen) { V.listen.stop(); return; }
+    P.playing = false; hush(); wakeOff(); paint();
+    var sb = el('cnv-sub'), mb = el('cnv-mic');
+    if (mb) mb.classList.add('on');
+    function clear() { V.listen = null; if (mb) mb.classList.remove('on'); }
+    V.listen = CV.listen({
+      lang: it.expTag, expected: it.exp,
+      onState: function (s) { if (sb) sb.textContent = CV.T(s === 'analyzing' ? 'micWork' : 'micOn'); },
+      onInterim: function (t) { if (sb && t) sb.textContent = '… ' + t; },
+      onDone: function (res) { clear(); if (sb) sb.textContent = Math.round(res.score || 0) + ' % · ' + (res.tip || CV.tip(res)); },
+      onError: function (err) { clear(); if (sb) sb.textContent = err && err.message || ''; }
+    });
   }
   function run(token) {
     if (!P || token !== V.tok) return;
@@ -423,10 +511,11 @@
       }
       if (pt.pause) { P.repeat = true; paint(); P.timer = setTimeout(function () { if (P) { P.repeat = false; paint(); } step(); }, pt.pause); return; }
       if (!pt.text) { step(); return; }
+      warmAhead(it, k);
       say(pt.text, pt.tag, pt.rate ? pt.rate * (V.rate / RATES[1]) : V.rate, token, step);
     })();
   }
-  function hush() { V.tok++; try { if (window.CNVoice) window.CNVoice.stop(); } catch (e) { /* ignore */ } if (P && P.timer) { clearTimeout(P.timer); P.timer = null; } try { if (ttsOk()) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+  function hush() { V.tok++; try { if (V.listen) { V.listen.cancel(); V.listen = null; } } catch (e) { /* ignore */ } try { if (window.CNVoice) window.CNVoice.stop(); } catch (e) { /* ignore */ } if (P && P.timer) { clearTimeout(P.timer); P.timer = null; } try { if (devTts()) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
   function restart(delay) { hush(); var token = V.tok; if (!P) return; try { if (window.CNVoice) window.CNVoice.claim('visual'); } catch (e) { /* ignore */ } P.playing = true; P.finished = false; wakeOn(); paint(); setTimeout(function () { run(token); }, delay == null ? 90 : delay); }
   function stop(scope) {
     if (!P) return;
@@ -508,16 +597,9 @@
       var p = document.createElement('p'); p.className = 'cnh-hint cnv-credit'; p.textContent = T('imgsSrc'); grid.parentNode.insertBefore(p, grid.nextSibling);
     }
     function fill(card, v) {
-      var code, term, strict;
-      if (v.img) { code = 'en'; term = v.img; strict = false; }
-      else if (v.img === '') return; // l'IA a décidé : mot abstrait ou non photographiable
-      else {
-        // Leçons créées avant les images : on ne montre une photo que si le sens est UN mot courant ET que la page porte exactement ce nom.
-        var m = String(v.meaning || '').trim();
-        if (!ctx.lesson.speechLang || !/^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’ -]{1,23}$/.test(m) || m.split(' ').length > 2) return;
-        code = WIKI_CODES[lang()] ? lang() : 'en'; term = m; strict = true;
-      }
-      photo(term, code, strict).then(function (r) {
+      var sp0 = picSpec(v, ctx.lesson); if (!sp0) return;
+      var term = sp0.term;
+      photo(sp0.term, sp0.code, sp0.strict).then(function (r) {
         if (!r || !card.parentNode || card.querySelector('.cnv-vimg')) return;
         var sp = document.createElement('span'); sp.className = 'cnv-vimg'; sp.innerHTML = imgTag(r.url, v.term || term, 'cnv-vi-img');
         var im = sp.firstChild; im.addEventListener('error', function () { sp.remove(); card.classList.remove('has-img'); });
@@ -602,6 +684,7 @@
       if (P && P.playing) restart(40); else paint();
     }
     else if (a === 'voice') openVoice();
+    else if (a === 'mic') micPlayer();
     else if (a === 'practice') { if (CUR) playPractice(CUR.lesson, { scope: CUR.scope || 'fs' }); }
     else if (a === 'size') { var root = b.closest('[data-cnv-ts]') || b.closest('.cnh-fs-body') || b.closest('#cnh-sheet-b') || document.body; var n = (+lsGet('cnv_ts') || 1) % 3 + 1; lsSet('cnv_ts', String(n)); root.setAttribute('data-cnv-ts', String(n)); }
     else if (a === 'sec') {
