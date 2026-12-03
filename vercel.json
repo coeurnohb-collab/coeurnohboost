@@ -291,6 +291,26 @@
       "destination": "/api/render-site?media=item&id=:id"
     },
     {
+      "source": "/actualites",
+      "destination": "/api/render-site?news=list"
+    },
+    {
+      "source": "/actualites/:id",
+      "destination": "/api/render-site?news=item&id=:id"
+    },
+    {
+      "source": "/sitemap-news.xml",
+      "destination": "/api/render-site?news=sitemap"
+    },
+    {
+      "source": "/flux-actualites.xml",
+      "destination": "/api/render-site?news=rss"
+    },
+    {
+      "source": "/sante",
+      "destination": "/api/render-site?health=1"
+    },
+    {
       "source": "/services",
       "destination": "/api/render-site?landing=index"
     },
