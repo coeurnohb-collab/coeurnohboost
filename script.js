@@ -2163,6 +2163,20 @@ function openSharedShopIfAny() {
   showShop({ seller: sid });
 }
 
+// Lien d'un livre (?livre=ID) venant de la page publique /livres/... (bouton « Acheter ce livre »).
+// Personne non connectée : on propose de créer un compte, le lien reste dans l'adresse et s'ouvre juste après la connexion.
+async function openSharedBookIfAny() {
+  let id = '';
+  try { id = new URLSearchParams(window.location.search).get('livre') || ''; } catch (e) { return; }
+  if (!/^[A-Za-z0-9]{10,40}$/.test(id)) return;
+  if (!currentUser) {
+    if (!window.__cnBookAuthAsked) { window.__cnBookAuthAsked = true; setTimeout(() => { try { openAuth('register'); } catch (e) { /* écran indisponible */ } }, 600); }
+    return;
+  }
+  window.history.replaceState({}, '', window.location.pathname);
+  try { await openBookDetail(id); } catch (e) { /* livre introuvable : message déjà affiché */ }
+}
+
 async function openSharedProductIfAny() {
   const params = new URLSearchParams(window.location.search);
   const pubId = params.get('produit');
@@ -2800,6 +2814,7 @@ function renderLoggedOutNav() {
   document.getElementById('nav-login-btn').classList.remove('hidden');
   document.getElementById('nav-register-btn').classList.remove('hidden');
   document.getElementById('admin-shortcut-btn').classList.add('hidden');
+  const staffBtnOut = document.getElementById('staff-shortcut-btn'); if (staffBtnOut) staffBtnOut.classList.add('hidden');
   stopNotifWatch();
   stopPresenceUpdates();
   stopWalletWatch();
@@ -2809,6 +2824,9 @@ function renderLoggedInNav(uid) {
   document.getElementById('nav-login-btn').classList.add('hidden');
   document.getElementById('nav-register-btn').classList.add('hidden');
   document.getElementById('admin-shortcut-btn').classList.toggle('hidden', uid !== ADMIN_UID);
+  // Bouton « Espace équipe » : seulement pour les personnes ajoutées par le propriétaire (le serveur revérifie à chaque action).
+  const staffBtn = document.getElementById('staff-shortcut-btn');
+  if (staffBtn) staffBtn.classList.toggle('hidden', uid === ADMIN_UID || !(currentUser && ['moderator', 'support', 'accountant'].indexOf(currentUser.staffRole) >= 0));
   startNotifWatch();
   startPresenceUpdates();
   startWalletWatch(uid);
@@ -3121,6 +3139,7 @@ if (fbReady) {
       const cnResume = cnTakeResume();
       showDashboard(cnResume ? cnResume.tab : undefined);
       openSharedProductIfAny();
+      openSharedBookIfAny();
       openSharedContestIfAny();
       openSharedBusinessIfAny();
       openSharedShopIfAny();
@@ -3145,6 +3164,7 @@ if (fbReady) {
       // Instagram/TikTok, on peut voir un contenu partage avant de creer
       // un compte. Les publications publiees sont lisibles publiquement.
       openSharedProductIfAny();
+      openSharedBookIfAny();
       openSharedContestIfAny();
       openSharedBusinessIfAny();
       installBackTrap();
@@ -11753,7 +11773,7 @@ async function saveBook() {
       fileUrl = up.url;
     }
 
-    const payload = { title, category, description, coverImage: coverImage || null, fileUrl, price };
+    const payload = { title, category, description, coverImage: coverImage || null, fileUrl, price, updatedAt: new Date().toISOString() };
     if (editingBookId) {
       await db.collection('academy_books').doc(editingBookId).update(payload);
       showToast(t('book_updated_toast'), 'success');
@@ -13487,12 +13507,40 @@ function siteClientsCardHtml() {
     </div>`;
 }
 
+// Page d'accueil « Créer ton site » quand aucun site n'existe encore : explications simples, étapes et questions fréquentes.
+// Aucun faux chiffre ni faux avis : uniquement ce que le service fait réellement.
+function siteLandingHtml() {
+  const benefits = [['phone', 'sfl_b1'], ['globe', 'sfl_b2'], ['search', 'sfl_b3'], ['chat', 'sfl_b4']];
+  return `
+    <section class="sfl-hero">
+      <h2>${t('sfl_title')}</h2>
+      <p>${t('sfl_sub')}</p>
+      <button class="btn btn-primary sfl-cta" onclick="openSiteStart()">${t('site_create_btn')}</button>
+      <small>${t('sfl_free')}</small>
+    </section>
+    <section class="sfl-card">
+      <ul class="sfl-benefits">${benefits.map(([ic, k]) => `
+        <li><span class="sfl-ic">${uiIc(ic, 20)}</span><span class="sfl-tx"><b>${t(k + 't')}</b><small>${t(k + 'p')}</small></span></li>`).join('')}
+      </ul>
+    </section>
+    <section class="sfl-card">
+      <h3 class="sfl-h">${t('sfl_how')}</h3>
+      <ol class="sfl-steps">${[1, 2, 3].map(n => `
+        <li><i>${n}</i><span class="sfl-tx"><b>${t('sfl_s' + n + 't')}</b><small>${t('sfl_s' + n + 'p')}</small></span></li>`).join('')}
+      </ol>
+    </section>
+    <section class="sfl-card">
+      <h3 class="sfl-h">${t('sfl_faq')}</h3>
+      ${[1, 2, 3].map(n => `
+      <details class="sfl-q"><summary>${t('sfl_q' + n)}</summary><p>${t('sfl_a' + n)}</p></details>`).join('')}
+    </section>`;
+}
+
 function renderSiteStatusView() {
   const statusEl = document.getElementById('site-builder-status');
   if (!mySiteCache) {
     statusEl.innerHTML = `
-      <p class="muted small" style="margin-bottom:14px">${t('site_create_intro')}</p>
-      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openSiteStart()">${t('site_create_btn')}</button>
+      ${siteLandingHtml()}
       ${siteTransferReceiveCardHtml()}
       ${siteClientsCardHtml()}`;
     return;
@@ -13905,14 +13953,9 @@ function siteTypeText(ty, idx) {
 let pendingSiteType = null;
 let siteGateInline = false;
 function uiIc(n, size) { return (typeof window !== 'undefined' && window.cnIcon) ? window.cnIcon(n, size) : ''; }
-const SITE_TYPE_COLORS = {
-  smm: ['#0ea5a4', '#0b4f6c'], entreprise: ['#2563eb', '#1e3a8a'], boutique: ['#e11d48', '#7f1d3a'], restaurant: ['#f59e0b', '#92400e'],
-  portfolio: ['#7c3aed', '#3b1b86'], musique: ['#9333ea', '#4a1d96'], education: ['#3b82f6', '#1e40af'], sante: ['#0d9488', '#115e59'],
-  immobilier: ['#0f766e', '#134e4a'], evenement: ['#c026d3', '#701a75'], association: ['#d97706', '#78350f'], beaute: ['#ec4899', '#9d174d'],
-  media: ['#ef4444', '#7f1d1d'], agence: ['#6366f1', '#312e81'],
-  hotel: ['#ca8a04', '#713f12'], voyage: ['#0284c7', '#0c4a6e'], auto: ['#dc2626', '#7f1d1d'], sport: ['#ea580c', '#7c2d12'], juridique: ['#9a3412', '#431407'], tech: ['#6366f1', '#1e1b4b']
-};
-function siteTypeGrad(ty) { const c = SITE_TYPE_COLORS[ty] || SITE_TYPE_COLORS.entreprise; return c[0]; } // couleur unie (pas de dégradé)
+// Couleur unique et calme (ardoise) pour toutes les marques : pas de couleurs vives par métier.
+const SITE_TYPE_COLOR = '#28374f';
+function siteTypeGrad() { return SITE_TYPE_COLOR; } // couleur unie (pas de dégradé)
 function siteTypeBannerInner(ty) {
   return `<span class="tb-ic">${siteTypeIcon(ty, 26)}</span>
     <span class="tb-tx"><small>${t('gate_chosen')}</small><b>${escapeHtml(siteTypeText(ty, 0))}</b><em>${escapeHtml(siteTypeText(ty, 1))}</em></span>
@@ -14647,171 +14690,201 @@ function openSiteForm() {
   const templateOptions = Object.entries(SITE_TEMPLATES)
     .map(([val, tpl]) => `<option value="${val}" ${s.template === val ? 'selected' : ''} ${tpl.premium && !isPremium ? 'disabled' : ''}>${t(tpl.label)}${tpl.premium ? ' ' + t('site_premium_suffix') : ''}${tpl.premium && !isPremium ? ' ' + t('site_requires_premium_suffix') : ''}</option>`).join('');
 
-  const html = `
-    <div class="modal-overlay" id="site-form-modal">
-      <div class="modal" style="max-width:480px">
-        <button class="modal-close" onclick="document.getElementById('site-form-modal').remove()" aria-label="Fermer">×</button>
-        <h3 style="margin:0 0 14px 46px">${editingSiteExisting ? t('site_form_title_edit') : t('site_form_title_new')}</h3>
-        <div class="modal-error hidden" id="site-form-error"></div>
-        ${!editingSiteExisting ? `<p class="sbx-prev-note" style="margin:0 0 14px">${t('sb_pub_pro_note')}</p>` : ''}
+  const sfmCard = (heading, tip, inner) => `
+        <section class="sfm-card">
+          ${heading ? `<h3 class="sfm-card-h">${heading}</h3>` : ''}
+          ${tip ? `<p class="sfm-hint">${tip}</p>` : ''}
+          ${inner}
+        </section>`;
+  const sfmAddBtn = (label, onclick) => `<button type="button" class="sfm-add" onclick="${onclick}">${uiIc('plus', 18)}<span>${String(label).replace(/^\s*\+\s*/, '')}</span></button>`;
+  const sfmPane = (n, inner) => `
+      <section class="sfm-pane${n === 0 ? ' on' : ''}" data-pane="${n}" role="tabpanel">
+        <header class="sfm-head"><h2>${t('sfm_h' + (n + 1))}</h2><p>${t('sfm_p' + (n + 1))}</p></header>
+        ${inner}
+        <div class="sfm-nav">
+          ${n > 0 ? `<button type="button" class="sfm-prev" onclick="sfmGo(${n - 1})">${uiIc('back', 18)}<span>${t('sfm_prev')}</span></button>` : '<span></span>'}
+          ${n < 4 ? `<button type="button" class="sfm-next" onclick="sfmGo(${n + 1})"><span>${t('sfm_next')}</span>${uiIc('chevron', 18)}</button>` : '<span></span>'}
+        </div>
+      </section>`;
+  const stepNames = [t('sfm_step1'), t('sfm_step2'), t('sfm_step3'), t('sfm_step4'), t('sfm_step5')];
 
+  const paneActivity = `
         <input type="hidden" id="site-type" value="${chosenType}">
         <div class="type-banner" id="site-type-banner" style="--g:${siteTypeGrad(chosenType)}">${siteTypeBannerInner(chosenType)}</div>
-        <p class="muted small" style="margin:10px 0 0">${t('gate_fill')}</p>
-        <div class="field" style="margin-top:14px">
-          <label for="site-slug">${t('site_field_slug_label')}</label>
-          <div class="muted small" style="margin-bottom:4px;word-break:break-all">${escapeHtml(window.location.origin)}/s/<span id="site-slug-preview">${escapeHtml(s.slug || '')}</span></div>
-          <input type="text" id="site-slug" class="text-input" placeholder="${t('site_field_slug_ph')}" maxlength="30" value="${escapeHtml(s.slug || '')}" oninput="document.getElementById('site-slug-preview').textContent = this.value.trim().toLowerCase()">
-        </div>
-        <div class="field">
-          <label for="site-domain">${t('site_field_domain_label')}</label>
-          <input type="text" id="site-domain" class="text-input" maxlength="60" placeholder="${t('site_field_domain_ph')}" value="${escapeHtml(s.customDomain || '')}">
-          <p class="muted small" style="margin-top:4px">${t('site_field_domain_hint')}</p>
-        </div>
-        <div class="field">
-          <label for="site-template">${t('site_field_template')}</label>
-          <select id="site-template" class="select-input">${templateOptions}</select>
-        </div>
-        <div class="field">
-          <label for="site-business-name">${t('site_field_business_name')}</label>
-          <input type="text" id="site-business-name" class="text-input" maxlength="80" value="${escapeHtml(s.businessName || '')}">
-        </div>
-        <div class="field">
-          <label for="site-tagline">${t('site_field_tagline')}</label>
-          <input type="text" id="site-tagline" class="text-input" maxlength="120" placeholder="${t('site_field_tagline_ph')}" value="${escapeHtml(s.tagline || '')}">
-        </div>
-        <div class="field">
-          <label for="site-about">${t('site_field_about')}</label>
-          <textarea id="site-about" class="text-input" rows="3" maxlength="800">${escapeHtml(s.aboutText || '')}</textarea>
-        </div>
-        <div class="field">
-          <label for="site-logo-file">${t('site_field_logo')}</label>
-          <input type="file" id="site-logo-file" class="file-input-hidden" accept="image/*" onchange="handleSiteLogoFileChange(event)">
-          <label for="site-logo-file" class="file-picker-btn" id="site-logo-file-label">
-            <span class="file-picker-icon" id="site-logo-file-icon">🖼️</span>
-            <span class="file-picker-text" id="site-logo-file-text">${s.logoUrl ? t('site_logo_already_saved') : t('common_choose_image')}</span>
-          </label>
-          <div class="upload-progress-wrap hidden" id="site-logo-progress-wrap">
-            <div class="upload-progress-fill" id="site-logo-progress-fill"></div>
-            <span class="upload-progress-label" id="site-logo-progress-label">0%</span>
+        ${!editingSiteExisting ? `<p class="sfm-note">${t('sb_pub_pro_note')}</p>` : ''}
+        ${sfmCard('', '', `
+          <div class="field">
+            <label for="site-business-name">${t('site_field_business_name')}</label>
+            <input type="text" id="site-business-name" class="text-input" maxlength="80" value="${escapeHtml(s.businessName || '')}" oninput="sfmAutoSlug()" autocomplete="organization">
           </div>
-          <div id="site-logo-preview">${s.logoUrl ? `<img src="${escapeHtml(s.logoUrl)}" class="post-media-preview-media" alt="">` : ''}</div>
-        </div>
-        <div class="field">
-          <label for="site-cover-file">${t('site_field_cover')}</label>
-          <input type="file" id="site-cover-file" class="file-input-hidden" accept="image/*" onchange="handleSiteCoverFileChange(event)">
-          <label for="site-cover-file" class="file-picker-btn" id="site-cover-file-label">
-            <span class="file-picker-icon" id="site-cover-file-icon">🖼️</span>
-            <span class="file-picker-text" id="site-cover-file-text">${s.coverImageUrl ? t('site_cover_already_saved') : t('common_choose_image')}</span>
-          </label>
-          <div class="upload-progress-wrap hidden" id="site-cover-progress-wrap">
-            <div class="upload-progress-fill" id="site-cover-progress-fill"></div>
-            <span class="upload-progress-label" id="site-cover-progress-label">0%</span>
+          <div class="field">
+            <label for="site-tagline">${t('site_field_tagline')}</label>
+            <input type="text" id="site-tagline" class="text-input" maxlength="120" placeholder="${t('site_field_tagline_ph')}" value="${escapeHtml(s.tagline || '')}">
           </div>
-          <div id="site-cover-preview">${s.coverImageUrl ? `<img src="${escapeHtml(s.coverImageUrl)}" class="post-media-preview-media" alt="">` : ''}</div>
-        </div>
-
-        <div class="field">
-          <label for="site-announcement">${t('sb_announce_label')}</label>
-          <input type="text" id="site-announcement" class="text-input" maxlength="140" placeholder="${t('sb_announce_ph')}" value="${escapeHtml(s.announcement || '')}">
-        </div>
-        <label class="field-label" style="display:block">${t('sb_stats_label')}</label>
-        <p class="muted small" style="margin:-4px 0 8px">${t('sb_stats_hint')}</p>
-        <div id="site-stat-rows">${[0, 1, 2, 3].map(i => { const st = (Array.isArray(s.stats) && s.stats[i]) || {}; const ph = String(t('sb_stat_ph' + (i + 1)) || '').split('|'); return `<div class="sbx-stat-row"><input type="text" class="text-input site-stat-value" maxlength="12" placeholder="${escapeHtml(ph[0] || t('sb_stat_value_ph'))}" value="${escapeHtml(st.value || '')}"><input type="text" class="text-input site-stat-label" maxlength="30" placeholder="${escapeHtml(ph[1] || t('sb_stat_label_ph'))}" value="${escapeHtml(st.label || '')}"></div>`; }).join('')}</div>
-        <div style="height:10px"></div>
-        <label class="field-label" style="display:block" id="site-items-label">${siteTypeText(chosenType, 2)}</label>
-        <div id="site-smm-import" class="${chosenType === 'smm' ? '' : 'hidden'}">
-          <div style="background:#eef3ff;border-radius:14px;padding:12px 14px;font-size:.86rem;line-height:1.5;margin-bottom:10px">
-            <b>Services, prix et numéros : tout est automatique.</b><br>Ton panel de croissance est prêt : catalogue complet, mis à jour par Coeurnoh, paiement par solde et livraison automatique. Après avoir publié ton site, ouvre « Panel de croissance » dans ton espace pour fixer ta marge et l'activer.
+          <div class="field">
+            <label for="site-slug">${t('site_field_slug_label')}</label>
+            <div class="sfm-url"><span>${escapeHtml(window.location.origin.replace(/^https?:\/\//, ''))}/s/</span><b id="site-slug-preview">${escapeHtml(s.slug || '')}</b></div>
+            <input type="text" id="site-slug" class="text-input" placeholder="${t('site_field_slug_ph')}" maxlength="30" value="${escapeHtml(s.slug || '')}" autocapitalize="none" autocorrect="off" spellcheck="false" oninput="this.dataset.touched='1';document.getElementById('site-slug-preview').textContent = this.value.trim().toLowerCase()">
+            ${!editingSiteExisting ? `<p class="sfm-hint" style="margin:6px 0 0">${t('sfm_slug_tip')}</p>` : ''}
           </div>
-        </div>
-        <div id="site-manual-items" class="${chosenType === 'smm' ? 'hidden' : ''}">
-        <div id="site-service-rows"></div>
-        <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin:6px 0 14px" onclick="addSiteServiceRow()">${t('site_add_service_btn')}</button>
-        </div>
+          <div class="field">
+            <label for="site-about">${t('site_field_about')}</label>
+            <textarea id="site-about" class="text-input" rows="4" maxlength="800">${escapeHtml(s.aboutText || '')}</textarea>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="site-announcement">${t('sb_announce_label')}</label>
+            <input type="text" id="site-announcement" class="text-input" maxlength="140" placeholder="${t('sb_announce_ph')}" value="${escapeHtml(s.announcement || '')}">
+          </div>`)}`;
 
-        <label class="field-label" style="display:block">${isPremium
-          ? `${t('site_field_photos_prefix')} ${t('site_unlimited_label')})`
-          : `${t('site_field_photos_prefix')} ${photoLimit} ${t('site_field_photos_max_suffix')}${t('site_field_photos_premium_hint')} ${t('site_unlimited_label')})`}</label>
-        <div id="site-photo-rows"></div>
-        <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin:6px 0 14px" onclick="addSitePhotoRow(null, ${photoLimit})">${t('site_add_photo_btn')}</button>
+  const paneLook = `
+        ${sfmCard('', '', `
+          <div class="field" style="margin-bottom:0">
+            <label for="site-template">${t('site_field_template')}</label>
+            <select id="site-template" class="select-input">${templateOptions}</select>
+          </div>`)}
+        ${sfmCard('', '', `
+          <div class="field">
+            <label for="site-logo-file">${t('site_field_logo')}</label>
+            <input type="file" id="site-logo-file" class="file-input-hidden" accept="image/*" onchange="handleSiteLogoFileChange(event)">
+            <label for="site-logo-file" class="file-picker-btn${s.logoUrl ? ' has-file' : ''}" id="site-logo-file-label">
+              <span class="file-picker-icon" id="site-logo-file-icon">${uiIc('image', 20)}</span>
+              <span class="file-picker-text" id="site-logo-file-text">${s.logoUrl ? t('site_logo_already_saved') : t('common_choose_image')}</span>
+            </label>
+            <div class="upload-progress-wrap hidden" id="site-logo-progress-wrap">
+              <div class="upload-progress-fill" id="site-logo-progress-fill"></div>
+              <span class="upload-progress-label" id="site-logo-progress-label">0%</span>
+            </div>
+            <div id="site-logo-preview">${s.logoUrl ? `<img src="${escapeHtml(s.logoUrl)}" class="post-media-preview-media" alt="">` : ''}</div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="site-cover-file">${t('site_field_cover')}</label>
+            <input type="file" id="site-cover-file" class="file-input-hidden" accept="image/*" onchange="handleSiteCoverFileChange(event)">
+            <label for="site-cover-file" class="file-picker-btn${s.coverImageUrl ? ' has-file' : ''}" id="site-cover-file-label">
+              <span class="file-picker-icon" id="site-cover-file-icon">${uiIc('image', 20)}</span>
+              <span class="file-picker-text" id="site-cover-file-text">${s.coverImageUrl ? t('site_cover_already_saved') : t('common_choose_image')}</span>
+            </label>
+            <div class="upload-progress-wrap hidden" id="site-cover-progress-wrap">
+              <div class="upload-progress-fill" id="site-cover-progress-fill"></div>
+              <span class="upload-progress-label" id="site-cover-progress-label">0%</span>
+            </div>
+            <div id="site-cover-preview">${s.coverImageUrl ? `<img src="${escapeHtml(s.coverImageUrl)}" class="post-media-preview-media" alt="">` : ''}</div>
+          </div>`)}
+        ${sfmCard(isPremium
+            ? `${t('site_field_photos_prefix')} ${t('site_unlimited_label')})`
+            : `${t('site_field_photos_prefix')} ${photoLimit} ${t('site_field_photos_max_suffix')}${t('site_field_photos_premium_hint')} ${t('site_unlimited_label')})`, '', `
+          <div id="site-photo-rows"></div>
+          ${sfmAddBtn(t('site_add_photo_btn'), `addSitePhotoRow(null, ${photoLimit})`)}`)}`;
 
-        <label class="field-label" style="display:block">${t('site_section_faq')}</label>
-        <div id="site-faq-rows"></div>
-        <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin:6px 0 14px" onclick="addSiteFaqRow()">${t('site_add_faq_btn')}</button>
+  const paneOffers = `
+        ${sfmCard(t('sb_stats_label'), t('sb_stats_hint'), `
+          <div id="site-stat-rows">${[0, 1, 2, 3].map(i => { const st = (Array.isArray(s.stats) && s.stats[i]) || {}; const ph = String(t('sb_stat_ph' + (i + 1)) || '').split('|'); return `<div class="sbx-stat-row"><input type="text" class="text-input site-stat-value" maxlength="12" placeholder="${escapeHtml(ph[0] || t('sb_stat_value_ph'))}" value="${escapeHtml(st.value || '')}"><input type="text" class="text-input site-stat-label" maxlength="30" placeholder="${escapeHtml(ph[1] || t('sb_stat_label_ph'))}" value="${escapeHtml(st.label || '')}"></div>`; }).join('')}</div>`)}
+        <section class="sfm-card">
+          <h3 class="sfm-card-h" id="site-items-label">${siteTypeText(chosenType, 2)}</h3>
+          <div id="site-smm-import" class="${chosenType === 'smm' ? '' : 'hidden'}">
+            <div class="sfm-note" style="margin:0">
+              <b>Services, prix et numéros : tout est automatique.</b><br>Ton panel de croissance est prêt : catalogue complet, mis à jour par Coeurnoh, paiement par solde et livraison automatique. Après avoir publié ton site, ouvre « Panel de croissance » dans ton espace pour fixer ta marge et l'activer.
+            </div>
+          </div>
+          <div id="site-manual-items" class="${chosenType === 'smm' ? 'hidden' : ''}">
+            <div id="site-service-rows"></div>
+            ${sfmAddBtn(t('site_add_service_btn'), 'addSiteServiceRow()')}
+          </div>
+        </section>
+        ${sfmCard(t('pf_section'), `${t('pf_hint')} ${isPremium ? '' : `(${t('pf_free_limit')} ${SITE_FREE_PORTFOLIO_LIMIT})`}`, `
+          <div id="site-portfolio-rows"></div>
+          ${sfmAddBtn(t('pf_add_btn'), `addSitePortfolioRow(null, ${isPremium ? 60 : SITE_FREE_PORTFOLIO_LIMIT})`)}`)}`;
 
-        <label class="field-label" style="display:block">${t('site_section_testimonials')}</label>
-        <p class="muted small" style="margin:-4px 0 8px">${t('site_section_testimonials_hint')}</p>
-        <div id="site-testimonial-rows"></div>
-        <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin:6px 0 14px" onclick="addSiteTestimonialRow()">${t('site_add_testimonial_btn')}</button>
+  const paneContent = `
+        ${sfmCard(t('site_section_faq'), '', `
+          <div id="site-faq-rows"></div>
+          ${sfmAddBtn(t('site_add_faq_btn'), 'addSiteFaqRow()')}`)}
+        ${sfmCard(t('site_section_testimonials'), t('site_section_testimonials_hint'), `
+          <div id="site-testimonial-rows"></div>
+          ${sfmAddBtn(t('site_add_testimonial_btn'), 'addSiteTestimonialRow()')}`)}
+        ${sfmCard(t('site_section_categories'), `${t('site_section_categories_hint')}${isPremium ? '' : ' ' + t('site_requires_premium_suffix')}`, `
+          <div id="site-categories-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;opacity:${isPremium ? '1' : '0.6'}">${(s.categories || []).map(c => renderCategoryChip(c)).join('')}</div>
+          <div style="display:flex;gap:8px;opacity:${isPremium ? '1' : '0.6'}">
+            <input type="text" id="site-category-input" class="text-input" maxlength="30" placeholder="${t('site_category_input_ph')}" ${isPremium ? '' : 'disabled'} style="flex:1">
+            <button type="button" class="btn btn-outline btn-sm" onclick="addSiteCategoryChip()" ${isPremium ? '' : 'disabled'}>${t('site_add_category_btn')}</button>
+          </div>`)}
+        ${sfmCard(t('site_section_blog'), `${t('site_section_blog_hint')} ${isPremium
+            ? `${t('site_blog_limit_premium_suffix')}`
+            : `${t('site_blog_limit_free_prefix')} ${SITE_FREE_BLOG_LIMIT} ${t('site_blog_limit_free_suffix')}`}`, `
+          <div id="site-blog-rows"></div>
+          ${sfmAddBtn(t('site_add_post_btn'), `addSiteBlogRow(null, ${blogLimit})`)}`)}
+        ${sfmCard(t('site_section_custom'), t('site_section_custom_hint'), `
+          <div id="site-custom-rows"></div>
+          ${sfmAddBtn(t('site_add_custom_btn'), 'addSiteCustomSectionRow()')}`)}`;
 
-        <label class="field-label" style="display:block">${t('site_section_categories')}</label>
-        <p class="muted small" style="margin:-4px 0 8px">${t('site_section_categories_hint')}${isPremium ? '' : ' ' + t('site_requires_premium_suffix')}</p>
-        <div id="site-categories-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;opacity:${isPremium ? '1' : '0.6'}">${(s.categories || []).map(c => renderCategoryChip(c)).join('')}</div>
-        <div style="display:flex;gap:8px;margin-bottom:14px;opacity:${isPremium ? '1' : '0.6'}">
-          <input type="text" id="site-category-input" class="text-input" maxlength="30" placeholder="${t('site_category_input_ph')}" ${isPremium ? '' : 'disabled'} style="flex:1">
-          <button type="button" class="btn btn-outline btn-sm" onclick="addSiteCategoryChip()" ${isPremium ? '' : 'disabled'}>${t('site_add_category_btn')}</button>
-        </div>
-
-        <label class="field-label" style="display:block">${t('site_section_blog')}</label>
-        <p class="muted small" style="margin:-4px 0 8px">${t('site_section_blog_hint')} ${isPremium
-          ? `${t('site_blog_limit_premium_suffix')}`
-          : `${t('site_blog_limit_free_prefix')} ${SITE_FREE_BLOG_LIMIT} ${t('site_blog_limit_free_suffix')}`}</p>
-        <div id="site-blog-rows"></div>
-        <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin:6px 0 14px" onclick="addSiteBlogRow(null, ${blogLimit})">${t('site_add_post_btn')}</button>
-
-        <label class="field-label" style="display:block">${t('pf_section')}</label>
-        <p class="muted small" style="margin:-4px 0 8px">${t('pf_hint')} ${isPremium ? '' : `(${t('pf_free_limit')} ${SITE_FREE_PORTFOLIO_LIMIT})`}</p>
-        <div id="site-portfolio-rows"></div>
-        <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin:6px 0 14px" onclick="addSitePortfolioRow(null, ${isPremium ? 60 : SITE_FREE_PORTFOLIO_LIMIT})">${t('pf_add_btn')}</button>
-
-        <label class="field-label" style="display:block">${t('site_section_custom')}</label>
-        <p class="muted small" style="margin:-4px 0 8px">${t('site_section_custom_hint')}</p>
-        <div id="site-custom-rows"></div>
-        <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin:6px 0 14px" onclick="addSiteCustomSectionRow()">${t('site_add_custom_btn')}</button>
-
-        <div class="field">
-          <label for="site-whatsapp">${t('site_field_whatsapp')}</label>
-          <input type="tel" id="site-whatsapp" class="text-input" placeholder="+243..." value="${escapeHtml(s.contactWhatsapp || '')}">
-        </div>
-        <div class="field">
-          <label for="site-phone">${t('site_field_phone')}</label>
-          <input type="tel" id="site-phone" class="text-input" value="${escapeHtml(s.contactPhone || '')}">
-        </div>
-        <div class="field">
-          <label for="site-email">${t('site_field_email')}</label>
-          <input type="email" id="site-email" class="text-input" value="${escapeHtml(s.contactEmail || '')}">
-        </div>
-        <div class="field">
-          <label for="site-address">${t('site_field_address')}</label>
-          <input type="text" id="site-address" class="text-input" value="${escapeHtml(s.address || '')}">
-        </div>
-        <div class="field">
-          <label for="site-hours">${t('business_field_hours_label')}</label>
-          <input type="text" id="site-hours" class="text-input" placeholder="${t('business_field_hours_ph')}" value="${escapeHtml(s.hours || '')}">
-        </div>
-        <div style="display:flex;gap:8px">
-          <div class="field" style="flex:1">
+  const paneContact = `
+        ${sfmCard('', '', `
+          <div class="field">
+            <label for="site-whatsapp">${t('site_field_whatsapp')}</label>
+            <input type="tel" id="site-whatsapp" class="text-input" placeholder="+243..." value="${escapeHtml(s.contactWhatsapp || '')}" inputmode="tel">
+          </div>
+          <div class="field">
+            <label for="site-phone">${t('site_field_phone')}</label>
+            <input type="tel" id="site-phone" class="text-input" value="${escapeHtml(s.contactPhone || '')}" inputmode="tel">
+          </div>
+          <div class="field">
+            <label for="site-email">${t('site_field_email')}</label>
+            <input type="email" id="site-email" class="text-input" value="${escapeHtml(s.contactEmail || '')}" inputmode="email" autocapitalize="none">
+          </div>
+          <div class="field">
+            <label for="site-address">${t('site_field_address')}</label>
+            <input type="text" id="site-address" class="text-input" value="${escapeHtml(s.address || '')}">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="site-hours">${t('business_field_hours_label')}</label>
+            <input type="text" id="site-hours" class="text-input" placeholder="${t('business_field_hours_ph')}" value="${escapeHtml(s.hours || '')}">
+          </div>`)}
+        ${sfmCard('', '', `
+          <div class="field">
             <label for="site-facebook">${t('site_field_facebook')}</label>
-            <input type="url" id="site-facebook" class="text-input" placeholder="https://..." value="${escapeHtml((s.socialLinks && s.socialLinks.facebook) || '')}">
+            <input type="url" id="site-facebook" class="text-input" placeholder="https://..." value="${escapeHtml((s.socialLinks && s.socialLinks.facebook) || '')}" inputmode="url" autocapitalize="none">
           </div>
-          <div class="field" style="flex:1">
+          <div class="field">
             <label for="site-instagram">${t('site_field_instagram')}</label>
-            <input type="url" id="site-instagram" class="text-input" placeholder="https://..." value="${escapeHtml((s.socialLinks && s.socialLinks.instagram) || '')}">
+            <input type="url" id="site-instagram" class="text-input" placeholder="https://..." value="${escapeHtml((s.socialLinks && s.socialLinks.instagram) || '')}" inputmode="url" autocapitalize="none">
           </div>
-          <div class="field" style="flex:1">
+          <div class="field" style="margin-bottom:0">
             <label for="site-tiktok">${t('site_field_tiktok')}</label>
-            <input type="url" id="site-tiktok" class="text-input" placeholder="https://tiktok.com/@..." value="${escapeHtml((s.socialLinks && s.socialLinks.tiktok) || '')}">
-          </div>
-        </div>
+            <input type="url" id="site-tiktok" class="text-input" placeholder="https://tiktok.com/@..." value="${escapeHtml((s.socialLinks && s.socialLinks.tiktok) || '')}" inputmode="url" autocapitalize="none">
+          </div>`)}
+        ${sfmCard('', '', `
+          <div class="field" style="margin-bottom:0">
+            <label for="site-domain">${t('site_field_domain_label')}</label>
+            <input type="text" id="site-domain" class="text-input" maxlength="60" placeholder="${t('site_field_domain_ph')}" value="${escapeHtml(s.customDomain || '')}" autocapitalize="none" autocorrect="off" spellcheck="false">
+            <p class="sfm-hint" style="margin:6px 0 0">${t('site_field_domain_hint')}</p>
+          </div>`)}
+        <p class="sfm-hint" style="text-align:center;margin:0">${t('sb_form_preview_hint')}</p>`;
 
-        <p class="muted small" style="margin:0 0 8px;text-align:center">${t('sb_form_preview_hint')}</p>
-        <button type="button" class="btn btn-outline" style="width:100%;justify-content:center;margin-bottom:8px" onclick="openSitePreviewFromForm()">${t('sb_preview_btn')}</button>
-        <button class="btn btn-primary" id="site-form-submit-btn" style="width:100%;justify-content:center" onclick="saveMySite()">${t('common_save')}</button>
-        <p class="muted small" id="site-form-msg" style="margin-top:6px"></p>
+  const html = `
+    <div class="fs-page sfm-page" id="site-form-modal">
+      <div class="fs-bar sfm-bar">
+        <button type="button" class="fs-back" onclick="closeSiteForm()" aria-label="Fermer">${uiIc('back', 22)}</button>
+        <div class="fs-title"><b>${editingSiteExisting ? t('site_form_title_edit') : t('site_form_title_new')}</b><small id="sfm-progress">${t('sfm_progress').replace('{n}', '1')}</small></div>
       </div>
+      <nav class="sfm-steps" id="sfm-steps" role="tablist">
+        ${stepNames.map((nm, i) => `<button type="button" class="sfm-step${i === 0 ? ' on' : ''}" data-step="${i}" role="tab" onclick="sfmGo(${i})"><i>${i + 1}</i><span>${escapeHtml(nm)}</span></button>`).join('')}
+      </nav>
+      <div class="modal-error hidden sfm-error" id="site-form-error" role="alert"></div>
+      <div class="fs-body sfm-body" id="sfm-body">
+        ${sfmPane(0, paneActivity)}
+        ${sfmPane(1, paneLook)}
+        ${sfmPane(2, paneOffers)}
+        ${sfmPane(3, paneContent)}
+        ${sfmPane(4, paneContact)}
+      </div>
+      <div class="sfm-foot">
+        <button type="button" class="btn btn-outline sfm-preview" onclick="openSitePreviewFromForm()">${uiIc('eye', 18)}<span>${t('sb_preview_btn')}</span></button>
+        <button class="btn btn-primary sfm-save" id="site-form-submit-btn" onclick="saveMySite()">${t('common_save')}</button>
+      </div>
+      <p class="sfm-msg muted small" id="site-form-msg"></p>
     </div>`;
   document.body.insertAdjacentHTML('beforeend', html);
+  document.body.classList.add('fs-open');
+  sfmWatchErrors();
 
   const existingServices = Array.isArray(s.services) && s.services.length > 0 ? s.services : [];
   existingServices.forEach(sv => addSiteServiceRow(sv));
@@ -14826,6 +14899,63 @@ function openSiteForm() {
   (Array.isArray(s.portfolio) ? s.portfolio : []).forEach(item => addSitePortfolioRow(item, isPremium ? 60 : SITE_FREE_PORTFOLIO_LIMIT));
   const existingCustomSections = Array.isArray(s.customSections) ? s.customSections : [];
   existingCustomSections.forEach(item => addSiteCustomSectionRow(item));
+}
+
+// ---- Formulaire du site en 5 étapes (Activité, Apparence, Offres, Contenu, Contact) ----
+// Tous les champs gardent leur identifiant : saveMySite() lit le formulaire comme avant.
+let sfmErrObserver = null;
+function sfmGo(n) {
+  const page = document.getElementById('site-form-modal');
+  if (!page) return;
+  n = Math.max(0, Math.min(4, parseInt(n, 10) || 0));
+  page.querySelectorAll('.sfm-pane').forEach(p => p.classList.toggle('on', Number(p.dataset.pane) === n));
+  page.querySelectorAll('.sfm-step').forEach(b => {
+    const i = Number(b.dataset.step);
+    b.classList.toggle('on', i === n);
+    b.classList.toggle('done', i < n);
+    b.setAttribute('aria-selected', i === n ? 'true' : 'false');
+  });
+  const pr = document.getElementById('sfm-progress');
+  if (pr) pr.textContent = t('sfm_progress').replace('{n}', String(n + 1));
+  const body = document.getElementById('sfm-body');
+  if (body) body.scrollTop = 0;
+  const cur = page.querySelector('.sfm-step.on');
+  if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* facultatif */ } }
+}
+function closeSiteForm() {
+  if (sfmErrObserver) { try { sfmErrObserver.disconnect(); } catch (e) { /* ignore */ } sfmErrObserver = null; }
+  const m = document.getElementById('site-form-modal'); if (m) m.remove();
+  if (!document.querySelector('.fs-page')) document.body.classList.remove('fs-open');
+}
+// L'adresse du site se propose toute seule à partir du nom (tant qu'on ne l'a pas modifiée soi-même).
+function sfmAutoSlug() {
+  if (editingSiteExisting) return;
+  const nm = document.getElementById('site-business-name');
+  const sl = document.getElementById('site-slug');
+  const pv = document.getElementById('site-slug-preview');
+  if (!nm || !sl || sl.dataset.touched === '1') return;
+  const v = slugifySiteAddress(nm.value);
+  sl.value = v;
+  if (pv) pv.textContent = v;
+}
+// Quand l'enregistrement signale un problème, on ramène directement à l'étape concernée.
+function sfmWatchErrors() {
+  const errEl = document.getElementById('site-form-error');
+  if (!errEl || typeof MutationObserver === 'undefined') return;
+  if (sfmErrObserver) { try { sfmErrObserver.disconnect(); } catch (e) { /* ignore */ } }
+  sfmErrObserver = new MutationObserver(() => {
+    if (errEl.classList.contains('hidden')) return;
+    const txt = (errEl.textContent || '').trim();
+    let pane = -1, focusId = '';
+    if (txt === t('site_slug_invalid_error') || txt === t('site_slug_taken_error')) { pane = 0; focusId = 'site-slug'; }
+    else if (txt === t('site_required_fields')) { pane = 0; focusId = 'site-business-name'; }
+    else if (txt === t('site_theme_premium_required')) { pane = 1; focusId = 'site-template'; }
+    if (pane < 0) return;
+    sfmGo(pane);
+    const el = document.getElementById(focusId);
+    if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  });
+  sfmErrObserver.observe(errEl, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
 }
 
 async function openSmmImport() {
@@ -15265,7 +15395,7 @@ async function saveMySite() {
     // Nouveau site : il démarre avec le contenu du modèle choisi (textes, services et illustrations d'exemple, sans faux avis ni faux chiffres).
     // Le serveur ne remplit que les champs encore vides ; si cet appel échoue, le site reste tout à fait utilisable.
     if (!editingSiteExisting) { try { await siteHelpCall({ action: 'site_owner_seed' }); } catch (e) { /* facultatif */ } }
-    document.getElementById('site-form-modal').remove();
+    closeSiteForm();
     showToast(t('site_saved_toast'), 'success');
     editingSiteExisting = null;
     loadMySite();

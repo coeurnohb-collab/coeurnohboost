@@ -2101,7 +2101,7 @@ var MOCKUP_AI_ENABLED = false;
         '</div>' +
         '<div class="mp-qr-stage mp-meme-stage"><canvas id="mp-mockup-canvas" width="1080" height="1080" class="mp-mockup-canvas"></canvas></div>' +
         (showAiResult
-          ? '<p class="mp-hint mockup-ai-badge">✨ ' + esc(L('mockup_ai_result_label')) + '</p>' +
+          ? '<p class="mp-hint mockup-ai-badge">' + esc(L('mockup_ai_result_label')) + '</p>' +
             (state.aiBillingNote ? '<p class="mp-hint small">' + esc(state.aiBillingNote) + '</p>' : '') +
             '<button type="button" class="mp-back-link" id="mp-mockup-ai-redo">↩ ' + esc(L('mockup_ai_redo')) + '</button>'
           : '<p class="mp-hint" id="mp-mockup-drag-hint">' + esc(L('mockup_drag_hint')) + '</p>' +
@@ -2109,7 +2109,7 @@ var MOCKUP_AI_ENABLED = false;
             '<div class="mp-field"><label>' + esc(L('mockup_rotation')) + '</label><input type="range" id="mp-mockup-rot" min="-45" max="45" value="' + state.rot + '"></div>' +
             (MOCKUP_AI_ENABLED ? (
             '<button type="button" class="btn btn-ai" id="mp-mockup-ai-generate" ' + (state.aiLoading ? 'disabled' : '') + '>' +
-              (state.aiLoading ? ('⏳ ' + esc(L('mockup_ai_loading'))) : ('✨ ' + esc(L('mockup_ai_generate')))) +
+              (state.aiLoading ? esc(L('mockup_ai_loading')) : esc(L('mockup_ai_generate'))) +
             '</button>' +
             '<p class="mp-hint small">' + esc(L('mockup_ai_hint').replace('{q}', state.pricingQuota).replace('{p}', state.pricingPrice.toFixed(2))) + '</p>' +
             (state.aiError ? '<p class="mp-hint err">' + esc(state.aiError) + '</p>' : '') +
@@ -2343,7 +2343,7 @@ var MOCKUP_AI_ENABLED = false;
     document.head.appendChild(s);
   }
   function loadAuthGuard() {
-    loadHelper('auth-guard.js?v=20261203', 'data-cn-ag');   // connexion plus stable
+    loadHelper('auth-guard.js?v=20261204', 'data-cn-ag');   // connexion plus stable
     loadHelper('login-pro.js?v=20261107', 'data-cn-lp');   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
     loadHelper('messaging-pro.js?v=20261125', 'data-cn-ms');   // messagerie privée en temps réel (chargée à part : jamais bloquante)
   }

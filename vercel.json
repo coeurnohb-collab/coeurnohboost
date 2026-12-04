@@ -307,6 +307,22 @@
       "destination": "/api/render-site?news=rss"
     },
     {
+      "source": "/livres",
+      "destination": "/api/render-site?books=list"
+    },
+    {
+      "source": "/livres/:id",
+      "destination": "/api/render-site?books=item&id=:id"
+    },
+    {
+      "source": "/sitemap-livres.xml",
+      "destination": "/api/render-site?books=sitemap"
+    },
+    {
+      "source": "/flux-livres.xml",
+      "destination": "/api/render-site?books=feed"
+    },
+    {
       "source": "/sante",
       "destination": "/api/render-site?health=1"
     },

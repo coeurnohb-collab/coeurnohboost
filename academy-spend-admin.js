@@ -1,4 +1,4 @@
-/* Coeurnoh Universe — Académie : contrôle des dépenses IA (page administrateur uniquement).
+/* Coeurnoh Universe — Académie : contrôle des dépenses du tuteur (page administrateur uniquement).
    Affiche la consommation du tuteur (aujourd'hui, mois, 14 jours, élèves les plus actifs), permet de fixer des plafonds
    (par jour, par mois, par élève) et de couper / rouvrir le tuteur en un geste. Les montants sont des ESTIMATIONS
    calculées à partir des tokens renvoyés par le fournisseur ; la facture réelle reste celle du fournisseur.
@@ -21,7 +21,7 @@
     document.head.appendChild(st);
     var box = document.createElement('div'); box.className = 'order-box'; box.id = 'sp-box'; box.style.marginBottom = '14px';
     var first = tab.querySelector('.order-box'); if (first) tab.insertBefore(box, first); else tab.appendChild(box);
-    box.innerHTML = '<h3 style="margin:0 0 4px">Contrôle des dépenses IA</h3><p class="muted small">Chargement…</p>';
+    box.innerHTML = '<h3 style="margin:0 0 4px">Contrôle des dépenses du tuteur</h3><p class="muted small">Chargement…</p>';
 
     async function api(action, body) {
       var idToken = await auth.currentUser.getIdToken();
@@ -42,8 +42,8 @@
         var kinds = Object.keys(m.byKind || {}).map(function (k) { return '<div class="sp-row"><span>' + esc(KIND[k] || k) + '</span><span>' + (m.byKind[k].calls || 0) + ' appels · ' + usd(m.byKind[k].costUsd) + '</span></div>'; }).join('');
         var users = r.topUsers.map(function (u) { return '<div class="sp-row"><span>' + esc(u.name || u.uid.slice(0, 8)) + '</span><span>' + u.calls + ' appels · ' + usd(u.costUsd) + '</span></div>'; }).join('');
         var days = r.days.slice().reverse();
-        box.innerHTML = '<h3 style="margin:0 0 4px">Contrôle des dépenses IA</h3><p class="muted small" style="margin:0 0 10px">Estimation du coût du tuteur, d’après les tokens réellement consommés. La facture exacte reste celle de votre fournisseur d’IA.</p>' +
-          '<div class="sp-state ' + (enabled ? 'on' : 'off') + '">' + (enabled ? 'Tuteur ouvert aux élèves' : 'Tuteur fermé : aucun appel IA n’est possible') + '</div>' +
+        box.innerHTML = '<h3 style="margin:0 0 4px">Contrôle des dépenses du tuteur</h3><p class="muted small" style="margin:0 0 10px">Estimation du coût du tuteur, d’après les tokens réellement consommés. La facture exacte reste celle de votre fournisseur.</p>' +
+          '<div class="sp-state ' + (enabled ? 'on' : 'off') + '">' + (enabled ? 'Tuteur ouvert aux élèves' : 'Tuteur fermé : aucune demande n’est possible') + '</div>' +
           '<button type="button" class="btn btn-outline btn-sm" id="sp-toggle">' + (enabled ? 'Couper le tuteur maintenant' : 'Rouvrir le tuteur') + '</button>' +
           '<div class="sp-g"><div><b>' + usd(t.costUsd) + '</b><small>Aujourd’hui</small></div><div><b>' + usd(m.costUsd) + '</b><small>Ce mois-ci</small></div><div><b>' + t.calls + '</b><small>Appels du jour</small></div></div>' +
           '<div class="muted small">Plafond du jour</div>' + meter(t.costUsd, c.dailyBudgetUsd) + '<div class="muted small">Plafond du mois</div>' + meter(m.costUsd, c.monthlyBudgetUsd) +
@@ -57,7 +57,7 @@
           '<details style="margin:6px 0 10px"><summary class="muted small" style="cursor:pointer">Réglage avancé : prix du fournisseur</summary><p class="muted small">Prix en dollars pour un million de tokens. Laissez vide pour utiliser les tarifs par défaut.</p><div class="field"><label>Entrée ($ / million)</label><input type="number" id="sp-pin" class="text-input" min="0" step="0.01" value="' + (c.priceInPerM || '') + '"></div><div class="field"><label>Sortie ($ / million)</label><input type="number" id="sp-pout" class="text-input" min="0" step="0.01" value="' + (c.priceOutPerM || '') + '"></div></details>' +
           '<button type="button" class="btn btn-primary" id="sp-save" style="width:100%;justify-content:center">Enregistrer les plafonds</button><p class="muted small" id="sp-msg" style="margin-top:6px"></p><button type="button" class="btn btn-outline btn-sm" id="sp-refresh" style="margin-top:6px">Actualiser</button>';
         box.querySelector('#sp-toggle').onclick = toggle; box.querySelector('#sp-save').onclick = save; box.querySelector('#sp-refresh').onclick = load;
-      } catch (e) { box.innerHTML = '<h3 style="margin:0 0 4px">Contrôle des dépenses IA</h3><p class="muted small">Indisponible : ' + esc(e.message) + ' <button type="button" class="btn btn-outline btn-sm" id="sp-retry">Réessayer</button></p>'; var b = box.querySelector('#sp-retry'); if (b) b.onclick = load; }
+      } catch (e) { box.innerHTML = '<h3 style="margin:0 0 4px">Contrôle des dépenses du tuteur</h3><p class="muted small">Indisponible : ' + esc(e.message) + ' <button type="button" class="btn btn-outline btn-sm" id="sp-retry">Réessayer</button></p>'; var b = box.querySelector('#sp-retry'); if (b) b.onclick = load; }
     }
     async function toggle() {
       var next = !enabled;
