@@ -1207,3 +1207,8 @@ html[data-theme="dark"] .main-menu-panel .menu-page-header{background:var(--mp-b
 .stf-tab-tbl th:first-child,.stf-tab-tbl td:first-child{width:46%}
 .stf-line{display:flex;align-items:baseline;gap:10px;padding:10px 2px;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-2)}
 .stf-line span{flex:1;min-width:0}.stf-line b{color:var(--ink)}.stf-line small{color:var(--muted);min-width:64px;text-align:right}
+.stf-flag{padding:8px 10px;border-radius:10px;background:var(--soft-2);border:1px solid var(--line-2);font-weight:600;color:var(--night)}
+.stf-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stf-stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+.stf-stat b{display:block;font-size:1.5rem;line-height:1.1;color:var(--night);font-variant-numeric:tabular-nums}
+.stf-stat small{display:block;margin-top:6px;font-size:.76rem;line-height:1.35;color:var(--muted)}

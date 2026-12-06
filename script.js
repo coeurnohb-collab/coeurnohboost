@@ -13567,7 +13567,7 @@ function renderSiteStatusView() {
     `<b>${t('sb_feature_publish')}</b>`,
     `${t('site_feature_photos_prefix')} ${t('site_unlimited_label')} ${t('site_feature_photos_mid')} ${SITE_FREE_PHOTO_LIMIT})`,
     `${t('site_feature_blog_prefix')} ${t('site_unlimited_label')} ${t('site_feature_blog_mid')} ${SITE_FREE_BLOG_LIMIT})`,
-    t('site_feature_themes'), t('site_feature_no_branding'), t('site_feature_stats'), t('site_feature_domain'), t('site_feature_seo')
+    t('site_feature_themes'), t('site_feature_stats'), t('site_feature_domain'), t('site_feature_seo')
   ];
   const proFeaturesHtml = proFeatureText.map((x) => `<li>${uiIc('check', 15)}<span>${x}</span></li>`).join('');
 
@@ -14391,8 +14391,6 @@ function openSiteSettingsScreen() {
             <input type="color" id="ss-accent" oninput="this.dataset.reset=''" value="${accent || (SITE_TEMPLATES[site.template || 'classique'] || SITE_TEMPLATES.classique).accent}" ${isPremium ? '' : 'disabled'} style="width:52px;height:40px;border:none;background:none;padding:0">
             <button type="button" class="btn btn-outline btn-sm" ${isPremium ? '' : 'disabled'} onclick="document.getElementById('ss-accent').dataset.reset='1'; showToast('✓','info')">${t('sb_accent_reset')}</button>
           </div>
-          <label class="sbx-switch" style="margin-top:10px;opacity:${isPremium ? 1 : .5}"><span><b>${t('site_hide_branding_label')}</b>${isPremium ? '' : `<small>${t('site_requires_premium_suffix')}</small>`}</span>
-            <input type="checkbox" id="ss-hide-branding" ${site.hideBranding ? 'checked' : ''} ${isPremium ? '' : 'disabled'}><i></i></label>
         </div>
 
         ${proOptionsCardHtml(site, isPremium)}
@@ -14523,12 +14521,10 @@ async function saveSiteSettings() {
     const sb = document.getElementById('ss-po-sticky');
     proOptions = { stickyBar: !!(sb && sb.checked), promoText: v('ss-po-promo'), promoUntil: v('ss-po-until'), ctaLabel: v('ss-po-ctal'), ctaUrl };
   }
-  const hideBrandingEl = document.getElementById('ss-hide-branding');
   const patch = {
     customDomain: customDomain || null,
     seoTitle: v('ss-seo-title'),
     seoDescription: v('ss-seo-desc'),
-    hideBranding: isPremium && !!(hideBrandingEl && hideBrandingEl.checked),
     socialLinks, template, accentColor, status, proOptions,
     updatedAt: new Date().toISOString()
   };
@@ -15452,163 +15448,6 @@ function closePublicSite() {
     // on renvoie vers l'application principale.
     window.location.href = 'https://coeurnohuniverse.com/';
   }
-}
-
-function scrollToSiteSection(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function renderPublicSiteHtml(site, overlay) {
-  document.title = (site.seoTitle || site.businessName || t('site_default_title_public')) + ' — CoeurNoh';
-  const metaDescContent = (site.seoDescription || site.tagline || site.aboutText || '').slice(0, 160);
-  let metaDescTag = document.querySelector('meta[name="description"]');
-  if (!metaDescTag) { metaDescTag = document.createElement('meta'); metaDescTag.name = 'description'; document.head.appendChild(metaDescTag); }
-  metaDescTag.setAttribute('content', metaDescContent);
-  const accent = (SITE_TEMPLATES[site.template] || SITE_TEMPLATES.classique).accent;
-  const waLink = site.contactWhatsapp ? `https://wa.me/${site.contactWhatsapp.replace(/\D/g, '')}` : null;
-  const gallery = Array.isArray(site.gallery) ? site.gallery.filter(Boolean) : [];
-  const services = Array.isArray(site.services) ? site.services.filter(s => s.name) : [];
-  const faq = Array.isArray(site.faq) ? site.faq.filter(f => f.question && f.answer) : [];
-  const testimonials = Array.isArray(site.testimonials) ? site.testimonials.filter(x => x.name && x.text) : [];
-  const blogPosts = Array.isArray(site.blogPosts) ? site.blogPosts.filter(x => x.title && x.body).slice().reverse() : [];
-  const customSections = Array.isArray(site.customSections) ? site.customSections.filter(x => x.title && x.body) : [];
-  const isPremium = siteIsPremiumActive(site);
-  const initial = (site.businessName || '?').trim().charAt(0).toUpperCase();
-
-  // CORRECTIF (chantier post-audit) : la page publique d'un mini-site
-  // ressemblait a un simple formulaire rempli ("semble être local") plutot
-  // qu'a un vrai site professionnel. Reutilise le MEME habillage deja
-  // approuve pour les pages CoeurNoh Business (couverture pleine largeur,
-  // avatar qui chevauche, badge, cartes arrondies) pour une coherence et
-  // une credibilite visuelle immediates, plus une barre de navigation par
-  // ancres (comme un vrai site vitrine) qui ne montre que les sections
-  // qui existent reellement, et un bouton retour flottant.
-  const navPills = [
-    services.length > 0 ? { id: 'site-sec-services', label: t('site_services_heading') } : null,
-    gallery.length > 0 ? { id: 'site-sec-gallery', label: t('site_photos_heading') } : null,
-    blogPosts.length > 0 ? { id: 'site-sec-blog', label: t('site_section_blog_heading') } : null,
-    testimonials.length > 0 ? { id: 'site-sec-testimonials', label: t('site_section_testimonials_heading') } : null,
-    faq.length > 0 ? { id: 'site-sec-faq', label: t('site_section_faq_heading') } : null,
-    { id: 'site-sec-reviews', label: t('reviews_heading') },
-    (waLink || site.contactPhone || site.contactEmail) ? { id: 'site-sec-contact', label: t('site_contact_heading') } : null
-  ].filter(Boolean);
-  const pillStyle = `border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:0.82rem;font-weight:700;cursor:pointer`;
-
-  overlay.innerHTML = `
-    <button class="profile-page-back" style="background:rgba(0,0,0,0.35);color:#fff;top:14px;left:14px;position:fixed;z-index:3" onclick="closePublicSite()" aria-label="Retour">
-      ${ICON_BACK}
-    </button>
-    <div style="max-width:640px;margin:0 auto;font-family:inherit;padding-bottom:${waLink ? '84px' : '24px'}">
-      ${site.coverImageUrl
-        ? `<img src="${escapeHtml(site.coverImageUrl)}" class="biz-cover" alt="">`
-        : `<div class="biz-cover" style="background:${accent}"></div>`}
-      <div class="biz-header">
-        ${site.logoUrl
-          ? `<img src="${escapeHtml(site.logoUrl)}" class="biz-avatar" alt="${escapeHtml(site.businessName || '')}">`
-          : `<div class="biz-avatar-placeholder" style="background:${accent}">${escapeHtml(initial)}</div>`}
-        <div class="biz-name-row">
-          <h2>${escapeHtml(site.businessName || '')}</h2>
-          ${isPremium ? `<span class="biz-pro-badge">${ICON_VERIFIED_BADGE} PRO</span>` : ''}
-        </div>
-        ${site.tagline ? `<p class="biz-category-row">${escapeHtml(site.tagline)}</p>` : ''}
-        ${site.hours ? `<p class="biz-meta-row">${ICON_CLOCK} ${escapeHtml(site.hours)}</p>` : ''}
-        <p class="biz-meta-row muted small">${safeCount(site.viewsCount)} ${t('site_views_label')}</p>
-      </div>
-
-      ${navPills.length > 0 ? `
-      <div style="display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px 0">
-        ${navPills.map(p => `<button style="${pillStyle}" onclick="scrollToSiteSection('${p.id}')">${escapeHtml(p.label)}</button>`).join('')}
-      </div>` : ''}
-
-      ${site.aboutText ? `<div class="biz-desc-card">${escapeHtml(site.aboutText)}</div>` : ''}
-
-      ${services.length > 0 ? `
-        <div class="biz-section" id="site-sec-services">
-          <h4 style="color:${accent}">${t('site_services_heading')}</h4>
-          ${services.map(sv => `
-            <div class="order-box" style="margin-bottom:8px">
-              <strong>${escapeHtml(sv.name)}</strong>${sv.price ? ` — ${escapeHtml(sv.price)}` : ''}
-            </div>`).join('')}
-        </div>` : ''}
-
-      ${gallery.length > 0 ? `
-        <div class="biz-section" id="site-sec-gallery">
-          <h4 style="color:${accent}">${t('site_photos_heading')}</h4>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-            ${gallery.map((g, i) => `<img src="${escapeHtml(g)}" alt="${escapeHtml(t('site_photos_heading'))} ${i + 1}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px">`).join('')}
-          </div>
-        </div>` : ''}
-
-      ${customSections.length > 0 ? customSections.map(cs => `
-        <div class="biz-section">
-          <h4 style="color:${accent}">${escapeHtml(cs.title)}</h4>
-          <div class="biz-desc-card" style="white-space:pre-line">${escapeHtml(cs.body)}</div>
-        </div>`).join('') : ''}
-
-      ${blogPosts.length > 0 ? `
-        <div class="biz-section" id="site-sec-blog">
-          <h4 style="color:${accent}">${t('site_section_blog_heading')}</h4>
-          ${blogPosts.map(post => `
-            <div class="order-box" style="margin-bottom:8px;padding:0;overflow:hidden">
-              ${post.imageUrl ? `<img src="${escapeHtml(post.imageUrl)}" alt="" style="width:100%;max-height:200px;object-fit:cover;display:block">` : ''}
-              <div style="padding:12px">
-                ${post.category ? `<span class="shop-card-category" style="margin-bottom:4px">${escapeHtml(post.category)}</span>` : ''}
-                <strong>${escapeHtml(post.title)}</strong>
-                <p class="muted small" style="margin:4px 0 0">${new Date(post.date).toLocaleDateString()}</p>
-                <p style="margin:6px 0 0;white-space:pre-line">${escapeHtml(post.body)}</p>
-              </div>
-            </div>`).join('')}
-        </div>` : ''}
-
-      ${testimonials.length > 0 ? `
-        <div class="biz-section" id="site-sec-testimonials">
-          <h4 style="color:${accent}">${t('site_section_testimonials_heading')}</h4>
-          ${testimonials.map(x => `
-            <div class="order-box" style="margin-bottom:8px">
-              <p style="margin:0 0 6px;font-style:italic">“${escapeHtml(x.text)}”</p>
-              <strong class="muted small">— ${escapeHtml(x.name)}</strong>
-            </div>`).join('')}
-        </div>` : ''}
-
-      ${faq.length > 0 ? `
-        <div class="biz-section" id="site-sec-faq">
-          <h4 style="color:${accent}">${t('site_section_faq_heading')}</h4>
-          ${faq.map(f => `
-            <details style="margin-bottom:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px">
-              <summary style="font-weight:700;cursor:pointer">${escapeHtml(f.question)}</summary>
-              <p style="margin:8px 0 0;white-space:pre-line">${escapeHtml(f.answer)}</p>
-            </details>`).join('')}
-        </div>` : ''}
-
-      <div class="biz-section" id="site-sec-reviews">
-        <h4 style="color:${accent}">${t('reviews_heading')}</h4>
-        <div id="site-sec-reviews-list"><p class="muted small">${t('common_loading')}</p></div>
-      </div>
-
-      <div class="biz-section" id="site-sec-contact">
-        ${site.address ? `<p class="biz-meta-row">${ICON_LOCATION} ${escapeHtml(site.address)}</p>` : ''}
-        <div class="biz-actions-row" style="margin-left:0;margin-right:0">
-          ${waLink ? `<a class="btn btn-primary" href="${safeHref(waLink)}" target="_blank">${ICON_WHATSAPP} ${t('site_whatsapp_contact_btn')}</a>` : ''}
-          ${site.contactPhone ? `<a class="btn btn-outline" href="tel:${escapeHtml(site.contactPhone)}">${ICON_PHONE} ${t('site_call_btn')}</a>` : ''}
-          ${site.contactEmail ? `<a class="btn btn-outline" href="mailto:${escapeHtml(site.contactEmail)}">${ICON_MAIL} ${t('site_email_btn')}</a>` : ''}
-          ${site.socialLinks && site.socialLinks.facebook ? `<a class="btn btn-outline" href="${safeHref(site.socialLinks.facebook)}" target="_blank">${ICON_FACEBOOK} Facebook</a>` : ''}
-          ${site.socialLinks && site.socialLinks.instagram ? `<a class="btn btn-outline" href="${safeHref(site.socialLinks.instagram)}" target="_blank">${ICON_INSTAGRAM} Instagram</a>` : ''}
-          ${site.socialLinks && site.socialLinks.tiktok ? `<a class="btn btn-outline" href="${safeHref(site.socialLinks.tiktok)}" target="_blank">${ICON_TIKTOK} TikTok</a>` : ''}
-        </div>
-      </div>
-
-      ${(isPremium && site.hideBranding) ? '' : `
-        <div style="margin:24px 18px 0;padding:18px;border-radius:14px;background:var(--green-light);text-align:center;border:1px solid var(--line)">
-          <p style="margin:0 0 10px;font-weight:700">${t('site_made_with_prefix')} <span style="color:${accent}">Coeurnoh Universe</span></p>
-          <a class="btn btn-primary btn-sm" href="${safeHref(window.location.origin)}">${t('site_cta_create_yours')}</a>
-        </div>`}
-    </div>
-    ${waLink ? `
-    <div style="position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:var(--cream);border-top:1px solid var(--line);z-index:2">
-      <a class="btn btn-primary" style="width:100%;justify-content:center;max-width:640px;margin:0 auto;display:flex" href="${safeHref(waLink)}" target="_blank">${ICON_WHATSAPP} ${t('site_whatsapp_contact_btn')}</a>
-    </div>` : ''}`;
-  loadPublicReviews('site', site.ownerUid, 'site-sec-reviews-list', site.businessName);
 }
 
 document.addEventListener('DOMContentLoaded', checkForPublicSiteView);

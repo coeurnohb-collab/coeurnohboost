@@ -2342,10 +2342,77 @@ var MOCKUP_AI_ENABLED = false;
     s.src = src; s.async = true; s.setAttribute(mark, '1');
     document.head.appendChild(s);
   }
+  /* ---------- Chargement échelonné des modules « confort » (vitesse sur téléphone) ----------
+     Avant : une trentaine de petits fichiers (≈ 300 Ko) étaient demandés tous ensemble dès que le script principal
+     démarrait, ce qui ralentissait le téléphone et consommait des données même pour une personne qui ne fait que passer.
+     Maintenant : ils sont demandés par petits groupes de 4, quand le téléphone est au repos, dès que la page est chargée
+     (0,9 s après) ou DÈS QUE la personne touche, défile ou tape (le premier geste lance tout de suite le chargement).
+     • Économie de données ou connexion 2G : on attend un vrai geste (toucher ou clavier) ; 25 s au plus sans geste.
+     • Lien profond (?open=, ?profile=, ?livre=… ou #…) : tout est chargé tout de suite, comme avant.
+     • Onglet caché : on attend qu'il redevienne visible. Un module qui échoue n'en bloque jamais un autre. */
+  /*idle-gate:start*/
+  (function () {
+    if (root.__cnIdleGate) return;
+    var q = [], armed = false, fired = false, direct = false, pumping = false, waiting = false, timers = [], evs = [];
+    function isLite() { try { var c = navigator.connection; return !!(c && (c.saveData === true || /(^|-)2g$/.test(String(c.effectiveType || '')))); } catch (e) { return false; } }
+    function isDeep() {
+      try {
+        var s = String(location.search || '').replace(/[?&](utm_[a-z]+|fbclid|gclid|ref)=[^&]*/gi, '').replace(/^[?&]+/, '');
+        return s.length > 0 || String(location.hash || '').length > 1;
+      } catch (e) { return false; }
+    }
+    function run(f) { try { f(); } catch (e) { /* un module de moins, jamais une application cassée */ } }
+    function pump() {
+      pumping = false;
+      var n = 0;
+      while (q.length && n < 4) { n++; run(q.shift()); }
+      if (q.length) next();
+    }
+    function next() {
+      if (pumping || direct) return;
+      pumping = true;
+      if (typeof root.requestIdleCallback === 'function') root.requestIdleCallback(pump, { timeout: 800 });
+      else setTimeout(pump, 250);
+    }
+    function off() {
+      evs.forEach(function (e) { try { document.removeEventListener(e, onUse, true); } catch (x) { /* ignore */ } });
+      timers.forEach(function (t) { clearTimeout(t); });
+      evs = []; timers = [];
+    }
+    function onUse() { fire(false); }
+    function fire(burst) {
+      if (fired) return;
+      if (document.hidden && !burst) {
+        if (!waiting) { waiting = true; document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); waiting = false; fire(false); } }); }
+        return;
+      }
+      fired = true; off();
+      if (burst) { direct = true; while (q.length) run(q.shift()); } else pump();
+    }
+    function arm() {
+      if (armed) return; armed = true;
+      if (isDeep()) { fire(true); return; }
+      var lite = isLite();
+      evs = lite ? ['pointerdown', 'touchstart', 'keydown'] : ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'];
+      evs.forEach(function (e) { try { document.addEventListener(e, onUse, { capture: true, passive: true }); } catch (x) { /* ignore */ } });
+      var go = function () { timers.push(setTimeout(function () { fire(false); }, lite ? 25000 : 900)); };
+      if (document.readyState === 'complete') go(); else root.addEventListener('load', go, { once: true });
+      timers.push(setTimeout(function () { fire(false); }, lite ? 40000 : 8000));
+    }
+    root.__cnIdleGate = function (fn) {
+      if (typeof fn !== 'function') return;
+      if (direct) { run(fn); return; }
+      q.push(fn);
+      if (fired) next(); else arm();
+    };
+    root.__cnIdleGate.state = function () { return { queued: q.length, fired: fired, direct: direct }; };
+  })();
+  /*idle-gate:end*/
+  function later(fn) { if (typeof root.__cnIdleGate === 'function') root.__cnIdleGate(fn); else fn(); }
   function loadAuthGuard() {
-    loadHelper('auth-guard.js?v=20261204', 'data-cn-ag');   // connexion plus stable
-    loadHelper('login-pro.js?v=20261107', 'data-cn-lp');   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
-    loadHelper('messaging-pro.js?v=20261125', 'data-cn-ms');   // messagerie privée en temps réel (chargée à part : jamais bloquante)
+    loadHelper('auth-guard.js?v=20261206', 'data-cn-ag');   // connexion plus stable (tout de suite : elle protège la connexion)
+    later(function () { loadHelper('login-pro.js?v=20261107', 'data-cn-lp'); });   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
+    later(function () { loadHelper('messaging-pro.js?v=20261125', 'data-cn-ms'); });   // messagerie privée en temps réel (chargée à part : jamais bloquante)
   }
   function promptLoginForLink() {
     var note = pending ? 'Connecte-toi pour voir la position partagée avec toi.' : 'Connecte-toi pour ouvrir ce contenu.';

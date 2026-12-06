@@ -192,3 +192,31 @@ button.stat-card-link:focus-visible{ outline:2px solid var(--ad-btn); outline-of
 .adm-online{ display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; font-size:.68rem; font-weight:700; letter-spacing:.01em; color:#15693a; background:#e3f3e9; border:1px solid #b3dcc2; vertical-align:2px; }
 button.stat-card-link .stat-sub{ display:block; margin-top:3px; font-size:.7rem; line-height:1.25; color:var(--ad-ink2); font-weight:500; }
 #adm-online-box,#adm-archives-box{ scroll-margin-top:160px; }
+
+/* ---------- Équipe & rôles : 12 rôles, droits en plus, durée, journal (admin-team.js) ---------- */
+.tm-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; }
+.tm-chip{ font-size:.72rem; font-weight:600; line-height:1.3; padding:4px 10px; border-radius:999px; background:var(--ad-soft); color:var(--ad-accent); border:1px solid var(--ad-act-line); }
+.tm-chip.warn{ background:#fff; border-color:var(--ad-accent); }
+.tm-help{ margin:-4px 0 12px; }
+.tm-badges{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; }
+.tm-badges:empty{ display:none; }
+.tm-edit{ margin-top:14px; padding-top:14px; border-top:1px solid var(--ad-line); }
+.tm-more{ margin-top:4px; }
+.tm-more>summary,.tm-role>summary{ cursor:pointer; font-size:.86rem; font-weight:700; color:var(--ad-link); padding:8px 0; list-style:none; }
+.tm-more>summary::-webkit-details-marker,.tm-role>summary::-webkit-details-marker{ display:none; }
+.tm-more>summary:focus-visible,.tm-role>summary:focus-visible{ outline:2px solid var(--ad-btn); outline-offset:2px; }
+.tm-role{ border-top:1px solid var(--ad-line); padding:2px 0 8px; }
+.tm-role>summary{ display:block; color:var(--ad-ink); }
+.tm-role>summary span{ display:block; margin-top:2px; font-size:.78rem; font-weight:500; line-height:1.5; color:var(--ad-mute); }
+.tm-perms{ display:block; }
+.tm-pg{ margin:8px 0; }
+.tm-pg>b{ display:block; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:var(--ad-mute); margin-bottom:4px; }
+.tm-pk{ display:flex; align-items:flex-start; gap:10px; padding:7px 0; font-size:.84rem; line-height:1.4; color:var(--ad-ink); cursor:pointer; }
+.tm-pk input{ flex:0 0 auto; width:20px; height:20px; margin:0; accent-color:var(--ad-btn); }
+.tm-pk.fixed{ color:var(--ad-mute); cursor:default; }
+.tm-pk em{ font-style:normal; font-size:.68rem; font-weight:700; padding:2px 7px; border-radius:999px; border:1px solid var(--ad-accent); color:var(--ad-accent); margin-left:4px; }
+.tm-pk i{ font-style:normal; font-size:.74rem; color:var(--ad-mute); }
+.tm-filters{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px; }
+.tm-f label{ display:block; font-size:.74rem; font-weight:700; color:var(--ad-ink2); margin-bottom:4px; }
+.tm-f select,.tm-f input{ width:100%; }
+@media (max-width:420px){ .tm-filters{ grid-template-columns:1fr; } }

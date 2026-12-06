@@ -57,18 +57,26 @@
 
   /* 4. Académie : design, auto-études IA, affiliation / codes promo, quiz / certificats (fichiers séparés, jamais bloquants) */
   try {
-    var V = '20261204';
+    var V = '20261206';
     if (!document.querySelector('link[data-cn-au]')) {
       var au = document.createElement('link');
       au.rel = 'stylesheet'; au.href = 'academy-ui.css?v=' + V; au.setAttribute('data-cn-au', '1');
       document.head.appendChild(au);
     }
-    [['data-cn-aa', 'academy-art.js'], ['data-cn-ah2', 'ui-harmony.js'], ['data-cn-ap', 'academy-pro.js'], ['data-cn-as', 'academy-studio.js'], ['data-cn-al', 'academy-learn.js'], ['data-cn-ah', 'academy-hub.js'], ['data-cn-ch', 'contest-hub.js'], ['data-cn-sc', 'showcase.js'], ['data-cn-ai', 'admin-icons.js'], ['data-cn-pr', 'pull-refresh.js'], ['data-cn-nm', 'nearby-map.js'], ['data-cn-sh', 'share-hub.js'], ['data-cn-rp', 'referral-pro.js'], ['data-cn-lp', 'location-pro.js'], ['data-cn-ip', 'invoice-pro.js'], ['data-cn-lx', 'location-plus.js'], ['data-cn-pf', 'pro-finder-plus.js'], ['data-cn-qr', 'qr-lite.js'], ['data-cn-tp', 'ticket-pro.js'], ['data-cn-pp', 'payments-pro.js'], ['data-cn-it', 'immo-travel-pro.js'], ['data-cn-sp', 'study-planner.js'], ['data-cn-ma', 'my-activity.js'], ['data-cn-el', 'earth-live.js'], ['data-cn-cp', 'care-pro.js'], ['data-cn-ay', 'a11y-pro.js'], ['data-cn-sx', 'site-pro.js'], ['data-cn-pm', 'panel-store.js'], ['data-cn-ms', 'messaging-pro.js?v=20261125'], ['data-cn-bb', 'billboard.js?v=20261204']].forEach(function (x) {
+    // Tout de suite : petits modules de l'écran d'accueil (design, accessibilité, glisser pour rafraîchir, icônes, vitrine photos et vidéos).
+    var EARLY = [['data-cn-ah2', 'ui-harmony.js'], ['data-cn-ay', 'a11y-pro.js'], ['data-cn-pr', 'pull-refresh.js'], ['data-cn-ai', 'admin-icons.js'], ['data-cn-bb', 'billboard.js?v=20261205']];
+    // Un peu plus tard, par petits groupes (voir __cnIdleGate dans menu-pro.js) : services, Académie, cartes, concours, paiements, messagerie.
+    // Ordre = ordre de chargement : les plus souvent utilisés d'abord.
+    var LATER = [['data-cn-pp', 'payments-pro.js'], ['data-cn-pm', 'panel-store.js'], ['data-cn-ms', 'messaging-pro.js?v=20261125'], ['data-cn-rp', 'referral-pro.js'], ['data-cn-ma', 'my-activity.js'], ['data-cn-sh', 'share-hub.js'], ['data-cn-sx', 'site-pro.js'], ['data-cn-ap', 'academy-pro.js'], ['data-cn-as', 'academy-studio.js'], ['data-cn-al', 'academy-learn.js'], ['data-cn-ah', 'academy-hub.js'], ['data-cn-aa', 'academy-art.js'], ['data-cn-lx', 'location-plus.js'], ['data-cn-lq', 'location-pro.js'], ['data-cn-nm', 'nearby-map.js'], ['data-cn-pf', 'pro-finder-plus.js'], ['data-cn-ip', 'invoice-pro.js'], ['data-cn-tp', 'ticket-pro.js'], ['data-cn-it', 'immo-travel-pro.js'], ['data-cn-cp', 'care-pro.js'], ['data-cn-ch', 'contest-hub.js'], ['data-cn-sc', 'showcase.js'], ['data-cn-sp', 'study-planner.js'], ['data-cn-qr', 'qr-lite.js'], ['data-cn-el', 'earth-live.js']];
+    var addMod = function (x) {
       if (!x[1] || document.querySelector('script[' + x[0] + ']')) return;
       var sc = document.createElement('script');
       sc.src = x[1] + (x[1].indexOf('?') < 0 ? '?v=' + V : ''); sc.async = true; sc.setAttribute(x[0], '1');
       document.head.appendChild(sc);
-    });
+    };
+    var later = function (f) { if (typeof window.__cnIdleGate === 'function') window.__cnIdleGate(f); else f(); };
+    EARLY.forEach(addMod);
+    LATER.forEach(function (x) { later(function () { addMod(x); }); });
   } catch (e) { /* ignore */ }
 
   function scan() {

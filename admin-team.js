@@ -71,8 +71,8 @@
 
   function memberCard(m) {
     var status = !m.active ? '<span class="admin-badge">Suspendu</span>' : m.expired ? '<span class="admin-badge">Accès expiré</span>' :
-      m.expiresAt ? '<span class="admin-badge pending">Jusqu’au ' + esc(day(m.expiresAt)) + '</span>' : '';
-    var extra = m.extra && m.extra.length ? '<span class="admin-badge pending">+' + m.extra.length + ' droit' + (m.extra.length > 1 ? 's' : '') + ' en plus</span>' : '';
+      m.expiresAt ? '<span class="admin-badge processing">Jusqu’au ' + esc(day(m.expiresAt)) + '</span>' : '';
+    var extra = m.extra && m.extra.length ? '<span class="admin-badge processing">+' + m.extra.length + ' droit' + (m.extra.length > 1 ? 's' : '') + ' en plus</span>' : '';
     var r = roleById(m.role), isOpen = openEdit === m.uid, p = 'ed-' + m.uid;
     var edit = !isOpen ? '' :
       '<div class="tm-edit"><div class="field"><label for="' + p + '-role">Rôle</label>' + roleSelect(p + '-role', m.role) + '</div>' +
@@ -98,11 +98,11 @@
       return '<div class="tm-f"><label for="' + id + '">' + esc(label) + '</label><select class="select-input" id="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(cur) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
     };
     var acts = [['', 'Toutes les actions']].concat((journal.actions || []).map(function (a) { return [a, ACTIONS[a] || a]; }));
-    var ppl = [['', 'Toutes les personnes']].concat((journal.people || []).map(function (p) { return [p.id, p.name || roleLabel(p.id) || p.id.slice(0, 8) + '…']; }));
+    var ppl = [['', 'Toutes les personnes']].concat((journal.people || []).map(function (p) { return [p.id, p.name || (p.id.slice(0, 8) + '…')]; }));
     var items = journal.items.length ? journal.items.map(function (x) {
       var who = x.byName || (x.role === 'owner' ? 'Propriétaire' : x.by.slice(0, 8) + '…');
       return '<div class="admin-row"><div class="admin-row-top"><div><div class="admin-row-title">' + esc(ACTIONS[x.action] || x.action) + '</div>' +
-        '<div class="admin-row-meta">' + esc(who) + ' · ' + esc(roleLabel(x.role)) + ' · ' + esc(when(x.at)) + '</div>' +
+        '<div class="admin-row-meta">' + esc(who) + (roleLabel(x.role) !== who ? ' · ' + esc(roleLabel(x.role)) : '') + ' · ' + esc(when(x.at)) + '</div>' +
         (x.target || x.note ? '<div class="admin-row-meta">' + esc(x.target) + (x.note ? ' · ' + esc(x.note) : '') + '</div>' : '') + '</div></div></div>';
     }).join('') : '<p class="admin-empty">Aucune action pour ces choix.</p>';
     return '<div class="tm-filters">' +

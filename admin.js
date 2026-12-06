@@ -393,23 +393,31 @@ function admGoto(tab, filter) {
   window.__admUsersFocus = (tab === 'users' && filter) ? filter : '';
   showAdminTab(tab);
 }
+// Compte des documents SANS les télécharger (une lecture facturée pour ~1000 documents au lieu d'une par document) ;
+// si le téléphone ou le serveur refuse ce mode, on retombe sur l'ancienne lecture complète pour cette seule donnée.
+async function admCount(query) {
+  try { const c = await query.count().get(); const n = c.data().count; if (typeof n === 'number') return n; } catch (e) { /* ancien mode ci-dessous */ }
+  return (await query.get()).size;
+}
+const ADM_REV_KEY = 'adm_revenue_v1', ADM_REV_TTL = 5 * 60 * 1000;
+function admRevenueCached() {
+  try { const o = JSON.parse(sessionStorage.getItem(ADM_REV_KEY) || 'null'); if (o && typeof o.v === 'number' && Date.now() - o.t < ADM_REV_TTL) return o.v; } catch (e) { /* stockage indisponible */ }
+  return null;
+}
 async function loadStats() {
   const el = document.getElementById('admin-stats-cards');
   el.innerHTML = `<p class="admin-empty">Chargement...</p>`;
   try {
-    const [usersSnap, ordersSnap, depositsSnap] = await Promise.all([
-      db.collection('users').get(),
-      db.collection('orders').get(),
-      db.collection('topup_requests').where('status', '==', 'pending').get()
+    const weekAgoIso = new Date(Date.now() - 7 * 86400000).toISOString();
+    // Les nombres arrivent d'abord (rapide) ; le chiffre d'affaires, qui demande de lire les commandes, se remplit juste après.
+    const [usersTotal, newUsers, ordersTotal, pendingOrders, depositsCount] = await Promise.all([
+      admCount(db.collection('users')),
+      admCount(db.collection('users').where('createdAt', '>=', weekAgoIso)),
+      admCount(db.collection('orders')),
+      admCount(db.collection('orders').where('status', '==', 'pending')),
+      admCount(db.collection('topup_requests').where('status', '==', 'pending'))
     ]);
-    let revenue = 0, pendingOrders = 0, newUsers = 0;
-    const weekAgo = Date.now() - 7 * 86400000;
-    usersSnap.forEach(doc => { const c = Date.parse((doc.data() || {}).createdAt); if (c >= weekAgo) newUsers++; });
-    ordersSnap.forEach(doc => {
-      const d = doc.data();
-      revenue += d.price || 0;
-      if (d.status === 'pending') pendingOrders++;
-    });
+    let revenue = admRevenueCached();
     // Nombre de comptes archivés (inactifs, récupérables) : lecture serveur, facultative.
     let archivedCount = null;
     try {
@@ -422,16 +430,29 @@ async function loadStats() {
     try { online = (await admFetchOnline(false)).counts; } catch (e) { /* facultatif */ }
     const chev = '<svg class="stat-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
     const card = (value, label, go, hint, sub) => `<button type="button" class="stat-card stat-card-link" onclick="${go}" aria-label="${escapeHtml(label)} : ${escapeHtml(String(value))}. ${escapeHtml(hint)}">${chev}<span class="stat-value"${sub ? ' data-online-value' : ''}>${value}</span><span class="stat-label">${label}</span>${sub ? `<span class="stat-sub" data-online-sub>${sub}</span>` : ''}</button>`;
-    el.innerHTML =
-      card(usersSnap.size, 'Utilisateurs', "admGoto('users')", 'Ouvrir la liste des utilisateurs') +
-      (online ? card(online.online, 'En ligne maintenant', "admGoto('users','online')", 'Voir les personnes en ligne', online.lastHour + " dans l'heure · " + online.last24h + ' en 24 h') : '') +
-      card(newUsers, 'Nouveaux (7 jours)', "admGoto('users')", 'Voir les derniers inscrits') +
-      card(ordersSnap.size, 'Commandes totales', "admGoto('orders','all')", 'Ouvrir toutes les commandes') +
-      card(revenue.toFixed(2) + '$', "Chiffre d'affaires", "admGoto('profit')", 'Ouvrir le rapport des bénéfices') +
-      card(pendingOrders, 'Commandes en attente', "admGoto('orders','pending')", 'Ouvrir les commandes en attente') +
-      card(depositsSnap.size, 'Dépôts à valider', "admGoto('deposits')", 'Ouvrir les dépôts à valider') +
-      (archivedCount === null ? '' : card(archivedCount, 'Comptes archivés', "admGoto('users','archives')", 'Voir les comptes archivés, récupérables'));
+    const draw = () => {
+      el.innerHTML =
+        card(usersTotal, 'Utilisateurs', "admGoto('users')", 'Ouvrir la liste des utilisateurs') +
+        (online ? card(online.online, 'En ligne maintenant', "admGoto('users','online')", 'Voir les personnes en ligne', online.lastHour + " dans l'heure · " + online.last24h + ' en 24 h') : '') +
+        card(newUsers, 'Nouveaux (7 jours)', "admGoto('users')", 'Voir les derniers inscrits') +
+        card(ordersTotal, 'Commandes totales', "admGoto('orders','all')", 'Ouvrir toutes les commandes') +
+        card(revenue === null ? '…' : revenue.toFixed(2) + '$', "Chiffre d'affaires", "admGoto('profit')", 'Ouvrir le rapport des bénéfices') +
+        card(pendingOrders, 'Commandes en attente', "admGoto('orders','pending')", 'Ouvrir les commandes en attente') +
+        card(depositsCount, 'Dépôts à valider', "admGoto('deposits')", 'Ouvrir les dépôts à valider') +
+        (archivedCount === null ? '' : card(archivedCount, 'Comptes archivés', "admGoto('users','archives')", 'Voir les comptes archivés, récupérables'));
+};
+    draw();
     admOnlineTicker();
+    if (revenue === null) {
+      // Chiffre d'affaires : somme des commandes (lecture unique, puis gardée 5 minutes dans l'onglet).
+      try {
+        const snap = await db.collection('orders').get();
+        let sum = 0; snap.forEach(doc => { sum += (doc.data() || {}).price || 0; });
+        revenue = sum;
+        try { sessionStorage.setItem(ADM_REV_KEY, JSON.stringify({ v: sum, t: Date.now() })); } catch (e) { /* facultatif */ }
+        if (document.getElementById('admin-stats-cards') === el) { draw(); admOnlineTicker(); }
+      } catch (e) { /* le chiffre reste « … » : les autres cartes restent utilisables */ }
+    }
   } catch (e) {
     el.innerHTML = `<p class="admin-empty">Erreur de chargement : ${escapeHtml(e.message)}</p>`;
   }
