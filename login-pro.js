@@ -996,7 +996,11 @@
   if (typeof origChangeLang === 'function') {
     window.changeLanguage = function () {
       var r = origChangeLang.apply(this, arguments);
-      try { renderProviders(); setCopy(); if ($('cn-phone')) { fillCountries(($('cn-ph-country') || {}).value); $('cn-phone').querySelectorAll('[data-i18n]').forEach(function (n) { n.textContent = tr(n.getAttribute('data-i18n')); }); } renderMethods(); } catch (e) { /* ignore */ }
+      var redraw = function () {
+        try { renderProviders(); setCopy(); if ($('cn-phone')) { fillCountries(($('cn-ph-country') || {}).value); $('cn-phone').querySelectorAll('[data-i18n]').forEach(function (n) { n.textContent = tr(n.getAttribute('data-i18n')); }); } renderMethods(); } catch (e) { /* ignore */ }
+      };
+      // La langue peut devoir être téléchargée (pack) : on réécrit les textes dynamiques une fois la langue vraiment appliquée.
+      if (r && typeof r.then === 'function') r.then(function (ok) { if (ok !== false) redraw(); }); else redraw();
       return r;
     };
   }

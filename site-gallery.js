@@ -71,7 +71,7 @@
         if (k === 'classique') return;
         var o = TP_NAMES[k], key = 'site_template_' + k;
         try { if (typeof SITE_TEMPLATES === 'object' && !SITE_TEMPLATES[k]) { var e = { label: key, accent: o.accent }; if (o.premium) e.premium = true; SITE_TEMPLATES[k] = e; } } catch (e1) { }
-        try { LANGS.forEach(function (l) { if (TRANSLATIONS[l] && !TRANSLATIONS[l][key]) TRANSLATIONS[l][key] = o[l] || o.fr; }); } catch (e2) { }
+        try { LANGS.forEach(function (l) { if (typeof addTranslation === 'function') addTranslation(l, key, o[l] || o.fr); }); } catch (e2) { }
       });
     } catch (e) { }
   }

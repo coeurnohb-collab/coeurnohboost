@@ -11,6 +11,9 @@
     },
     "api/payment-webhook.js": {
       "maxDuration": 30
+    },
+    "api/run-scheduled-broadcasts.js": {
+      "maxDuration": 60
     }
   },
   "crons": [
