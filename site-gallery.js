@@ -6,7 +6,8 @@
   'use strict';
   if (window.__cnSiteGallery) return; window.__cnSiteGallery = true;
   var LANGS = ['fr', 'en', 'es', 'it', 'pt'];
-  function lang() { try { return LANGS.indexOf(currentLang) >= 0 ? currentLang : 'fr'; } catch (e) { return 'fr'; } }
+  // Langues de la galerie : fr, en, es, it, pt. Allemand et swahili → anglais ; lingála et autres → français.
+  function lang() { try { return LANGS.indexOf(currentLang) >= 0 ? currentLang : (currentLang === 'de' || currentLang === 'sw' ? 'en' : 'fr'); } catch (e) { return 'fr'; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function svg(p, s) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
 
@@ -22,6 +23,16 @@
     pt: { h: 'Escolha um modelo', s: 'Sites reais prontos para publicar: tradução em 5 idiomas, login, espaço do dono e mensagens incluídos. Toque num modelo para testá-lo de verdade.', use: 'Usar este modelo', prev: 'Prévia real', back: 'Voltar', style: 'Estilo', phone: 'Celular', desk: 'Computador', pro: 'PRO', load: 'Carregando site…', note: 'Site de exemplo: o seu mostrará seus textos, fotos e preços.',
       cats: { all: 'Todos', commerce: 'Comércio', services: 'Serviços', tourisme: 'Turismo', creatif: 'Criativo', education: 'Educação', communaute: 'Comunidade' } }
   };
+
+  // Deux affichages : « Par activité » (un exemple par métier) et « Tous les modèles » (les 43 modèles avec le même contenu, pour comparer).
+  var EXTRA_T = {
+    fr: { vType: 'Par activité', vStyle: 'Tous les modèles', forType: 'Activité de l’exemple' },
+    en: { vType: 'By activity', vStyle: 'All templates', forType: 'Sample activity' },
+    es: { vType: 'Por actividad', vStyle: 'Todos los modelos', forType: 'Actividad del ejemplo' },
+    it: { vType: 'Per attività', vStyle: 'Tutti i modelli', forType: 'Attività dell’esempio' },
+    pt: { vType: 'Por atividade', vStyle: 'Todos os modelos', forType: 'Atividade do exemplo' }
+  };
+  Object.keys(EXTRA_T).forEach(function (l) { Object.keys(EXTRA_T[l]).forEach(function (k) { T[l][k] = EXTRA_T[l][k]; }); });
 
   // Catalogue : type d'activité + style par défaut + catégorie (tous les types fonctionnent avec tous les styles)
   var TPL = [
@@ -63,7 +74,27 @@
     foret: { fr: 'Forêt', en: 'Forest', es: 'Bosque', it: 'Foresta', pt: 'Floresta', accent: '#166534', premium: false },
     rubis: { fr: 'Rubis', en: 'Ruby', es: 'Rubí', it: 'Rubino', pt: 'Rubi', accent: '#be123c', premium: true }
   };
-  var STYLE_ORDER = ['classique', 'corporate', 'ocean', 'lagon', 'foret', 'savane', 'sable', 'atelier', 'studio', 'minimal', 'ardoise', 'corail', 'violet', 'aurora', 'cyber', 'nuit', 'royal', 'or', 'emeraude', 'magazine', 'rubis', 'poster', 'festival', 'congo'];
+  // Les 20 modèles « Caractère » et les 4 modèles de base du créateur : mêmes identifiants et mêmes noms que l'application (SITE_TEMPLATE_EXTRA dans script.js).
+  var BASE_NAMES = {
+    sombre: { fr: 'Sombre', en: 'Dark', es: 'Oscuro', it: 'Scuro', pt: 'Escuro', accent: '#111827', premium: false },
+    chaleureux: { fr: 'Chaleureux', en: 'Warm', es: 'Cálido', it: 'Caldo', pt: 'Caloroso', accent: '#d97706', premium: false },
+    doux: { fr: 'Doux', en: 'Soft', es: 'Suave', it: 'Morbido', pt: 'Suave', accent: '#db2777', premium: true },
+    nature: { fr: 'Nature', en: 'Nature', es: 'Naturaleza', it: 'Natura', pt: 'Natureza', accent: '#15803d', premium: true }
+  };
+  (function completeNames() {
+    Object.keys(BASE_NAMES).forEach(function (k) { if (!TP_NAMES[k]) TP_NAMES[k] = BASE_NAMES[k]; });
+    try {
+      if (typeof SITE_TEMPLATE_EXTRA === 'object') Object.keys(SITE_TEMPLATE_EXTRA).forEach(function (k) {
+        if (TP_NAMES[k]) return; var d = SITE_TEMPLATE_EXTRA[k];
+        TP_NAMES[k] = { fr: d[2], en: d[3], es: d[4], it: d[5], pt: d[6], accent: d[0], premium: !!d[1] };
+      });
+    } catch (e) { }
+  })();
+  // Ordre : d'abord UN modèle de chaque mise en page (pour voir tout de suite des structures différentes), puis tous les autres.
+  var STYLE_ORDER = ['classique', 'corporate', 'ardoise', 'minimal', 'studio', 'magazine', 'poster', 'aurora', 'savane',
+    'ocean', 'lagon', 'foret', 'sable', 'atelier', 'corail', 'violet', 'cyber', 'nuit', 'royal', 'or', 'emeraude', 'rubis', 'festival', 'congo',
+    'sombre', 'chaleureux', 'doux', 'nature', 'kinshasa', 'goma', 'kivu', 'katanga', 'virunga', 'okapi', 'ebene', 'ivoire', 'saphir', 'amethyste', 'tanganyika', 'leopard', 'equateur', 'lualaba', 'kasai']
+    .filter(function (k) { return !!TP_NAMES[k]; });
   // Enregistre les styles dans le créateur (liste déroulante + noms traduits) sans toucher à sa logique
   function registerTemplates() {
     try {
@@ -79,7 +110,7 @@
   function isPro(tp) { try { return !!(SITE_TEMPLATES[tp] && SITE_TEMPLATES[tp].premium); } catch (e) { return !!(TP_NAMES[tp] && TP_NAMES[tp].premium); } }
   function sampleUrl(ty, tp) { return '/api/render-site?sample=' + encodeURIComponent(ty) + '&tpl=' + encodeURIComponent(tp) + '&lang=' + lang(); }
 
-  var curCat = 'all', io = null;
+  var curCat = 'all', curView = 'type', curTy = 'entreprise', io = null;
   function chips() {
     var t = T[lang()];
     return '<div class="sg-chips" role="tablist">' + ['all', 'commerce', 'services', 'tourisme', 'creatif', 'education', 'communaute'].map(function (k) {
@@ -92,9 +123,31 @@
       '<div class="sg-shot" data-src="' + esc(sampleUrl(x.ty, x.tp)) + '"><span class="sg-spin"></span></div>' +
       '<div class="sg-meta"><div><b>' + esc(typeName(x.ty)) + '</b><small><i style="background:' + (tn.accent || '#2563eb') + '"></i>' + esc(tn[lang()] || x.tp) + (isPro(x.tp) ? ' · ' + t.pro : '') + '</small></div><span class="sg-go">' + svg('<polyline points="9 6 15 12 9 18"/>', 18) + '</span></div></div>';
   }
+  function views() {
+    var t = T[lang()];
+    return '<div class="sg-views" role="tablist">' + ['type', 'style'].map(function (k) {
+      return '<button type="button" class="sg-view' + (k === curView ? ' on' : '') + '" data-sg-view="' + k + '">' + esc(k === 'type' ? t.vType : t.vStyle + ' (' + STYLE_ORDER.length + ')') + '</button>';
+    }).join('') + '</div>';
+  }
+  function tyPicker() {
+    var t = T[lang()];
+    return '<label class="sg-ty"><span>' + esc(t.forType) + '</span><select data-sg-ty>' + TPL.map(function (x) {
+      return '<option value="' + x.ty + '"' + (x.ty === curTy ? ' selected' : '') + '>' + esc(typeName(x.ty)) + '</option>';
+    }).join('') + '</select></label>';
+  }
+  // Carte « modèle » : même contenu (activité choisie), seul le modèle change.
+  function cardStyle(k) {
+    var t = T[lang()], tn = TP_NAMES[k] || {};
+    return '<div class="sg-card" role="button" tabindex="0" data-sg-open="' + curTy + '" data-tp="' + k + '">' +
+      '<div class="sg-shot" data-src="' + esc(sampleUrl(curTy, k)) + '"><span class="sg-spin"></span></div>' +
+      '<div class="sg-meta"><div><b>' + esc(tn[lang()] || k) + '</b><small><i style="background:' + (tn.accent || '#2563eb') + '"></i>' + esc(typeName(curTy)) + (isPro(k) ? ' · ' + t.pro : '') + '</small></div><span class="sg-go">' + svg('<polyline points="9 6 15 12 9 18"/>', 18) + '</span></div></div>';
+  }
   function gallery() {
     var t = T[lang()];
-    return '<section class="sg" data-sg="1"><h3>' + esc(t.h) + '</h3><p>' + esc(t.s) + '</p>' + chips() + '<div class="sg-grid">' + TPL.filter(function (x) { return curCat === 'all' || x.cat === curCat; }).map(card).join('') + '</div></section>';
+    var body = curView === 'style'
+      ? tyPicker() + '<div class="sg-grid">' + STYLE_ORDER.map(cardStyle).join('') + '</div>'
+      : chips() + '<div class="sg-grid">' + TPL.filter(function (x) { return curCat === 'all' || x.cat === curCat; }).map(card).join('') + '</div>';
+    return '<section class="sg" data-sg="1"><h3>' + esc(t.h) + '</h3><p>' + esc(t.s) + '</p>' + views() + body + '</section>';
   }
   // Les aperçus des cartes sont de vrais sites réduits : chargés seulement quand la carte devient visible
   function mountShots(root) {
@@ -172,22 +225,26 @@
     }, 100);
   }
   function sync() {
+    // La galerie s'affiche sur l'écran « Crée ton site » tant que la personne n'a pas encore de site (bloc .sfl-hero),
+    // juste sous le bouton « Créer mon site ». Dès qu'elle a un site, l'écran est reconstruit et la galerie disparaît.
     var host = document.getElementById('site-builder-status'); if (!host) return;
-    var hasGate = host.querySelector('[onclick*="openSiteTypeGate"]');
+    var hero = host.querySelector('.sfl-hero');
     var g = host.querySelector('[data-sg]');
-    if (hasGate && !g) { host.insertAdjacentHTML('beforeend', gallery()); mountShots(host); }
-    else if (!hasGate && g) g.remove();
+    if (hero && !g) { hero.insertAdjacentHTML('afterend', gallery()); mountShots(host); }
+    else if (!hero && g) g.remove();
   }
   function rerender() { var g = document.querySelector('[data-sg]'); if (g) { g.remove(); } sync(); }
   document.addEventListener('click', function (ev) {
     var t0 = ev.target; if (!t0.closest) return;
     var st = t0.closest('[data-sg-style]'); if (st && cur) { ev.stopPropagation(); cur.tp = st.getAttribute('data-sg-style'); refresh(); return; }
     var md = t0.closest('[data-sg-mode]'); if (md && cur) { ev.stopPropagation(); cur.mode = md.getAttribute('data-sg-mode'); Array.prototype.forEach.call(document.querySelectorAll('#sg-wrap .sg-seg button'), function (b) { b.classList.toggle('on', b === md); }); layout(); return; }
+    var vw = t0.closest('[data-sg-view]'); if (vw) { ev.stopPropagation(); curView = vw.getAttribute('data-sg-view') === 'style' ? 'style' : 'type'; rerender(); return; }
     var ct = t0.closest('[data-sg-cat]'); if (ct) { ev.stopPropagation(); curCat = ct.getAttribute('data-sg-cat'); rerender(); return; }
     var o = t0.closest('[data-sg-open]'); if (o) { ev.stopPropagation(); open(o.getAttribute('data-sg-open'), o.getAttribute('data-tp')); return; }
     if (t0.closest('[data-sg-close]')) { close(); return; }
     if (t0.closest('[data-sg-use]')) use();
   }, true);
+  document.addEventListener('change', function (ev) { var el = ev.target; if (el && el.matches && el.matches('[data-sg-ty]')) { curTy = el.value; rerender(); } }, true);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('[data-sg-open]')) { ev.preventDefault(); open(ev.target.getAttribute('data-sg-open'), ev.target.getAttribute('data-tp')); } });
   window.addEventListener('message', function (e) { if (e && e.data && e.data.cnPreviewBack && document.getElementById('sg-wrap')) close(); });
   (function () {
@@ -199,6 +256,7 @@
     };
   })();
   var tm = null;
+  setTimeout(sync, 0); // l'écran « Crée ton site » est déjà affiché quand ce module arrive
   try { new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(sync, 150); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
 
   var css = [
@@ -206,6 +264,8 @@
     '.sg h3{margin:0 0 4px;font-size:1.125rem;font-weight:700;letter-spacing:-.01em}.sg>p{margin:0 0 12px;font-size:.8125rem;color:var(--cnh-sub,#5a6577);line-height:1.5}',
     '.sg-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.sg-chips::-webkit-scrollbar{display:none}',
     '.sg-chip{flex:0 0 auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--cnh-line,#e1e6ed);background:var(--cnh-card,#fff);color:inherit;font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer}.sg-chip.on{background:var(--cnh-brand,#1d4f91);border-color:var(--cnh-brand,#1d4f91);color:#fff}',
+    '.sg-views{display:flex;gap:4px;margin:0 0 12px;padding:4px;border-radius:12px;background:var(--cnh-soft,#eef3f9)}.sg-view{flex:1;min-height:38px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer}.sg-view.on{background:var(--cnh-night,#14263f);color:#fff}',
+    '.sg-ty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font-size:.8125rem;font-weight:600}.sg-ty select{flex:0 1 190px;min-height:38px;border:1px solid var(--cnh-line,#e1e6ed);border-radius:10px;background:var(--cnh-card,#fff);color:inherit;font:inherit;font-size:.8125rem;padding:0 10px}',
     '.sg-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(min-width:900px){.sg-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:380px){.sg-grid{grid-template-columns:1fr}}',
     '.sg-card{background:var(--cnh-card,#fff);border:1px solid var(--cnh-line,#e1e6ed);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:var(--cnh-shadow,0 4px 14px rgba(17,24,39,.06));transition:transform .18s,box-shadow .18s;touch-action:manipulation;position:relative}',
     '.sg-card:active{transform:scale(.985)}@media(hover:hover){.sg-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(17,24,39,.14)}}',

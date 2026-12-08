@@ -39,7 +39,7 @@
       fail: 'Une erreur est survenue. Réessaie dans un instant.', slow: "Le tuteur met trop de temps à répondre. Réessaie dans un instant.", retryB: 'Réessayer', loadFail: 'Impossible de charger pour le moment.', close: 'Fermer',
       stuT: 'Étudiants', stuCount: 'Inscrits', stuAvg: 'Progression moyenne', stuFin: 'Ont terminé', stuPaid: 'Payé par les étudiants', stuSearch: 'Rechercher un étudiant', fAll: 'Tous', fRun: 'En cours', fFin: 'Terminés', fNew: 'Pas commencé',
       stuEmpty: 'Aucun étudiant pour le moment', stuEmptyS: 'Partage le lien de ton cours : chaque inscription apparaîtra ici avec sa progression.', stuNone: 'Aucun résultat.', cert: 'Certificat', freeW: 'Gratuit', joined: 'Inscrit le {d}', chapN: '{a}/{b} chapitres',
-      allC: 'Tous', chaptersN: '{n} chapitre(s)', studentsN: '{n} inscrit(s)', cont: 'Continuer', myEmpty: "Tu n'es inscrit(e) à aucun cours pour l'instant.", myEmptyB: 'Découvrir les cours', myLogin: 'Connecte-toi pour voir tes cours.', emptyCourses: 'Aucun cours dans cette catégorie pour le moment.',
+      allC: 'Tous', chaptersN: '{n} chapitres', chapterOne: '{n} chapitre', studentsN: '{n} inscrits', studentOne: '{n} inscrit', cont: 'Continuer', myEmpty: "Tu n'es inscrit(e) à aucun cours pour l'instant.", myEmptyB: 'Découvrir les cours', myLogin: 'Connecte-toi pour voir tes cours.', emptyCourses: 'Aucun cours dans cette catégorie pour le moment.',
       cEnrolled: 'Cours suivis', cRunning: 'En cours', cFinished: 'Terminés', byOwner: 'par {n}',
       catsT: 'Explore les domaines', catsS: 'Choisis une catégorie, puis un domaine, puis ton sujet.', groupsN: '{n} domaines', pickDomain: 'Choisis un domaine', pickTopic: 'Choisis ton sujet', searchG: 'Rechercher un domaine', searchT: 'Rechercher un sujet', noResult: 'Aucun résultat.',
       otherT: 'Un autre sujet', otherS: 'Écris exactement ce que tu veux apprendre.', contB: 'Continuer', createS: 'Un parcours détaillé, adapté à ton niveau et à ton temps.',
@@ -89,7 +89,7 @@
       fail: 'Something went wrong. Please try again in a moment.', slow: 'The tutor is taking too long. Please try again in a moment.', retryB: 'Try again', loadFail: 'Could not load right now.', close: 'Close',
       stuT: 'Students', stuCount: 'Enrolled', stuAvg: 'Average progress', stuFin: 'Finished', stuPaid: 'Paid by students', stuSearch: 'Search a student', fAll: 'All', fRun: 'In progress', fFin: 'Finished', fNew: 'Not started',
       stuEmpty: 'No students yet', stuEmptyS: 'Share your course link: every enrolment will appear here with its progress.', stuNone: 'No result.', cert: 'Certificate', freeW: 'Free', joined: 'Enrolled on {d}', chapN: '{a}/{b} chapters',
-      allC: 'All', chaptersN: '{n} chapter(s)', studentsN: '{n} enrolled', cont: 'Continue', myEmpty: "You're not enrolled in any course yet.", myEmptyB: 'Browse courses', myLogin: 'Sign in to see your courses.', emptyCourses: 'No course in this category yet.',
+      allC: 'All', chaptersN: '{n} chapters', chapterOne: '{n} chapter', studentsN: '{n} enrolled', studentOne: '{n} enrolled', cont: 'Continue', myEmpty: "You're not enrolled in any course yet.", myEmptyB: 'Browse courses', myLogin: 'Sign in to see your courses.', emptyCourses: 'No course in this category yet.',
       cEnrolled: 'Courses followed', cRunning: 'In progress', cFinished: 'Finished', byOwner: 'by {n}',
       catsT: 'Explore the fields', catsS: 'Pick a category, then a field, then your topic.', groupsN: '{n} fields', pickDomain: 'Pick a field', pickTopic: 'Pick your topic', searchG: 'Search a field', searchT: 'Search a topic', noResult: 'No result.',
       otherT: 'Another topic', otherS: 'Write exactly what you want to learn.', contB: 'Continue', createS: 'A detailed path, adapted to your level and your time.',
@@ -122,6 +122,13 @@
     if (v) for (var n in v) s = s.split('{' + n + '}').join(v[n]);
     return s;
   }
+  // Accord correct : en français 0 et 1 restent au singulier, en anglais seul 1.
+  function txN(many, one, n) {
+    n = Number(n) || 0;
+    var single = lang() === 'fr' ? n < 2 : n === 1;
+    return tx(single ? one : many, { n: n });
+  }
+  function safeCover(u) { u = String(u || ''); return /^https:\/\//i.test(u) ? u : ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function toast(m, type) { try { if (typeof showToast === 'function') showToast(m, type || 'info'); } catch (e) { /* ignore */ } }
   function me() { try { return (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null; } catch (e) { return null; } }
@@ -414,14 +421,14 @@
       '<div class="cnh-stat"><b>' + ic('book') + (c.stats.lessonsDone || 0) + '</b><span>' + esc(tx('sDone')) + '</span></div></div>';
     if (!c.enabled) h += '<div class="cnh-notice bad">' + ic('alert') + '<span>' + esc(tx('closed')) + '</span></div>';
     else if (!c.aiReady) h += '<div class="cnh-notice warn">' + ic('alert') + '<span>' + esc(tx('aiOff')) + '</span></div>';
-    h += planCard(c);
-    h += '<button type="button" class="cnh-card cnh-path" data-act="saved"><span class="cnh-dom">' + ic('bookmark') + '</span><span class="cnh-grow"><b style="display:block">' + esc(tx('savedRow')) + '</b><span class="cnh-sub" style="display:block">' + esc(tx('savedRowS', { n: savedList().length })) + '</span></span>' + ic('right') + '</button>';
     var last = S.paths[0];
     if (last) {
       var p0 = pct(last.done, last.lessonsTotal);
-      h += '<div class="cnh-eyebrow">' + esc(tx('resume')) + '</div><button type="button" class="cnh-card cnh-path" data-act="path" data-id="' + esc(last.id) + '">' + ring(p0) +
-        '<span class="cnh-grow"><b class="cnh-ellipsis" style="display:block">' + esc(last.title) + '</b><span class="cnh-sub cnh-ellipsis" style="display:block">' + esc(tx('lessonsN', { a: last.done, b: last.lessonsTotal })) + '</span></span><span class="cnh-btn primary sm" style="pointer-events:none">' + esc(tx('resume')) + '</span></button>';
+      h += '<div class="cnh-resume"><div class="cnh-eyebrow">' + esc(tx('resume')) + '</div><button type="button" class="cnh-card cnh-path" data-act="path" data-id="' + esc(last.id) + '">' + ring(p0) +
+        '<span class="cnh-grow"><b class="cnh-ellipsis" style="display:block">' + esc(last.title) + '</b><span class="cnh-sub cnh-ellipsis" style="display:block">' + esc(tx('lessonsN', { a: last.done, b: last.lessonsTotal })) + '</span></span><span class="cnh-btn primary sm" style="pointer-events:none">' + esc(tx('resume')) + '</span></button></div>';
     }
+    h += planCard(c);
+    h += '<button type="button" class="cnh-card cnh-path" data-act="saved"><span class="cnh-dom">' + ic('bookmark') + '</span><span class="cnh-grow"><b style="display:block">' + esc(tx('savedRow')) + '</b><span class="cnh-sub" style="display:block">' + esc(tx('savedRowS', { n: savedList().length })) + '</span></span>' + ic('right') + '</button>';
     if (S.paths.length > 1) {
       h += '<div class="cnh-eyebrow">' + esc(tx('myPaths')) + '</div>';
       S.paths.slice(1).forEach(function (p) {
@@ -1371,9 +1378,12 @@
   }
   function courseCard(c) {
     var n = (c.chapters || []).length;
-    return '<button type="button" class="cnh-course" data-course="' + esc(c.id) + '"><div class="cnh-cover" style="--t:' + tintOf(c.category || c.title) + '">' + ic('cap', 'bg').replace('class="cnh-ico bg"', 'class="bg"') +
-      '<span class="cnh-pill">' + esc(c.category || '—') + '</span><span class="cnh-price-tag">' + esc(priceOf(c)) + '</span></div><div class="cnh-course-b"><h3 class="cnh-course-t">' + esc(c.title || safeT('course_default_title', '—')) + '</h3><p class="cnh-sub cnh-ellipsis">' + esc(tx('byOwner', { n: c.ownerName || '—' })) + '</p>' +
-      '<div class="cnh-meta">' + (levelOfCourse(c) ? '<span>' + ic('star') + esc(levelOfCourse(c)) + '</span>' : '') + '<span>' + ic('book') + esc(tx('chaptersN', { n: n })) + '</span><span>' + ic('users') + esc(tx('studentsN', { n: c.studentsCount || 0 })) + '</span></div></div></button>';
+    var img = safeCover(c.coverImage);
+    return '<button type="button" class="cnh-course" data-course="' + esc(c.id) + '"><div class="cnh-cover' + (img ? ' has-img' : '') + '" style="--t:' + tintOf(c.category || c.title) + '">' +
+      (img ? '<img class="cnh-cover-img" src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : ic('cap', 'bg').replace('class="cnh-ico bg"', 'class="bg"')) +
+      '<span class="cnh-pill">' + esc(c.category || '—') + '</span><span class="cnh-price-tag">' + esc(priceOf(c)) + '</span></div><div class="cnh-course-b"><h3 class="cnh-course-t">' + esc(c.title || safeT('course_default_title', '—')) + '</h3>' +
+      (c.ownerName ? '<p class="cnh-sub cnh-ellipsis">' + esc(tx('byOwner', { n: c.ownerName })) + '</p>' : '') +
+      '<div class="cnh-meta">' + (levelOfCourse(c) ? '<span>' + ic('star') + esc(levelOfCourse(c)) + '</span>' : '') + '<span>' + ic('book') + esc(txN('chaptersN', 'chapterOne', n)) + '</span><span>' + ic('users') + esc(txN('studentsN', 'studentOne', c.studentsCount || 0)) + '</span></div></div></button>';
   }
   function bindCourseClicks(el) {
     if (el.__cnhBound) return; el.__cnhBound = true;

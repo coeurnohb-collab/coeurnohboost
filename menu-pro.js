@@ -2410,8 +2410,8 @@ var MOCKUP_AI_ENABLED = false;
   /*idle-gate:end*/
   function later(fn) { if (typeof root.__cnIdleGate === 'function') root.__cnIdleGate(fn); else fn(); }
   function loadAuthGuard() {
-    loadHelper('auth-guard.js?v=20261207', 'data-cn-ag');   // connexion plus stable (tout de suite : elle protège la connexion)
-    later(function () { loadHelper('login-pro.js?v=20261207', 'data-cn-lp'); });   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
+    loadHelper('auth-guard.js?v=20261209', 'data-cn-ag');   // connexion plus stable (tout de suite : elle protège la connexion)
+    later(function () { loadHelper('login-pro.js?v=20261209', 'data-cn-lp'); });   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
     later(function () { loadHelper('messaging-pro.js?v=20261125', 'data-cn-ms'); });   // messagerie privée en temps réel (chargée à part : jamais bloquante)
   }
   function promptLoginForLink() {

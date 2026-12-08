@@ -5098,7 +5098,7 @@ async function loadMyPublications() {
           <strong>${typeLabel} ${escapeHtml(d.title)}</strong>
           <div class="muted small">${(d.price || 0).toFixed(2)}$ · ${ICON_HEART_FILLED} ${formatCompactCount(safeCount(d.likesCount))}</div>
         </div>
-        <button class="shop-action-btn" onclick="openEditPubForm('${doc.id}','${escapeForJs(d.type)}','${escapeForJs(d.title || '')}','${escapeForJs(d.description || '')}',${d.price || 0})" aria-label="Modifier cette publication">${ICON_EDIT}</button>
+        <button class="shop-action-btn" onclick="openEditPubForm('${doc.id}','${escapeForJs(d.type)}','${escapeForJs(d.title || '')}','${escapeForJs(d.description || '')}',${Number(d.price) || 0})" aria-label="Modifier cette publication">${ICON_EDIT}</button>
         <button class="shop-action-btn" onclick="deleteMyPublication('${doc.id}')" aria-label="Supprimer cette publication">${ICON_TRASH}</button>
       </div>`;
     }).join('');
@@ -8548,7 +8548,7 @@ async function viewContest(contestId) {
   } else if (!currentUser) {
     participateHtml = `<button class="btn btn-outline" style="width:100%;justify-content:center;margin-bottom:14px" onclick="openAuth('login')">${t('contest_login_participate_btn')}</button>`;
   } else if (c.type === 'paid') {
-    participateHtml = `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:14px" onclick="openContestEntryForm('${c.id}', true, ${c.entryFee || 0})">${t('contest_participate_paid_btn_prefix')} ${(c.entryFee || 0).toFixed(2)}$</button>`;
+    participateHtml = `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:14px" onclick="openContestEntryForm('${c.id}', true, ${Number(c.entryFee) || 0})">${t('contest_participate_paid_btn_prefix')} ${(c.entryFee || 0).toFixed(2)}$</button>`;
   } else {
     participateHtml = `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:14px" onclick="openContestEntryForm('${c.id}', false, 0)">${t('contest_participate_free_btn')}</button>`;
   }
@@ -9331,7 +9331,7 @@ async function openJobDetail(offerId) {
         const status = appSnap.data().status || 'envoyee';
         slot.outerHTML = `<p class="muted small" style="text-align:center">${t('job_already_applied_prefix')} <strong>${t(JOB_APP_STATUS_LABELS[status]) || escapeHtml(status)}</strong></p>`;
       } else {
-        slot.outerHTML = `<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openJobApplyForm('${o.id}', '${escapeHtml(o.title || '')}')">${t('job_apply_btn')}</button>`;
+        slot.outerHTML = `<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openJobApplyForm('${o.id}', '${escapeForJs(o.title || '')}')">${t('job_apply_btn')}</button>`;
       }
     }
   } catch (e) {
@@ -11460,16 +11460,17 @@ async function openCourseDetail(courseId) {
       } else if (c.status !== 'active') {
         enrollActionHtml = `<p class="muted small" style="margin-top:10px">${t('course_closed_notice')}</p>`;
       } else {
-        enrollActionHtml = `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px" onclick="openCourseEnroll('${c.id}', '${escapeHtml(c.title || '')}', ${c.price || 0})">${t('course_enroll_btn')}${(c.price || 0) > 0 ? ' — ' + c.price + '$' : ' ' + t('course_enroll_free_suffix')}</button>`;
+        enrollActionHtml = `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px" onclick="openCourseEnroll('${c.id}', '${escapeForJs(c.title || '')}', ${Number(c.price) || 0})">${t('course_enroll_btn')}${(c.price || 0) > 0 ? ' — ' + c.price + '$' : ' ' + t('course_enroll_free_suffix')}</button>`;
       }
     }
 
     bodyEl.innerHTML = `
+      ${/^https:\/\//i.test(c.coverImage || '') ? `<img src="${escapeHtml(c.coverImage)}" alt="" loading="lazy" decoding="async" style="display:block;width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin-bottom:12px;background:#e9edf3">` : ''}
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
         <h3 style="margin:0">${escapeHtml(c.title || t('course_default_title'))}</h3>
         <span class="shop-card-category">${escapeHtml(c.category || '—')}</span>
       </div>
-      <div class="muted small" style="margin-bottom:6px">${t(COURSE_LEVEL_LABELS[c.level]) || ''} · ${coursePriceLabel(c)} · ${escapeHtml(c.ownerName || '')}</div>
+      <div class="muted small" style="margin-bottom:6px">${[COURSE_LEVEL_LABELS[c.level] ? t(COURSE_LEVEL_LABELS[c.level]) : '', coursePriceLabel(c), escapeHtml(c.ownerName || '')].filter(Boolean).join(' · ')}</div>
       <div id="course-rating-badge-${c.id}" class="small" style="margin-bottom:10px;display:flex;align-items:center;gap:4px"></div>
       <p style="white-space:pre-wrap;margin-bottom:16px">${escapeHtml(c.description || '')}</p>
       <h4 style="margin-bottom:8px">${t('course_chapters_heading')}</h4>
@@ -11644,7 +11645,7 @@ async function openBookDetail(bookId) {
   } else if (b.status !== 'active') {
     actionHtml = `<p class="muted small">${t('book_unavailable_notice')}</p>`;
   } else {
-    actionHtml = `<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="purchaseBook('${b.id}','${escapeForJs(b.title || '')}',${b.price || 0})">${t('book_buy_btn_prefix')} ${bookPriceLabel(b)}</button>`;
+    actionHtml = `<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="purchaseBook('${b.id}','${escapeForJs(b.title || '')}',${Number(b.price) || 0})">${t('book_buy_btn_prefix')} ${bookPriceLabel(b)}</button>`;
   }
 
   const html = `
@@ -12929,7 +12930,7 @@ async function viewSRequestQuotes(requestId) {
         </div>
         ${q.message ? `<p class="muted small" style="margin:4px 0">${escapeHtml(q.message)}</p>` : ''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center">
-          <button class="btn btn-primary btn-sm" onclick="acceptQuote('${requestId}', '${q.proUid}', '${escapeHtml(q.proName)}')">Accepter ce devis</button>
+          <button class="btn btn-primary btn-sm" onclick="acceptQuote('${requestId}', '${q.proUid}', '${escapeForJs(q.proName)}')">Accepter ce devis</button>
           ${renderContactLinksHtml({ whatsapp: q.proPhone, email: q.proEmail, facebook: q.proFacebook, tiktok: q.proTiktok }, 'row')}
         </div>
       </div>`;
@@ -13435,6 +13436,10 @@ function cnLazyModule(attr, src, ready, ok, ko) {
 function cnLoadSiteStart(ok, ko) {
   cnLazyModule('data-cn-ss', 'site-start.js?v=20261111', () => !!window.CNSiteStart, ok, ko);
 }
+// Galerie des modèles (vrais sites en aperçu) : chargée seulement sur l'écran « Crée ton site » quand la personne n'a pas encore de site.
+function cnLoadSiteGallery() {
+  try { cnLazyModule('data-cn-sg', 'site-gallery.js?v=20261209', () => !!window.__cnSiteGallery, () => {}, () => {}); } catch (e) { /* jamais bloquant */ }
+}
 function openSiteStart(opts) {
   if (!currentUser) { openAuth('register'); return; }
   // Dans le compte d'un client : on construit directement son site (pas de tutoriel ni de choix).
@@ -13543,6 +13548,7 @@ function renderSiteStatusView() {
       ${siteLandingHtml()}
       ${siteTransferReceiveCardHtml()}
       ${siteClientsCardHtml()}`;
+    cnLoadSiteGallery();
     return;
   }
   const site = mySiteCache;
@@ -14104,7 +14110,7 @@ function openSitePreviewFromForm() {
   openSitePreview({
     site: draft, draft: true,
     canActivate: !!(editingSiteExisting && currentUser),
-    onUse: (tpl) => { const sel = document.getElementById('site-template'); if (sel) sel.value = tpl; }
+    onUse: (tpl) => { const sel = document.getElementById('site-template'); if (sel) sel.value = tpl; sfmSyncModels(); }
   });
 }
 
@@ -14664,6 +14670,101 @@ async function deleteMySite() {
 }
 
 /* ---- Formulaire (modal injecte dynamiquement, meme pattern que Travel) ---- */
+// ---- Choix visuel du modèle (étape « Apparence ») : une miniature de structure par modèle.
+// Les dispositions sont celles de api/render-site.js (layout, + ":l" accueil clair, ":d" modèle sombre) ; tests/site-models.test.js vérifie que les deux listes restent identiques.
+const SITE_MODEL_LOOK = {
+  classique:'glass', sombre:'glass', chaleureux:'glass', doux:'glass', nature:'glass', ardoise:'split:l', ocean:'banner', minimal:'minimal:l',
+  savane:'center', royal:'split:d', corail:'center', emeraude:'banner', magazine:'magazine:l', violet:'split:l', sable:'center:l', nuit:'banner:d',
+  congo:'minimal:l', aurora:'aurora:d', cyber:'aurora:d', studio:'studio:l', atelier:'studio:l', poster:'poster', festival:'poster:d',
+  lagon:'split:l', or:'center:d', corporate:'banner', foret:'studio:l', rubis:'poster:d', kinshasa:'banner:d', goma:'poster:d', kivu:'split:l',
+  katanga:'center:l', virunga:'aurora:d', okapi:'magazine:l', ebene:'center:d', ivoire:'minimal:l', saphir:'split:d', amethyste:'center:l',
+  tanganyika:'banner', leopard:'studio:l', equateur:'center:l', lualaba:'glass', kasai:'split:l',
+};
+function siteModelThumb(id, accent) {
+  const look = String(SITE_MODEL_LOOK[id] || 'glass').split(':');
+  const lay = look[0];
+  const dark = look[1] === 'd';
+  const bg = dark ? '#101a2c' : '#f3f5f9';
+  const ink = dark ? '#e6ecf5' : '#28374f';
+  const soft = dark ? '#1d2a42' : '#dde3ec';
+  const A = /^#[0-9a-f]{6}$/i.test(accent || '') ? accent : '#1d4f91';
+  const bar = (x, y, w, h, f, o) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${f}"${o ? ` fill-opacity="${o}"` : ''}/>`;
+  const photo = (x, y, w, h, deep) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${deep ? '#22324d' : (dark ? '#2a3a58' : '#c3cedd')}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${A}" fill-opacity=".28"/>`;
+  const btn = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" fill="${A}"/>`;
+  let m = '';
+  if (lay === 'glass') m = photo(6, 14, 108, 46, true) + bar(14, 36, 52, 4.5, '#fff') + bar(14, 44, 34, 3, '#fff', .7) + btn(14, 50, 24);
+  else if (lay === 'center') m = photo(6, 14, 108, 46, true) + bar(30, 28, 60, 4.5, '#fff') + bar(38, 36, 44, 3, '#fff', .7) + btn(48, 44, 24);
+  else if (lay === 'aurora') m = photo(6, 14, 108, 46, true) + `<circle cx="32" cy="32" r="15" fill="${A}" fill-opacity=".3"/><circle cx="92" cy="46" r="19" fill="${A}" fill-opacity=".22"/>` + bar(30, 28, 60, 4.5, '#fff') + bar(38, 36, 44, 3, '#fff', .7) + btn(48, 44, 24);
+  else if (lay === 'poster') m = photo(6, 14, 108, 46, true) + `<rect x="11" y="19" width="3" height="36" fill="${A}"/>` + bar(19, 30, 72, 7, '#fff') + bar(19, 41, 46, 3, '#fff', .7) + btn(19, 48, 22);
+  else if (lay === 'split') m = bar(8, 24, 44, 4.5, ink) + bar(8, 32, 34, 3, ink, .5) + bar(8, 38, 40, 3, ink, .5) + btn(8, 46, 22) + photo(60, 14, 54, 46);
+  else if (lay === 'banner') m = bar(8, 24, 44, 4.5, ink) + bar(8, 32, 34, 3, ink, .5) + btn(8, 42, 22) + `<rect x="72" y="26" width="38" height="30" fill="${A}"/>` + photo(66, 20, 38, 30);
+  else if (lay === 'minimal') m = bar(8, 18, 74, 6, ink) + bar(8, 28, 52, 6, ink) + bar(8, 38, 44, 3, ink, .5) + photo(8, 46, 104, 14);
+  else if (lay === 'studio') m = photo(6, 14, 108, 30) + `<rect x="14" y="36" width="62" height="24" rx="2" fill="${bg}" stroke="${ink}" stroke-width="1"/>` + bar(20, 42, 40, 4, ink) + bar(20, 49, 30, 3, ink, .5) + btn(20, 54, 18);
+  else if (lay === 'magazine') m = `<rect x="30" y="15" width="60" height="1" fill="${ink}"/>` + bar(24, 20, 72, 5, ink) + bar(34, 28, 52, 3, ink, .5) + `<rect x="30" y="34" width="60" height="1" fill="${ink}"/>` + photo(6, 40, 108, 20);
+  else m = photo(6, 14, 108, 46, true);
+  return `<svg viewBox="0 0 120 84" width="100%" role="presentation" aria-hidden="true" focusable="false"><rect width="120" height="84" fill="${bg}"/>${bar(6, 4, 16, 3, ink)}${bar(70, 4.5, 10, 2.5, ink, .45)}${bar(85, 4.5, 10, 2.5, ink, .45)}${bar(100, 4.5, 10, 2.5, ink, .45)}${m}<rect x="6" y="65" width="32" height="14" rx="3" fill="${soft}"/><rect x="44" y="65" width="32" height="14" rx="3" fill="${soft}"/><rect x="82" y="65" width="32" height="14" rx="3" fill="${soft}"/></svg>`;
+}
+const SITE_MODELS_VISIBLE = 12;
+const SITE_MODELS_FEATURED = ['classique', 'ardoise', 'corporate', 'minimal', 'studio', 'magazine', 'savane', 'poster', 'aurora'];
+function siteModelPickerHtml(selected, isPremium) {
+  const ids = Object.keys(SITE_TEMPLATES);
+  // Les premiers modèles montrés sont ceux de chaque composition d'accueil, pour que le premier coup d'œil montre la variété.
+  const featured = SITE_MODELS_FEATURED.filter(k => ids.includes(k));
+  const first = (ids.includes(selected) ? [selected] : []).concat(featured.filter(k => k !== selected));
+  const order = first.concat(ids.filter(k => !first.includes(k)));
+  const cards = order.map((id, i) => {
+    const tpl = SITE_TEMPLATES[id];
+    const on = id === selected;
+    const pro = !!tpl.premium;
+    return `<button type="button" class="sfm-model${on ? ' on' : ''}${pro && !isPremium ? ' locked' : ''}${i >= SITE_MODELS_VISIBLE ? ' extra' : ''}" role="radio" aria-checked="${on ? 'true' : 'false'}" data-tpl="${id}" onclick="sfmPickModel('${id}')">
+      <span class="sfm-model-art">${siteModelThumb(id, tpl.accent)}</span>
+      <span class="sfm-model-name"><i style="background:${tpl.accent}"></i><b>${escapeHtml(t(tpl.label))}</b>${pro ? '<em>PRO</em>' : ''}</span>
+    </button>`;
+  }).join('');
+  const more = ids.length > SITE_MODELS_VISIBLE
+    ? `<button type="button" class="sfm-models-more" id="sfm-models-more" onclick="sfmModelsToggle()">${t('sfm_models_more').replace('{n}', String(ids.length))}</button>` : '';
+  return `<div class="sfm-models" id="sfm-models" role="radiogroup" aria-labelledby="sfm-models-label">${cards}</div>${more}${isPremium ? '' : `<p class="sfm-hint" style="margin:10px 0 0">${t('sfm_models_pro_hint')}</p>`}`;
+}
+function sfmSyncModels() {
+  const sel = document.getElementById('site-template');
+  const box = document.getElementById('sfm-models');
+  if (!sel || !box) return;
+  box.querySelectorAll('.sfm-model').forEach(b => {
+    const on = b.dataset.tpl === sel.value;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    if (on && b.classList.contains('extra')) sfmModelsToggle(true);
+  });
+}
+function sfmModelsToggle(forceOpen) {
+  const box = document.getElementById('sfm-models');
+  const btn = document.getElementById('sfm-models-more');
+  if (!box) return;
+  const open = forceOpen === true ? true : !box.classList.contains('all');
+  box.classList.toggle('all', open);
+  if (btn) btn.textContent = open ? t('sfm_models_less') : t('sfm_models_more').replace('{n}', String(Object.keys(SITE_TEMPLATES).length));
+}
+function sfmPickModel(id) {
+  const info = SITE_TEMPLATES[id];
+  const sel = document.getElementById('site-template');
+  if (!info || !sel) return;
+  const pro = siteIsPremiumActive(editingSiteExisting || {}, 'content');
+  if (info.premium && !pro) {
+    // Modèle Pro : on l'essaie en aperçu gratuit (comme dans la galerie) ; il ne s'applique qu'avec le Pack Pro.
+    const draft = collectSiteDraftForPreview();
+    if (!draft.businessName) draft.businessName = t('site_default_name');
+    openSitePreview({
+      site: draft, draft: true, canActivate: !!(editingSiteExisting && currentUser), startTemplate: id,
+      onUse: (tpl) => { const s2 = document.getElementById('site-template'); if (s2) s2.value = tpl; sfmSyncModels(); }
+    });
+    return;
+  }
+  sel.value = id;
+  try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) { /* ancien navigateur */ }
+  sfmSyncModels();
+}
+window.sfmSyncModels = sfmSyncModels;
+
 function openSiteForm() {
   if (!currentUser) { openAuth('register'); return; }
   if (document.getElementById('site-form-modal')) return;
@@ -14735,8 +14836,9 @@ function openSiteForm() {
   const paneLook = `
         ${sfmCard('', '', `
           <div class="field" style="margin-bottom:0">
-            <label for="site-template">${t('site_field_template')}</label>
-            <select id="site-template" class="select-input">${templateOptions}</select>
+            <label id="sfm-models-label" for="site-template">${t('site_field_template')}</label>
+            <select id="site-template" class="select-input sfm-tpl-select" hidden tabindex="-1" aria-hidden="true">${templateOptions}</select>
+            ${siteModelPickerHtml(s.template || 'classique', isPremium)}
           </div>`)}
         ${sfmCard('', '', `
           <div class="field">
@@ -14913,6 +15015,7 @@ function sfmGo(n) {
   });
   const pr = document.getElementById('sfm-progress');
   if (pr) pr.textContent = t('sfm_progress').replace('{n}', String(n + 1));
+  sfmSyncModels();
   const body = document.getElementById('sfm-body');
   if (body) body.scrollTop = 0;
   const cur = page.querySelector('.sfm-step.on');

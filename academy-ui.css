@@ -399,6 +399,9 @@ html[data-theme="dark"]{--cnh-hero:#1b2b48;--cnh-hero-line:rgba(255,255,255,.18)
 #menu-screen-academy .cn-acad-chips{display:flex;flex-wrap:wrap;gap:8px}
 #menu-screen-academy .cn-acad-chip{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--cnh-hero-line);color:#fff;border-radius:999px;padding:7px 13px;font-size:.78rem;font-weight:600;line-height:1.2}
 #menu-screen-academy .cn-acad-chip svg{width:15px;height:15px;opacity:.9}
+@media(max-width:560px){#menu-screen-academy .cn-acad-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#menu-screen-academy .cn-acad-chips::-webkit-scrollbar{display:none}
+#menu-screen-academy .cn-acad-chip{flex:0 0 auto;white-space:nowrap}}
 
 /* Onglets : commutateur segmenté */
 #menu-screen-academy .shop-filter-tabs{display:flex;gap:2px;background:var(--cnh-soft);border:1px solid var(--cnh-line);border-radius:13px;padding:4px;overflow:visible;margin-bottom:14px}
@@ -420,6 +423,10 @@ html[data-theme="dark"] #menu-screen-academy .shop-filter-tabs button.active{bac
 #menu-screen-academy .cnh-cover{height:100px;padding:14px 16px;background:var(--t);color:#fff;border-bottom:0}
 #menu-screen-academy .cnh-cover svg.bg{width:72px;height:72px;right:12px;top:14px;opacity:.22;color:#fff}
 #menu-screen-academy .cnh-cover .cnh-pill{background:#fff;color:#14213d;border:0;font-weight:700;font-size:.72rem;letter-spacing:.02em;border-radius:6px;padding:4px 9px}
+/* Image de couverture ajoutée par le formateur : affichée à la place de l'aplat de couleur */
+.cnh-cover.has-img,#menu-screen-academy .cnh-cover.has-img{background:#14263f;color:#fff}
+.cnh-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cnh-cover.has-img .cnh-pill,.cnh-cover.has-img .cnh-price-tag{position:relative;z-index:1}
 #menu-screen-academy .cnh-price-tag{background:#fff;color:#14213d;border:0;border-radius:6px;font-weight:800;font-size:.8rem;padding:4px 10px}
 #menu-screen-academy .cnh-course-b{padding:16px 18px 16px}
 #menu-screen-academy .cnh-course-t{font-family:var(--cnh-serif);font-weight:600;font-size:1.125rem;line-height:1.3;letter-spacing:-.005em;margin:0 0 6px;color:var(--cnh-ink)}
