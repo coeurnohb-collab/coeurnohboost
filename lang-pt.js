@@ -1301,6 +1301,7 @@
     site_service_price_ph: "Preço (ex: 10$)",
     site_services_heading: "Serviços e produtos",
     site_slug_invalid_error: "O endereço do site deve ter entre 3 e 30 caracteres: apenas letras minúsculas, números e hífenes.",
+    site_domain_invalid: "Nome de domínio inválido. Exemplo: meusite.com (sem espaços).",
     site_slug_taken_error: "Este endereço já está a ser usado por outra pessoa, escolhe outro.",
     site_status_draft: "Rascunho",
     site_field_domain_label: "Nome de domínio personalizado (opcional)",

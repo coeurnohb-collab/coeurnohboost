@@ -2206,10 +2206,10 @@ function openMessagesFromLink(chatId) {
   })();
 }
 // Lien d'une notification d'appel (?call=ID_APPEL) : l'ecran d'appel entrant s'affiche si l'appel sonne encore.
-function openCallFromLink(callId) {
+function openCallFromLink(callId, autoAccept) {
   let tries = 0;
   (function go() {
-    if (window.CNCalls && currentUser) { window.CNCalls.openFromLink(callId); return; }
+    if (window.CNCalls && currentUser) { window.CNCalls.openFromLink(callId, !!autoAccept); return; }
     if (window.CNMessages && window.CNMessages.ensureCalls) window.CNMessages.ensureCalls();
     if (++tries < 60) setTimeout(go, 250);
   })();
@@ -2223,7 +2223,7 @@ function openNotifTargetIfAny() {
   const msgChat = params.get('msg');
   if (msgChat) { window.__cnFocusReply = params.get('reply') === '1'; window.history.replaceState({}, '', window.location.pathname); openMessagesFromLink(msgChat); return; }
   const callLink = params.get('call');
-  if (callLink) { window.history.replaceState({}, '', window.location.pathname); openCallFromLink(callLink); return; }
+  if (callLink) { const autoAccept = params.get('accept') === '1'; window.history.replaceState({}, '', window.location.pathname); openCallFromLink(callLink, autoAccept); return; }
   if (params.get('mysite')) { window.history.replaceState({}, '', window.location.pathname); openMySiteFromLink(params.get('edit') === '1'); return; }
   if (leadsKind) { openLeadsManager(leadsKind === 'biz' ? 'biz' : 'site', 'appointment'); window.history.replaceState({}, '', window.location.pathname); return; }
   // Liens rapides (?open=tools | services | plans | wallet | guide | guide-<sujet>) : ouverts par menu-pro.js,
@@ -13659,7 +13659,7 @@ function cnLoadSiteStart(ok, ko) {
 }
 // Galerie des modèles (vrais sites en aperçu) : chargée seulement sur l'écran « Crée ton site » quand la personne n'a pas encore de site.
 function cnLoadSiteGallery() {
-  try { cnLazyModule('data-cn-sg', 'site-gallery.js?v=20261210', () => !!window.__cnSiteGallery, () => {}, () => {}); } catch (e) { /* jamais bloquant */ }
+  try { cnLazyModule('data-cn-sg', 'site-gallery.js?v=20261211', () => !!window.__cnSiteGallery, () => {}, () => {}); } catch (e) { /* jamais bloquant */ }
 }
 function openSiteStart(opts) {
   if (!currentUser) { openAuth('register'); return; }
@@ -14222,7 +14222,7 @@ function cnLoadSiteModels(ok, ko) {
   let sc = document.querySelector('script[data-cn-sm]');
   if (!sc) {
     sc = document.createElement('script');
-    sc.src = 'site-models.js?v=20261210'; sc.async = true; sc.setAttribute('data-cn-sm', '1');
+    sc.src = 'site-models.js?v=20261211'; sc.async = true; sc.setAttribute('data-cn-sm', '1');
     sc.onerror = () => { if (sc.parentNode) sc.parentNode.removeChild(sc); if (ko) ko(); };
     document.head.appendChild(sc);
   }
@@ -14717,7 +14717,7 @@ async function saveSiteSettings() {
   const isPremium = siteIsPremiumActive(mySiteCache, 'look');
   const canPub = siteIsPremiumActive(mySiteCache, 'publish');
   const customDomain = cleanCustomDomainInput(v('ss-domain'));
-  if (customDomain && !isValidDomainName(customDomain)) { showToast('Nom de domaine invalide. Exemple : monsite.com (sans espace).', 'error'); return; }
+  if (customDomain && !isValidDomainName(customDomain)) { showToast(t('site_domain_invalid'), 'error'); return; }
   const socialLinks = {};
   for (const [k] of SITE_SOCIALS) {
     const val = v('ss-' + k);

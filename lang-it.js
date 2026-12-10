@@ -1301,6 +1301,7 @@
     site_service_price_ph: "Prezzo (es: 10$)",
     site_services_heading: "Servizi e prodotti",
     site_slug_invalid_error: "L'indirizzo del sito deve avere da 3 a 30 caratteri: solo lettere minuscole, numeri e trattini.",
+    site_domain_invalid: "Nome di dominio non valido. Esempio: miosito.com (senza spazi).",
     site_slug_taken_error: "Questo indirizzo è già usato da qualcun altro, scegline un altro.",
     site_status_draft: "Bozza",
     site_field_domain_label: "Nome di dominio personalizzato (facoltativo)",

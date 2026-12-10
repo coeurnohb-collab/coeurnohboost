@@ -45,7 +45,8 @@ self.addEventListener('push', (event) => {
     image: d.image || '',
     icon: d.icon || ICON,
     badgeCount: d.badgeCount,
-    chatId: d.chatId || ''
+    chatId: d.chatId || '',
+    callId: d.callId || '', sig: d.sig || '', end: d.end === '1', missed: d.missed === '1'
     });
   })());
 });
@@ -59,11 +60,14 @@ const BADGE_NOTIF = '/badge-notif-96.png';
 
 // Textes des boutons de la notification (la langue du téléphone décide).
 const REPLY_TXT = {
-  fr: { reply: 'Répondre', ph: 'Écrire une réponse…', open: 'Ouvrir', later: 'Plus tard', n: ' nouveaux messages' },
-  en: { reply: 'Reply', ph: 'Write a reply…', open: 'Open', later: 'Later', n: ' new messages' },
-  es: { reply: 'Responder', ph: 'Escribe una respuesta…', open: 'Abrir', later: 'Más tarde', n: ' mensajes nuevos' },
-  it: { reply: 'Rispondi', ph: 'Scrivi una risposta…', open: 'Apri', later: 'Più tardi', n: ' nuovi messaggi' },
-  pt: { reply: 'Responder', ph: 'Escreve uma resposta…', open: 'Abrir', later: 'Mais tarde', n: ' novas mensagens' }
+  fr: { reply: 'Répondre', ph: 'Écrire une réponse…', open: 'Ouvrir', later: 'Plus tard', n: ' nouveaux messages', answer: 'Répondre', decline: 'Refuser', missed: 'Appel manqué' },
+  en: { reply: 'Reply', ph: 'Write a reply…', open: 'Open', later: 'Later', n: ' new messages', answer: 'Answer', decline: 'Decline', missed: 'Missed call' },
+  es: { reply: 'Responder', ph: 'Escribe una respuesta…', open: 'Abrir', later: 'Más tarde', n: ' mensajes nuevos', answer: 'Responder', decline: 'Rechazar', missed: 'Llamada perdida' },
+  it: { reply: 'Rispondi', ph: 'Scrivi una risposta…', open: 'Apri', later: 'Più tardi', n: ' nuovi messaggi', answer: 'Rispondi', decline: 'Rifiuta', missed: 'Chiamata persa' },
+  pt: { reply: 'Responder', ph: 'Escreve uma resposta…', open: 'Abrir', later: 'Mais tarde', n: ' novas mensagens', answer: 'Atender', decline: 'Recusar', missed: 'Chamada perdida' },
+  de: { reply: 'Antworten', ph: 'Antwort schreiben…', open: 'Öffnen', later: 'Später', n: ' neue Nachrichten', answer: 'Annehmen', decline: 'Ablehnen', missed: 'Verpasster Anruf' },
+  sw: { reply: 'Jibu', ph: 'Andika jibu…', open: 'Fungua', later: 'Baadaye', n: ' ujumbe mpya', answer: 'Pokea', decline: 'Kataa', missed: 'Simu uliyokosa' },
+  ln: { reply: 'Eyano', ph: 'Koma eyano…', open: 'Fungola', later: 'Nsima', n: ' mikanda ya sika', answer: 'Yanola', decline: 'Boya', missed: 'Appel eleki' }
 };
 function txt() {
   let l = 'fr';
@@ -80,12 +84,25 @@ messaging.onBackgroundMessage((payload) => {
   const category = d.category || 'activity';
   const url = d.url || '/';
   const tag = d.tag || ('cn-' + category);
-  return showRichNotification({ title, body, category, url, tag, image: d.image || '', icon: d.icon || ICON, badgeCount: d.badgeCount, chatId: d.chatId || '' });
+  return showRichNotification({ title, body, category, url, tag, image: d.image || '', icon: d.icon || ICON, badgeCount: d.badgeCount, chatId: d.chatId || '', callId: d.callId || '', sig: d.sig || '', end: d.end === '1', missed: d.missed === '1' });
 });
 
-async function showRichNotification({ title, body, category, url, tag, image, icon, badgeCount, chatId }) {
+async function showRichNotification({ title, body, category, url, tag, image, icon, badgeCount, chatId, callId, sig, end, missed }) {
   const isMsg = category === 'message';
   const T = txt();
+  // Appel terminé avant qu'on ait décroché : la sonnerie affichée disparaît tout de suite ; si l'appel est
+  // manqué, une notification « Appel manqué » (sans sonnerie, sans bouton « Refuser ») la remplace.
+  if (category === 'call' && end) {
+    try { (await self.registration.getNotifications({ tag })).forEach((n) => n.close()); } catch (e) { /* ignore */ }
+    if (!missed) return;
+    await self.registration.showNotification(title, {
+      body: body || T.missed, icon: icon || ICON, badge: BADGE_NOTIF, tag: tag + '-m', renotify: true, timestamp: Date.now(),
+      vibrate: [200, 100, 200], requireInteraction: false, silent: false,
+      data: { url, count: 1, category: 'call-missed', chatId: '' }, actions: [{ action: 'open', title: T.open }]
+    });
+    return;
+  }
+  const ringing = category === 'call' && /^[A-Za-z0-9_-]{6,40}$/.test(String(callId || ''));
   // Regroupement par sujet : si une notification du même sujet est déjà affichée, on la remplace.
   // Messages : une seule notification PAR CONVERSATION qui montre les derniers messages (comme WhatsApp).
   // Autres sujets : une seule ligne « 3 nouvelles notifications ».
@@ -110,8 +127,10 @@ async function showRichNotification({ title, body, category, url, tag, image, ic
     vibrate: isMsg ? [160, 90, 160] : (category === 'call' ? [600, 250, 600, 250, 600, 250, 600, 250, 600] : (urgent ? [400, 150, 400, 150, 400, 150, 800] : [300, 120, 300, 120, 500])),
     requireInteraction: !isMsg, // les messages se rangent d'eux-mêmes ; le reste reste affiché jusqu'à ce qu'on le touche
     silent: false,
-    data: { url, count, category, chatId: chatId || '', lines: isMsg ? lines : undefined },
-    actions: urgent
+    data: { url, count, category, chatId: chatId || '', lines: isMsg ? lines : undefined, callId: ringing ? String(callId) : '', sig: ringing && /^[a-f0-9]{32}$/.test(String(sig || '')) ? String(sig) : '' },
+    actions: ringing
+      ? (/^[a-f0-9]{32}$/.test(String(sig || '')) ? [{ action: 'answer', title: T.answer }, { action: 'decline', title: T.decline }] : [{ action: 'answer', title: T.answer }])
+      : urgent
       ? [{ action: 'open', title: T.open }]
       : (isMsg && chatId
         ? [{ action: 'reply', type: 'text', title: T.reply, placeholder: T.ph }, { action: 'open', title: T.open }]
@@ -193,11 +212,22 @@ async function keepReplyForLater(chatId, text) {
   } catch (e) { return false; }
 }
 
+// « Refuser » depuis la notification d'appel, application fermée : le serveur vérifie la signature de cet appel.
+async function declineCallFromNotification(data) {
+  try {
+    if (!/^[A-Za-z0-9_-]{6,40}$/.test(String(data.callId || '')) || !/^[a-f0-9]{32}$/.test(String(data.sig || ''))) return;
+    await fetch('/api/notify-user', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'call-decline', callId: data.callId, sig: data.sig }), keepalive: true });
+  } catch (e) { /* l'appelant verra simplement que personne ne répond */ }
+}
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   if (event.action === 'later') return;
   const data = event.notification.data || {};
+  if (event.action === 'decline') { event.waitUntil(declineCallFromNotification(data)); return; }
   let rel = internalTarget(data.url);
+  // « Répondre » sur un appel : l'application s'ouvre et décroche toute seule (elle demande le micro si besoin).
+  if (event.action === 'answer' && /^[A-Za-z0-9_-]{6,40}$/.test(String(data.callId || ''))) rel = '/?call=' + encodeURIComponent(data.callId) + '&accept=1';
   const replyText = event.action === 'reply' && typeof event.reply === 'string' ? event.reply.trim() : '';
   const chatId = /^[A-Za-z0-9_-]{3,300}$/.test(String(data.chatId || '')) ? String(data.chatId) : '';
   // Bouton « Répondre » sans zone de texte (navigateur qui ne la gère pas) : on ouvre la conversation, clavier prêt.
@@ -236,7 +266,7 @@ self.addEventListener('notificationclick', (event) => {
   })());
 });
 
-const CACHE_NAME = 'coeurnohboost-v55';
+const CACHE_NAME = 'coeurnohboost-v56';
 const APP_SHELL = [
   '/',
   '/index.html',

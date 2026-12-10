@@ -136,7 +136,7 @@
     'America/New_York': 'US', 'America/Chicago': 'US', 'America/Los_Angeles': 'US', 'America/Denver': 'US', 'America/Toronto': 'CA', 'America/Montreal': 'CA',
     'America/Sao_Paulo': 'BR', 'America/Mexico_City': 'MX', 'America/Port-au-Prince': 'HT'
   };
-  var LANG_COUNTRY = { fr: 'CD', en: 'US', es: 'ES', it: 'IT', pt: 'BR' };
+  var LANG_COUNTRY = { fr: 'CD', en: 'US', es: 'ES', it: 'IT', pt: 'BR', de: 'DE', sw: 'KE', ln: 'CD' };
   function defaultCountry(tags, tz, lang) {
     // Le fuseau horaire dit où se trouve la personne ; la région de la langue (fr-FR) dit seulement quelle version du français elle a choisie.
     if (tz && TZ_COUNTRY[tz]) return TZ_COUNTRY[tz];

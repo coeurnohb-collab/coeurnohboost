@@ -1301,6 +1301,7 @@
     site_service_price_ph: "Price (e.g. $10)",
     site_services_heading: "Services & products",
     site_slug_invalid_error: "The site address must be 3 to 30 characters: lowercase letters, digits and hyphens only.",
+    site_domain_invalid: "Invalid domain name. Example: mysite.com (no spaces).",
     site_slug_taken_error: "This address is already used by someone else, choose another one.",
     site_status_draft: "Draft",
     site_field_domain_label: "Custom domain name (optional)",

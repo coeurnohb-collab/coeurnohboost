@@ -1304,6 +1304,7 @@
     site_service_price_ph: "Ntalo (ndakisa: 10$)",
     site_services_heading: "Ba services mpe ba produits",
     site_slug_invalid_error: "Adresse ya site esengeli kozala na ba caractères uta 3 tii 30 : bobele ba lettres ya moke, ba chiffres mpe ba tirets.",
+    site_domain_invalid: "Kombo ya domaine ezali malamu te. Ndakisa : site-na-ngai.com (na bisika ya pamba te).",
     site_slug_taken_error: "Moto mosusu asili kosalela adresse oyo, poná mosusu.",
     site_status_draft: "Brouillon",
     site_field_domain_label: "Kombo ya domaine na yo moko (ezali obligatoire te)",

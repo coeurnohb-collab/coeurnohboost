@@ -397,9 +397,8 @@ html[data-theme="dark"]{--cnh-hero:#1b2b48;--cnh-hero-line:rgba(255,255,255,.18)
 #menu-screen-academy .cn-acad-chips{display:flex;flex-wrap:wrap;gap:8px}
 #menu-screen-academy .cn-acad-chip{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--cnh-hero-line);color:#fff;border-radius:999px;padding:7px 13px;font-size:.78rem;font-weight:600;line-height:1.2}
 #menu-screen-academy .cn-acad-chip svg{width:15px;height:15px;opacity:.9}
-@media(max-width:560px){#menu-screen-academy .cn-acad-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#menu-screen-academy .cn-acad-chips::-webkit-scrollbar{display:none}
-#menu-screen-academy .cn-acad-chip{flex:0 0 auto;white-space:nowrap}}
+@media(max-width:560px){#menu-screen-academy .cn-acad-chips{flex-wrap:wrap;gap:8px}
+#menu-screen-academy .cn-acad-chip{flex:0 1 auto;white-space:normal;max-width:100%;min-width:0}}
 
 /* Onglets : commutateur segmenté */
 #menu-screen-academy .shop-filter-tabs{display:flex;gap:2px;background:var(--cnh-soft);border:1px solid var(--cnh-line);border-radius:13px;padding:4px;overflow:visible;margin-bottom:14px}

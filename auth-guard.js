@@ -70,7 +70,10 @@
     en: { short: 'Choose a password with at least 8 characters.', common: 'This password is too common. Pick a more personal one (letters + numbers).', email: 'The password should not look like your email.', weak: 'Weak', ok: 'Fair', strong: 'Strong' },
     es: { short: 'Elige una contraseña de al menos 8 caracteres.', common: 'Esta contraseña es demasiado común. Elige una más personal (letras + números).', email: 'La contraseña no debe parecerse a tu correo.', weak: 'Débil', ok: 'Correcta', strong: 'Sólida' },
     it: { short: 'Scegli una password di almeno 8 caratteri.', common: 'Questa password è troppo comune. Scegline una più personale (lettere + numeri).', email: 'La password non deve somigliare alla tua email.', weak: 'Debole', ok: 'Discreta', strong: 'Solida' },
-    pt: { short: 'Escolha uma senha com pelo menos 8 caracteres.', common: 'Esta senha é muito comum. Escolha uma mais pessoal (letras + números).', email: 'A senha não deve parecer o seu email.', weak: 'Fraca', ok: 'Razoável', strong: 'Sólida' }
+    pt: { short: 'Escolha uma senha com pelo menos 8 caracteres.', common: 'Esta senha é muito comum. Escolha uma mais pessoal (letras + números).', email: 'A senha não deve parecer o seu email.', weak: 'Fraca', ok: 'Razoável', strong: 'Sólida' },
+    de: { short: 'Wähle ein Passwort mit mindestens 8 Zeichen.', common: 'Dieses Passwort ist zu häufig. Wähle ein persönlicheres (Buchstaben + Zahlen).', email: 'Das Passwort sollte deiner E-Mail-Adresse nicht ähneln.', weak: 'Schwach', ok: 'Mittel', strong: 'Stark' },
+    sw: { short: 'Chagua nenosiri lenye angalau herufi 8.', common: 'Nenosiri hili ni la kawaida mno. Chagua lililo la kibinafsi zaidi (herufi + namba).', email: 'Nenosiri halipaswi kufanana na barua pepe yako.', weak: 'Dhaifu', ok: 'Wastani', strong: 'Imara' },
+    ln: { short: 'Pona mot de passe oyo ezali na bilembo 8 ata moke.', common: 'Mot de passe oyo esalelami mingi. Pona mosusu ya yo moko (ba lettres + ba chiffres).', email: 'Mot de passe esengeli te kozala lokola email na yo.', weak: 'Makasi te', ok: 'Malamu mwa moke', strong: 'Makasi' }
   };
   function pwL() { try { if (typeof currentLang !== 'undefined' && PW[currentLang]) return PW[currentLang]; } catch (e) { /* ignore */ } return PW.fr; }
   function pwProblem(pw, email) {
@@ -123,7 +126,10 @@
     en: 'Email corrected to {e} — check it, then tap “Create my account”.',
     es: 'Email corregido a {e} — compruébalo y pulsa «Crear mi cuenta».',
     it: 'Email corretta in {e} — controlala, poi tocca «Crea il mio account».',
-    pt: 'Email corrigido para {e} — confira e toque em «Criar minha conta».'
+    pt: 'Email corrigido para {e} — confira e toque em «Criar minha conta».',
+    de: 'E-Mail korrigiert zu {e} — prüfe sie und tippe dann auf „Mein Konto erstellen“.',
+    sw: 'Barua pepe imesahihishwa kuwa {e} — ihakiki, kisha gusa “Fungua akaunti yangu”.',
+    ln: 'Email ebongisami na {e} — tala yango, sima finá « Salá kompte na ngai ».'
   };
   function emailFix(email) {
     var m = /^([^@\s]+)@([^@\s]+)$/.exec(String(email || '').trim());
@@ -378,6 +384,6 @@
 (function () {
   if (document.querySelector('script[data-cn-st]')) return;
   var s = document.createElement('script');
-  s.src = 'stability.js?v=20261210'; s.async = true; s.setAttribute('data-cn-st', '1');
+  s.src = 'stability.js?v=20261211'; s.async = true; s.setAttribute('data-cn-st', '1');
   document.head.appendChild(s);
 })();

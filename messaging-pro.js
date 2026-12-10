@@ -11,99 +11,103 @@
   'use strict';
   if (window.CNMessages) return;
 
-  /* ---------------------------------------------------------------- textes (5 langues : fr, en, es, it, pt) */
-  var LANGS = ['fr', 'en', 'es', 'it', 'pt'];
+  /* ---------------------------------------------------------------- textes (8 langues : fr, en, es, it, pt, de, sw, ln) */
+  var LANGS = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln'];
   var D = {
-    messages: ['Messages', 'Messages', 'Mensajes', 'Messaggi', 'Mensagens'],
-    compose: ['Nouveau message', 'New message', 'Nuevo mensaje', 'Nuovo messaggio', 'Nova mensagem'],
-    search: ['Rechercher…', 'Search…', 'Buscar…', 'Cerca…', 'Pesquisar…'],
-    search_people: ['Chercher une personne…', 'Find someone…', 'Buscar a alguien…', 'Cerca una persona…', 'Procurar alguém…'],
-    empty_t: ['Pas encore de conversation', 'No conversations yet', 'Aún no hay conversaciones', 'Ancora nessuna conversazione', 'Ainda sem conversas'],
-    empty_p: ['Écris à n’importe qui sur Coeurnoh Universe : vos messages apparaîtront ici, en direct.', 'Write to anyone on Coeurnoh Universe: your messages will show up here, live.', 'Escribe a cualquiera en Coeurnoh Universe: tus mensajes aparecerán aquí, en directo.', 'Scrivi a chiunque su Coeurnoh Universe: i messaggi appariranno qui, in diretta.', 'Escreve a qualquer pessoa no Coeurnoh Universe: as mensagens aparecem aqui, em direto.'],
-    write: ['Écrire à quelqu’un', 'Write to someone', 'Escribir a alguien', 'Scrivi a qualcuno', 'Escrever a alguém'],
-    contacts: ['Contacts', 'Contacts', 'Contactos', 'Contatti', 'Contactos'],
-    recents: ['Récents', 'Recent', 'Recientes', 'Recenti', 'Recentes'],
-    results: ['Résultats', 'Results', 'Resultados', 'Risultati', 'Resultados'],
-    type_name: ['Tape un nom pour trouver n’importe qui.', 'Type a name to find anyone.', 'Escribe un nombre para encontrar a cualquiera.', 'Scrivi un nome per trovare chiunque.', 'Escreve um nome para encontrar qualquer pessoa.'],
-    searching: ['Recherche…', 'Searching…', 'Buscando…', 'Ricerca…', 'A procurar…'],
-    no_result: ['Aucun compte trouvé.', 'No account found.', 'Ninguna cuenta encontrada.', 'Nessun account trovato.', 'Nenhuma conta encontrada.'],
-    online: ['En ligne', 'Online', 'En línea', 'Online', 'Online'],
-    typing: ['écrit…', 'typing…', 'escribiendo…', 'sta scrivendo…', 'a escrever…'],
-    recording: ['enregistre un vocal…', 'recording audio…', 'grabando audio…', 'registra un vocale…', 'a gravar áudio…'],
-    seen: ['Vu {t}', 'Seen {t}', 'Visto {t}', 'Visto {t}', 'Visto {t}'],
-    you: ['Toi', 'You', 'Tú', 'Tu', 'Tu'],
-    photo: ['Photo', 'Photo', 'Foto', 'Foto', 'Foto'],
-    video: ['Vidéo', 'Video', 'Vídeo', 'Video', 'Vídeo'],
-    voice: ['Message vocal', 'Voice message', 'Mensaje de voz', 'Messaggio vocale', 'Mensagem de voz'],
-    document: ['Document', 'Document', 'Documento', 'Documento', 'Documento'],
-    camera: ['Appareil photo', 'Camera', 'Cámara', 'Fotocamera', 'Câmara'],
-    gallery: ['Photo ou vidéo', 'Photo or video', 'Foto o vídeo', 'Foto o video', 'Foto ou vídeo'],
-    story_in: ['A répondu à ta story', 'Replied to your story', 'Respondió a tu historia', 'Ha risposto alla tua storia', 'Respondeu à tua story'],
-    story_out: ['Tu as répondu à sa story', 'You replied to their story', 'Respondiste a su historia', 'Hai risposto alla sua storia', 'Respondeste à story dele(a)'],
-    ph: ['Écris un message…', 'Write a message…', 'Escribe un mensaje…', 'Scrivi un messaggio…', 'Escreve uma mensagem…'],
-    send: ['Envoyer', 'Send', 'Enviar', 'Invia', 'Enviar'],
-    attach: ['Joindre', 'Attach', 'Adjuntar', 'Allega', 'Anexar'],
-    emoji: ['Emoji', 'Emoji', 'Emoji', 'Emoji', 'Emoji'],
-    uploading: ['Envoi… {p} %', 'Sending… {p}%', 'Enviando… {p} %', 'Invio… {p}%', 'A enviar… {p}%'],
-    big_img: ['Photo trop lourde (10 Mo maximum).', 'Photo too large (10 MB max).', 'Foto demasiado pesada (máx. 10 MB).', 'Foto troppo pesante (max 10 MB).', 'Foto demasiado pesada (máx. 10 MB).'],
-    big_vid: ['Vidéo trop lourde (50 Mo maximum).', 'Video too large (50 MB max).', 'Vídeo demasiado pesado (máx. 50 MB).', 'Video troppo pesante (max 50 MB).', 'Vídeo demasiado pesado (máx. 50 MB).'],
-    big_doc: ['Fichier trop lourd (10 Mo maximum).', 'File too large (10 MB max).', 'Archivo demasiado pesado (máx. 10 MB).', 'File troppo pesante (max 10 MB).', 'Ficheiro demasiado pesado (máx. 10 MB).'],
-    bad_type: ['Ce type de fichier n’est pas autorisé.', 'This file type is not allowed.', 'Este tipo de archivo no está permitido.', 'Questo tipo di file non è consentito.', 'Este tipo de ficheiro não é permitido.'],
-    blocked: ['Tu ne peux pas écrire à ce compte.', 'You can’t message this account.', 'No puedes escribir a esta cuenta.', 'Non puoi scrivere a questo account.', 'Não podes escrever a esta conta.'],
-    fail: ['Message non envoyé. Réessaie.', 'Message not sent. Try again.', 'Mensaje no enviado. Inténtalo de nuevo.', 'Messaggio non inviato. Riprova.', 'Mensagem não enviada. Tenta de novo.'],
-    denied: ['Impossible d’écrire à cette personne pour le moment (compte bloqué ou messagerie en cours de mise à jour).', 'You can’t write to this person right now (blocked account or messaging being updated).', 'No puedes escribir a esta persona ahora (cuenta bloqueada o mensajería en actualización).', 'Non puoi scrivere a questa persona ora (account bloccato o messaggistica in aggiornamento).', 'Não podes escrever a esta pessoa agora (conta bloqueada ou mensagens em atualização).'],
-    list_denied: ['La messagerie est en cours d’activation. Réessaie dans un instant.', 'Messaging is being activated. Try again in a moment.', 'La mensajería se está activando. Inténtalo en un momento.', 'La messaggistica si sta attivando. Riprova tra poco.', 'As mensagens estão a ser ativadas. Tenta daqui a pouco.'],
-    older: ['Voir les messages précédents', 'Show earlier messages', 'Ver mensajes anteriores', 'Mostra messaggi precedenti', 'Ver mensagens anteriores'],
-    today: ['Aujourd’hui', 'Today', 'Hoy', 'Oggi', 'Hoje'],
-    yesterday: ['Hier', 'Yesterday', 'Ayer', 'Ieri', 'Ontem'],
-    say_hi: ['Dis bonjour', 'Say hello', 'Saluda', 'Saluta', 'Diz olá'],
-    profile: ['Voir le profil', 'View profile', 'Ver perfil', 'Vedi profilo', 'Ver perfil'],
-    del: ['Supprimer', 'Delete', 'Eliminar', 'Elimina', 'Apagar'],
-    del_q: ['Supprimer ce message pour tout le monde ?', 'Delete this message for everyone?', '¿Eliminar este mensaje para todos?', 'Eliminare questo messaggio per tutti?', 'Apagar esta mensagem para todos?'],
-    deleted: ['Message supprimé', 'Message deleted', 'Mensaje eliminado', 'Messaggio eliminato', 'Mensagem apagada'],
-    reply: ['Répondre', 'Reply', 'Responder', 'Rispondi', 'Responder'],
-    copy: ['Copier', 'Copy', 'Copiar', 'Copia', 'Copiar'],
-    copied: ['Copié', 'Copied', 'Copiado', 'Copiato', 'Copiado'],
-    replying: ['Réponse à {n}', 'Replying to {n}', 'Respondiendo a {n}', 'Risposta a {n}', 'A responder a {n}'],
-    back: ['Retour', 'Back', 'Volver', 'Indietro', 'Voltar'],
-    close: ['Fermer', 'Close', 'Cerrar', 'Chiudi', 'Fechar'],
-    cancel: ['Annuler', 'Cancel', 'Cancelar', 'Annulla', 'Cancelar'],
-    reply_btn: ['Répondre à {n}…', 'Reply to {n}…', 'Responder a {n}…', 'Rispondi a {n}…', 'Responder a {n}…'],
-    reply_title: ['Répondre à la story de {n}', 'Reply to {n}’s story', 'Responder a la historia de {n}', 'Rispondi alla storia di {n}', 'Responder à story de {n}'],
-    reply_ph: ['Écris ta réponse…', 'Write your reply…', 'Escribe tu respuesta…', 'Scrivi la tua risposta…', 'Escreve a tua resposta…'],
-    reply_sent: ['Réponse envoyée', 'Reply sent', 'Respuesta enviada', 'Risposta inviata', 'Resposta enviada'],
-    login: ['Connecte-toi pour utiliser la messagerie.', 'Log in to use messaging.', 'Inicia sesión para usar la mensajería.', 'Accedi per usare la messaggistica.', 'Inicia sessão para usar as mensagens.'],
-    someone: ['Utilisateur', 'User', 'Usuario', 'Utente', 'Utilizador'],
-    msg_btn: ['Message', 'Message', 'Mensaje', 'Messaggio', 'Mensagem'],
-    now: ['à l’instant', 'just now', 'ahora mismo', 'adesso', 'agora mesmo'],
-    m: ['il y a {n} min', '{n} min ago', 'hace {n} min', '{n} min fa', 'há {n} min'],
-    h: ['il y a {n} h', '{n} h ago', 'hace {n} h', '{n} h fa', 'há {n} h'],
-    d: ['il y a {n} j', '{n} d ago', 'hace {n} d', '{n} g fa', 'há {n} d'],
-    pending: ['Envoi…', 'Sending…', 'Enviando…', 'Invio…', 'A enviar…'],
-    tk_sent: ['Envoyé', 'Sent', 'Enviado', 'Inviato', 'Enviado'],
-    tk_delivered: ['Reçu', 'Delivered', 'Recibido', 'Ricevuto', 'Recebido'],
-    tk_read: ['Lu', 'Read', 'Leído', 'Letto', 'Lido'],
-    rec_denied: ['Autorise le micro pour enregistrer un message vocal.', 'Allow the microphone to record a voice message.', 'Permite el micrófono para grabar un mensaje de voz.', 'Consenti il microfono per registrare un vocale.', 'Permite o microfone para gravar uma mensagem de voz.'],
-    rec_unsupported: ['Les messages vocaux ne sont pas pris en charge sur cet appareil.', 'Voice messages are not supported on this device.', 'Los mensajes de voz no son compatibles con este dispositivo.', 'I messaggi vocali non sono supportati su questo dispositivo.', 'As mensagens de voz não são suportadas neste dispositivo.'],
-    rec_short: ['Message vocal trop court.', 'Voice message too short.', 'Mensaje de voz demasiado corto.', 'Messaggio vocale troppo breve.', 'Mensagem de voz demasiado curta.'],
-    play_fail: ['Impossible de lire ce message vocal.', 'Can’t play this voice message.', 'No se puede reproducir este mensaje de voz.', 'Impossibile riprodurre questo vocale.', 'Não é possível reproduzir esta mensagem de voz.'],
-    open: ['Ouvrir', 'Open', 'Abrir', 'Apri', 'Abrir'],
-    call_voice: ['Appel vocal', 'Voice call', 'Llamada de voz', 'Chiamata vocale', 'Chamada de voz'],
-    call_video: ['Appel vidéo', 'Video call', 'Videollamada', 'Videochiamata', 'Videochamada'],
-    call_missed: ['Appel manqué', 'Missed call', 'Llamada perdida', 'Chiamata persa', 'Chamada perdida'],
-    call_noanswer: ['Pas de réponse', 'No answer', 'Sin respuesta', 'Nessuna risposta', 'Sem resposta'],
-    call_declined: ['Appel refusé', 'Call declined', 'Llamada rechazada', 'Chiamata rifiutata', 'Chamada recusada'],
-    call_cancelled: ['Appel annulé', 'Call cancelled', 'Llamada cancelada', 'Chiamata annullata', 'Chamada cancelada'],
-    call_busy: ['Occupé', 'Busy', 'Ocupado', 'Occupato', 'Ocupado'],
-    call_back: ['Rappeler', 'Call back', 'Devolver', 'Richiama', 'Ligar de volta'],
-    call_unavail: ['Les appels ne sont pas disponibles pour le moment.', 'Calls are not available right now.', 'Las llamadas no están disponibles ahora.', 'Le chiamate non sono disponibili ora.', 'As chamadas não estão disponíveis agora.'],
-    new_msgs: ['{n} nouveau(x)', '{n} new', '{n} nuevo(s)', '{n} nuovo/i', '{n} novo(s)'],
-    retry: ['Réessayer', 'Retry', 'Reintentar', 'Riprova', 'Tentar de novo'],
-    reply_fail: ['Réponse non envoyée. Ouvre la conversation et réessaie.', 'Reply not sent. Open the conversation and try again.', 'Respuesta no enviada. Abre la conversación e inténtalo de nuevo.', 'Risposta non inviata. Apri la conversazione e riprova.', 'Resposta não enviada. Abre a conversa e tenta de novo.'],
-    code_lbl: ['Code', 'Code', 'Código', 'Codice', 'Código'],
-    down: ['Aller en bas', 'Go to bottom', 'Ir al final', 'Vai in fondo', 'Ir para o fim']
+    messages: ['Messages', 'Messages', 'Mensajes', 'Messaggi', 'Mensagens', 'Nachrichten', 'Ujumbe', 'Mesaje'],
+    compose: ['Nouveau message', 'New message', 'Nuevo mensaje', 'Nuovo messaggio', 'Nova mensagem', 'Neue Nachricht', 'Ujumbe mpya', 'Message ya sika'],
+    search: ['Rechercher…', 'Search…', 'Buscar…', 'Cerca…', 'Pesquisar…', 'Suchen …', 'Tafuta…', 'Luka…'],
+    search_people: ['Chercher une personne…', 'Find someone…', 'Buscar a alguien…', 'Cerca una persona…', 'Procurar alguém…', 'Person suchen …', 'Tafuta mtu…', 'Luka moto…'],
+    empty_t: ['Pas encore de conversation', 'No conversations yet', 'Aún no hay conversaciones', 'Ancora nessuna conversazione', 'Ainda sem conversas', 'Noch keine Unterhaltung', 'Bado hakuna mazungumzo', 'Lisolo ezali naino te'],
+    empty_p: ['Écris à n’importe qui sur Coeurnoh Universe : vos messages apparaîtront ici, en direct.', 'Write to anyone on Coeurnoh Universe: your messages will show up here, live.', 'Escribe a cualquiera en Coeurnoh Universe: tus mensajes aparecerán aquí, en directo.', 'Scrivi a chiunque su Coeurnoh Universe: i messaggi appariranno qui, in diretta.', 'Escreve a qualquer pessoa no Coeurnoh Universe: as mensagens aparecem aqui, em direto.', 'Schreibe jedem auf Coeurnoh Universe: Eure Nachrichten erscheinen hier, live.', 'Mwandikie yeyote kwenye Coeurnoh Universe: ujumbe wenu utaonekana hapa, moja kwa moja.', 'Koma na moto nyonso na Coeurnoh Universe: mesaje na bino ekobima awa, na ntango yango.'],
+    write: ['Écrire à quelqu’un', 'Write to someone', 'Escribir a alguien', 'Scrivi a qualcuno', 'Escrever a alguém', 'Jemandem schreiben', 'Mwandikie mtu', 'Koma na moto'],
+    contacts: ['Contacts', 'Contacts', 'Contactos', 'Contatti', 'Contactos', 'Kontakte', 'Mawasiliano', 'Contacts'],
+    recents: ['Récents', 'Recent', 'Recientes', 'Recenti', 'Recentes', 'Zuletzt', 'Za hivi karibuni', 'Ya sika'],
+    results: ['Résultats', 'Results', 'Resultados', 'Risultati', 'Resultados', 'Ergebnisse', 'Matokeo', 'Mbuma'],
+    type_name: ['Tape un nom pour trouver n’importe qui.', 'Type a name to find anyone.', 'Escribe un nombre para encontrar a cualquiera.', 'Scrivi un nome per trovare chiunque.', 'Escreve um nome para encontrar qualquer pessoa.', 'Gib einen Namen ein, um jemanden zu finden.', 'Andika jina ili kumpata yeyote.', 'Koma kombo mpo na kozwa moto nyonso.'],
+    searching: ['Recherche…', 'Searching…', 'Buscando…', 'Ricerca…', 'A procurar…', 'Suche …', 'Inatafuta…', 'Ezali koluka…'],
+    no_result: ['Aucun compte trouvé.', 'No account found.', 'Ninguna cuenta encontrada.', 'Nessun account trovato.', 'Nenhuma conta encontrada.', 'Kein Konto gefunden.', 'Hakuna akaunti iliyopatikana.', 'Konti emonani te.'],
+    online: ['En ligne', 'Online', 'En línea', 'Online', 'Online', 'Online', 'Mtandaoni', 'Na ligne'],
+    typing: ['écrit…', 'typing…', 'escribiendo…', 'sta scrivendo…', 'a escrever…', 'schreibt …', 'anaandika…', 'azali kokoma…'],
+    recording: ['enregistre un vocal…', 'recording audio…', 'grabando audio…', 'registra un vocale…', 'a gravar áudio…', 'nimmt eine Sprachnachricht auf …', 'anarekodi ujumbe wa sauti…', 'azali kokɔtisa mongongo…'],
+    seen: ['Vu {t}', 'Seen {t}', 'Visto {t}', 'Visto {t}', 'Visto {t}', 'Zuletzt gesehen {t}', 'Alionekana {t}', 'Amonanaki {t}'],
+    you: ['Toi', 'You', 'Tú', 'Tu', 'Tu', 'Du', 'Wewe', 'Yo'],
+    photo: ['Photo', 'Photo', 'Foto', 'Foto', 'Foto', 'Foto', 'Picha', 'Foto'],
+    video: ['Vidéo', 'Video', 'Vídeo', 'Video', 'Vídeo', 'Video', 'Video', 'Vidéo'],
+    voice: ['Message vocal', 'Voice message', 'Mensaje de voz', 'Messaggio vocale', 'Mensagem de voz', 'Sprachnachricht', 'Ujumbe wa sauti', 'Message ya mongongo'],
+    document: ['Document', 'Document', 'Documento', 'Documento', 'Documento', 'Dokument', 'Hati', 'Document'],
+    camera: ['Appareil photo', 'Camera', 'Cámara', 'Fotocamera', 'Câmara', 'Kamera', 'Kamera', 'Kamera'],
+    gallery: ['Photo ou vidéo', 'Photo or video', 'Foto o vídeo', 'Foto o video', 'Foto ou vídeo', 'Foto oder Video', 'Picha au video', 'Foto to vidéo'],
+    story_in: ['A répondu à ta story', 'Replied to your story', 'Respondió a tu historia', 'Ha risposto alla tua storia', 'Respondeu à tua story', 'Hat auf deine Story geantwortet', 'Alijibu hadithi yako', 'Ayanoli story na yo'],
+    story_out: ['Tu as répondu à sa story', 'You replied to their story', 'Respondiste a su historia', 'Hai risposto alla sua storia', 'Respondeste à story dele(a)', 'Du hast auf seine/ihre Story geantwortet', 'Umejibu hadithi yake', 'Oyanoli story na ye'],
+    ph: ['Écris un message…', 'Write a message…', 'Escribe un mensaje…', 'Scrivi un messaggio…', 'Escreve uma mensagem…', 'Nachricht schreiben …', 'Andika ujumbe…', 'Koma message…'],
+    send: ['Envoyer', 'Send', 'Enviar', 'Invia', 'Enviar', 'Senden', 'Tuma', 'Tinda'],
+    attach: ['Joindre', 'Attach', 'Adjuntar', 'Allega', 'Anexar', 'Anhängen', 'Ambatisha', 'Kakisa'],
+    emoji: ['Emoji', 'Emoji', 'Emoji', 'Emoji', 'Emoji', 'Emoji', 'Emoji', 'Emoji'],
+    uploading: ['Envoi… {p} %', 'Sending… {p}%', 'Enviando… {p} %', 'Invio… {p}%', 'A enviar… {p}%', 'Wird gesendet … {p} %', 'Inatuma… {p}%', 'Ezali kotinda… {p}%'],
+    big_img: ['Photo trop lourde (10 Mo maximum).', 'Photo too large (10 MB max).', 'Foto demasiado pesada (máx. 10 MB).', 'Foto troppo pesante (max 10 MB).', 'Foto demasiado pesada (máx. 10 MB).', 'Foto zu groß (maximal 10 MB).', 'Picha ni kubwa mno (MB 10 kwa upeo).', 'Foto ezali monene mingi (10 Mo na mingi).'],
+    big_vid: ['Vidéo trop lourde (50 Mo maximum).', 'Video too large (50 MB max).', 'Vídeo demasiado pesado (máx. 50 MB).', 'Video troppo pesante (max 50 MB).', 'Vídeo demasiado pesado (máx. 50 MB).', 'Video zu groß (maximal 50 MB).', 'Video ni kubwa mno (MB 50 kwa upeo).', 'Vidéo ezali monene mingi (50 Mo na mingi).'],
+    big_doc: ['Fichier trop lourd (10 Mo maximum).', 'File too large (10 MB max).', 'Archivo demasiado pesado (máx. 10 MB).', 'File troppo pesante (max 10 MB).', 'Ficheiro demasiado pesado (máx. 10 MB).', 'Datei zu groß (maximal 10 MB).', 'Faili ni kubwa mno (MB 10 kwa upeo).', 'Fichier ezali monene mingi (10 Mo na mingi).'],
+    bad_type: ['Ce type de fichier n’est pas autorisé.', 'This file type is not allowed.', 'Este tipo de archivo no está permitido.', 'Questo tipo di file non è consentito.', 'Este tipo de ficheiro não é permitido.', 'Dieser Dateityp ist nicht erlaubt.', 'Aina hii ya faili hairuhusiwi.', 'Lolenge oyo ya fichier epesami nzela te.'],
+    blocked: ['Tu ne peux pas écrire à ce compte.', 'You can’t message this account.', 'No puedes escribir a esta cuenta.', 'Non puoi scrivere a questo account.', 'Não podes escrever a esta conta.', 'Du kannst diesem Konto nicht schreiben.', 'Huwezi kuandikia akaunti hii.', 'Okoki kokoma na konti oyo te.'],
+    fail: ['Message non envoyé. Réessaie.', 'Message not sent. Try again.', 'Mensaje no enviado. Inténtalo de nuevo.', 'Messaggio non inviato. Riprova.', 'Mensagem não enviada. Tenta de novo.', 'Nachricht nicht gesendet. Versuche es erneut.', 'Ujumbe haukutumwa. Jaribu tena.', 'Message etindami te. Meká lisusu.'],
+    denied: ['Impossible d’écrire à cette personne pour le moment (compte bloqué ou messagerie en cours de mise à jour).', 'You can’t write to this person right now (blocked account or messaging being updated).', 'No puedes escribir a esta persona ahora (cuenta bloqueada o mensajería en actualización).', 'Non puoi scrivere a questa persona ora (account bloccato o messaggistica in aggiornamento).', 'Não podes escrever a esta pessoa agora (conta bloqueada ou mensagens em atualização).', 'Du kannst dieser Person gerade nicht schreiben (Konto gesperrt oder Nachrichten werden aktualisiert).', 'Huwezi kumwandikia mtu huyu sasa (akaunti imezuiwa au ujumbe unasasishwa).', 'Okoki kokoma na moto oyo sikoyo te (konti ekangami to mesaje ezali kobongisama).'],
+    list_denied: ['La messagerie est en cours d’activation. Réessaie dans un instant.', 'Messaging is being activated. Try again in a moment.', 'La mensajería se está activando. Inténtalo en un momento.', 'La messaggistica si sta attivando. Riprova tra poco.', 'As mensagens estão a ser ativadas. Tenta daqui a pouco.', 'Die Nachrichten werden gerade aktiviert. Versuche es gleich noch einmal.', 'Ujumbe unawashwa sasa. Jaribu tena baada ya muda mfupi.', 'Mesaje ezali kobanda. Meká lisusu na mwa mua.'],
+    older: ['Voir les messages précédents', 'Show earlier messages', 'Ver mensajes anteriores', 'Mostra messaggi precedenti', 'Ver mensagens anteriores', 'Frühere Nachrichten anzeigen', 'Onyesha ujumbe wa awali', 'Mona mesaje ya kala'],
+    today: ['Aujourd’hui', 'Today', 'Hoy', 'Oggi', 'Hoje', 'Heute', 'Leo', 'Lelo'],
+    yesterday: ['Hier', 'Yesterday', 'Ayer', 'Ieri', 'Ontem', 'Gestern', 'Jana', 'Lobi eleki'],
+    say_hi: ['Dis bonjour', 'Say hello', 'Saluda', 'Saluta', 'Diz olá', 'Sag Hallo', 'Sema hujambo', 'Bola mbote'],
+    profile: ['Voir le profil', 'View profile', 'Ver perfil', 'Vedi profilo', 'Ver perfil', 'Profil ansehen', 'Tazama wasifu', 'Tala profil'],
+    del: ['Supprimer', 'Delete', 'Eliminar', 'Elimina', 'Apagar', 'Löschen', 'Futa', 'Longola'],
+    del_q: ['Supprimer ce message pour tout le monde ?', 'Delete this message for everyone?', '¿Eliminar este mensaje para todos?', 'Eliminare questo messaggio per tutti?', 'Apagar esta mensagem para todos?', 'Diese Nachricht für alle löschen?', 'Futa ujumbe huu kwa kila mtu?', 'Longola message oyo mpo na bato nyonso?'],
+    deleted: ['Message supprimé', 'Message deleted', 'Mensaje eliminado', 'Messaggio eliminato', 'Mensagem apagada', 'Nachricht gelöscht', 'Ujumbe umefutwa', 'Message elongolami'],
+    reply: ['Répondre', 'Reply', 'Responder', 'Rispondi', 'Responder', 'Antworten', 'Jibu', 'Yanola'],
+    copy: ['Copier', 'Copy', 'Copiar', 'Copia', 'Copiar', 'Kopieren', 'Nakili', 'Kopi'],
+    copied: ['Copié', 'Copied', 'Copiado', 'Copiato', 'Copiado', 'Kopiert', 'Imenakiliwa', 'Ekopami'],
+    replying: ['Réponse à {n}', 'Replying to {n}', 'Respondiendo a {n}', 'Risposta a {n}', 'A responder a {n}', 'Antwort an {n}', 'Unajibu {n}', 'Ozali koyanola {n}'],
+    back: ['Retour', 'Back', 'Volver', 'Indietro', 'Voltar', 'Zurück', 'Rudi', 'Zonga'],
+    close: ['Fermer', 'Close', 'Cerrar', 'Chiudi', 'Fechar', 'Schließen', 'Funga', 'Kanga'],
+    cancel: ['Annuler', 'Cancel', 'Cancelar', 'Annulla', 'Cancelar', 'Abbrechen', 'Ghairi', 'Tika'],
+    reply_btn: ['Répondre à {n}…', 'Reply to {n}…', 'Responder a {n}…', 'Rispondi a {n}…', 'Responder a {n}…', '{n} antworten …', 'Jibu {n}…', 'Yanola {n}…'],
+    reply_title: ['Répondre à la story de {n}', 'Reply to {n}’s story', 'Responder a la historia de {n}', 'Rispondi alla storia di {n}', 'Responder à story de {n}', 'Auf die Story von {n} antworten', 'Jibu hadithi ya {n}', 'Yanola na story ya {n}'],
+    reply_ph: ['Écris ta réponse…', 'Write your reply…', 'Escribe tu respuesta…', 'Scrivi la tua risposta…', 'Escreve a tua resposta…', 'Schreibe deine Antwort …', 'Andika jibu lako…', 'Koma eyano na yo…'],
+    reply_sent: ['Réponse envoyée', 'Reply sent', 'Respuesta enviada', 'Risposta inviata', 'Resposta enviada', 'Antwort gesendet', 'Jibu limetumwa', 'Eyano etindami'],
+    login: ['Connecte-toi pour utiliser la messagerie.', 'Log in to use messaging.', 'Inicia sesión para usar la mensajería.', 'Accedi per usare la messaggistica.', 'Inicia sessão para usar as mensagens.', 'Melde dich an, um Nachrichten zu nutzen.', 'Ingia ili utumie ujumbe.', 'Kɔtá mpo na kosalela mesaje.'],
+    someone: ['Utilisateur', 'User', 'Usuario', 'Utente', 'Utilizador', 'Nutzer', 'Mtumiaji', 'Mosaleli'],
+    msg_btn: ['Message', 'Message', 'Mensaje', 'Messaggio', 'Mensagem', 'Nachricht', 'Ujumbe', 'Message'],
+    now: ['à l’instant', 'just now', 'ahora mismo', 'adesso', 'agora mesmo', 'gerade eben', 'sasa hivi', 'sikoyo'],
+    m: ['il y a {n} min', '{n} min ago', 'hace {n} min', '{n} min fa', 'há {n} min', 'vor {n} Min.', 'dakika {n} zilizopita', 'Miniti {n} eleki'],
+    h: ['il y a {n} h', '{n} h ago', 'hace {n} h', '{n} h fa', 'há {n} h', 'vor {n} Std.', 'saa {n} zilizopita', 'Ngonga {n} eleki'],
+    d: ['il y a {n} j', '{n} d ago', 'hace {n} d', '{n} g fa', 'há {n} d', 'vor {n} T.', 'siku {n} zilizopita', 'Mikolo {n} eleki'],
+    pending: ['Envoi…', 'Sending…', 'Enviando…', 'Invio…', 'A enviar…', 'Wird gesendet …', 'Inatuma…', 'Ezali kotinda…'],
+    tk_sent: ['Envoyé', 'Sent', 'Enviado', 'Inviato', 'Enviado', 'Gesendet', 'Imetumwa', 'Etindami'],
+    tk_delivered: ['Reçu', 'Delivered', 'Recibido', 'Ricevuto', 'Recebido', 'Zugestellt', 'Imefika', 'Ekomi'],
+    tk_read: ['Lu', 'Read', 'Leído', 'Letto', 'Lido', 'Gelesen', 'Imesomwa', 'Etangami'],
+    rec_denied: ['Autorise le micro pour enregistrer un message vocal.', 'Allow the microphone to record a voice message.', 'Permite el micrófono para grabar un mensaje de voz.', 'Consenti il microfono per registrare un vocale.', 'Permite o microfone para gravar uma mensagem de voz.', 'Erlaube das Mikrofon, um eine Sprachnachricht aufzunehmen.', 'Ruhusu maikrofoni ili urekodi ujumbe wa sauti.', 'Pesá nzela na mikrofɔ mpo na kokɔtisa message ya mongongo.'],
+    rec_unsupported: ['Les messages vocaux ne sont pas pris en charge sur cet appareil.', 'Voice messages are not supported on this device.', 'Los mensajes de voz no son compatibles con este dispositivo.', 'I messaggi vocali non sono supportati su questo dispositivo.', 'As mensagens de voz não são suportadas neste dispositivo.', 'Sprachnachrichten werden auf diesem Gerät nicht unterstützt.', 'Ujumbe wa sauti haupatikani kwenye kifaa hiki.', 'Mesaje ya mongongo ekoki te na esaleli oyo.'],
+    rec_short: ['Message vocal trop court.', 'Voice message too short.', 'Mensaje de voz demasiado corto.', 'Messaggio vocale troppo breve.', 'Mensagem de voz demasiado curta.', 'Sprachnachricht zu kurz.', 'Ujumbe wa sauti ni mfupi mno.', 'Message ya mongongo ezali mokuse mingi.'],
+    play_fail: ['Impossible de lire ce message vocal.', 'Can’t play this voice message.', 'No se puede reproducir este mensaje de voz.', 'Impossibile riprodurre questo vocale.', 'Não é possível reproduzir esta mensagem de voz.', 'Diese Sprachnachricht kann nicht abgespielt werden.', 'Ujumbe huu wa sauti hauwezi kuchezwa.', 'Message oyo ya mongongo ekoki kobanda te.'],
+    open: ['Ouvrir', 'Open', 'Abrir', 'Apri', 'Abrir', 'Öffnen', 'Fungua', 'Fungola'],
+    call_voice: ['Appel vocal', 'Voice call', 'Llamada de voz', 'Chiamata vocale', 'Chamada de voz', 'Sprachanruf', 'Simu ya sauti', 'Appel ya mongongo'],
+    call_video: ['Appel vidéo', 'Video call', 'Videollamada', 'Videochiamata', 'Videochamada', 'Videoanruf', 'Simu ya video', 'Appel ya vidéo'],
+    call_missed: ['Appel manqué', 'Missed call', 'Llamada perdida', 'Chiamata persa', 'Chamada perdida', 'Verpasster Anruf', 'Simu isiyopokelewa', 'Appel eleki'],
+    call_noanswer: ['Pas de réponse', 'No answer', 'Sin respuesta', 'Nessuna risposta', 'Sem resposta', 'Keine Antwort', 'Hakuna jibu', 'Eyano ezali te'],
+    call_declined: ['Appel refusé', 'Call declined', 'Llamada rechazada', 'Chiamata rifiutata', 'Chamada recusada', 'Anruf abgelehnt', 'Simu imekataliwa', 'Appel eboyami'],
+    call_cancelled: ['Appel annulé', 'Call cancelled', 'Llamada cancelada', 'Chiamata annullata', 'Chamada cancelada', 'Anruf abgebrochen', 'Simu imeghairiwa', 'Appel etiki'],
+    call_busy: ['Occupé', 'Busy', 'Ocupado', 'Occupato', 'Ocupado', 'Besetzt', 'Anashughulika', 'Azali na mosala'],
+    call_back: ['Rappeler', 'Call back', 'Devolver', 'Richiama', 'Ligar de volta', 'Zurückrufen', 'Piga tena', 'Benga lisusu'],
+    call_unavail: ['Les appels ne sont pas disponibles pour le moment.', 'Calls are not available right now.', 'Las llamadas no están disponibles ahora.', 'Le chiamate non sono disponibili ora.', 'As chamadas não estão disponíveis agora.', 'Anrufe sind gerade nicht verfügbar.', 'Simu hazipatikani kwa sasa.', 'Appel ezali te sikoyo.'],
+    new_msgs: ['{n} nouveau(x)', '{n} new', '{n} nuevo(s)', '{n} nuovo/i', '{n} novo(s)', '{n} neu', '{n} mpya', '{n} ya sika'],
+    retry: ['Réessayer', 'Retry', 'Reintentar', 'Riprova', 'Tentar de novo', 'Erneut versuchen', 'Jaribu tena', 'Meká lisusu'],
+    reply_fail: ['Réponse non envoyée. Ouvre la conversation et réessaie.', 'Reply not sent. Open the conversation and try again.', 'Respuesta no enviada. Abre la conversación e inténtalo de nuevo.', 'Risposta non inviata. Apri la conversazione e riprova.', 'Resposta não enviada. Abre a conversa e tenta de novo.', 'Antwort nicht gesendet. Öffne die Unterhaltung und versuche es erneut.', 'Jibu halikutumwa. Fungua mazungumzo na ujaribu tena.', 'Eyano etindami te. Fungola lisolo mpe meká lisusu.'],
+    code_lbl: ['Code', 'Code', 'Código', 'Codice', 'Código', 'Code', 'Msimbo', 'Code'],
+    down: ['Aller en bas', 'Go to bottom', 'Ir al final', 'Vai in fondo', 'Ir para o fim', 'Nach unten', 'Nenda chini', 'Kita na nse'],
+    alerts_t: ['Reçois tes appels et tes messages', 'Get your calls and messages', 'Recibe tus llamadas y mensajes', 'Ricevi chiamate e messaggi', 'Recebe as tuas chamadas e mensagens', 'Erhalte Anrufe und Nachrichten', 'Pokea simu na ujumbe wako', 'Zwa appel mpe mesaje na yo'],
+    alerts_p: ['Même quand l’application est fermée : active les alertes.', 'Even when the app is closed: turn on alerts.', 'Incluso con la aplicación cerrada: activa las alertas.', 'Anche quando l’app è chiusa: attiva gli avvisi.', 'Mesmo com a aplicação fechada: ativa os alertas.', 'Auch bei geschlossener App: Benachrichtigungen aktivieren.', 'Hata programu ikiwa imefungwa: washa arifa.', 'Atako application ekangami: pesá nzela na bansango.'],
+    alerts_on: ['Activer', 'Turn on', 'Activar', 'Attiva', 'Ativar', 'Aktivieren', 'Washa', 'Pesa nzela'],
+    alerts_later: ['Plus tard', 'Later', 'Más tarde', 'Più tardi', 'Mais tarde', 'Später', 'Baadaye', 'Nsima']
   };
-  var LOCALES = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT', pt: 'pt-PT' };
+  var LOCALES = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT', pt: 'pt-PT', de: 'de-DE', sw: 'sw-KE', ln: 'fr-CD' };
   function lang() {
     try { var l = String((typeof currentLang !== 'undefined' && currentLang) || document.documentElement.lang || 'fr').slice(0, 2).toLowerCase(); return LANGS.indexOf(l) >= 0 ? l : 'fr'; } catch (e) { return 'fr'; }
   }
@@ -116,7 +120,7 @@
 
   /* ---------------------------------------------------------------- petits outils */
   var PAGE = 50, ONLINE_MS = 5 * 60 * 1000, CLOUD = 'https://res.cloudinary.com/aqe4fxh4/';
-  var CALLS_SRC = 'calls-pro.js?v=20261125';
+  var CALLS_SRC = 'calls-pro.js?v=20261211';
   var BAD_EXT = /\.(exe|apk|bat|cmd|msi|scr|vbs|jar|sh|com|pif|dll|app|dmg|js|ps1)$/i;
   var EMOJIS = '😀 😂 🤣 😊 😍 😘 😎 🤩 🥰 😉 😇 🙂 🙃 😅 😭 😢 😡 😱 🤔 🙄 😴 🤗 😏 😬 🥳 😋 😜 🤭 😌 😔 👍 👎 👏 🙏 💪 👌 ✌️ 🤝 🙌 👋 🤞 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 💕 💯 🔥 ✨ 🎉 🎁 🌹 ☀️ ⭐ ✅ ❌ 💰 📞 📷 🎵 🍕 ☕ 🚀'.split(' ');
   var REACTS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
@@ -191,6 +195,7 @@
     reply: svg('<polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>', 20),
     copy: svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>', 20),
     down: svg('<polyline points="6 9 12 15 18 9"/>', 22, 2.4),
+    bell: svg('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>', 22, 2),
     user: svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', 20),
     dl: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', 20)
   };
@@ -206,7 +211,7 @@
     '.cn-ib.ghost{background:transparent;color:inherit;width:40px;height:40px}',
     '.cn-ib.ghost:active{background:rgba(127,127,127,.18)}',
     '.cn-s{width:100%;border:1px solid var(--line,#e2e6ee);background:var(--white,#fff);color:var(--ink,#141a26);border-radius:999px;padding:11px 16px;font:inherit;font-size:.92rem;margin-bottom:10px;outline:none;box-sizing:border-box}',
-    '.cn-s:focus{border-color:var(--accent,#f39c1f)}',
+    '.cn-s:focus,.cn-s:focus-visible{border-color:var(--action,#1d4f91);box-shadow:0 0 0 3px var(--action-ring,rgba(29,79,145,.28));outline:none}',
     '.cn-rows{background:var(--white,#fff);border-radius:18px;overflow:hidden;box-shadow:0 2px 14px rgba(20,38,63,.06)}',
     '.cn-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;border-bottom:1px solid var(--line,#e2e6ee);box-sizing:border-box}',
     '.cn-row:last-child{border-bottom:0}',
@@ -222,8 +227,8 @@
     '.cn-mid small.un{color:var(--ink,#141a26);font-weight:700}',
     '.cn-mid small.ty{color:var(--cn-ok,#16a34a);font-weight:700}',
     '.cn-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto;font-size:.74rem;color:var(--muted,#5d6779)}',
-    '.cn-meta time.un{color:var(--accent-dark,#d9820f);font-weight:700}',
-    '.cn-un{min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:var(--accent,#f39c1f);color:#fff;font-size:.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}',
+    '.cn-meta time.un{color:var(--action,#1d4f91);font-weight:700}',
+    '.cn-un{min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:var(--action,#1d4f91);color:#fff;font-size:.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}',
     '.tk{display:inline-flex;align-items:center;vertical-align:middle;line-height:0}',
     '.tk.sent,.tk.delivered{color:var(--muted,#8b94a6)}',
     '.tk.read{color:var(--cn-tk,#53bdeb)}',
@@ -232,6 +237,14 @@
     '.cn-empty h3{color:var(--ink,#141a26);margin:6px 0}',
     '.cn-empty p{font-size:.92rem;line-height:1.5;margin:0 auto 16px;max-width:320px}',
     '.cn-btn{border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;font-size:.92rem;background:var(--action,#1d4f91);color:#fff;cursor:pointer}',
+    '.cn-al{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--action-tint,#e9eff8);border:1px solid var(--action-line,#bccbe3);color:var(--ink,#141a26)}',
+    '.cn-al .ai{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--white,#fff);color:var(--slate,#28374f);display:inline-flex;align-items:center;justify-content:center}',
+    '.cn-al .at{flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:2px}',
+    '.cn-al .at b{font-size:.92rem}',
+    '.cn-al .at span{font-size:.8rem;color:var(--ink-2,#38435a);line-height:1.35}',
+    '.cn-al .ab{display:flex;align-items:center;gap:12px;margin-left:auto}',
+    '.cn-al .cn-btn{padding:9px 18px;font-size:.86rem}',
+    '.cn-lk{border:0;background:transparent;color:var(--action,#1d4f91);font:inherit;font-weight:700;font-size:.82rem;cursor:pointer;padding:8px 4px}',
     /* chat plein écran */
     '.cn-chat{position:fixed;left:0;right:0;top:0;height:100%;z-index:1500;background:var(--bg,#eef0f4);color:var(--ink,#141a26);display:flex;flex-direction:column;overscroll-behavior:contain}',
     '.cn-ch-h{display:flex;align-items:center;gap:6px;padding:8px 6px 8px 2px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--white,#fff);border-bottom:1px solid var(--line,#e2e6ee);flex:0 0 auto;box-shadow:0 2px 12px rgba(20,38,63,.05)}',
@@ -250,7 +263,7 @@
     '.cn-b.you{align-self:flex-start;background:var(--white,#fff);border:1px solid var(--line,#e2e6ee);border-bottom-left-radius:6px}',
     '.cn-b.you.cont{border-top-left-radius:6px}',
     '.cn-b.hl{animation:cnHl 1.2s ease}',
-    '@keyframes cnHl{0%,60%{box-shadow:0 0 0 3px var(--accent,#f39c1f)}100%{box-shadow:0 1px 2px rgba(20,38,63,.08)}}',
+    '@keyframes cnHl{0%,60%{box-shadow:0 0 0 3px var(--action-ring,rgba(29,79,145,.38))}100%{box-shadow:0 1px 2px rgba(20,38,63,.08)}}',
     '.cn-b a{color:inherit;text-decoration:underline;-webkit-user-select:text;user-select:text}',
     '.cn-b a.cn-file{text-decoration:none}',
     '.cn-b .t{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:.66rem;opacity:.8;margin-top:2px;line-height:1}',
@@ -261,12 +274,14 @@
     '.cn-b.media .cap{padding:6px 8px 0}',
     '.cn-b img.m,.cn-b video.m{display:block;max-width:100%;width:260px;max-height:340px;object-fit:cover;border-radius:14px;background:#0003;cursor:pointer}',
     '.cn-b video.m{object-fit:contain;background:#000}',
-    '.cn-q{display:block;width:100%;text-align:left;font:inherit;margin:0 0 5px;padding:6px 9px;border-radius:11px;border:0;border-left:4px solid var(--accent,#f39c1f);background:rgba(127,127,127,.16);color:inherit;cursor:pointer;font-size:.8rem;line-height:1.3}',
-    '.cn-q b{display:block;font-size:.76rem;color:var(--accent,#f39c1f)}',
+    '.cn-q{display:block;width:100%;text-align:left;font:inherit;margin:0 0 5px;padding:6px 9px;border-radius:11px;border:0;border-left:4px solid var(--action,#1d4f91);background:rgba(127,127,127,.16);color:inherit;cursor:pointer;font-size:.8rem;line-height:1.3}',
+    '.cn-q b{display:block;font-size:.76rem;color:var(--action,#1d4f91)}',
+    '.cn-b.me .cn-q{border-left-color:rgba(255,255,255,.75)}',
+    '.cn-b.me .cn-q b{color:#fff}',
     '.cn-q span{display:block;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}',
     '.cn-rx-row{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;margin:-2px 0 0}',
     '.cn-rxc{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line,#e2e6ee);background:var(--white,#fff);color:var(--ink,#141a26);border-radius:999px;padding:1px 7px;font-size:.78rem;line-height:1.5;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:pointer}',
-    '.cn-rxc.mine{border-color:var(--accent,#f39c1f)}',
+    '.cn-rxc.mine{border-color:var(--action,#1d4f91)}',
     '.cn-b .cn-rxw{position:absolute;bottom:-13px;right:10px;display:flex;gap:3px}',
     '.cn-b.you .cn-rxw{right:auto;left:10px}',
     '.cn-b.rx{margin-bottom:12px}',
@@ -279,7 +294,8 @@
     '.cn-file .go{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(127,127,127,.2)}',
     /* messages vocaux */
     '.cn-vp{display:flex;align-items:center;gap:9px;min-width:215px;padding:2px 0 2px}',
-    '.cn-vp .vb{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--accent,#f39c1f);color:#fff}',
+    '.cn-vp .vb{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--action,#1d4f91);color:#fff}',
+    '.cn-b.me .cn-vp .vb{background:#fff;color:var(--cn-me,#2f4468)}',
     '.cn-vp .vw{flex:1;display:flex;align-items:center;gap:2px;height:34px;cursor:pointer;min-width:110px}',
     '.cn-vp .vw i{display:block;flex:1;min-width:2px;border-radius:2px;background:currentColor;opacity:.32}',
     '.cn-vp .vw i.on{opacity:1}',
@@ -292,20 +308,21 @@
     '.cn-call.bad .ci{background:rgba(229,72,77,.14);color:#e5484d}',
     '.cn-call b{display:block}',
     '.cn-call small{color:var(--muted,#5d6779);font-size:.72rem}',
-    '.cn-call button{border:0;background:transparent;color:var(--accent-dark,#d9820f);font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;padding:6px 4px}',
-    '.cn-sr{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:6px 8px;border-radius:12px;background:rgba(127,127,127,.16);border-left:3px solid var(--accent,#f39c1f);font-size:.78rem}',
+    '.cn-call button{border:1px solid var(--action-line,#bccbe3);background:var(--action-tint,#e9eff8);color:var(--action,#1d4f91);font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;padding:7px 14px;border-radius:999px;margin-left:4px;min-height:34px;-webkit-tap-highlight-color:transparent}',
+    '.cn-call button:active{transform:scale(.96)}',
+    '.cn-sr{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:6px 8px;border-radius:12px;background:rgba(127,127,127,.16);border-left:3px solid var(--action,#1d4f91);font-size:.78rem}',
     '.cn-sr img,.cn-sr video{width:38px;height:52px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:#0004}',
     '.cn-sr span{opacity:.9;line-height:1.3}',
     '.cn-old{align-self:center;border:0;background:transparent;color:var(--green-dark-text,#28374f);font:inherit;font-weight:700;font-size:.82rem;padding:6px 12px;cursor:pointer;text-decoration:underline}',
     '.cn-hi{margin:auto;text-align:center;color:var(--muted,#5d6779);font-size:.95rem}',
     '.cn-down{position:absolute;right:14px;bottom:86px;z-index:4;width:42px;height:42px;border-radius:50%;border:1px solid var(--line,#e2e6ee);background:var(--white,#fff);color:var(--ink,#141a26);box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;align-items:center;justify-content:center;cursor:pointer}',
     '.cn-down.on{display:flex}',
-    '.cn-down i{position:absolute;top:-7px;right:-5px;min-width:19px;height:19px;border-radius:999px;background:var(--accent,#f39c1f);color:#fff;font-style:normal;font-size:.68rem;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}',
+    '.cn-down i{position:absolute;top:-7px;right:-5px;min-width:19px;height:19px;border-radius:999px;background:var(--action,#1d4f91);color:#fff;font-style:normal;font-size:.68rem;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}',
     '.cn-down i.on{display:flex}',
     /* barre réponse + aperçu fichier */
     '.cn-rp{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--white,#fff);border-top:1px solid var(--line,#e2e6ee);flex:0 0 auto}',
-    '.cn-rp .bx{flex:1;min-width:0;padding:5px 10px;border-radius:10px;border-left:4px solid var(--accent,#f39c1f);background:var(--green-light,#eef1f6);font-size:.82rem}',
-    '.cn-rp .bx b{display:block;font-size:.76rem;color:var(--accent-dark,#d9820f)}',
+    '.cn-rp .bx{flex:1;min-width:0;padding:5px 10px;border-radius:10px;border-left:4px solid var(--action,#1d4f91);background:var(--green-light,#eef1f6);font-size:.82rem}',
+    '.cn-rp .bx b{display:block;font-size:.76rem;color:var(--action,#1d4f91)}',
     '.cn-rp .bx span{display:block;color:var(--muted,#5d6779);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.cn-prev{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--white,#fff);border-top:1px solid var(--line,#e2e6ee);flex:0 0 auto}',
     '.cn-prev img,.cn-prev video{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#000}',
@@ -313,15 +330,16 @@
     '.cn-prev .pg{flex:1;min-width:0;font-size:.82rem;color:var(--muted,#5d6779)}',
     '.cn-prev .pg div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.cn-prev .bar{height:5px;border-radius:5px;background:var(--line,#e2e6ee);margin-top:6px;overflow:hidden}',
-    '.cn-prev .bar i{display:block;height:100%;width:0;background:var(--accent,#f39c1f);transition:width .2s}',
+    '.cn-prev .bar i{display:block;height:100%;width:0;background:var(--action,#1d4f91);transition:width .2s}',
     /* zone de saisie */
     '.cn-f{position:relative;display:flex;align-items:flex-end;gap:6px;padding:8px 8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));background:var(--white,#fff);border-top:1px solid var(--line,#e2e6ee);flex:0 0 auto}',
     '.cn-f .box{flex:1;display:flex;align-items:flex-end;background:var(--bg,#eef0f4);border:1px solid var(--line,#e2e6ee);border-radius:24px;min-width:0}',
-    '.cn-f .box:focus-within{border-color:var(--accent,#f39c1f)}',
+    '.cn-f .box{transition:border-color .15s,box-shadow .15s}',
+    '.cn-f .box:focus-within{border-color:var(--action,#1d4f91);box-shadow:0 0 0 3px var(--action-ring,rgba(29,79,145,.28))}',
+    '.cn-f textarea:focus,.cn-f textarea:focus-visible{outline:none;box-shadow:none}',
     '.cn-f textarea{flex:1;min-width:0;resize:none;border:0;background:transparent;color:var(--ink,#141a26);padding:11px 4px;font:inherit;font-size:.96rem;line-height:1.35;max-height:120px;min-height:44px;outline:none;box-sizing:border-box}',
     '.cn-f .box .cn-ib.ghost{width:42px;height:44px;border-radius:24px;color:var(--muted,#5d6779)}',
-    '.cn-send{background:var(--cn-me,#2f4468)}',
-    '.cn-send.mic{background:#f39c1f}',
+    '.cn-send,.cn-send.mic{background:var(--action,#1d4f91)}',
     '.cn-send[disabled]{opacity:.45}',
     '.cn-f .cn-rec{display:none;flex:1;align-items:center;gap:10px;min-width:0}',
     '.cn-f.rec .cn-rec{display:flex}',
@@ -330,7 +348,7 @@
     '@keyframes cnPulse{50%{opacity:.25}}',
     '.cn-rec .rt{font-variant-numeric:tabular-nums;font-weight:700;min-width:42px}',
     '.cn-rec .lv{flex:1;display:flex;align-items:center;gap:2px;height:30px;overflow:hidden;min-width:0}',
-    '.cn-rec .lv i{display:block;width:3px;border-radius:2px;background:var(--accent,#f39c1f);flex:0 0 auto;height:3px}',
+    '.cn-rec .lv i{display:block;width:3px;border-radius:2px;background:var(--action,#1d4f91);flex:0 0 auto;height:3px}',
     '.cn-rec .cn-ib.ghost{color:#e5484d}',
     '.cn-am{position:absolute;left:8px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--white,#fff);border:1px solid var(--line,#e2e6ee);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:8px;display:grid;grid-template-columns:repeat(3,76px);gap:4px}',
     '.cn-am button{border:0;background:transparent;color:inherit;font:inherit;font-size:.74rem;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;border-radius:12px;cursor:pointer}',
@@ -345,6 +363,7 @@
     '.cn-sheet h3{margin:0;font-size:1.02rem;display:flex;align-items:center;justify-content:space-between;gap:8px}',
     '.cn-sheet .lst{overflow-y:auto;border-radius:14px;border:1px solid var(--line,#e2e6ee);min-height:60px}',
     '.cn-sheet .sec{padding:8px 14px 4px;font-size:.72rem;font-weight:800;letter-spacing:.01em;text-transform:none;color:var(--muted,#5d6779);background:var(--green-light,#eef1f6)}',
+    '.cn-sheet textarea:focus,.cn-sheet textarea:focus-visible{outline:none;border-color:var(--action,#1d4f91);box-shadow:0 0 0 3px var(--action-ring,rgba(29,79,145,.28))}',
     '.cn-sheet textarea{width:100%;border:1px solid var(--line,#e2e6ee);background:var(--bg,#eef0f4);color:var(--ink,#141a26);border-radius:16px;padding:11px 14px;font:inherit;font-size:.96rem;min-height:84px;resize:none;outline:none;box-sizing:border-box}',
     '.cn-sheet .go{display:flex;justify-content:flex-end;gap:8px}',
     '.cn-mm .rx{display:flex;justify-content:space-around;padding:4px 0 6px;border-bottom:1px solid var(--line,#e2e6ee)}',
@@ -539,6 +558,18 @@
     if (kind === 'pending') return '<span class="tk pending" title="' + esc(T('pending')) + '">' + IC.clock + '</span>';
     return '<span class="tk ' + kind + '" title="' + esc(T('tk_' + kind)) + '">' + (kind === 'sent' ? IC.tick : IC.tick2) + '</span>';
   }
+  /* ----- bandeau « active les alertes » : sans lui, un appel ou un message ne se voit pas quand l'application est fermée */
+  function alertsBanner() {
+    try {
+      if (!window.CNPush || typeof window.CNPush.state !== 'function') return '';
+      var s = window.CNPush.state();
+      if (s !== 'default' && s !== 'ios-install') return '';
+      var until = parseInt(localStorage.getItem('cn_alerts_snooze') || '0', 10);
+      if (until && Date.now() < until) return '';
+      return '<div class="cn-al" role="note"><span class="ai">' + IC.bell + '</span><div class="at"><b>' + esc(T('alerts_t')) + '</b><span>' + esc(T('alerts_p')) + '</span></div>' +
+        '<div class="ab"><button type="button" class="cn-btn" data-act="alerts-on">' + esc(T('alerts_on')) + '</button><button type="button" class="cn-lk" data-act="alerts-x">' + esc(T('alerts_later')) + '</button></div></div>';
+    } catch (e) { return ''; }
+  }
   function renderList() {
     var r = root(), u = me(); if (!r) return;
     if (!u) { r.innerHTML = '<div class="cn-empty">' + IC.chat + '<p>' + esc(T('login')) + '</p></div>'; return; }
@@ -549,6 +580,7 @@
     var f = st.filter.trim().toLowerCase();
     if (f) rows = rows.filter(function (c) { return prof(otherOf(c, u.uid)).name.toLowerCase().indexOf(f) >= 0; });
     var head = '<div class="cn-lh"><h2 class="page-title" style="margin:0">' + esc(T('messages')) + '</h2><button class="cn-ib" data-act="compose" aria-label="' + esc(T('compose')) + '">' + IC.edit + '</button></div>';
+    var alertsHtml = alertsBanner();
     var searchHtml = st.chats.size > 4 ? '<input class="cn-s" id="cn-s" type="search" placeholder="' + esc(T('search')) + '" value="' + esc(st.filter) + '" autocomplete="off">' : '';
     var body;
     if (st.listError && !st.chats.size) body = '<div class="cn-empty">' + IC.chat + '<p>' + esc(T('list_denied')) + '</p><p style="font-size:.74rem;opacity:.7;margin:0 0 10px">' + esc(T('code_lbl')) + ' : ' + esc(st.listCode || '') + '</p><button class="cn-btn" data-act="retry">' + esc(T('retry')) + '</button></div>';
@@ -560,7 +592,7 @@
       return '<button class="cn-row" data-chat="' + esc(c.id) + '" data-peer="' + esc(peer) + '"><span class="cn-av">' + avatar(p.name, p.photo, 50) + '<i class="cn-dot' + (pc && pc.on ? ' on' : '') + '" data-pd="' + esc(peer) + '"></i></span><span class="cn-mid"><b>' + esc(p.name) + '</b><small class="' + (ty ? 'ty' : (n ? 'un' : '')) + '">' + line + '</small></span><span class="cn-meta"><time class="' + (n ? 'un' : '') + '">' + esc(listTime(c.lastAt)) + '</time>' + (n ? '<i class="cn-un">' + (n > 99 ? '99+' : n) + '</i>' : '') + '</span></button>';
     }).join('') + '</div>';
     var keep = document.activeElement && document.activeElement.id === 'cn-s';
-    r.innerHTML = head + searchHtml + body;
+    r.innerHTML = head + alertsHtml + searchHtml + body;
     if (keep) { var s = document.getElementById('cn-s'); if (s) { s.focus(); try { s.setSelectionRange(s.value.length, s.value.length); } catch (e) { /* ignore */ } } }
     Array.from(new Set(peers)).slice(0, 40).forEach(function (pu) {
       isOnline(pu).then(function (on) { var el = r.querySelector('[data-pd="' + pu + '"]'); if (el) el.classList.toggle('on', !!on); });
@@ -571,6 +603,8 @@
     var row = e.target.closest('.cn-row[data-chat]');
     if (row) { openChat(row.getAttribute('data-peer'), null); return; }
     if (e.target.closest('[data-act="compose"]')) openPicker();
+    if (e.target.closest('[data-act="alerts-on"]')) { try { Promise.resolve(window.CNPush.enable()).then(function () { renderListSoon(); }, function () { renderListSoon(); }); } catch (x) { /* ignore */ } return; }
+    if (e.target.closest('[data-act="alerts-x"]')) { try { localStorage.setItem('cn_alerts_snooze', String(Date.now() + 7 * 86400000)); } catch (x) { /* ignore */ } renderList(); return; }
     if (e.target.closest('[data-act="retry"]')) { st.listTries = 0; st.uid = null; stopList(); startList(); renderList(); }
   });
   document.addEventListener('input', function (e) {
@@ -1407,7 +1441,7 @@
     var id = st.openId, peer = st.peer, reply = st.reply; if (!id) return;
     if (isBlocked(peer)) { toast(T('blocked'), 'error'); return; }
     var pv = document.getElementById('cn-pv');
-    if (pv) { pv.classList.remove('hidden'); pv.innerHTML = '<span class="fi" style="background:#f39c1f">' + IC.mic + '</span><div class="pg"><div id="cn-pt">' + esc(T('uploading', { p: 0 })) + '</div><div class="bar"><i id="cn-pb"></i></div></div>'; }
+    if (pv) { pv.classList.remove('hidden'); pv.innerHTML = '<span class="fi" style="background:#1d4f91">' + IC.mic + '</span><div class="pg"><div id="cn-pt">' + esc(T('uploading', { p: 0 })) + '</div><div class="bar"><i id="cn-pb"></i></div></div>'; }
     st.uploading = true;
     try {
       var up = await uploadFileToStorage(file, 'chat', { maxSizeMB: 10, onProgress: setProgress });

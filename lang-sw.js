@@ -1304,6 +1304,7 @@
     site_service_price_ph: "Bei (mf: 10$)",
     site_services_heading: "Huduma na bidhaa",
     site_slug_invalid_error: "Anwani ya tovuti lazima iwe na herufi 3 hadi 30: herufi ndogo, tarakimu na vistari pekee.",
+    site_domain_invalid: "Jina la kikoa si sahihi. Mfano: tovutiyangu.com (bila nafasi).",
     site_slug_taken_error: "Anwani hii tayari inatumiwa na mtu mwingine, chagua nyingine.",
     site_status_draft: "Rasimu",
     site_field_domain_label: "Jina la kikoa maalum (si lazima)",

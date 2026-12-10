@@ -1301,6 +1301,7 @@
     site_service_price_ph: "Precio (ej: 10$)",
     site_services_heading: "Servicios y productos",
     site_slug_invalid_error: "La dirección del sitio debe tener entre 3 y 30 caracteres: solo letras minúsculas, números y guiones.",
+    site_domain_invalid: "Nombre de dominio no válido. Ejemplo: misitio.com (sin espacios).",
     site_slug_taken_error: "Esta dirección ya está siendo usada por otra persona, elige otra.",
     site_status_draft: "Borrador",
     site_field_domain_label: "Nombre de dominio personalizado (opcional)",

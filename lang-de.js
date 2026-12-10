@@ -1304,6 +1304,7 @@
     site_service_price_ph: "Preis (z. B. 10 $)",
     site_services_heading: "Leistungen & Produkte",
     site_slug_invalid_error: "Die Adresse der Website muss 3 bis 30 Zeichen lang sein: nur Kleinbuchstaben, Ziffern und Bindestriche.",
+    site_domain_invalid: "Ungültiger Domainname. Beispiel: meineseite.com (ohne Leerzeichen).",
     site_slug_taken_error: "Diese Adresse wird bereits von jemand anderem verwendet. Wähle eine andere.",
     site_status_draft: "Entwurf",
     site_field_domain_label: "Eigener Domainname (optional)",

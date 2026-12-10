@@ -9,35 +9,38 @@
   'use strict';
   if (window.CNCalls) return;
 
-  var LANGS = ['fr', 'en', 'es', 'it', 'pt'];
+  var LANGS = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln'];
   var D = {
-    calling: ['Appel…', 'Calling…', 'Llamando…', 'Chiamata…', 'A chamar…'],
-    ringing: ['Sonnerie…', 'Ringing…', 'Sonando…', 'Squilla…', 'A tocar…'],
-    connecting: ['Connexion…', 'Connecting…', 'Conectando…', 'Connessione…', 'A ligar…'],
-    reconnecting: ['Reconnexion…', 'Reconnecting…', 'Reconectando…', 'Riconnessione…', 'A religar…'],
-    in_voice: ['Appel vocal entrant', 'Incoming voice call', 'Llamada de voz entrante', 'Chiamata vocale in arrivo', 'Chamada de voz a receber'],
-    in_video: ['Appel vidéo entrant', 'Incoming video call', 'Videollamada entrante', 'Videochiamata in arrivo', 'Videochamada a receber'],
-    accept: ['Répondre', 'Answer', 'Responder', 'Rispondi', 'Atender'],
-    decline: ['Refuser', 'Decline', 'Rechazar', 'Rifiuta', 'Recusar'],
-    hangup: ['Raccrocher', 'Hang up', 'Colgar', 'Riaggancia', 'Desligar'],
-    mute: ['Micro', 'Mute', 'Silenciar', 'Muto', 'Silenciar'],
-    cam: ['Caméra', 'Camera', 'Cámara', 'Fotocamera', 'Câmara'],
-    flip: ['Retourner', 'Flip', 'Girar', 'Inverti', 'Virar'],
-    ended: ['Appel terminé', 'Call ended', 'Llamada finalizada', 'Chiamata terminata', 'Chamada terminada'],
-    missed_toast: ['Appel manqué de {n}', 'Missed call from {n}', 'Llamada perdida de {n}', 'Chiamata persa da {n}', 'Chamada perdida de {n}'],
-    busy_t: ['{n} est déjà en communication.', '{n} is already on a call.', '{n} ya está en una llamada.', '{n} è già in chiamata.', '{n} já está numa chamada.'],
-    declined_t: ['{n} a refusé l’appel.', '{n} declined the call.', '{n} rechazó la llamada.', '{n} ha rifiutato la chiamata.', '{n} recusou a chamada.'],
-    noanswer_t: ['{n} ne répond pas.', '{n} didn’t answer.', '{n} no responde.', '{n} non risponde.', '{n} não atende.'],
-    failed: ['La connexion a échoué. Réessaie dans un instant.', 'The connection failed. Try again in a moment.', 'La conexión falló. Inténtalo de nuevo en un momento.', 'Connessione non riuscita. Riprova tra poco.', 'A ligação falhou. Tenta daqui a pouco.'],
-    unsupported: ['Les appels ne sont pas pris en charge sur cet appareil.', 'Calls are not supported on this device.', 'Las llamadas no son compatibles con este dispositivo.', 'Le chiamate non sono supportate su questo dispositivo.', 'As chamadas não são suportadas neste dispositivo.'],
-    mic_denied: ['Autorise le micro (et la caméra pour la vidéo) pour appeler.', 'Allow the microphone (and camera for video) to call.', 'Permite el micrófono (y la cámara para vídeo) para llamar.', 'Consenti il microfono (e la fotocamera per il video) per chiamare.', 'Permite o microfone (e a câmara para vídeo) para chamar.'],
-    in_call: ['Tu es déjà en appel.', 'You are already on a call.', 'Ya estás en una llamada.', 'Sei già in chiamata.', 'Já estás numa chamada.'],
-    blocked: ['Tu ne peux pas appeler ce compte.', 'You can’t call this account.', 'No puedes llamar a esta cuenta.', 'Non puoi chiamare questo account.', 'Não podes chamar esta conta.'],
-    denied: ['Appel impossible pour le moment (compte bloqué ou appels en cours d’activation).', 'Can’t call right now (blocked account or calls being activated).', 'No se puede llamar ahora (cuenta bloqueada o llamadas en activación).', 'Impossibile chiamare ora (account bloccato o chiamate in attivazione).', 'Não é possível chamar agora (conta bloqueada ou chamadas em ativação).'],
-    login: ['Connecte-toi pour appeler.', 'Log in to call.', 'Inicia sesión para llamar.', 'Accedi per chiamare.', 'Inicia sessão para chamar.'],
-    someone: ['Utilisateur', 'User', 'Usuario', 'Utente', 'Utilizador'],
-    video_call: ['Appel vidéo', 'Video call', 'Videollamada', 'Videochiamata', 'Videochamada'],
-    voice_call: ['Appel vocal', 'Voice call', 'Llamada de voz', 'Chiamata vocale', 'Chamada de voz']
+    calling: ['Appel…', 'Calling…', 'Llamando…', 'Chiamata…', 'A chamar…', 'Anruf …', 'Inapiga…', 'Ezali kobenga…'],
+    ringing: ['Sonnerie…', 'Ringing…', 'Sonando…', 'Squilla…', 'A tocar…', 'Es klingelt …', 'Inalia…', 'Ezali kolela…'],
+    connecting: ['Connexion…', 'Connecting…', 'Conectando…', 'Connessione…', 'A ligar…', 'Verbinden …', 'Inaunganisha…', 'Ezali kokangana…'],
+    reconnecting: ['Reconnexion…', 'Reconnecting…', 'Reconectando…', 'Riconnessione…', 'A religar…', 'Verbindung wird wiederhergestellt …', 'Inaunganisha tena…', 'Ezali kokangana lisusu…'],
+    in_voice: ['Appel vocal entrant', 'Incoming voice call', 'Llamada de voz entrante', 'Chiamata vocale in arrivo', 'Chamada de voz a receber', 'Eingehender Sprachanruf', 'Simu ya sauti inaingia', 'Appel ya mongongo ezali koya'],
+    in_video: ['Appel vidéo entrant', 'Incoming video call', 'Videollamada entrante', 'Videochiamata in arrivo', 'Videochamada a receber', 'Eingehender Videoanruf', 'Simu ya video inaingia', 'Appel ya vidéo ezali koya'],
+    accept: ['Répondre', 'Answer', 'Responder', 'Rispondi', 'Atender', 'Annehmen', 'Pokea', 'Yanola'],
+    decline: ['Refuser', 'Decline', 'Rechazar', 'Rifiuta', 'Recusar', 'Ablehnen', 'Kataa', 'Boya'],
+    hangup: ['Raccrocher', 'Hang up', 'Colgar', 'Riaggancia', 'Desligar', 'Auflegen', 'Kata simu', 'Kanga'],
+    mute: ['Micro', 'Mute', 'Silenciar', 'Muto', 'Silenciar', 'Stumm', 'Nyamazisha', 'Nyɔnsɔ'],
+    cam: ['Caméra', 'Camera', 'Cámara', 'Fotocamera', 'Câmara', 'Kamera', 'Kamera', 'Kamera'],
+    flip: ['Retourner', 'Flip', 'Girar', 'Inverti', 'Virar', 'Wechseln', 'Geuza', 'Balola'],
+    ended: ['Appel terminé', 'Call ended', 'Llamada finalizada', 'Chiamata terminata', 'Chamada terminada', 'Anruf beendet', 'Simu imeisha', 'Appel esili'],
+    missed_toast: ['Appel manqué de {n}', 'Missed call from {n}', 'Llamada perdida de {n}', 'Chiamata persa da {n}', 'Chamada perdida de {n}', 'Verpasster Anruf von {n}', 'Simu uliyokosa kutoka kwa {n}', 'Appel ya {n} ozwaki te'],
+    busy_t: ['{n} est déjà en communication.', '{n} is already on a call.', '{n} ya está en una llamada.', '{n} è già in chiamata.', '{n} já está numa chamada.', '{n} telefoniert gerade.', '{n} yuko kwenye simu nyingine.', '{n} azali na appel mosusu.'],
+    declined_t: ['{n} a refusé l’appel.', '{n} declined the call.', '{n} rechazó la llamada.', '{n} ha rifiutato la chiamata.', '{n} recusou a chamada.', '{n} hat den Anruf abgelehnt.', '{n} amekataa simu.', '{n} aboyi appel.'],
+    noanswer_t: ['{n} ne répond pas.', '{n} didn’t answer.', '{n} no responde.', '{n} non risponde.', '{n} não atende.', '{n} antwortet nicht.', '{n} hapokei.', '{n} ayanoli te.'],
+    failed: ['La connexion a échoué. Réessaie dans un instant.', 'The connection failed. Try again in a moment.', 'La conexión falló. Inténtalo de nuevo en un momento.', 'Connessione non riuscita. Riprova tra poco.', 'A ligação falhou. Tenta daqui a pouco.', 'Die Verbindung ist fehlgeschlagen. Versuche es gleich noch einmal.', 'Muunganisho umeshindwa. Jaribu tena baada ya muda mfupi.', 'Kokangana esimbaki te. Meká lisusu na mwa mua.'],
+    unsupported: ['Les appels ne sont pas pris en charge sur cet appareil.', 'Calls are not supported on this device.', 'Las llamadas no son compatibles con este dispositivo.', 'Le chiamate non sono supportate su questo dispositivo.', 'As chamadas não são suportadas neste dispositivo.', 'Anrufe werden auf diesem Gerät nicht unterstützt.', 'Simu hazitumiki kwenye kifaa hiki.', 'Appel ekoki te na esaleli oyo.'],
+    mic_denied: ['Autorise le micro (et la caméra pour la vidéo) pour appeler.', 'Allow the microphone (and camera for video) to call.', 'Permite el micrófono (y la cámara para vídeo) para llamar.', 'Consenti il microfono (e la fotocamera per il video) per chiamare.', 'Permite o microfone (e a câmara para vídeo) para chamar.', 'Erlaube das Mikrofon (und die Kamera für Video), um anzurufen.', 'Ruhusu maikrofoni (na kamera kwa video) ili upige simu.', 'Pesá nzela na mikrofɔ (mpe kamera mpo na vidéo) mpo ya kobenga.'],
+    in_call: ['Tu es déjà en appel.', 'You are already on a call.', 'Ya estás en una llamada.', 'Sei già in chiamata.', 'Já estás numa chamada.', 'Du bist bereits in einem Anruf.', 'Tayari uko kwenye simu.', 'Ozali na appel mosusu.'],
+    blocked: ['Tu ne peux pas appeler ce compte.', 'You can’t call this account.', 'No puedes llamar a esta cuenta.', 'Non puoi chiamare questo account.', 'Não podes chamar esta conta.', 'Du kannst dieses Konto nicht anrufen.', 'Huwezi kupiga simu kwa akaunti hii.', 'Okoki kobenga konti oyo te.'],
+    denied: ['Appel impossible pour le moment (compte bloqué ou appels en cours d’activation).', 'Can’t call right now (blocked account or calls being activated).', 'No se puede llamar ahora (cuenta bloqueada o llamadas en activación).', 'Impossibile chiamare ora (account bloccato o chiamate in attivazione).', 'Não é possível chamar agora (conta bloqueada ou chamadas em ativação).', 'Anruf derzeit nicht möglich (Konto gesperrt oder Anrufe werden gerade aktiviert).', 'Huwezi kupiga simu sasa (akaunti imezuiwa au simu zinawashwa).', 'Okoki kobenga sikoyo te (konti ekangami to appel ezali kobanda).'],
+    login: ['Connecte-toi pour appeler.', 'Log in to call.', 'Inicia sesión para llamar.', 'Accedi per chiamare.', 'Inicia sessão para chamar.', 'Melde dich an, um anzurufen.', 'Ingia ili upige simu.', 'Kɔtá mpo ya kobenga.'],
+    someone: ['Utilisateur', 'User', 'Usuario', 'Utente', 'Utilizador', 'Nutzer', 'Mtumiaji', 'Mosaleli'],
+    video_call: ['Appel vidéo', 'Video call', 'Videollamada', 'Videochiamata', 'Videochamada', 'Videoanruf', 'Simu ya video', 'Appel ya vidéo'],
+    voice_call: ['Appel vocal', 'Voice call', 'Llamada de voz', 'Chiamata vocale', 'Chamada de voz', 'Sprachanruf', 'Simu ya sauti', 'Appel ya mongongo'],
+    mic_missing: ['Aucun micro détecté sur cet appareil.', 'No microphone found on this device.', 'No se detectó ningún micrófono en este dispositivo.', 'Nessun microfono rilevato su questo dispositivo.', 'Nenhum microfone detetado neste dispositivo.', 'Auf diesem Gerät wurde kein Mikrofon gefunden.', 'Hakuna maikrofoni kwenye kifaa hiki.', 'Mikrofɔ emonani te na esaleli oyo.'],
+    mic_busy: ['Le micro est utilisé par une autre application.', 'The microphone is being used by another app.', 'Otra aplicación está usando el micrófono.', 'Il microfono è in uso da un’altra app.', 'O microfone está a ser usado por outra aplicação.', 'Das Mikrofon wird von einer anderen App verwendet.', 'Maikrofoni inatumiwa na programu nyingine.', 'Programe mosusu ezali kosalela mikrofɔ.'],
+    offline: ['Pas de connexion Internet.', 'No Internet connection.', 'Sin conexión a Internet.', 'Nessuna connessione a Internet.', 'Sem ligação à Internet.', 'Keine Internetverbindung.', 'Hakuna mtandao wa intaneti.', 'Internet ezali te.']
   };
   function lang() {
     try { var l = String((typeof currentLang !== 'undefined' && currentLang) || document.documentElement.lang || 'fr').slice(0, 2).toLowerCase(); return LANGS.indexOf(l) >= 0 ? l : 'fr'; } catch (e) { return 'fr'; }
@@ -51,14 +54,34 @@
   /* ---------------------------------------------------------------- petits outils */
   var RING_MS = 45000, INCOMING_MAX_AGE = 60000;
   var DEFAULT_ICE = [
-    { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
-    { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }
+    { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] },
+    { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp', 'turns:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }
   ];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function me() { try { return (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) ? currentUser : null; } catch (e) { return null; } }
   function fdb() { try { return (typeof db !== 'undefined') ? db : null; } catch (e) { return null; } }
   function toast(m, ty) { try { showToast(m, ty || 'info'); } catch (e) { /* ignore */ } }
-  function iso() { return new Date().toISOString(); }
+  // L'heure d'un téléphone est parfois fausse (plusieurs minutes d'écart) : sans correction, un appel jugé « trop
+  // ancien » était ignoré par l'autre téléphone. On mesure l'écart avec l'heure du serveur, puis on s'en sert partout.
+  var skew = 0, skewAt = 0;
+  function nowMs() { return Date.now() + skew; }
+  function iso() { return new Date(nowMs()).toISOString(); }
+  function syncClock() {
+    if (skewAt && Date.now() - skewAt < 10 * 60000) return Promise.resolve();
+    skewAt = Date.now();
+    var t0 = Date.now();
+    return fetch('/manifest.json', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      var dh = r && r.headers && r.headers.get('Date'), sv = dh ? Date.parse(dh) : NaN, t1 = Date.now();
+      if (isFinite(sv)) { skew = sv + (t1 - t0) / 2 - t1; if (Math.abs(skew) < 3000) skew = 0; }
+    }).catch(function () { skewAt = 0; });
+  }
+  function syncClockFast() { return Promise.race([syncClock(), new Promise(function (r) { setTimeout(r, 1500); })]); }
+  function micErr(e) {
+    var n = e && e.name;
+    if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'mic_missing';
+    if (n === 'NotReadableError' || n === 'AbortError' || n === 'TrackStartError') return 'mic_busy';
+    return 'mic_denied';
+  }
   function isBlocked(peer) { try { return typeof blockedSet !== 'undefined' && blockedSet.has(peer); } catch (e) { return false; } }
   function svg(p, s, sw) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   var IC = {
@@ -148,7 +171,7 @@
   }
 
   /* ---------------------------------------------------------------- état */
-  var cs = { call: null, inboxUnsub: null, inboxUid: null, handled: {}, ice: null, iceAt: 0 };
+  var cs = { call: null, inboxUnsub: null, inboxUid: null, handled: {}, ice: null, iceAt: 0, auto: null };
   function newCall(o) {
     return { id: o.id || '', peer: o.peer, name: o.name || '', photo: o.photo || null, kind: o.kind === 'video' ? 'video' : 'audio', role: o.role, state: 'calling',
       pc: null, local: null, remote: null, unsubDoc: null, unsubCands: null, docReady: false, outQ: [], inQ: [], seen: {}, gotAnswer: false,
@@ -282,7 +305,7 @@
     } else if (s === 'disconnected') {
       if (call.connectedAt) { call.state = 'reconnecting'; paintUI(call); }
       clearTimeout(call.rcT);
-      call.rcT = setTimeout(function () { if (call.pc && call.pc.connectionState !== 'connected') finish(call, call.connectedAt ? 'ended' : 'cancelled', { fail: true }); }, 9000);
+      call.rcT = setTimeout(function () { if (call.pc && call.pc.connectionState !== 'connected') finish(call, call.connectedAt ? 'ended' : 'cancelled', { fail: true }); }, 15000);
     } else if (s === 'failed') {
       finish(call, call.connectedAt ? 'ended' : 'cancelled', { fail: true });
     }
@@ -318,12 +341,13 @@
     if (cs.call) { toast(T('in_call'), 'info'); return; }
     if (!supported()) { toast(T('unsupported'), 'error'); return; }
     if (isBlocked(o.peer)) { toast(T('blocked'), 'error'); return; }
+    if (typeof navigator.onLine === 'boolean' && !navigator.onLine) { toast(T('offline'), 'error'); return; }
     audioCtx();
     var pi = peerInfo(o.peer);
     var call = newCall({ peer: o.peer, name: o.name || pi.name, photo: o.photo || pi.photo, kind: o.kind, role: 'caller' });
     cs.call = call; buildUI(call);
     try { call.local = await getMedia(call.kind, call.facing); }
-    catch (e) { toast(T('mic_denied'), 'error'); cleanup(call); return; }
+    catch (e) { toast(T(micErr(e)), 'error'); cleanup(call); return; }
     if (cs.call !== call) { stopStream(call.local); return; }
     paintUI(call);
     try {
@@ -332,6 +356,7 @@
       call.local.getTracks().forEach(function (t) { call.pc.addTrack(t, call.local); });
       var offer = await call.pc.createOffer();
       await call.pc.setLocalDescription(offer);
+      await syncClockFast();
       var id = d.collection('calls').doc().id; call.id = id;
       var now = iso();
       var batch = d.batch();
@@ -341,7 +366,7 @@
       flushOut(call);
       call.state = 'ringing'; paintUI(call); startTone('out');
       watchCall(call);
-      pushFor(id);
+      notifyServer('call-push', id);
       call.ringTimer = setTimeout(function () { if (cs.call === call && !call.gotAnswer) finish(call, 'missed', {}); }, RING_MS);
     } catch (e) {
       var denied = e && e.code === 'permission-denied';
@@ -349,18 +374,22 @@
       cleanup(call);
     }
   }
-  function pushFor(callId) {
+  // Prévient le serveur : « call-push » fait sonner l'autre téléphone même application fermée ; « call-end » arrête cette
+  // sonnerie quand l'appel se termine sans réponse (et laisse « Appel manqué »). Une seconde tentative si le réseau a coupé.
+  function notifyServer(action, callId, attempt) {
     try {
       if (typeof auth === 'undefined' || !auth || !auth.currentUser) return;
+      var again = function () { if (!attempt) setTimeout(function () { notifyServer(action, callId, 1); }, 2500); };
       auth.currentUser.getIdToken().then(function (idToken) {
-        return fetch('/api/notify-user', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'call-push', idToken: idToken, callId: callId }) });
-      }).catch(function () { /* la notification est un plus */ });
-    } catch (e) { /* ignore */ }
+        return fetch('/api/notify-user', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: action, idToken: idToken, callId: callId }), keepalive: action === 'call-end' });
+      }).then(function (r) { if (r && r.status >= 500) again(); }).catch(again);
+    } catch (e) { /* la notification est un plus */ }
   }
 
   /* ---------------------------------------------------------------- recevoir */
   function startInbox() {
     var u = me(), d = fdb(); if (!u || !d) return;
+    syncClock();
     if (cs.inboxUid === u.uid && cs.inboxUnsub) return;
     stopInbox(); cs.inboxUid = u.uid;
     try {
@@ -376,7 +405,7 @@
   function stopInbox() { if (cs.inboxUnsub) { try { cs.inboxUnsub(); } catch (e) { /* ignore */ } } cs.inboxUnsub = null; cs.inboxUid = null; }
   function onIncoming(v) {
     if (!v || !v.callId || cs.handled[v.callId]) return;
-    var age = Date.now() - Date.parse(v.createdAt || '');
+    var age = nowMs() - Date.parse(v.createdAt || '');
     if (!(age > -60000 && age < INCOMING_MAX_AGE)) return;
     if (isBlocked(v.callerId)) return;
     cs.handled[v.callId] = 1;
@@ -403,6 +432,8 @@
     if (cs.call !== call) return;
     buildUI(call); startTone('in');
     watchCall(call);
+    // « Répondre » touché dans la notification (application fermée) : on décroche tout de suite.
+    if (cs.auto === v.callId) { cs.auto = null; stopTone(); accept(); return; }
     call.ringTimer = setTimeout(function () { if (cs.call === call && call.state === 'incoming') dismissIncoming('missed'); }, RING_MS + 5000);
   }
   function dismissIncoming(why) {
@@ -417,7 +448,7 @@
     try {
       if (!supported()) throw new Error('unsupported');
       call.local = await getMedia(call.kind, call.facing);
-    } catch (e) { toast(supported() ? T('mic_denied') : T('unsupported'), 'error'); finish(call, 'declined', {}); return; }
+    } catch (e) { toast(supported() ? T(micErr(e)) : T('unsupported'), 'error'); finish(call, 'declined', {}); return; }
     if (cs.call !== call) { stopStream(call.local); return; }
     try {
       var ice = await iceServers();
@@ -432,19 +463,25 @@
       call.ringTimer = setTimeout(function () { if (cs.call === call && !call.connectedAt) finish(call, 'cancelled', { fail: true }); }, 30000);
     } catch (e) { toast(T('failed'), 'error'); finish(call, 'declined', {}); }
   }
-  async function openFromLink(callId) {
+  async function openFromLink(callId, autoAccept) {
     var u = me(), d = fdb(); if (!u || !d || !callId) return;
+    callId = String(callId);
+    if (autoAccept) { cs.auto = callId; setTimeout(function () { if (cs.auto === callId) cs.auto = null; }, 25000); }
+    // L'écran d'appel est déjà affiché (application ouverte) : « Répondre » décroche directement.
+    if (cs.call && cs.call.id === callId && cs.call.role === 'callee') { if (autoAccept && cs.call.state === 'incoming') { cs.auto = null; accept(); } return; }
+    await syncClockFast();
     try {
-      var snap = await d.collection('calls').doc(String(callId)).get();
+      var snap = await d.collection('calls').doc(callId).get();
       var c = snap.exists ? snap.data() : null;
-      if (!c || c.calleeId !== u.uid) return;
-      var age = Date.now() - Date.parse(c.createdAt || '');
-      if (c.status === 'ringing' && age < INCOMING_MAX_AGE) { onIncoming({ callId: String(callId), callerId: c.callerId, kind: c.kind, createdAt: c.createdAt, status: 'ringing' }); return; }
-      if (cs.call && cs.call.id === String(callId)) return;
+      if (!c || c.calleeId !== u.uid) { cs.auto = null; return; }
+      var age = nowMs() - Date.parse(c.createdAt || '');
+      if (c.status === 'ringing' && age < INCOMING_MAX_AGE) { onIncoming({ callId: callId, callerId: c.callerId, kind: c.kind, createdAt: c.createdAt, status: 'ringing' }); return; }
+      cs.auto = null;
+      if (cs.call && cs.call.id === callId) return;
       var pi = peerInfo(c.callerId);
       toast(T('missed_toast', { n: pi.name }), 'info');
       if (window.CNMessages) window.CNMessages.openChat(c.callerId, null);
-    } catch (e) { /* ignore */ }
+    } catch (e) { cs.auto = null; }
   }
 
   /* ---------------------------------------------------------------- pendant l'appel */
@@ -503,6 +540,7 @@
     if (d && u && call.id && !opt.remote) {
       var patch = { status: status, endedAt: iso(), endedBy: u.uid, duration: dur };
       try { await d.collection('calls').doc(call.id).update(patch); } catch (e) { /* l'autre côté verra le délai écoulé */ }
+      if (call.role === 'caller' && !call.connectedAt && (status === 'cancelled' || status === 'missed')) notifyServer('call-end', call.id);
     }
     try {
       if (d && u && call.id) {
