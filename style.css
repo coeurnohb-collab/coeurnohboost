@@ -49,8 +49,8 @@
   --shadow-lg:0 12px 32px rgba(16,24,40,.14);
   /* Typographie : Inter (texte) et Inter Display (titres), hébergées avec l'application */
   --font:'CN Inter','Inter','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
-  --font-title:'CN Serif',Georgia,'Times New Roman',serif;
-  --font-head:'CN Display','CN Inter','Inter Display','Inter','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font-title:'CN Pop','CN Display','CN Inter','Inter','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font-head:'CN Pop','CN Display','CN Inter','Inter Display','Inter','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
   color-scheme:light;
 }
 @font-face{font-family:'CN Inter';font-style:normal;font-weight:400;font-display:swap;src:url(cn-inter-400.woff2) format('woff2')}
@@ -58,9 +58,9 @@
 /* Gras sobre : tout ce qui est demandé en 600, 700, 800 ou 900 s'affiche en demi-gras (un seul fichier). */
 @font-face{font-family:'CN Inter';font-style:normal;font-weight:600 900;font-display:swap;src:url(cn-inter-600.woff2) format('woff2')}
 @font-face{font-family:'CN Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(cn-display-600.woff2) format('woff2')}
-/* Titres : empattements élégants (romain + italique) */
-@font-face{font-family:'CN Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(cn-serif.woff2) format('woff2')}
-@font-face{font-family:'CN Serif';font-style:italic;font-weight:400 700;font-display:swap;src:url(cn-serif-italic.woff2) format('woff2')}
+/* Titres : Poppins (géométrique, arrondie : l'allure des grandes applications). Demi-gras jusqu'à 650, gras au-delà. */
+@font-face{font-family:'CN Pop';font-style:normal;font-weight:400 650;font-display:swap;src:url(cn-pop-500.woff2) format('woff2')}
+@font-face{font-family:'CN Pop';font-style:normal;font-weight:651 900;font-display:swap;src:url(cn-pop-700.woff2) format('woff2')}
 html{font-size:16px}
 html[data-fontsize="small"]{font-size:14px}
 html[data-fontsize="normal"]{font-size:16px}

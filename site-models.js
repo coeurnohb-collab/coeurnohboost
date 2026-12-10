@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   if (window.CNSiteModels) return;
-  var LANGS = ['fr', 'en', 'es', 'it', 'pt'];
+  var LANGS = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln'];
   function lang() { try { return LANGS.indexOf(currentLang) >= 0 ? currentLang : 'fr'; } catch (e) { return 'fr'; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function svg(p, s) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
@@ -27,7 +27,16 @@
       f: { rec: 'Consigliati', all: 'Tutti', free: 'Gratuiti', pro: 'Pro', light: 'Chiari', dark: 'Scuri', color: 'Colorati' }, tone: { light: 'Chiaro', dark: 'Scuro', color: 'Colorato' }, empty: 'Nessun modello in questo elenco.', models: 'Modelli' },
     pt: { h: 'Modelos', n: '{n} modelos prontos a publicar', back: 'Voltar', use: 'Usar este modelo', prev: 'Prévia real', phone: 'Celular', desk: 'Computador', pro: 'PRO', rec: 'Recomendado', load: 'Carregando site…',
       note: 'Site de exemplo: o seu mostrará seus textos, fotos e preços.', proNote: 'Modelo do Pack Pro: a publicação exige o Pack Pro.', foot: 'Todos os modelos podem ser editados depois (cores, logo, textos, fotos) e você poderá trocar de modelo mais tarde.',
-      f: { rec: 'Recomendados', all: 'Todos', free: 'Grátis', pro: 'Pro', light: 'Claros', dark: 'Escuros', color: 'Coloridos' }, tone: { light: 'Claro', dark: 'Escuro', color: 'Colorido' }, empty: 'Nenhum modelo nesta lista.', models: 'Modelos' }
+      f: { rec: 'Recomendados', all: 'Todos', free: 'Grátis', pro: 'Pro', light: 'Claros', dark: 'Escuros', color: 'Coloridos' }, tone: { light: 'Claro', dark: 'Escuro', color: 'Colorido' }, empty: 'Nenhum modelo nesta lista.', models: 'Modelos' },
+    de: { h: 'Vorlagen', n: '{n} veröffentlichungsbereite Vorlagen', back: 'Zurück', use: 'Diese Vorlage verwenden', prev: 'Echte Vorschau', phone: 'Handy', desk: 'Computer', pro: 'PRO', rec: 'Empfohlen', load: 'Website wird geladen…',
+      note: 'Beispielwebsite: Deine zeigt deine Texte, Fotos und Preise.', proNote: 'Vorlage des Pro-Pakets: Die Veröffentlichung erfordert das Pro-Paket.', foot: 'Alle Vorlagen lassen sich danach bearbeiten (Farben, Logo, Texte, Fotos) und du kannst die Vorlage später wechseln.',
+      f: { rec: 'Empfohlen', all: 'Alle', free: 'Kostenlos', pro: 'Pro', light: 'Hell', dark: 'Dunkel', color: 'Farbig' }, tone: { light: 'Hell', dark: 'Dunkel', color: 'Farbig' }, empty: 'Keine Vorlage in dieser Liste.', models: 'Vorlagen' },
+    sw: { h: 'Violezo', n: 'Violezo {n} tayari kuchapishwa', back: 'Rudi', use: 'Tumia kiolezo hiki', prev: 'Onyesho halisi', phone: 'Simu', desk: 'Kompyuta', pro: 'PRO', rec: 'Kinapendekezwa', load: 'Inapakia tovuti…',
+      note: 'Tovuti ya mfano: yako itaonyesha maandishi, picha na bei zako.', proNote: 'Kiolezo cha Kifurushi cha Pro: kuchapisha kunahitaji Kifurushi cha Pro.', foot: 'Violezo vyote vinaweza kuhaririwa baadaye (rangi, nembo, maandishi, picha) na unaweza kubadilisha kiolezo baadaye.',
+      f: { rec: 'Vinavyopendekezwa', all: 'Vyote', free: 'Bure', pro: 'Pro', light: 'Angavu', dark: 'Giza', color: 'Vyenye rangi' }, tone: { light: 'Angavu', dark: 'Giza', color: 'Yenye rangi' }, empty: 'Hakuna kiolezo kwenye orodha hii.', models: 'Violezo' },
+    ln: { h: 'Ba modèles', n: 'Ba modèles {n} oyo ebongisami mpo na kobimisa', back: 'Zonga', use: 'Salela modèle oyo', prev: 'Aperçu ya solo', phone: 'Téléphone', desk: 'Ordinateur', pro: 'PRO', rec: 'Ebongi mingi', load: 'Site ezali kozwama…',
+      note: 'Site ya exemple: oyo ya yo ekomonisa ba textes, ba photos mpe ntalo na yo.', proNote: 'Modèle ya Pack Pro: kobimisa esengi Pack Pro.', foot: 'Ba modèles nyonso ekoki kobongolama nsima (ba couleurs, logo, ba textes, ba photos) mpe okoki kobongola modèle na sima.',
+      f: { rec: 'Ebongi mingi', all: 'Nyonso', free: 'Ya ofele', pro: 'Pro', light: 'Ya polele', dark: 'Ya molili', color: 'Ya ba couleurs' }, tone: { light: 'Polele', dark: 'Molili', color: 'Ya couleurs' }, empty: 'Modèle moko te na liste oyo.', models: 'Ba modèles' }
   };
 
   // Tous les modèles (mêmes identifiants que api/render-site.js), classés par tonalité.
@@ -50,7 +59,13 @@
   };
   var FALLBACK_NAME = { smm: 'Panel SMM', entreprise: 'Entreprise', boutique: 'Boutique', restaurant: 'Restaurant', portfolio: 'Portfolio', musique: 'Musique', education: 'Éducation', sante: 'Santé', immobilier: 'Immobilier', evenement: 'Événements', association: 'Association', beaute: 'Beauté', media: 'Média', agence: 'Agence', hotel: 'Hôtel', voyage: 'Voyage', auto: 'Auto', sport: 'Sport', juridique: 'Juridique', tech: 'Tech' };
 
-  function tone(k) { return DARK[k] ? 'dark' : LIGHT[k] ? 'light' : 'color'; }
+  // Les 10 modèles conçus pour l'activité (catalogue SITE_CATALOG de script.js, identiques au serveur) passent avant les styles généraux.
+  function own(ty) { try { return typeof siteCatalogOf === 'function' ? siteCatalogOf(ty) : []; } catch (e) { return []; } }
+  function recOf(ty) { var o = own(ty); return o.length ? o : (REC[ty] || []); }
+  function tone(k) {
+    try { var c = typeof SITE_CATALOG === 'object' && SITE_CATALOG[k]; if (c) { var tn = String(c[4]).split(':')[1]; return tn === 'l' ? 'light' : tn === 'd' ? 'dark' : 'color'; } } catch (e) { }
+    return DARK[k] ? 'dark' : LIGHT[k] ? 'light' : 'color';
+  }
   function typeName(ty) { try { if (typeof siteTypeText === 'function') return siteTypeText(ty, 0); } catch (e) { } return FALLBACK_NAME[ty] || ty; }
   function tpl(k) { try { return (typeof SITE_TEMPLATES === 'object' && SITE_TEMPLATES[k]) || null; } catch (e) { return null; } }
   function nameOf(k) { var o = tpl(k); try { if (o && typeof t === 'function') { var s = t(o.label); if (s && s !== o.label) return s; } } catch (e) { } return k.charAt(0).toUpperCase() + k.slice(1); }
@@ -58,7 +73,7 @@
   function isPro(k) { var o = tpl(k); return !!(o && o.premium); }
   function sampleUrl(ty, k) { return '/api/render-site?sample=' + encodeURIComponent(ty) + '&tpl=' + encodeURIComponent(k) + '&lang=' + lang() + '&v=20261106'; }
   function models(ty) {
-    var rec = (REC[ty] || []).filter(function (k) { return ALL.indexOf(k) >= 0; });
+    var o = own(ty), rec = o.length ? o : (REC[ty] || []).filter(function (k) { return ALL.indexOf(k) >= 0; });
     return rec.concat(ALL.filter(function (k) { return rec.indexOf(k) < 0; }));
   }
 
@@ -66,7 +81,7 @@
 
   /* ---------- Page « modèles » ---------- */
   function visible() {
-    var list = models(curTy), rec = REC[curTy] || [];
+    var list = models(curTy), rec = recOf(curTy);
     return list.filter(function (k) {
       if (curFilter === 'rec') return rec.indexOf(k) >= 0;
       if (curFilter === 'free') return !isPro(k);
@@ -82,7 +97,7 @@
     }).join('') + '</div>';
   }
   function card(k) {
-    var tt = T[lang()], rec = (REC[curTy] || []).indexOf(k) >= 0;
+    var tt = T[lang()], rec = !own(curTy).length && (REC[curTy] || []).indexOf(k) >= 0; // le badge « Recommandé » ne sert plus que sans catalogue : les 10 modèles de l'activité sont déjà en tête
     return '<div class="sm-card" role="button" tabindex="0" data-sm-open="' + k + '" aria-label="' + esc(nameOf(k)) + '">' +
       '<div class="sm-shot" data-src="' + esc(sampleUrl(curTy, k)) + '"><span class="sm-spin"></span></div>' +
       '<div class="sm-meta"><div class="sm-mt"><b>' + esc(nameOf(k)) + (isPro(k) ? '<em class="sm-pro">' + esc(tt.pro) + '</em>' : '') + '</b>' +

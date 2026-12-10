@@ -82,10 +82,10 @@ test('« Donner mon site » : fichier au nom unique, rechargement automatique, p
 });
 
 test('versions : les modules à la demande sont rechargés après cette mise à jour', () => {
-  assert.match(read('stability.js'), /var V = '20261209';/);
-  assert.match(read('auth-guard.js'), /stability\.js\?v=20261209/);
-  assert.match(menu, /auth-guard\.js\?v=20261209/);
-  assert.match(read('sw.js'), /CACHE_NAME = 'coeurnohboost-v54'/);
+  assert.match(read('stability.js'), /var V = '20261210';/);
+  assert.match(read('auth-guard.js'), /stability\.js\?v=20261210/);
+  assert.match(menu, /auth-guard\.js\?v=20261210/);
+  assert.match(read('sw.js'), /CACHE_NAME = 'coeurnohboost-v55'/);
 });
 
 test('chargement : indicateurs de chargement sans dégradé', () => {

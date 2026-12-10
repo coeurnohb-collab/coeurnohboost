@@ -380,12 +380,10 @@ html[data-theme="dark"] .cnh-spk.on{color:#fff}
 
 /* =====================================================================
    ACADÉMIE — NOUVELLE INTERFACE (v2)
-   Typographie éditoriale (titres en CN Serif, texte en CN Inter), couleurs unies, aucun dégradé, aucun emoji.
+   Typographie : titres en Poppins (CN Pop), texte en Inter (CN Inter), couleurs unies, aucun dégradé, aucun emoji.
    Tout est limité à l'Académie (#menu-screen-academy, #course-detail-modal, .cnh-*) : le reste de l'application ne change pas.
    ===================================================================== */
-@font-face{font-family:'CN Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(cn-serif.woff2) format('woff2')}
-@font-face{font-family:'CN Serif';font-style:italic;font-weight:400 700;font-display:swap;src:url(cn-serif-italic.woff2) format('woff2')}
-:root{--cnh-serif:'CN Serif','Lora',Georgia,'Times New Roman',serif;--cnh-hero:#16294a;--cnh-hero-line:rgba(255,255,255,.22)}
+:root{--cnh-serif:'CN Pop','CN Display','CN Inter','Inter','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;--cnh-read:'CN Inter','Inter','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;--cnh-hero:#16294a;--cnh-hero-line:rgba(255,255,255,.22)}
 html[data-theme="dark"]{--cnh-hero:#1b2b48;--cnh-hero-line:rgba(255,255,255,.18)}
 
 /* Titres : police à empattements, texte courant : CN Inter */
@@ -455,7 +453,7 @@ html[data-theme="dark"] #menu-screen-academy .shop-filter-tabs button.active{bac
 /* Auto-études : chiffres et titres éditoriaux, leçons en police de lecture (le tuteur et le code restent en CN Inter) */
 .cnh-root .cnh-stat b{font-family:var(--cnh-serif);font-weight:600;font-size:1.5rem;letter-spacing:-.01em}
 .cnh-root .cnh-h3{font-family:var(--cnh-serif);font-weight:600;letter-spacing:-.005em}
-.cnh-root .cnh-md{font-family:var(--cnh-serif);font-size:1.0625rem;line-height:1.75}
+.cnh-root .cnh-md{font-family:var(--cnh-read);font-size:1.0625rem;line-height:1.75}
 .cnh-root .cnh-md h4{font-family:var(--cnh-serif);font-weight:600;font-size:1.25rem}
 .cnh-root .cnh-msg .cnh-md{font-family:var(--cnh-font);font-size:var(--cnh-fs);line-height:1.6}
 .cnh-root .cnh-msg .cnh-md h4{font-family:var(--cnh-font);font-weight:700;font-size:var(--cnh-fs-md)}

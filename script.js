@@ -13322,6 +13322,227 @@ const SITE_TEMPLATE_EXTRA = {
     });
   } catch (e) { /* ignore */ }
 })();
+// ---- Catalogue de modèles par activité : 20 activités × 10 modèles (mêmes identifiants que api/_lib/site-catalog.js). ----
+// Format : id: [couleur, Pro ? 1 : 0, activité, nom, « disposition:ton »]. Bloc généré par tools/sync-site-catalog.js : ne pas modifier à la main (un test compare les deux fichiers).
+// @site-catalog:begin
+const SITE_CATALOG = {
+  "ent-atlas": ["#1e40af",0,"entreprise","Atlas","banner"],
+  "ent-pilier": ["#475569",0,"entreprise","Pilier","split:l"],
+  "ent-meridien": ["#0f766e",0,"entreprise","Méridien","glass"],
+  "ent-alliance": ["#7c2d12",1,"entreprise","Alliance","magazine:l"],
+  "ent-horizon": ["#0284c7",0,"entreprise","Horizon","center:l"],
+  "ent-prestige": ["#c9a227",1,"entreprise","Prestige","center:d"],
+  "ent-nexus": ["#7c3aed",1,"entreprise","Nexus","aurora:d"],
+  "ent-capital": ["#14532d",1,"entreprise","Capital","studio:l"],
+  "ent-sigma": ["#be123c",1,"entreprise","Sigma","poster:d"],
+  "ent-vertex": ["#0e7490",0,"entreprise","Vertex","minimal:l"],
+  "btq-halle": ["#0f766e",0,"boutique","Halle","split:l"],
+  "btq-passage": ["#f59e0b",1,"boutique","Passage","banner:d"],
+  "btq-comptoir": ["#b45309",0,"boutique","Comptoir","center:l"],
+  "btq-quai": ["#22d3ee",1,"boutique","Quai","aurora:d"],
+  "btq-vitrine": ["#be185d",0,"boutique","Vitrine","studio:l"],
+  "btq-maison": ["#f472b6",1,"boutique","Maison","glass:d"],
+  "btq-bazar": ["#ea580c",0,"boutique","Bazar","poster:l"],
+  "btq-galerie": ["#a3e635",1,"boutique","Galerie","poster:d"],
+  "btq-marche": ["#15803d",0,"boutique","Marché","magazine:l"],
+  "btq-etal": ["#d6b88a",1,"boutique","Étal","center:d"],
+  "res-braise": ["#c2410c",1,"restaurant","Braise","poster:d"],
+  "res-saveur": ["#b91c1c",0,"restaurant","Saveur","glass"],
+  "res-terroir": ["#4d7c0f",0,"restaurant","Terroir","center:l"],
+  "res-bistrot": ["#78350f",1,"restaurant","Bistrot","magazine:l"],
+  "res-safran": ["#d97706",0,"restaurant","Safran","split:l"],
+  "res-gourmet": ["#0f172a",1,"restaurant","Gourmet","studio:l"],
+  "res-veranda": ["#0e7490",0,"restaurant","Véranda","banner"],
+  "res-epices": ["#9a3412",1,"restaurant","Épices","center:d"],
+  "res-fourneau": ["#facc15",1,"restaurant","Fourneau","poster"],
+  "res-piment": ["#dc2626",0,"restaurant","Piment","aurora:d"],
+  "por-folio": ["#111827",0,"portfolio","Folio","minimal:l"],
+  "por-cadre": ["#7c3aed",0,"portfolio","Cadre","studio:l"],
+  "por-trait": ["#be123c",1,"portfolio","Trait","magazine:l"],
+  "por-lumen": ["#f59e0b",1,"portfolio","Lumen","poster:d"],
+  "por-prisme": ["#0ea5e9",1,"portfolio","Prisme","aurora:d"],
+  "por-esquisse": ["#64748b",0,"portfolio","Esquisse","center"],
+  "por-palette": ["#db2777",0,"portfolio","Palette","split:l"],
+  "por-focale": ["#0f766e",1,"portfolio","Focale","glass:d"],
+  "por-vernis": ["#a16207",0,"portfolio","Vernis","banner"],
+  "por-croquis": ["#4338ca",1,"portfolio","Croquis","center:l"],
+  "smm-pulse": ["#06b6d4",0,"smm","Pulse","aurora:d"],
+  "smm-signal": ["#0ea5a4",0,"smm","Signal","glass"],
+  "smm-radar": ["#ef4444",1,"smm","Radar","banner:d"],
+  "smm-flux": ["#8b5cf6",1,"smm","Flux","poster:d"],
+  "smm-orbite": ["#f59e0b",0,"smm","Orbite","center:d"],
+  "smm-impact": ["#e11d48",1,"smm","Impact","split:d"],
+  "smm-eclair": ["#eab308",0,"smm","Éclair","minimal:l"],
+  "smm-cible": ["#2563eb",0,"smm","Cible","banner"],
+  "smm-vague": ["#0d9488",0,"smm","Vague","center"],
+  "smm-spirale": ["#c026d3",1,"smm","Spirale","split"],
+  "mus-rythme": ["#9333ea",1,"musique","Rythme","poster:d"],
+  "mus-accord": ["#2563eb",0,"musique","Accord","aurora:d"],
+  "mus-vinyle": ["#f97316",1,"musique","Vinyle","glass:d"],
+  "mus-scene": ["#ef4444",0,"musique","Scène","center:d"],
+  "mus-tempo": ["#14b8a6",1,"musique","Tempo","banner:d"],
+  "mus-melodie": ["#db2777",0,"musique","Mélodie","studio:l"],
+  "mus-refrain": ["#a16207",1,"musique","Refrain","magazine:l"],
+  "mus-groove": ["#84cc16",1,"musique","Groove","split:d"],
+  "mus-octave": ["#6366f1",0,"musique","Octave","glass"],
+  "mus-basse": ["#0f172a",0,"musique","Basse","center"],
+  "edu-campus": ["#1d4ed8",0,"education","Campus","banner"],
+  "edu-savoir": ["#0f766e",0,"education","Savoir","split:l"],
+  "edu-cursus": ["#b45309",0,"education","Cursus","center:l"],
+  "edu-these": ["#7c2d12",1,"education","Thèse","magazine:l"],
+  "edu-atrium": ["#0284c7",0,"education","Atrium","glass"],
+  "edu-promo": ["#e11d48",1,"education","Promo","minimal:l"],
+  "edu-classe": ["#16a34a",0,"education","Classe","studio:l"],
+  "edu-lettres": ["#6d28d9",1,"education","Lettres","split:d"],
+  "edu-cahier": ["#ca8a04",1,"education","Cahier","center"],
+  "edu-tableau": ["#334155",1,"education","Tableau","banner:d"],
+  "san-soin": ["#0d9488",0,"sante","Soin","split:l"],
+  "san-vita": ["#16a34a",0,"sante","Vita","center:l"],
+  "san-clinique": ["#0369a1",0,"sante","Clinique","banner"],
+  "san-aloes": ["#4d7c0f",0,"sante","Aloès","glass"],
+  "san-seve": ["#15803d",1,"sante","Sève","minimal:l"],
+  "san-salus": ["#be123c",1,"sante","Salus","studio:l"],
+  "san-cardio": ["#dc2626",0,"sante","Cardio","split"],
+  "san-rosee": ["#db2777",1,"sante","Rosée","magazine:l"],
+  "san-quietude": ["#6366f1",1,"sante","Quiétude","center"],
+  "san-opale": ["#0e7490",0,"sante","Opale","split:d"],
+  "imm-toit": ["#0f766e",0,"immobilier","Toit","banner"],
+  "imm-foyer": ["#b45309",0,"immobilier","Foyer","split:l"],
+  "imm-pierre": ["#57534e",0,"immobilier","Pierre","studio:l"],
+  "imm-domaine": ["#166534",1,"immobilier","Domaine","magazine:l"],
+  "imm-residence": ["#1e40af",0,"immobilier","Résidence","glass"],
+  "imm-parcelle": ["#ca8a04",0,"immobilier","Parcelle","center:l"],
+  "imm-loft": ["#111827",1,"immobilier","Loft","minimal:l"],
+  "imm-villa": ["#0891b2",1,"immobilier","Villa","poster"],
+  "imm-clef": ["#c9a227",1,"immobilier","Clef","split:d"],
+  "imm-cadastre": ["#7c3aed",1,"immobilier","Cadastre","banner:d"],
+  "evt-fete": ["#c026d3",1,"evenement","Fête","poster:d"],
+  "evt-gala": ["#c9a227",1,"evenement","Gala","center:d"],
+  "evt-bal": ["#be123c",0,"evenement","Bal","aurora:d"],
+  "evt-noces": ["#db2777",0,"evenement","Noces","center:l"],
+  "evt-ceremonie": ["#78350f",1,"evenement","Cérémonie","magazine:l"],
+  "evt-lumieres": ["#f59e0b",0,"evenement","Lumières","glass"],
+  "evt-banquet": ["#0f766e",0,"evenement","Banquet","split:l"],
+  "evt-reception": ["#4338ca",0,"evenement","Réception","studio:l"],
+  "evt-confetti": ["#ea580c",0,"evenement","Confetti","center"],
+  "evt-podium": ["#ef4444",1,"evenement","Podium","banner:d"],
+  "ass-entraide": ["#b45309",0,"association","Entraide","center:l"],
+  "ass-lien": ["#0284c7",0,"association","Lien","split:l"],
+  "ass-racines": ["#4d7c0f",0,"association","Racines","glass"],
+  "ass-commun": ["#1d4ed8",0,"association","Commun","banner"],
+  "ass-solidaire": ["#dc2626",1,"association","Solidaire","magazine:l"],
+  "ass-espoir": ["#0d9488",0,"association","Espoir","minimal:l"],
+  "ass-union": ["#6d28d9",1,"association","Union","studio:l"],
+  "ass-mission": ["#15803d",1,"association","Mission","center"],
+  "ass-cause": ["#e11d48",1,"association","Cause","poster"],
+  "ass-partage": ["#ca8a04",1,"association","Partage","split"],
+  "bea-satin": ["#db2777",0,"beaute","Satin","center:l"],
+  "bea-eclat": ["#c9a227",0,"beaute","Éclat","split:l"],
+  "bea-rose": ["#e11d48",0,"beaute","Rose","studio:l"],
+  "bea-velours": ["#7c2d12",1,"beaute","Velours","minimal:l"],
+  "bea-nacre": ["#a78bfa",0,"beaute","Nacre","glass"],
+  "bea-magnolia": ["#be185d",1,"beaute","Magnolia","magazine:l"],
+  "bea-soie": ["#0f172a",1,"beaute","Soie","center:d"],
+  "bea-petale": ["#f472b6",0,"beaute","Pétale","banner"],
+  "bea-mirage": ["#8b5cf6",1,"beaute","Mirage","aurora:d"],
+  "bea-orchidee": ["#c026d3",1,"beaute","Orchidée","split:d"],
+  "med-gazette": ["#be123c",0,"media","Gazette","magazine:l"],
+  "med-une": ["#dc2626",1,"media","Une","poster:d"],
+  "med-edito": ["#111827",0,"media","Édito","minimal:l"],
+  "med-chronique": ["#1d4ed8",0,"media","Chronique","banner"],
+  "med-reporter": ["#0f766e",0,"media","Reporter","split:l"],
+  "med-antenne": ["#7c3aed",1,"media","Antenne","studio:l"],
+  "med-journal": ["#ca8a04",1,"media","Journal","glass:d"],
+  "med-presse": ["#475569",0,"media","Presse","center:l"],
+  "med-depeche": ["#06b6d4",1,"media","Dépêche","aurora:d"],
+  "med-tribune": ["#ea580c",1,"media","Tribune","poster"],
+  "age-concept": ["#4f46e5",0,"agence","Concept","studio:l"],
+  "age-brief": ["#ef4444",1,"agence","Brief","poster:d"],
+  "age-maquette": ["#111827",0,"agence","Maquette","minimal:l"],
+  "age-vecteur": ["#8b5cf6",1,"agence","Vecteur","aurora:d"],
+  "age-levier": ["#0ea5e9",0,"agence","Levier","split:l"],
+  "age-axe": ["#0f766e",1,"agence","Axe","banner:d"],
+  "age-cap": ["#f59e0b",1,"agence","Cap","center:d"],
+  "age-marque": ["#be123c",0,"agence","Marque","magazine:l"],
+  "age-idee": ["#14b8a6",0,"agence","Idée","glass"],
+  "age-kiosque": ["#a3e635",1,"agence","Kiosque","poster"],
+  "hot-suite": ["#a16207",0,"hotel","Suite","glass"],
+  "hot-palace": ["#c9a227",1,"hotel","Palace","center:d"],
+  "hot-riad": ["#b45309",0,"hotel","Riad","split:l"],
+  "hot-escale": ["#0369a1",0,"hotel","Escale","studio:l"],
+  "hot-auberge": ["#78350f",1,"hotel","Auberge","magazine:l"],
+  "hot-lodge": ["#166534",0,"hotel","Lodge","banner"],
+  "hot-oasis": ["#0891b2",0,"hotel","Oasis","minimal:l"],
+  "hot-terrasse": ["#ea580c",1,"hotel","Terrasse","center:l"],
+  "hot-pavillon": ["#6d28d9",1,"hotel","Pavillon","aurora:d"],
+  "hot-belvedere": ["#0f172a",0,"hotel","Belvédère","center"],
+  "voy-boussole": ["#0369a1",0,"voyage","Boussole","banner"],
+  "voy-sentier": ["#4d7c0f",0,"voyage","Sentier","glass"],
+  "voy-periple": ["#ea580c",1,"voyage","Périple","poster"],
+  "voy-escapade": ["#0891b2",0,"voyage","Escapade","split:l"],
+  "voy-safari": ["#a16207",0,"voyage","Safari","center"],
+  "voy-carnet": ["#7c2d12",1,"voyage","Carnet","studio:l"],
+  "voy-dune": ["#d6a76b",1,"voyage","Dune","magazine:l"],
+  "voy-odyssee": ["#4338ca",1,"voyage","Odyssée","aurora:d"],
+  "voy-rivage": ["#14b8a6",0,"voyage","Rivage","minimal:l"],
+  "voy-capvert": ["#16a34a",1,"voyage","Cap-Vert","split"],
+  "aut-moteur": ["#dc2626",0,"auto","Moteur","poster:d"],
+  "aut-piston": ["#f59e0b",1,"auto","Piston","banner:d"],
+  "aut-chassis": ["#475569",0,"auto","Châssis","split:d"],
+  "aut-turbo": ["#0ea5e9",1,"auto","Turbo","glass:d"],
+  "aut-bitume": ["#111827",0,"auto","Bitume","center"],
+  "aut-cylindre": ["#16a34a",0,"auto","Cylindre","minimal:l"],
+  "aut-carrosserie": ["#7c3aed",0,"auto","Carrosserie","studio:l"],
+  "aut-rallye": ["#ea580c",1,"auto","Rallye","banner"],
+  "aut-pilote": ["#be123c",0,"auto","Pilote","split:l"],
+  "aut-vitesse": ["#facc15",1,"auto","Vitesse","poster"],
+  "spo-force": ["#ea580c",0,"sport","Force","poster:d"],
+  "spo-sprint": ["#ef4444",0,"sport","Sprint","glass:d"],
+  "spo-arene": ["#16a34a",1,"sport","Arène","banner:d"],
+  "spo-elan": ["#06b6d4",1,"sport","Élan","aurora:d"],
+  "spo-defi": ["#a3e635",0,"sport","Défi","split:d"],
+  "spo-titan": ["#facc15",1,"sport","Titan","center:d"],
+  "spo-souffle": ["#0ea5e9",0,"sport","Souffle","poster"],
+  "spo-endurance": ["#111827",0,"sport","Endurance","minimal:l"],
+  "spo-stade": ["#15803d",0,"sport","Stade","split:l"],
+  "spo-muscle": ["#be123c",1,"sport","Muscle","center"],
+  "jur-droit": ["#7c2d12",0,"juridique","Droit","magazine:l"],
+  "jur-barreau": ["#1e3a8a",0,"juridique","Barreau","studio:l"],
+  "jur-equite": ["#334155",1,"juridique","Équité","minimal:l"],
+  "jur-verdict": ["#111827",0,"juridique","Verdict","banner"],
+  "jur-notaire": ["#9a7b4f",0,"juridique","Notaire","split:l"],
+  "jur-maitre": ["#c9a227",1,"juridique","Maître","center:d"],
+  "jur-loi": ["#0f766e",0,"juridique","Loi","glass"],
+  "jur-sceau": ["#be123c",1,"juridique","Sceau","center:l"],
+  "jur-greffe": ["#4338ca",1,"juridique","Greffe","split:d"],
+  "jur-code": ["#166534",1,"juridique","Code","banner:d"],
+  "tec-octet": ["#6366f1",0,"tech","Octet","aurora:d"],
+  "tec-nuage": ["#0ea5e9",0,"tech","Nuage","split:d"],
+  "tec-quantum": ["#8b5cf6",1,"tech","Quantum","glass:d"],
+  "tec-circuit": ["#10b981",1,"tech","Circuit","banner:d"],
+  "tec-binaire": ["#111827",0,"tech","Binaire","minimal:l"],
+  "tec-matrice": ["#0f766e",0,"tech","Matrice","studio:l"],
+  "tec-cortex": ["#e11d48",1,"tech","Cortex","center:d"],
+  "tec-serveur": ["#2563eb",1,"tech","Serveur","poster:d"],
+  "tec-algo": ["#f59e0b",0,"tech","Algo","split:l"],
+  "tec-neurone": ["#c026d3",1,"tech","Neurone","center:l"]
+};
+// @site-catalog:end
+(function registerSiteCatalog() {
+  try {
+    const LG = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln'];
+    Object.keys(SITE_CATALOG).forEach((id) => {
+      const d = SITE_CATALOG[id], key = 'site_template_' + id;
+      if (!SITE_TEMPLATES[id]) { const e = { label: key, accent: d[0], type: d[2] }; if (d[1]) e.premium = true; SITE_TEMPLATES[id] = e; }
+      LG.forEach((l) => { if (typeof addTranslation === 'function') addTranslation(l, key, d[3]); }); // les noms sont des noms propres : identiques dans toutes les langues
+    });
+  } catch (e) { /* ignore */ }
+})();
+// Identifiants des modèles d'une activité (gratuits d'abord, puis Pro) : les 10 modèles conçus pour elle.
+function siteCatalogOf(type) {
+  const ids = Object.keys(SITE_CATALOG).filter((id) => SITE_CATALOG[id][2] === type);
+  return ids.filter((id) => !SITE_CATALOG[id][1]).concat(ids.filter((id) => SITE_CATALOG[id][1]));
+}
 const SITE_PREMIUM_PRICE = 20; // en $, par mois -- Pack Site Professionnel
 const SITE_DOMAIN_PRICE_MONTH = 4; // en $, par mois -- base du calcul automatique des formules d'achat de domaine (distinct des 20$/mois Premium ci-dessus ; doit rester identique à SITE_DOMAIN_PRICE_MONTH dans api/payments-actions.js)
 const SITE_FREE_PHOTO_LIMIT = 6;
@@ -13438,7 +13659,7 @@ function cnLoadSiteStart(ok, ko) {
 }
 // Galerie des modèles (vrais sites en aperçu) : chargée seulement sur l'écran « Crée ton site » quand la personne n'a pas encore de site.
 function cnLoadSiteGallery() {
-  try { cnLazyModule('data-cn-sg', 'site-gallery.js?v=20261209', () => !!window.__cnSiteGallery, () => {}, () => {}); } catch (e) { /* jamais bloquant */ }
+  try { cnLazyModule('data-cn-sg', 'site-gallery.js?v=20261210', () => !!window.__cnSiteGallery, () => {}, () => {}); } catch (e) { /* jamais bloquant */ }
 }
 function openSiteStart(opts) {
   if (!currentUser) { openAuth('register'); return; }
@@ -13520,6 +13741,7 @@ function siteLandingHtml() {
     <section class="sfl-hero">
       <h2>${t('sfl_title')}</h2>
       <p>${t('sfl_sub')}</p>
+      <ul class="sfl-chips"><li>${t('sfl_chip_models').replace('{n}', String(Object.keys(SITE_TEMPLATES).length))}</li><li>${t('sfl_chip_langs')}</li><li>${t('sfl_chip_free')}</li></ul>
       <button class="btn btn-primary sfl-cta" onclick="openSiteStart()">${t('site_create_btn')}</button>
       <small>${t('sfl_free')}</small>
     </section>
@@ -14000,7 +14222,7 @@ function cnLoadSiteModels(ok, ko) {
   let sc = document.querySelector('script[data-cn-sm]');
   if (!sc) {
     sc = document.createElement('script');
-    sc.src = 'site-models.js?v=20261106b'; sc.async = true; sc.setAttribute('data-cn-sm', '1');
+    sc.src = 'site-models.js?v=20261210'; sc.async = true; sc.setAttribute('data-cn-sm', '1');
     sc.onerror = () => { if (sc.parentNode) sc.parentNode.removeChild(sc); if (ko) ko(); };
     document.head.appendChild(sc);
   }
@@ -14039,6 +14261,7 @@ function selectSiteType(ty) {
   const label = document.getElementById('site-items-label');
   if (label) label.textContent = siteTypeText(ty, 2);
   const bn = document.getElementById('site-type-banner'); if (bn) { bn.style.setProperty('--g', siteTypeGrad(ty)); bn.innerHTML = siteTypeBannerInner(ty); }
+  try { sfmRebuildModels(); } catch (e) { /* jamais bloquant */ }
   const imp = document.getElementById('site-smm-import'); if (imp) imp.classList.toggle('hidden', ty !== 'smm');
   const man = document.getElementById('site-manual-items'); if (man) man.classList.toggle('hidden', ty === 'smm');
   const lab = document.getElementById('site-items-label'); if (lab) lab.classList.toggle('hidden', ty === 'smm');
@@ -14681,7 +14904,7 @@ const SITE_MODEL_LOOK = {
   tanganyika:'banner', leopard:'studio:l', equateur:'center:l', lualaba:'glass', kasai:'split:l',
 };
 function siteModelThumb(id, accent) {
-  const look = String(SITE_MODEL_LOOK[id] || 'glass').split(':');
+  const look = String(SITE_MODEL_LOOK[id] || (SITE_CATALOG[id] && SITE_CATALOG[id][4]) || 'glass').split(':');
   const lay = look[0];
   const dark = look[1] === 'd';
   const bg = dark ? '#101a2c' : '#f3f5f9';
@@ -14706,24 +14929,38 @@ function siteModelThumb(id, accent) {
 }
 const SITE_MODELS_VISIBLE = 12;
 const SITE_MODELS_FEATURED = ['classique', 'ardoise', 'corporate', 'minimal', 'studio', 'magazine', 'savane', 'poster', 'aurora'];
-function siteModelPickerHtml(selected, isPremium) {
-  const ids = Object.keys(SITE_TEMPLATES);
-  // Les premiers modèles montrés sont ceux de chaque composition d'accueil, pour que le premier coup d'œil montre la variété.
-  const featured = SITE_MODELS_FEATURED.filter(k => ids.includes(k));
-  const first = (ids.includes(selected) ? [selected] : []).concat(featured.filter(k => k !== selected));
-  const order = first.concat(ids.filter(k => !first.includes(k)));
+// Cartes du choix de modèle. D'abord les 10 modèles conçus pour l'activité choisie, puis les styles généraux (cachés derrière « Voir les … modèles »).
+function siteModelPickerInner(selected, isPremium, type) {
+  const own = siteCatalogOf(type);
+  const general = Object.keys(SITE_TEMPLATES).filter(k => !SITE_CATALOG[k]);
+  const featured = SITE_MODELS_FEATURED.filter(k => general.includes(k));
+  const rest = featured.concat(general.filter(k => !featured.includes(k)));
+  // Le modèle déjà choisi reste toujours visible en premier, même s'il vient d'une autre activité ou des styles généraux.
+  const pin = (selected && SITE_TEMPLATES[selected] && !own.includes(selected)) ? [selected] : [];
+  const order = pin.concat(own, rest.filter(k => k !== selected));
+  const shown = pin.length + own.length;
   const cards = order.map((id, i) => {
     const tpl = SITE_TEMPLATES[id];
     const on = id === selected;
     const pro = !!tpl.premium;
-    return `<button type="button" class="sfm-model${on ? ' on' : ''}${pro && !isPremium ? ' locked' : ''}${i >= SITE_MODELS_VISIBLE ? ' extra' : ''}" role="radio" aria-checked="${on ? 'true' : 'false'}" data-tpl="${id}" onclick="sfmPickModel('${id}')">
+    return `<button type="button" class="sfm-model${on ? ' on' : ''}${pro && !isPremium ? ' locked' : ''}${i >= shown ? ' extra' : ''}" role="radio" aria-checked="${on ? 'true' : 'false'}" data-tpl="${id}" onclick="sfmPickModel('${id}')">
       <span class="sfm-model-art">${siteModelThumb(id, tpl.accent)}</span>
       <span class="sfm-model-name"><i style="background:${tpl.accent}"></i><b>${escapeHtml(t(tpl.label))}</b>${pro ? '<em>PRO</em>' : ''}</span>
     </button>`;
   }).join('');
-  const more = ids.length > SITE_MODELS_VISIBLE
-    ? `<button type="button" class="sfm-models-more" id="sfm-models-more" onclick="sfmModelsToggle()">${t('sfm_models_more').replace('{n}', String(ids.length))}</button>` : '';
-  return `<div class="sfm-models" id="sfm-models" role="radiogroup" aria-labelledby="sfm-models-label">${cards}</div>${more}${isPremium ? '' : `<p class="sfm-hint" style="margin:10px 0 0">${t('sfm_models_pro_hint')}</p>`}`;
+  const more = order.length > shown
+    ? `<button type="button" class="sfm-models-more" id="sfm-models-more" onclick="sfmModelsToggle()">${t('sfm_models_more').replace('{n}', String(order.length))}</button>` : '';
+  const head = own.length ? `<p class="sfm-models-for">${escapeHtml(t('sfm_models_for').replace('{type}', siteTypeText(type, 0)))}</p>` : '';
+  return `${head}<div class="sfm-models" id="sfm-models" role="radiogroup" aria-labelledby="sfm-models-label">${cards}</div>${more}${isPremium ? '' : `<p class="sfm-hint" style="margin:10px 0 0">${t('sfm_models_pro_hint')}</p>`}`;
+}
+function siteModelPickerHtml(selected, isPremium, type) {
+  return `<div id="sfm-models-wrap">${siteModelPickerInner(selected, isPremium, type || 'entreprise')}</div>`;
+}
+// Quand la personne change d'activité dans le formulaire, la liste des modèles conçus pour elle change aussi.
+function sfmRebuildModels() {
+  const wrap = document.getElementById('sfm-models-wrap'), sel = document.getElementById('site-template');
+  if (!wrap || !sel) return;
+  wrap.innerHTML = siteModelPickerInner(sel.value, siteIsPremiumActive(editingSiteExisting || {}, 'content'), currentSiteTypeValue());
 }
 function sfmSyncModels() {
   const sel = document.getElementById('site-template');
@@ -14742,7 +14979,7 @@ function sfmModelsToggle(forceOpen) {
   if (!box) return;
   const open = forceOpen === true ? true : !box.classList.contains('all');
   box.classList.toggle('all', open);
-  if (btn) btn.textContent = open ? t('sfm_models_less') : t('sfm_models_more').replace('{n}', String(Object.keys(SITE_TEMPLATES).length));
+  if (btn) btn.textContent = open ? t('sfm_models_less') : t('sfm_models_more').replace('{n}', String(box.querySelectorAll('.sfm-model').length));
 }
 function sfmPickModel(id) {
   const info = SITE_TEMPLATES[id];
@@ -14838,7 +15075,7 @@ function openSiteForm() {
           <div class="field" style="margin-bottom:0">
             <label id="sfm-models-label" for="site-template">${t('site_field_template')}</label>
             <select id="site-template" class="select-input sfm-tpl-select" hidden tabindex="-1" aria-hidden="true">${templateOptions}</select>
-            ${siteModelPickerHtml(s.template || 'classique', isPremium)}
+            ${siteModelPickerHtml(s.template || 'classique', isPremium, chosenType)}
           </div>`)}
         ${sfmCard('', '', `
           <div class="field">
@@ -14983,6 +15220,7 @@ function openSiteForm() {
   document.body.insertAdjacentHTML('beforeend', html);
   document.body.classList.add('fs-open');
   sfmWatchErrors();
+  sfmDraftStart(chosenType);
 
   const existingServices = Array.isArray(s.services) && s.services.length > 0 ? s.services : [];
   existingServices.forEach(sv => addSiteServiceRow(sv));
@@ -15021,7 +15259,72 @@ function sfmGo(n) {
   const cur = page.querySelector('.sfm-step.on');
   if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* facultatif */ } }
 }
+// ---- Brouillon d'un NOUVEAU site : les textes saisis sont gardés sur l'appareil (14 jours) ----
+// Si l'on quitte le formulaire ou si l'application se ferme, on reprend là où l'on s'était arrêté.
+const SFM_DRAFT_IDS = ['site-business-name', 'site-tagline', 'site-slug', 'site-template', 'site-about', 'site-announcement', 'site-hours', 'site-address', 'site-phone', 'site-whatsapp', 'site-email', 'site-facebook', 'site-instagram', 'site-tiktok', 'site-domain'];
+let sfmDraftTimer = null;
+let sfmDraftSkip = false;
+let sfmDirty = false;
+function sfmDraftKey() { return 'cn_site_draft_v1_' + ((currentUser && currentUser.uid) || 'anon'); }
+function sfmDraftRead() {
+  try {
+    const d = JSON.parse(localStorage.getItem(sfmDraftKey()) || 'null');
+    return d && typeof d === 'object' && d.f && Date.now() - (d.t || 0) < 14 * 86400000 ? d : null;
+  } catch (e) { return null; }
+}
+function sfmDraftClear() { try { localStorage.removeItem(sfmDraftKey()); } catch (e) { /* stockage indisponible */ } }
+function sfmDraftSave() {
+  if (editingSiteExisting || !document.getElementById('site-form-modal')) return;
+  const f = {};
+  SFM_DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && el.value) f[id] = String(el.value).slice(0, 2000); });
+  const services = Array.from(document.querySelectorAll('#site-service-rows .invoice-item-row')).map(r => ({
+    name: ((r.querySelector('.site-service-name') || {}).value || '').slice(0, 120),
+    price: ((r.querySelector('.site-service-price') || {}).value || '').slice(0, 40),
+    desc: ((r.querySelector('.site-service-desc') || {}).value || '').slice(0, 160)
+  })).filter(x => x.name || x.price || x.desc).slice(0, 30);
+  // Rien d'utile (formulaire vide ou seulement la vitrine proposée par défaut) : pas de brouillon.
+  if (!f['site-business-name'] && !f['site-tagline'] && !f['site-about'] && !services.length) { sfmDraftClear(); return; }
+  try { localStorage.setItem(sfmDraftKey(), JSON.stringify({ t: Date.now(), type: currentSiteTypeValue(), f, services })); } catch (e) { /* stockage plein ou indisponible */ }
+}
+function sfmDraftLater() { clearTimeout(sfmDraftTimer); sfmDraftTimer = setTimeout(sfmDraftSave, 600); }
+function sfmDraftReset() {
+  sfmDraftClear();
+  SFM_DRAFT_IDS.forEach(id => { const el = document.getElementById(id); if (el && el.tagName !== 'SELECT') el.value = ''; });
+  const sl = document.getElementById('site-slug'); if (sl) delete sl.dataset.touched;
+  const pv = document.getElementById('site-slug-preview'); if (pv) pv.textContent = '';
+  const rows = document.getElementById('site-service-rows'); if (rows) rows.innerHTML = '';
+  const note = document.getElementById('sfm-draft-note'); if (note) note.remove();
+}
+function sfmDraftStart(chosenType) {
+  sfmDraftSkip = false;
+  sfmDirty = false;
+  const page = document.getElementById('site-form-modal'); if (!page) return;
+  const markDirty = (e) => { if (e && e.target && e.target.type === 'file') return; sfmDirty = true; };
+  page.addEventListener('input', markDirty);
+  page.addEventListener('change', markDirty);
+  if (editingSiteExisting) return;
+  const d = sfmDraftRead();
+  if (d && d.type === chosenType) {
+    Object.keys(d.f).forEach(id => {
+      const el = document.getElementById(id); if (!el) return;
+      if (el.tagName === 'SELECT') { const o = Array.from(el.options).find(x => x.value === d.f[id] && !x.disabled); if (o) el.value = o.value; return; }
+      el.value = d.f[id];
+    });
+    if (d.f['site-slug']) { const sl = document.getElementById('site-slug'); if (sl) sl.dataset.touched = '1'; const pv = document.getElementById('site-slug-preview'); if (pv) pv.textContent = d.f['site-slug']; }
+    (Array.isArray(d.services) ? d.services : []).forEach(sv => addSiteServiceRow(sv));
+    const head = page.querySelector('.sfm-pane[data-pane="0"] .sfm-head');
+    if (head) head.insertAdjacentHTML('afterend', `<div class="sfm-draft" id="sfm-draft-note"><span>${escapeHtml(t('sfm_draft_back'))}</span><button type="button" onclick="sfmDraftReset()">${escapeHtml(t('sfm_draft_reset'))}</button></div>`);
+  }
+  page.addEventListener('input', sfmDraftLater);
+  page.addEventListener('change', sfmDraftLater);
+}
 function closeSiteForm() {
+  // Site déjà publié : si des changements ne sont pas enregistrés, on demande avant de quitter.
+  if (editingSiteExisting && sfmDirty && !sfmDraftSkip) { let ok = true; try { ok = window.confirm(t('sfm_leave_q')); } catch (e) { ok = true; } if (!ok) return; }
+  sfmDirty = false;
+  clearTimeout(sfmDraftTimer);
+  if (!editingSiteExisting && !sfmDraftSkip) sfmDraftSave();
+  sfmDraftSkip = false;
   if (sfmErrObserver) { try { sfmErrObserver.disconnect(); } catch (e) { /* ignore */ } sfmErrObserver = null; }
   const m = document.getElementById('site-form-modal'); if (m) m.remove();
   if (!document.querySelector('.fs-page')) document.body.classList.remove('fs-open');
@@ -15494,6 +15797,7 @@ async function saveMySite() {
     // Nouveau site : il démarre avec le contenu du modèle choisi (textes, services et illustrations d'exemple, sans faux avis ni faux chiffres).
     // Le serveur ne remplit que les champs encore vides ; si cet appel échoue, le site reste tout à fait utilisable.
     if (!editingSiteExisting) { try { await siteHelpCall({ action: 'site_owner_seed' }); } catch (e) { /* facultatif */ } }
+    sfmDraftSkip = true; sfmDirty = false; sfmDraftClear();
     closeSiteForm();
     showToast(t('site_saved_toast'), 'success');
     editingSiteExisting = null;
@@ -16801,7 +17105,10 @@ const SX_T = {
   en: { space: 'My space', space_sub: 'Site administration', help: 'Help for my site', help_sub: 'Write to us', notpub: 'Publish your site first (Pro Pack) to open your online space. You can already write to us in “Help for my site”.', h_intro: 'Write here what your site needs: changes, domain name, payment, a problem… The team replies here and by notification.', cat: { modification: 'Site change', domaine: 'Domain name', paiement: 'Payment / subscription', bug: 'Technical problem', autre: 'Other request' }, ph: 'Describe what you need…', send: 'Send', sent: 'Message sent ✓', empty: 'No messages yet.', you: 'You', team: 'Coeurnoh team', short: 'Write your message (3 characters minimum).', st: { open: 'Waiting for a reply', answered: 'Answered', closed: 'Resolved' }, nosite: 'Create your site first.' },
   es: { space: 'Mi espacio', space_sub: 'Administración del sitio', help: 'Ayuda para mi sitio', help_sub: 'Escríbenos', notpub: 'Publica primero tu sitio (Pack Pro) para abrir tu espacio en línea. Ya puedes escribirnos en «Ayuda para mi sitio».', h_intro: 'Escribe aquí lo que necesita tu sitio: cambios, dominio, pago, un problema… El equipo responde aquí y por notificación.', cat: { modification: 'Cambio en el sitio', domaine: 'Nombre de dominio', paiement: 'Pago / suscripción', bug: 'Problema técnico', autre: 'Otra solicitud' }, ph: 'Describe lo que necesitas…', send: 'Enviar', sent: 'Mensaje enviado ✓', empty: 'Aún no hay mensajes.', you: 'Tú', team: 'Equipo Coeurnoh', short: 'Escribe tu mensaje (mínimo 3 caracteres).', st: { open: 'Esperando respuesta', answered: 'Respondido', closed: 'Resuelto' }, nosite: 'Crea primero tu sitio.' },
   it: { space: 'Il mio spazio', space_sub: 'Amministrazione del sito', help: 'Aiuto per il mio sito', help_sub: 'Scrivici', notpub: 'Pubblica prima il sito (Pack Pro) per aprire il tuo spazio online. Puoi già scriverci in «Aiuto per il mio sito».', h_intro: 'Scrivi qui di cosa ha bisogno il tuo sito: modifiche, dominio, pagamento, problemi… Il team risponde qui e con una notifica.', cat: { modification: 'Modifica del sito', domaine: 'Nome di dominio', paiement: 'Pagamento / abbonamento', bug: 'Problema tecnico', autre: 'Altra richiesta' }, ph: 'Descrivi di cosa hai bisogno…', send: 'Invia', sent: 'Messaggio inviato ✓', empty: 'Nessun messaggio per ora.', you: 'Tu', team: 'Team Coeurnoh', short: 'Scrivi il messaggio (minimo 3 caratteri).', st: { open: 'In attesa di risposta', answered: 'Risposto', closed: 'Risolto' }, nosite: 'Crea prima il tuo sito.' },
-  pt: { space: 'Meu espaço', space_sub: 'Administração do site', help: 'Ajuda para o meu site', help_sub: 'Escreva para nós', notpub: 'Publique primeiro seu site (Pack Pro) para abrir seu espaço online. Você já pode nos escrever em «Ajuda para o meu site».', h_intro: 'Escreva aqui o que seu site precisa: alterações, domínio, pagamento, um problema… A equipe responde aqui e por notificação.', cat: { modification: 'Alteração no site', domaine: 'Nome de domínio', paiement: 'Pagamento / assinatura', bug: 'Problema técnico', autre: 'Outro pedido' }, ph: 'Descreva o que você precisa…', send: 'Enviar', sent: 'Mensagem enviada ✓', empty: 'Nenhuma mensagem por enquanto.', you: 'Você', team: 'Equipe Coeurnoh', short: 'Escreva sua mensagem (mínimo 3 caracteres).', st: { open: 'Aguardando resposta', answered: 'Respondido', closed: 'Resolvido' }, nosite: 'Crie primeiro seu site.' }
+  pt: { space: 'Meu espaço', space_sub: 'Administração do site', help: 'Ajuda para o meu site', help_sub: 'Escreva para nós', notpub: 'Publique primeiro seu site (Pack Pro) para abrir seu espaço online. Você já pode nos escrever em «Ajuda para o meu site».', h_intro: 'Escreva aqui o que seu site precisa: alterações, domínio, pagamento, um problema… A equipe responde aqui e por notificação.', cat: { modification: 'Alteração no site', domaine: 'Nome de domínio', paiement: 'Pagamento / assinatura', bug: 'Problema técnico', autre: 'Outro pedido' }, ph: 'Descreva o que você precisa…', send: 'Enviar', sent: 'Mensagem enviada ✓', empty: 'Nenhuma mensagem por enquanto.', you: 'Você', team: 'Equipe Coeurnoh', short: 'Escreva sua mensagem (mínimo 3 caracteres).', st: { open: 'Aguardando resposta', answered: 'Respondido', closed: 'Resolvido' }, nosite: 'Crie primeiro seu site.' },
+  de: { space: 'Mein Bereich', space_sub: 'Verwaltung der Website', help: 'Hilfe für meine Website', help_sub: 'Schreib uns', notpub: 'Veröffentliche zuerst deine Website (Pro-Paket), um deinen Online-Bereich zu öffnen. Du kannst uns schon unter „Hilfe für meine Website“ schreiben.', h_intro: 'Schreibe hier, was deine Website braucht: Änderung, Domainname, Zahlung, Problem … Das Team antwortet dir hier und per Benachrichtigung.', cat: { modification: 'Änderung der Website', domaine: 'Domainname', paiement: 'Zahlung / Abonnement', bug: 'Technisches Problem', autre: 'Andere Anfrage' }, ph: 'Beschreibe, was du brauchst …', send: 'Senden', sent: 'Nachricht gesendet ✓', empty: 'Noch keine Nachrichten.', you: 'Du', team: 'Coeurnoh-Team', short: 'Schreibe deine Nachricht (mindestens 3 Zeichen).', st: { open: 'Wartet auf Antwort', answered: 'Beantwortet', closed: 'Gelöst' }, nosite: 'Erstelle zuerst deine Website.' },
+  sw: { space: 'Eneo langu', space_sub: 'Usimamizi wa tovuti', help: 'Msaada kwa tovuti yangu', help_sub: 'Tuandikie', notpub: 'Chapisha tovuti yako kwanza (Kifurushi cha Pro) ili kufungua eneo lako mtandaoni. Tayari unaweza kutuandikia kwenye “Msaada kwa tovuti yangu”.', h_intro: 'Andika hapa kile ambacho tovuti yako inahitaji: mabadiliko, jina la kikoa, malipo, tatizo… Timu itakujibu hapa na kwa arifa.', cat: { modification: 'Mabadiliko ya tovuti', domaine: 'Jina la kikoa', paiement: 'Malipo / usajili', bug: 'Tatizo la kiufundi', autre: 'Ombi lingine' }, ph: 'Eleza unachohitaji…', send: 'Tuma', sent: 'Ujumbe umetumwa ✓', empty: 'Hakuna ujumbe kwa sasa.', you: 'Wewe', team: 'Timu ya Coeurnoh', short: 'Andika ujumbe wako (angalau herufi 3).', st: { open: 'Inasubiri jibu', answered: 'Imejibiwa', closed: 'Imetatuliwa' }, nosite: 'Tengeneza tovuti yako kwanza.' },
+  ln: { space: 'Esika na ngai', space_sub: 'Kokamba site', help: 'Lisalisi mpo na site na ngai', help_sub: 'Koma na biso', notpub: 'Bimisa liboso site na yo (Pack Pro) po ofungola esika na yo na internet. Okoki déjà koma na biso na « Lisalisi mpo na site na ngai ».', h_intro: 'Koma awa oyo site na yo esengi: changement, nkombo ya domaine, kofuta, libunga… Lisanga ekopesa yo eyano awa mpe na notification.', cat: { modification: 'Changement ya site', domaine: 'Nkombo ya domaine', paiement: 'Kofuta / abonnement', bug: 'Libunga ya technique', autre: 'Demande mosusu' }, ph: 'Limbola oyo olingi…', send: 'Tinda', sent: 'Message etindami ✓', empty: 'Message ezali te sikoyo.', you: 'Yo', team: 'Lisanga ya Coeurnoh', short: 'Koma message na yo (ba caractères 3 na moke).', st: { open: 'Ezali kozela eyano', answered: 'Eyano epesami', closed: 'Esili' }, nosite: 'Sala liboso site na yo.' }
 };
 function sxT(k) { const d = SX_T[currentLang] || SX_T.fr; return d[k] != null ? d[k] : SX_T.fr[k]; }
 function openSiteSpace(tab) {
