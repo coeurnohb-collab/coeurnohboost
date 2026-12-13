@@ -254,6 +254,108 @@
     });
   }
 
+  // Dernier recours pour une vraie photo : Wikimedia Commons (images libres). Une miniature jpeg/png assez grande, la plus pertinente.
+  function okCommonsPage(u) { return typeof u === 'string' && u.indexOf('https://commons.wikimedia.org/') === 0 && u.length < 400 && !/[\s"'<>]/.test(u); }
+  function commonsPhoto(term) {
+    term = String(term || '').trim();
+    if (!term || term.length > 80) return Promise.resolve(null);
+    var key = 'c|' + norm(term), c = cacheLoad(), hit = c[key], now = Date.now();
+    if (hit && now - (hit.at || 0) < (hit.n ? TTL_NO : TTL_OK)) return Promise.resolve(hit.n ? null : { url: hit.u, title: hit.t, page: hit.p, code: 'commons' });
+    return enqueue(function () {
+      var qs = { format: 'json', formatversion: '2', origin: '*', action: 'query', generator: 'search', gsrnamespace: '6', gsrlimit: '6', gsrsearch: term + ' filetype:bitmap', prop: 'imageinfo', iiprop: 'url|mime|size', iiurlwidth: '560' };
+      var url = 'https://commons.wikimedia.org/w/api.php?' + Object.keys(qs).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(qs[k]); }).join('&');
+      return getJson(url).then(function (j) {
+        var pages = j && j.query && Array.isArray(j.query.pages) ? j.query.pages.slice().sort(function (a, b) { return (a.index || 0) - (b.index || 0); }) : [], out = null;
+        for (var i = 0; i < pages.length && !out; i++) {
+          var ii = pages[i] && pages[i].imageinfo && pages[i].imageinfo[0];
+          if (!ii || !okThumb(ii.thumburl) || !okCommonsPage(ii.descriptionurl) || !/^image\/(jpeg|png)$/.test(String(ii.mime || '')) || (ii.width || 0) < 500) continue;
+          out = { url: ii.thumburl, title: String(pages[i].title || '').replace(/^File:/, '').replace(/\.[A-Za-z0-9]+$/, '').slice(0, 120), page: ii.descriptionurl, code: 'commons' };
+        }
+        var cc = cacheLoad();
+        if (out) cc[key] = { u: out.url, t: out.title, p: out.page, at: Date.now() }; else cc[key] = { n: 1, at: Date.now() };
+        cacheSave();
+        return out;
+      });
+    });
+  }
+
+  /* =====================================================================
+     2 bis. PICTOGRAMMES : une image pour les mots courants quand aucune photo n'existe (salutations, famille, maison, nourriture…).
+     Dessinés ici (SVG), donc visibles tout de suite, sans réseau. Reconnus dans les 8 langues de l'application.
+     ===================================================================== */
+  var PICT = {
+    wave: ['<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',
+      'bonjour bonsoir salut coucou au revoir a bientot hello hi hey goodbye bye see you hola buenos dias buenas tardes noches adios hasta luego chao ciao buongiorno buonasera arrivederci addio ola bom dia boa tarde noite tchau adeus ate logo hallo guten tag morgen abend tschuss auf wiedersehen habari jambo hujambo kwaheri mbote sango salama'],
+    house: ['<path d="M3 10.5 12 3l9 7.5V21H3zM9 21v-6h6v6"/>', 'maison logement habitation foyer house home flat apartment casa hogar vivienda casa abitazione appartamento lar haus wohnung nyumba ndako ndaku'],
+    water: ['<path d="M12 3c-3 4.5-6 7.4-6 11a6 6 0 0 0 12 0c0-3.6-3-6.5-6-11z"/>', 'eau boisson water drink agua bebida acqua bere beber wasser trinken maji mai mayi'],
+    book: ['<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5V4.5M8 7h8"/>', 'livre cahier lecon cours etude book notebook lesson study libro cuaderno leccion estudio libro quaderno lezione studio livro caderno licao estudo buch heft lektion kitabu daftari somo buku mokanda'],
+    sun: ['<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', 'soleil jour chaud sun day hot sunny sol dia calor caliente sole giorno caldo dia quente sonne tag heiss jua siku joto moi mokolo'],
+    moon: ['<path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/>', 'lune nuit moon night luna noche notte lua noite mond nacht mwezi usiku sanza butu'],
+    heart: ['<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>', 'coeur amour aimer merci love heart thanks thank you corazon amor gracias cuore amore grazie coracao obrigado obrigada herz liebe danke moyo upendo asante bolingo mpasi melesi botondi'],
+    phone: ['<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', 'telephone portable appel mobile phone call cell telefono llamada movil telefonino chiamata celular ligacao handy anruf simu telefone'],
+    clock: ['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'heure horloge montre temps hour clock watch time hora reloj tiempo ora orologio tempo uhr zeit stunde saa wakati ntango'],
+    calendar: ['<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>', 'date calendrier semaine mois annee lundi mardi mercredi jeudi vendredi samedi dimanche calendar week month year monday tuesday wednesday thursday friday saturday sunday lunes martes miercoles jueves viernes sabado domingo lunedi martedi mercoledi giovedi venerdi sabato domenica segunda terca quarta quinta sexta montag dienstag mittwoch donnerstag freitag samstag sonntag kalenda juma mwezi mwaka'],
+    car: ['<path d="M5 16h14M3 12l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 7l2 5v6h-3v-2H6v2H3zM7 13h.01M17 13h.01"/>', 'voiture auto car taxi vehicule vehicle coche automovil macchina auto carro automovel gari motuka'],
+    bus: ['<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 21l2-4M16 21l-2-4M8 14h.01M16 14h.01"/>', 'bus train transport metro gare station tren autobus estacion treno stazione trem onibus zug bahnhof basi treni sitasyo'],
+    plane: ['<path d="M21 3 3 10.5l7 2.5 2.5 7zM10 13l5-5"/>', 'avion voyage vol aeroport plane flight travel airport avion viaje vuelo aeropuerto aereo viaggio aeroporto aviao viagem voo flugzeug reise flug ndege safari'],
+    tree: ['<path d="M12 22v-6M12 16c-4 0-6-2.5-6-5 0-1.5.8-2.8 2-3.5C8 5 9.800 3 12 3s4 2 4 4.500c1.200.7 2 2 2 3.500 0 2.500-2 5-6 5z"/>', 'arbre foret nature plante tree forest plant arbol bosque planta albero foresta pianta arvore floresta baum wald pflanze mti msitu mbuyu nzete zamba'],
+    food: ['<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1-3 4-3 8h3"/>', 'manger repas nourriture restaurant dejeuner diner food meal eat lunch dinner comer comida cena almuerzo restaurante mangiare cibo cena pranzo ristorante comer refeicao jantar almoco essen mahlzeit mittagessen abendessen chakula kula chakula bilei kolia'],
+    apple: ['<path d="M12 7c-1-2-3-2.500-4.500-2C5 6 4 9 4 12c0 4 3 9 5 9 1 0 2-.7 3-.7s2 .7 3 .7c2 0 5-5 5-9 0-3-1-6-3.500-7C15 4.500 13 5 12 7zM12 7c0-2 1-3.500 3-4"/>', 'pomme fruit legume banane orange apple banana vegetable manzana platano fruta verdura mela banana frutta verdura maca fruta apfel obst gemuse tunda ndizi matunda ndimu'],
+    cup: ['<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M7 3v2M11 3v2M14 3v2"/>', 'cafe tasse coffee tea cup cafe te taza caffe tazza cha xicara kaffee tee tasse kahawa chai kikombe kopo'],
+    shirt: ['<path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/>', 'vetement chemise habit robe pantalon clothes shirt dress trousers ropa camisa vestido pantalon vestiti camicia abito calcas camisa roupa kleidung hemd kleid hose nguo shati kanzu bilamba'],
+    bed: ['<path d="M3 18v-8M3 14h18v4M21 18v-6a3 3 0 0 0-3-3h-7v5M7 12h.01"/>', 'lit dormir chambre dodo bed sleep bedroom cama dormir dormitorio habitacion letto dormire camera quarto cama schlafen bett schlafzimmer kitanda kulala chumba mbeto kolala'],
+    eye: ['<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>', 'oeil yeux voir regarder eye see look ojo ojos ver mirar occhio vedere guardare olho ver olhar auge sehen schauen jicho macho kuona liso'],
+    ear: ['<path d="M6 9a6 6 0 0 1 12 0c0 3-2 4-3 6-1 2-1 5-4 5a3 3 0 0 1-3-3M10 9a2 2 0 0 1 4 0c0 1.500-2 2-2 4"/>', 'oreille ecouter entendre ear listen hear oreja oido escuchar orecchio ascoltare ouvido ouvir ohr horen hoeren sikio kusikia litoi koyoka'],
+    family: ['<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2M17 11a3 3 0 1 0 0-6M22 21v-1a5 5 0 0 0-4-4.900"/>', 'famille mere pere frere soeur enfant parent ami amis family mother father brother sister child friend friends familia madre padre hermano hermana hijo amigo famiglia madre padre fratello sorella figlio amico mae pai irmao irma filho amigo mutter vater bruder schwester kind freund familie familia mama baba kaka dada mtoto rafiki libota mama tata ndeko mwana'],
+    person: ['<circle cx="12" cy="7" r="3.500"/><path d="M5 21a7 7 0 0 1 14 0"/>', 'personne homme femme garcon fille nom person man woman boy girl name persona hombre mujer nino nina nombre uomo donna ragazzo ragazza nome pessoa homem mulher menino menina nome mensch mann frau junge madchen name mtu mwanaume mwanamke mwanamume jina moto mobali mwasi kombo'],
+    smile: ['<circle cx="12" cy="12" r="9"/><path d="M8 14s1.500 2.500 4 2.500S16 14 16 14M9 9.500h.01M15 9.500h.01"/>', 'content heureux triste sentiment joie happy sad feeling joy smile feliz triste contento alegria felice triste gioia felice triste feliz alegria gluecklich froh traurig furaha huzuni mchangamfu esengo mawa'],
+    money: ['<circle cx="12" cy="12" r="9"/><path d="M14.500 9a2.500 2.500 0 0 0-2.500-1.500c-1.400 0-2.500.8-2.500 2s1 1.700 2.500 2 2.500.8 2.500 2-1.100 2-2.500 2A2.700 2.700 0 0 1 9.500 15M12 6v1.500M12 16.500V18"/>', 'argent prix payer cher monnaie dollar franc money price pay cheap expensive dinero precio pagar caro denaro prezzo pagare costoso dinheiro preco pagar caro geld preis bezahlen teuer pesa bei kulipa fedha mbongo ntalo kofuta'],
+    cart: ['<path d="M3 4h2l2.400 11h10L20 7H6M9 20h.01M17 20h.01"/>', 'marche magasin acheter vendre boutique panier shop store market buy sell tienda mercado comprar vender negozio mercato comprare vendere loja mercado comprar vender laden markt kaufen verkaufen duka soko kununua kuuza ebombelo'],
+    mail: ['<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 'courrier lettre message mail email letter carta mensaje correo lettera messaggio carta mensagem brief nachricht barua ujumbe mokanda'],
+    key: ['<circle cx="8" cy="15" r="4"/><path d="M11 12 21 3M17 7l3 3M15 9l2 2"/>', 'cle cles key llave chiave chave schlussel ufunguo'],
+    door: ['<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M15 12h.01"/>', 'porte entrer sortir ouvrir fermer door enter exit open close puerta entrar salir abrir cerrar porta entrare uscire aprire chiudere porta entrar sair abrir fechar tur offnen schliessen mlango fungua funga ekuke'],
+    chair: ['<path d="M7 4v9M7 13h10M17 13v8M7 13v8M7 4h8a2 2 0 0 1 2 2v7"/>', 'chaise table meuble chair furniture silla mueble sedia mobile cadeira movel stuhl mobel kiti meza meko'],
+    pen: ['<path d="M4 20l1-4L17 4a2 2 0 0 1 3 3L8 19z"/>', 'stylo ecrire ecole crayon pen write school pencil boligrafo escribir escuela lapiz penna scrivere scuola matita caneta escrever escola lapis stift schreiben schule kalamu kuandika shule'],
+    laptop: ['<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', 'ordinateur internet ecran clavier computer screen keyboard ordenador pantalla teclado computer schermo tastiera computador tela teclado rechner bildschirm tastatur kompyuta skrini'],
+    music: ['<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', 'musique chanson chanter danse music song sing dance musica cancion cantar baile canzone cantare ballo musica cancao cantar danca musik lied singen tanzen muziki wimbo kuimba ngoma loyembo koyemba'],
+    flower: ['<circle cx="12" cy="12" r="2.500"/><path d="M12 9.500a3 3 0 1 1 3-3M14.500 12a3 3 0 1 1 3 3M12 14.500a3 3 0 1 1-3 3M9.500 12a3 3 0 1 1-3-3"/>', 'fleur jardin flower garden flor jardin fiore giardino flor jardim blume garten ua bustani'],
+    paw: ['<circle cx="7" cy="10" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="10" r="2"/><path d="M12 12c-3 0-5 2.500-5 5 0 2 2 3 5 3s5-1 5-3c0-2.500-2-5-5-5z"/>', 'animal chien chat vache poule oiseau poisson dog cat cow hen bird fish animal perro gato vaca gallina pajaro pez cane gatto mucca pollo uccello pesce cachorro gato vaca galinha passaro peixe hund katze kuh huhn vogel fisch mnyama mbwa paka ng\'ombe kuku ndege samaki nyama mbwa nyau'],
+    pin: ['<path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/>', 'ville pays adresse lieu city country address place where ciudad pais direccion lugar donde citta paese indirizzo luogo dove cidade pais endereco lugar onde stadt land adresse ort wo mji nchi anwani mahali wapi engumba mboka'],
+    health: ['<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>', 'medecin hopital sante malade medicament doctor hospital health sick medicine medico hospital salud enfermo medicina ospedale salute malato medicina saude doente remedio arzt krankenhaus gesundheit krank medikament daktari hospitali afya mgonjwa dawa monganga lopitalo bokono'],
+    ball: ['<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.600 5.600c3 3 3 9.800 0 12.800M18.400 5.600c-3 3-3 9.800 0 12.800"/>', 'sport football jeu jouer ballon sport soccer game play ball deporte futbol juego jugar balon sport calcio gioco giocare palla esporte futebol jogo jogar bola fussball spiel spielen ball michezo mpira mchezo kucheza masano'],
+    numbers: ['<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>', 'nombre chiffre compter numero number count digit numero contar cifra numero contare numero contar zahl nummer zahlen nambari hesabu motango'],
+    color: ['<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2-.6-1.300.2-2.500 1.500-2.500H17a4 4 0 0 0 4-4c0-5-4-9.500-9-9.500zM7.500 11h.01M10 7.500h.01M14.500 7.500h.01"/>', 'couleur rouge bleu vert jaune noir blanc colour color red blue green yellow black white rojo azul verde amarillo negro blanco rosso blu verde giallo nero bianco vermelho azul verde amarelo preto branco farbe rot blau grun gelb schwarz weiss rangi nyekundu bluu kijani njano nyeusi nyeupe langi motane'],
+    rain: ['<path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.500 1.500A3.500 3.500 0 0 1 17.500 18zM8 21l1-2M12 21l1-2M16 21l1-2"/>', 'pluie meteo nuage temps weather rain cloud lluvia tiempo nube pioggia meteo nuvola chuva tempo nuvem regen wetter wolke mvua hewa wingu mbula'],
+    yes: ['<path d="M20 6 9 17l-5-5"/>', 'oui correct juste vrai yes correct right true si correcto cierto vero sim certo ja richtig ndiyo sahihi iyo malamu'],
+    work: ['<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>', 'travail metier bureau entreprise work job office company job trabajo oficina empresa lavoro ufficio azienda trabalho escritorio empresa arbeit buro firma kazi ofisi kampuni mosala'],
+    school: ['<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.500V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500M22 9v6"/>', 'ecole universite etudiant professeur eleve school university student teacher pupil escuela universidad estudiante profesor alumno scuola universita studente insegnante escola universidade estudante professor aluno schule universitat student lehrer shule chuo mwanafunzi mwalimu kelasi molakisi']
+  };
+  var PICT_STOP = { ya: 1, na: 1, ou: 1, the: 1, de: 1, la: 1, le: 1, el: 1, il: 1, in: 1, to: 1, an: 1, am: 1, im: 1, un: 1, une: 1, et: 1, des: 1, du: 1, en: 1, of: 1, is: 1, es: 1, my: 1, or: 1, as: 1, at: 1, be: 1, do: 1, go: 1, no: 1, on: 1, so: 1, we: 1, wo: 1, ng: 1, ombe: 1 };
+  var PICT_IDX = null;
+  function pictIndex() {
+    if (PICT_IDX) return PICT_IDX;
+    PICT_IDX = { words: {}, phrases: [] };
+    Object.keys(PICT).forEach(function (k) {
+      String(PICT[k][1]).split(/\s+/).forEach(function (w) { w = norm(w).replace(/ /g, ''); if (w && w.length > 1 && !PICT_STOP[w]) { if (!PICT_IDX.words[w]) PICT_IDX.words[w] = k; } });
+    });
+    // expressions de plusieurs mots (au revoir, bom dia, buenos dias…) : repérées dans le texte entier
+    ['au revoir', 'a bientot', 'see you', 'buenos dias', 'buenas tardes', 'buenas noches', 'hasta luego', 'bom dia', 'boa tarde', 'boa noite', 'guten tag', 'guten morgen', 'auf wiedersehen', 'hujambo', 'thank you', 'merci beaucoup'].forEach(function (ph) { PICT_IDX.phrases.push([ph, ph === 'thank you' || ph === 'merci beaucoup' ? 'heart' : 'wave']); });
+    return PICT_IDX;
+  }
+  function pictFor(texts) {
+    var ix = pictIndex(), blob = ' ' + texts.map(norm).join(' | ') + ' ', i;
+    for (i = 0; i < ix.phrases.length; i++) if (blob.indexOf(' ' + ix.phrases[i][0] + ' ') >= 0) return ix.phrases[i][1];
+    var toks = blob.split(/[^a-z0-9']+/).filter(Boolean);
+    // priorité au sens (première source), puis au mot étudié
+    for (i = 0; i < toks.length; i++) if (ix.words[toks[i]]) return ix.words[toks[i]];
+    return '';
+  }
+  function pictSvg(id, size) {
+    var d = PICT[id]; if (!d) return '';
+    return '<svg class="cnv-pict-svg" width="' + (size || 40) + '" height="' + (size || 40) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d[0] + '</svg>';
+  }
+  function vocabPict(v) { return pictFor([String(v && v.meaning || ''), String(v && v.term || '')]); }
+
   /* =====================================================================
      3. VOIX : synthèse vocale + lecteur guidé
      ===================================================================== */
@@ -568,25 +670,52 @@
      ===================================================================== */
   var CUR = null;
   function imgTag(src, alt, cls) { return '<img class="' + cls + '" src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">'; }
+  function sceneHtml(domain) {
+    try { return domain && window.CNArt && window.CNArt.has && window.CNArt.has(domain) ? window.CNArt.art(domain, 'wide') : (window.CNArt && domain ? window.CNArt.art(domain, 'wide') : ''); } catch (e) { return ''; }
+  }
+  function captionFor(r, l) {
+    var cap = (l.visual && l.visual.caption) || r.title, from = r.code === 'commons' ? 'Wikimedia Commons' : T('imgSrc');
+    return '<figcaption class="cnv-cap"><span>' + esc(cap) + '</span><a href="' + esc(r.page) + '" target="_blank" rel="noopener noreferrer">' + esc(from) + '</a></figcaption>';
+  }
+  // Une image est TOUJOURS montrée en haut de la leçon : photo libre (Wikipédia, puis Commons), sinon l'illustration du domaine.
+  // La photo remplace l'illustration dès qu'elle est trouvée ; si rien n'est trouvé, l'illustration reste.
   function figures(root, ctx) {
     var l = ctx.lesson, md = root.querySelector('.cnh-md'); if (!md || root.querySelector('.cnv-figs')) return;
     var host = document.createElement('div'); host.className = 'cnv-figs';
     var d = l.diagram && diagramSvg(l.diagram) ? { svg: diagramSvg(l.diagram), t: T('figT') } : null, auto = false;
-    if (!d) { var ad = autoDiagram(l), s = ad && diagramSvg(ad, { single: true }); if (s) { d = { svg: s, t: T('figAuto') }; auto = true; } }
+    if (!d) { var ad = autoDiagram(l), s2 = ad && diagramSvg(ad, { single: true }); if (s2) { d = { svg: s2, t: T('figAuto') }; auto = true; } }
     if (d) host.insertAdjacentHTML('beforeend', '<figure class="cnv-fig"><figcaption class="cnv-fig-t">' + esc(d.t) + '</figcaption><div class="cnv-fig-b' + (auto ? ' auto' : '') + '">' + d.svg + '</div></figure>');
-    if (!host.firstChild && !(l.visual && l.visual.query)) return;
-    md.parentNode.insertBefore(host, md);
-    if (l.visual && l.visual.query) {
-      var slot = document.createElement('figure'); slot.className = 'cnv-fig cnv-photo loading'; slot.innerHTML = '<div class="cnv-ph"></div>';
+    var query = l.visual && l.visual.query ? l.visual.query : '', scene = sceneHtml(ctx.domain);
+    if (!host.firstChild && !query && !scene) return;
+    var slot = null;
+    if (query || scene) {
+      slot = document.createElement('figure'); slot.className = 'cnv-fig cnv-photo' + (query ? ' loading' : '');
+      slot.innerHTML = '<div class="cnv-ph' + (scene ? ' cnv-scene' : '') + '">' + scene + '</div>';
       host.insertBefore(slot, host.firstChild);
-      photo(l.visual.query, 'en', false).then(function (r) {
+    }
+    md.parentNode.insertBefore(host, md);
+    if (!slot || !query) { if (slot) slot.classList.remove('loading'); return; }
+    function settle(r) {
+      if (!slot.parentNode) return;
+      slot.classList.remove('loading');
+      if (!r) { if (!scene) { slot.remove(); if (!host.firstChild) host.remove(); } return; }
+      var cap = (l.visual && l.visual.caption) || r.title;
+      slot.innerHTML = '<div class="cnv-ph">' + imgTag(r.url, cap, 'cnv-img') + '</div>' + captionFor(r, l);
+      var im = slot.querySelector('img');
+      if (im) im.addEventListener('error', function () {
         if (!slot.parentNode) return;
-        if (!r || !okPage(r.page, r.code)) { slot.remove(); if (!host.firstChild) host.remove(); return; }
-        slot.classList.remove('loading');
-        slot.innerHTML = '<div class="cnv-ph">' + imgTag(r.url, l.visual.caption || r.title, 'cnv-img') + '</div><figcaption class="cnv-cap"><span>' + esc(l.visual.caption || r.title) + '</span><a href="' + esc(r.page) + '" target="_blank" rel="noopener noreferrer">' + esc(T('imgSrc')) + '</a></figcaption>';
-        var im = slot.querySelector('img'); if (im) im.addEventListener('error', function () { slot.remove(); if (!host.firstChild) host.remove(); });
+        if (scene) { slot.innerHTML = '<div class="cnv-ph cnv-scene">' + scene + '</div>'; } else { slot.remove(); if (!host.firstChild) host.remove(); }
       });
     }
+    photo(query, 'en', false).then(function (r) {
+      if (r && okPage(r.page, r.code)) return r;
+      // la page n'a pas de photo libre : même sujet dans la langue de l'élève, puis images libres de Commons
+      var lg = WIKI_CODES[lang()] && lang() !== 'en' ? lang() : '';
+      return (lg && l.title ? photo(String(l.title).slice(0, 80), lg, false) : Promise.resolve(null)).then(function (r2) {
+        if (r2 && okPage(r2.page, r2.code)) return r2;
+        return commonsPhoto(query);
+      });
+    }).then(settle, function () { settle(null); });
   }
   function vocabPics(root, ctx) {
     var cards = [].slice.call(root.querySelectorAll('.cnh-vi')); if (!cards.length) return;
@@ -596,13 +725,19 @@
       var grid = root.querySelector('.cnh-vocab'); if (!grid || root.querySelector('.cnv-credit')) return;
       var p = document.createElement('p'); p.className = 'cnh-hint cnv-credit'; p.textContent = T('imgsSrc'); grid.parentNode.insertBefore(p, grid.nextSibling);
     }
+    function pict(card, v) {
+      if (!card.parentNode || card.querySelector('.cnv-vimg')) return;
+      var id = vocabPict(v); if (!id) return;
+      var sp = document.createElement('span'); sp.className = 'cnv-vimg cnv-pict'; sp.innerHTML = pictSvg(id, 40);
+      card.insertBefore(sp, card.firstChild); card.classList.add('has-img');
+    }
     function fill(card, v) {
-      var sp0 = picSpec(v, ctx.lesson); if (!sp0) return;
+      var sp0 = picSpec(v, ctx.lesson); if (!sp0) { pict(card, v); return; }
       var term = sp0.term;
       photo(sp0.term, sp0.code, sp0.strict).then(function (r) {
-        if (!r || !card.parentNode || card.querySelector('.cnv-vimg')) return;
+        if (!r || !card.parentNode || card.querySelector('.cnv-vimg')) { if (!r) pict(card, v); return; }
         var sp = document.createElement('span'); sp.className = 'cnv-vimg'; sp.innerHTML = imgTag(r.url, v.term || term, 'cnv-vi-img');
-        var im = sp.firstChild; im.addEventListener('error', function () { sp.remove(); card.classList.remove('has-img'); });
+        var im = sp.firstChild; im.addEventListener('error', function () { sp.remove(); card.classList.remove('has-img'); pict(card, v); });
         card.insertBefore(sp, card.firstChild); card.classList.add('has-img'); loaded++; creditOnce();
       });
     }
@@ -698,6 +833,6 @@
     T: T, DICT: DICT, hydrate: hydrate, tutorChips: tutorChips, stop: stop,
     playLesson: playLesson, playPractice: playPractice, playSection: playSection,
     diagramSvg: diagramSvg, autoDiagram: autoDiagram, wrap: wrap, sentences: sentences, mdItems: mdItems, lessonItems: lessonItems, practiceItems: practiceItems,
-    photo: photo, parseWiki: parseWiki, okThumb: okThumb, okPage: okPage, ttsOk: ttsOk, openVoice: openVoice
+    photo: photo, commonsPhoto: commonsPhoto, vocabPict: vocabPict, pictFor: pictFor, pictSvg: pictSvg, PICT: PICT, parseWiki: parseWiki, okThumb: okThumb, okPage: okPage, ttsOk: ttsOk, openVoice: openVoice
   };
 })();

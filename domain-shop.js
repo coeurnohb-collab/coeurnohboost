@@ -33,7 +33,7 @@
       need_site: 'Pour connecter ce domaine, créez d’abord votre site.', create_site: 'Créer mon site',
       need_pro: 'Le Pack Pro est nécessaire pour mettre votre site en ligne sur votre propre domaine. Activez-le dans l’application, puis revenez ici.',
       how: 'Comment ça marche', how1: 'Cherchez le nom que vous voulez et choisissez l’extension.', how2: 'Payez avec votre portefeuille : le prix affiché est le prix final.', how3: 'Connectez le domaine à votre site Coeurnoh en un clic (Pack Pro).',
-      err: 'Une erreur est survenue. Réessayez.', err_net: 'Pas de connexion. Réessayez.', loading: 'Chargement…',
+      err: 'Une erreur est survenue. Réessayez.', err_net: 'Pas de connexion. Réessayez.', err_cut: 'La connexion a été coupée pendant l’achat. Vérification en cours : ton solde et ta liste se mettent à jour.', loading: 'Chargement…',
       partial: 'Certaines extensions n’ont pas répondu. Touchez « Chercher » pour réessayer.', noans: 'Pas de réponse',
       c_connect: 'Connecter ce domaine à mon site dès que l’achat est terminé',
       c_nosite: 'Vous n’avez pas encore de site. Après l’achat, créez-le avec « Crée ton site », puis connectez le domaine en un clic.',
@@ -71,7 +71,7 @@
       need_site: 'To connect this domain, create your site first.', create_site: 'Create my site',
       need_pro: 'The Pro Pack is needed to put your site online on your own domain. Activate it in the app, then come back here.',
       how: 'How it works', how1: 'Search the name you want and pick the extension.', how2: 'Pay with your wallet: the price shown is the final price.', how3: 'Connect the domain to your Coeurnoh site in one tap (Pro Pack).',
-      err: 'Something went wrong. Please try again.', err_net: 'No connection. Please try again.', loading: 'Loading…',
+      err: 'Something went wrong. Please try again.', err_net: 'No connection. Please try again.', err_cut: 'The connection dropped during the purchase. Checking now: your balance and list are being updated.', loading: 'Loading…',
       partial: 'Some extensions did not answer. Tap “Search” to try again.', noans: 'No answer',
       c_connect: 'Connect this domain to my site as soon as the purchase is done',
       c_nosite: 'You do not have a site yet. After the purchase, create it with “Create your site”, then connect the domain in one tap.',
@@ -126,7 +126,7 @@
           if (r.ok && j && j.success !== false) { resolve(j); return; }
           var er = new Error(j && j.error ? tr(j.error) : L('err')); er.data = j || {}; er.status = r.status; reject(er);
         });
-      }).catch(function () { reject(new Error(L('err_net'))); });
+      }).catch(function () { var en = new Error(L('err_net')); en.net = true; reject(en); });
     });
   }
 
@@ -439,6 +439,13 @@
     }).catch(function (e) {
       S.busy = false;
       var d = e.data || {};
+      // Coupure réseau PENDANT l'achat : le serveur a peut-être déjà débité et commencé. On ne laisse pas la personne
+      // réessayer à l'aveugle : on ferme la fenêtre, on recharge l'état réel (solde, commande) et on le dit clairement.
+      if (e.net) {
+        closeSheet(); toast(L('err_cut'), 'info');
+        setTimeout(function () { load(true); }, 1500);
+        return;
+      }
       if (d.code === 'price_changed' && d.price > 0) sh.price = d.price;
       sh.err = e.message || L('err');
       if (typeof d.balance === 'number') { syncBalance(d.balance); if (S.list) S.list.balance = d.balance; renderWallet(); }

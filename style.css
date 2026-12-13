@@ -524,6 +524,7 @@ body.app-mode .nav-right{flex-wrap:nowrap}
   width:auto;height:auto;min-width:0;min-height:0;padding:6px;
 }
 .modal h2{font-size:1.3rem;margin-bottom:4px}
+.modal h2.shop-co-title{display:flex;align-items:center;gap:10px;line-height:1.25;overflow-wrap:anywhere}.modal h2.shop-co-title .ico{flex:0 0 auto;width:22px;height:22px;color:var(--green)}.modal h2.shop-co-title span{min-width:0}
 .modal .sub{color:var(--muted);font-size:0.85rem;margin-bottom:16px}
 .modal-error{background:rgba(195,24,63,0.1);color:var(--red-text);border:1px solid rgba(195,24,63,0.3);border-radius:10px;padding:10px 12px;font-size:0.85rem;margin-bottom:14px}
 .modal-loading{background:var(--cream);color:var(--green-dark-text);border-radius:10px;padding:10px 12px;font-size:0.85rem;margin-bottom:14px;text-align:center}
@@ -816,27 +817,34 @@ body.app-mode .nav-right{flex-wrap:nowrap}
 .online-now{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:4px 4px 0;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600;line-height:1.2;color:var(--tint-green-ink);background:var(--tint-green);border:1px solid var(--tint-green-line)}
 .online-now.hidden{display:none}
 .online-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--tint-green-ink)}
-.stories-bar{display:flex;gap:10px;overflow-x:auto;padding:12px 4px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
+.stories-bar{display:flex;gap:12px;overflow-x:auto;padding:12px 4px 10px;margin-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
 .stories-bar::-webkit-scrollbar{display:none}
-.story-bubble{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto;width:66px;cursor:pointer}
+.story-bubble{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 auto;width:72px;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;outline:none}
+.story-bubble:focus-visible .story-ring{box-shadow:0 0 0 3px var(--action-ring,rgba(29,79,145,.38))}
+/* Anneau aux couleurs d'Instagram (exception demandée pour les statuts) : orange, rouge, violet.
+   Vu = gris clair. Ta story sans publication = gris. */
 .story-ring{
-  width:60px;height:60px;border-radius:50%;padding:2.5px;
-  background:var(--act,#28374f);
+  width:68px;height:68px;border-radius:50%;padding:3px;box-sizing:border-box;
+  background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
   display:flex;align-items:center;justify-content:center;
+  transition:transform .12s ease;
 }
-.story-ring.seen{background:var(--border,#d9d9d9)}
-.story-ring.own{background:var(--border,#d9d9d9)}
-.story-ring-inner{width:100%;height:100%;border-radius:50%;background:#fff;padding:2px}
+.story-bubble:active .story-ring{transform:scale(.94)}
+.story-ring.seen{background:#c7c7cc}
+.story-ring.own{background:#dbdbdb}
+html[data-theme="dark"] .story-ring.seen{background:#4a4f59}
+html[data-theme="dark"] .story-ring.own{background:#3a3f49}
+.story-ring-inner{width:100%;height:100%;border-radius:50%;background:var(--white,#fff);padding:2px;box-sizing:border-box}
 .story-ring-inner img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-.story-add-badge{
-  position:relative;width:60px;height:60px;
-}
+.story-ring-inner>*{border-radius:50%}
+.story-add-badge{position:relative;width:68px;height:68px}
 .story-add-plus{
-  position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;border-radius:50%;
-  background:var(--red,#e03131);color:#fff;display:flex;align-items:center;justify-content:center;
-  font-size:1rem;font-weight:700;border:2px solid #fff;
+  position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:50%;padding:0;
+  background:#0095f6;color:#fff;display:flex;align-items:center;justify-content:center;
+  border:2.5px solid var(--white,#fff);cursor:pointer;box-sizing:content-box;margin:-2.5px -2.5px 0 0;
 }
-.story-bubble-label{font-size:0.7rem;color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:66px}
+.story-bubble-label{font-size:0.72rem;color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:72px;line-height:1.2}
+.story-bubble-label.seen{color:var(--muted)}
 
 /* Visionneuse plein ecran */
 /* AJOUTE : sans cette marge, l'entete (bouton retour compris) pouvait se
@@ -873,6 +881,15 @@ body.app-mode .nav-right{flex-wrap:nowrap}
 }
 .story-viewer-tap-prev{left:0}
 .story-viewer-tap-next{right:0}
+.story-viewer-media-wrap{touch-action:none;-webkit-user-select:none;user-select:none}
+.story-viewer-overlay{transition:opacity .18s ease}
+.story-viewer-progress-row{padding:8px 10px 0;gap:3px}
+.story-viewer-progress-track{height:2.5px}
+.story-viewer-header,.story-viewer-footer,.story-viewer-progress-row{transition:opacity .15s ease}
+.story-viewer-overlay.story-paused .story-viewer-header,
+.story-viewer-overlay.story-paused .story-viewer-footer{opacity:0;pointer-events:none}
+.story-caption{position:absolute;left:14px;right:14px;bottom:16px;text-align:center;pointer-events:none}
+.story-caption span{display:inline-block;max-width:100%;padding:8px 14px;border-radius:12px;background:rgba(0,0,0,.6);color:#fff;font-size:1rem;font-weight:600;line-height:1.3;white-space:pre-wrap;word-break:break-word}
 
 /* Bas de la visionneuse : "Vu par" (proprio) ou reaction coeur (visiteur) */
 .story-viewer-footer{display:flex;align-items:center;justify-content:center;padding:8px 14px calc(12px + env(safe-area-inset-bottom, 0px))}

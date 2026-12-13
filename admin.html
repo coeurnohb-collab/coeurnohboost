@@ -213,6 +213,15 @@
       </div>
 
       <div class="order-box" style="margin-top:14px">
+        <h3 style="margin:0 0 4px">Étape 2 bis — Cours complet et certificat</h3>
+        <p class="muted small" style="margin:0 0 12px">Dans une leçon, le bouton « Télécharger le cours complet » permet à l'élève d'emporter tout son parcours (toutes les leçons, le vocabulaire, les quiz corrigés) dans un seul fichier. Il le paie une seule fois, avec son portefeuille. Les leçons pas encore ouvertes sont préparées après le paiement, sans consommer son essai.</p>
+        <div class="field"><label>Bouton « Télécharger le cours complet »</label><select id="acad-ai-pack-on" class="text-input"><option value="1">Actif</option><option value="0">Fermé</option></select></div>
+        <div class="field"><label>Prix du cours complet — $ (0 = gratuit)</label><input type="number" id="acad-ai-pack-price" class="text-input" min="0" step="0.01" placeholder="2.5"></div>
+        <div class="field"><label>Gratuit pour les abonnés Académie Plus</label><select id="acad-ai-pack-plus" class="text-input"><option value="0">Non, ils paient aussi</option><option value="1">Oui, offert aux abonnés</option></select></div>
+        <div class="field"><label>Prix du certificat de fin de parcours — $ (0 = gratuit)</label><input type="number" id="acad-ai-cert-price" class="text-input" min="0" step="0.01" placeholder="0"></div>
+      </div>
+
+      <div class="order-box" style="margin-top:14px">
         <h3 style="margin:0 0 4px">Étape 3 — Accès par catégorie</h3>
         <p class="muted small" style="margin:0 0 12px"><b>Gratuit</b> : ouvert à tous (avec l'essai, puis l'abonnement). <b>Plus</b> : réservé aux abonnés. <b>Payant</b> : l'élève paie un prix unique pour débloquer la catégorie pendant la durée choisie, en plus ou à la place de l'abonnement.</p>
         <button class="btn btn-outline btn-sm" type="button" onclick="applySuggestedAcademyPrices()" style="margin-bottom:12px">Appliquer les prix conseillés (Examens 5 $, Médecine 8 $, Business 6 $)</button>
@@ -552,7 +561,7 @@
 
 <script src="catalog-data.js?v=20261108"></script>
 <script src="admin-profit.js?v=1"></script>
-<script src="admin.js?v=20261211"></script>
+<script src="admin.js?v=20261212"></script>
 <script src="admin-panels.js?v=5"></script>
 <script src="academy-spend-admin.js?v=4"></script>
 <script src="admin-login-methods.js?v=1"></script>

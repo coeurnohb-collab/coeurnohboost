@@ -120,7 +120,7 @@
 
   /* ---------------------------------------------------------------- petits outils */
   var PAGE = 50, ONLINE_MS = 5 * 60 * 1000, CLOUD = 'https://res.cloudinary.com/aqe4fxh4/';
-  var CALLS_SRC = 'calls-pro.js?v=20261211';
+  var CALLS_SRC = 'calls-pro.js?v=20261212';
   var BAD_EXT = /\.(exe|apk|bat|cmd|msi|scr|vbs|jar|sh|com|pif|dll|app|dmg|js|ps1)$/i;
   var EMOJIS = '😀 😂 🤣 😊 😍 😘 😎 🤩 🥰 😉 😇 🙂 🙃 😅 😭 😢 😡 😱 🤔 🙄 😴 🤗 😏 😬 🥳 😋 😜 🤭 😌 😔 👍 👎 👏 🙏 💪 👌 ✌️ 🤝 🙌 👋 🤞 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 💕 💯 🔥 ✨ 🎉 🎁 🌹 ☀️ ⭐ ✅ ❌ 💰 📞 📷 🎵 🍕 ☕ 🚀'.split(' ');
   var REACTS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
@@ -425,7 +425,7 @@
     try {
       var d = await fdb().collection('presence').doc(uid).get();
       var on = d.exists && (Date.now() - Date.parse(d.data().lastActiveAt)) < ONLINE_MS;
-      st.pres.set(uid, { on: on, at: Date.now(), last: d.exists ? d.data().lastActiveAt : null });
+      st.pres.set(uid, { on: on, at: Date.now(), last: d.exists ? (d.data().lastSeenAt || d.data().lastActiveAt) : null });
       return on;
     } catch (e) { return false; }
   }
@@ -899,7 +899,8 @@
     try {
       st.unsubPres = fdb().collection('presence').doc(peer).onSnapshot(function (d) {
         var last = d.exists ? d.data().lastActiveAt : null;
-        st.pres.set(peer, { on: !!last && (Date.now() - Date.parse(last)) < ONLINE_MS, at: Date.now(), last: last });
+        var seen = d.exists ? (d.data().lastSeenAt || last) : null; // heure réelle de départ si la personne a quitté l'application
+        st.pres.set(peer, { on: !!last && (Date.now() - Date.parse(last)) < ONLINE_MS, at: Date.now(), last: seen });
         drawStatus();
       }, function () { /* pas bloquant */ });
     } catch (e) { /* ignore */ }

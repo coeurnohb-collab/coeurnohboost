@@ -1055,7 +1055,8 @@ async function saveMockupAiPricing() {
 const ACAD_AI_FIELDS = [
   ['acad-ai-price', 'plusPriceMonth', 5], ['acad-ai-price-quarter', 'plusPriceQuarter', 13], ['acad-ai-price-semester', 'plusPriceSemester', 24], ['acad-ai-price-year', 'plusPriceYear', 45],
   ['acad-ai-free-lessons', 'freeLessonsTotal', 2], ['acad-ai-free-tutor', 'freeTutorTotal', 5], ['acad-ai-free-paths', 'freeMaxPaths', 1],
-  ['acad-ai-plus-lessons', 'plusLessonsPerDay', 30], ['acad-ai-plus-tutor', 'plusTutorPerDay', 100], ['acad-ai-plus-paths', 'plusMaxPaths', 20]
+  ['acad-ai-plus-lessons', 'plusLessonsPerDay', 30], ['acad-ai-plus-tutor', 'plusTutorPerDay', 100], ['acad-ai-plus-paths', 'plusMaxPaths', 20],
+  ['acad-ai-pack-price', 'coursePackPrice', 2.5], ['acad-ai-cert-price', 'pathCertPrice', 0]
 ];
 // Les identifiants doivent correspondre à api/_lib/academy-catalog.js
 const ACAD_CATEGORIES = [
@@ -1111,6 +1112,8 @@ async function loadAcademyAiConfig() {
     const d = snap.exists ? snap.data() : {};
     ACAD_AI_FIELDS.forEach(([id, key, def]) => { document.getElementById(id).value = (d[key] != null) ? d[key] : def; });
     document.getElementById('acad-ai-enabled').value = d.enabled === false ? '0' : '1';
+    document.getElementById('acad-ai-pack-on').value = d.coursePackEnabled === false ? '0' : '1';
+    document.getElementById('acad-ai-pack-plus').value = d.coursePackPlusFree === true ? '1' : '0';
     document.getElementById('acad-ai-provider').value = ['auto', 'anthropic', 'gemini'].includes(d.provider) ? d.provider : 'auto';
     document.getElementById('acad-ai-model').value = d.model || '';
     document.getElementById('acad-ai-model-plus').value = d.modelPlus || '';
@@ -1128,8 +1131,10 @@ async function saveAcademyAiConfig() {
   const data = { enabled: document.getElementById('acad-ai-enabled').value === '1', provider: document.getElementById('acad-ai-provider').value };
   ACAD_AI_FIELDS.forEach(([id, key]) => {
     const n = parseFloat(document.getElementById(id).value);
-    data[key] = Number.isFinite(n) ? Math.max(0, /^plusPrice/.test(key) ? n : Math.floor(n)) : 0;
+    data[key] = Number.isFinite(n) ? Math.max(0, /^(plusPrice|coursePackPrice|pathCertPrice)/.test(key) ? n : Math.floor(n)) : 0;
   });
+  data.coursePackEnabled = document.getElementById('acad-ai-pack-on').value === '1';
+  data.coursePackPlusFree = document.getElementById('acad-ai-pack-plus').value === '1';
   const okModel = (v) => /^[A-Za-z0-9._:\-\/]{3,80}$/.test(v);
   const m1 = document.getElementById('acad-ai-model').value.trim(), m2 = document.getElementById('acad-ai-model-plus').value.trim();
   if ((m1 && !okModel(m1)) || (m2 && !okModel(m2))) { if (msg) msg.textContent = 'Nom de modèle invalide (lettres, chiffres, . _ - : /).'; return; }

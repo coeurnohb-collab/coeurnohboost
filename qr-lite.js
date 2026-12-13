@@ -1,12 +1,12 @@
-/* Coeurnoh Universe — générateur de QR Code autonome (octets, correction M, versions 1-10).
+/* Coeurnoh Universe — générateur de QR Code autonome (octets, correction M, versions 1-20).
    Extrait du module « Boîte à outils » pour être réutilisé par les billets : window.CNQR.encode(texte) -> matrice
    de booléens (true = module foncé) ou null ; window.CNQR.svg(texte, {fg,bg,margin}) -> chaîne SVG. */
 (function () {
   'use strict';
   if (window.CNQR) return;
-  /* ---------- Générateur de QR Code (octets, correction M, versions 1-10) ---------- */
-  var QR_ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
-  var QR_BLK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  /* ---------- Générateur de QR Code (octets, correction M, versions 1-20) ---------- */
+  var QR_ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26];
+  var QR_BLK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16];
 
   function qrRawModules(ver) {
     var result = (16 * ver + 128) * ver + 64;
@@ -87,7 +87,7 @@
   }
 
   /* Renvoie une matrice de booléens (true = module foncé), ou null si le texte
-     est vide ou trop long (capacité max ≈ 213 octets en version 10). */
+     est vide ou trop long (capacité max ≈ 666 octets en version 20). */
   function qrEncode(text) {
     var data = [];
     if (typeof TextEncoder !== 'undefined') data = Array.prototype.slice.call(new TextEncoder().encode(text));
@@ -95,7 +95,7 @@
     if (!data.length) return null;
 
     var ver, dataCap = 0;
-    for (ver = 1; ver <= 10; ver++) {
+    for (ver = 1; ver <= 20; ver++) {
       var cap = Math.floor(qrRawModules(ver) / 8) - QR_ECC[ver] * QR_BLK[ver];
       var bitsNeeded = 4 + (ver < 10 ? 8 : 16) + data.length * 8;
       if (bitsNeeded <= cap * 8) { dataCap = cap; break; }

@@ -41,7 +41,7 @@
       stuEmpty: 'Aucun étudiant pour le moment', stuEmptyS: 'Partage le lien de ton cours : chaque inscription apparaîtra ici avec sa progression.', stuNone: 'Aucun résultat.', cert: 'Certificat', freeW: 'Gratuit', joined: 'Inscrit le {d}', chapN: '{a}/{b} chapitres',
       allC: 'Tous', chaptersN: '{n} chapitres', chapterOne: '{n} chapitre', studentsN: '{n} inscrits', studentOne: '{n} inscrit', cont: 'Continuer', myEmpty: "Tu n'es inscrit(e) à aucun cours pour l'instant.", myEmptyB: 'Découvrir les cours', myLogin: 'Connecte-toi pour voir tes cours.', emptyCourses: 'Aucun cours dans cette catégorie pour le moment.',
       cEnrolled: 'Cours suivis', cRunning: 'En cours', cFinished: 'Terminés', byOwner: 'par {n}',
-      catsT: 'Explore les domaines', catsS: 'Choisis une catégorie, puis un domaine, puis ton sujet.', groupsN: '{n} domaines', pickDomain: 'Choisis un domaine', pickTopic: 'Choisis ton sujet', searchG: 'Rechercher un domaine', searchT: 'Rechercher un sujet', noResult: 'Aucun résultat.',
+      catsT: 'Explore les domaines', catsS: 'Choisis une catégorie, puis un domaine, puis ton sujet.', groupsN: '{n} domaines', pickDomain: 'Choisis un domaine', pickTopic: 'Choisis ton sujet', searchG: 'Rechercher un domaine', searchAll: 'Rechercher un domaine, un métier, une langue…', resG: 'Domaines', resT: 'Sujets', ownCreate: "Ton domaine n'est pas dans la liste ?", ownCreateS: "Écris-le : l'Académie crée un cours sur ton sujet exact.", ownCreateB: 'Créer un cours sur « {q} »', pickCatT: 'Dans quel domaine ranger « {q} » ?', pickCatS: 'Choisis la boîte la plus proche. Ton cours sera créé sur ton sujet exact.', searchT: 'Rechercher un sujet', noResult: 'Aucun résultat.',
       otherT: 'Un autre sujet', otherS: 'Écris exactement ce que tu veux apprendre.', contB: 'Continuer', createS: 'Un parcours détaillé, adapté à ton niveau et à ton temps.',
       lv1L: 'Débutant (A1–A2)', lv2L: 'Intermédiaire (B1–B2)', lv3L: 'Avancé (C1–C2)', levelQL: 'Ton niveau (échelle CECRL)',
       styleQ: 'Ta façon d\'apprendre', st1: 'Équilibré', st2: 'Pratique', st3: 'Théorie', st4: 'Examen', stH_balanced: 'Explications claires et exercices en proportion égale.', stH_practice: 'Moins de théorie, beaucoup d\'exercices et de cas concrets.', stH_theory: 'Comprendre en profondeur les principes et les raisons.', stH_exam: 'Points clés, sujets types, pièges et méthode pour réussir une épreuve.',
@@ -53,7 +53,7 @@
       plansT: "Formules d'étude", plansS: "Des cours complets, sans limite de sujet, avec un tuteur à chaque leçon. Choisis la durée qui te convient.", pk1: 'Parcours complets : jusqu\'à 12 modules et 72 leçons', pk2: '{a} leçons et {b} questions au tuteur par jour', pk3: "Jusqu'à {n} parcours en parallèle", pk4: 'Quiz corrigés, flashcards, notes personnelles et attestation de parcours', pk5: "Tous les domaines ouverts à l'abonnement",
       pMonth: '1 mois', pQuarter: '3 mois (trimestre)', pSemester: '6 mois (semestre)', pYear: '1 an', perMo: 'soit {p} $ par mois', bestV: 'Meilleur prix', activateSel: 'Activer pour {p} $', daysN: '{n} jours',
       notesT: 'Mes notes', notesPh: 'Écris ce que tu veux retenir de cette leçon…', notesSaved: 'Notes enregistrées', reviewB: 'Réviser les flashcards', reviewT: 'Révision', reviewEmpty: "Ouvre quelques leçons : leurs flashcards apparaîtront ici pour réviser.", cardN: 'Carte {a} sur {b}', shuffleB: 'Mélanger',
-      attestB: "Attestation de parcours", attestT: 'Attestation de suivi', attestBody: 'atteste avoir suivi et terminé le parcours', attestMeta: '{n} leçons · niveau {l}', attestDate: 'Délivrée le {d}', attestPrint: 'Imprimer ou enregistrer en PDF', attestNote: "Document de suivi personnel délivré par l'Académie. Ce n'est pas un diplôme officiel.",
+      certB: 'Mon certificat', attestB: "Attestation de parcours", attestT: 'Attestation de suivi', attestBody: 'atteste avoir suivi et terminé le parcours', attestMeta: '{n} leçons · niveau {l}', attestDate: 'Délivrée le {d}', attestPrint: 'Imprimer ou enregistrer en PDF', attestNote: "Document de suivi personnel délivré par l'Académie. Ce n'est pas un diplôme officiel.",
       paywallT: 'Ton essai gratuit est terminé', paywallS: 'Continue à étudier avec une formule : cours complets, tuteur disponible chaque jour, sans limite de sujet.',
       listen: 'Écouter', saveL: 'Enregistrer', savedL: 'Enregistré', exportL: 'Exporter', exportT: 'Exporter la leçon', savedT: 'Cours enregistrés', savedRow: 'Cours enregistrés', savedRowS: '{n} sur cet appareil, lisibles sans connexion',
       savedS: "Ces cours sont gardés sur ton téléphone et s'ouvrent même sans connexion.", savedEmpty: "Aucun cours enregistré pour l'instant. Touche « Enregistrer » dans une leçon pour la garder sur ton téléphone, même sans connexion.",
@@ -91,7 +91,7 @@
       stuEmpty: 'No students yet', stuEmptyS: 'Share your course link: every enrolment will appear here with its progress.', stuNone: 'No result.', cert: 'Certificate', freeW: 'Free', joined: 'Enrolled on {d}', chapN: '{a}/{b} chapters',
       allC: 'All', chaptersN: '{n} chapters', chapterOne: '{n} chapter', studentsN: '{n} enrolled', studentOne: '{n} enrolled', cont: 'Continue', myEmpty: "You're not enrolled in any course yet.", myEmptyB: 'Browse courses', myLogin: 'Sign in to see your courses.', emptyCourses: 'No course in this category yet.',
       cEnrolled: 'Courses followed', cRunning: 'In progress', cFinished: 'Finished', byOwner: 'by {n}',
-      catsT: 'Explore the fields', catsS: 'Pick a category, then a field, then your topic.', groupsN: '{n} fields', pickDomain: 'Pick a field', pickTopic: 'Pick your topic', searchG: 'Search a field', searchT: 'Search a topic', noResult: 'No result.',
+      catsT: 'Explore the fields', catsS: 'Pick a category, then a field, then your topic.', groupsN: '{n} fields', pickDomain: 'Pick a field', pickTopic: 'Pick your topic', searchG: 'Search a field', searchT: 'Search a topic', searchAll: 'Search a field, a trade, a language…', resG: 'Fields', resT: 'Topics', ownCreate: 'Your field is not in the list?', ownCreateS: 'Type it: the Academy builds a course on your exact subject.', ownCreateB: 'Create a course on “{q}”', pickCatT: 'Which category fits “{q}”?', pickCatS: 'Pick the closest box. Your course will be built on your exact subject.', noResult: 'No result.',
       otherT: 'Another topic', otherS: 'Write exactly what you want to learn.', contB: 'Continue', createS: 'A detailed path, adapted to your level and your time.',
       lv1L: 'Beginner (A1–A2)', lv2L: 'Intermediate (B1–B2)', lv3L: 'Advanced (C1–C2)', levelQL: 'Your level (CEFR scale)',
       styleQ: 'How you like to learn', st1: 'Balanced', st2: 'Practical', st3: 'Theory', st4: 'Exam', stH_balanced: 'Clear explanations and exercises in equal measure.', stH_practice: 'Less theory, plenty of exercises and real cases.', stH_theory: 'Understand principles and reasons in depth.', stH_exam: 'Key points, typical questions, pitfalls and method to pass a test.',
@@ -103,7 +103,7 @@
       plansT: 'Study plans', plansS: 'Complete courses, any subject, with a tutor on every lesson. Pick the duration that suits you.', pk1: 'Full paths: up to 12 modules and 72 lessons', pk2: '{a} lessons and {b} tutor questions per day', pk3: 'Up to {n} paths at the same time', pk4: 'Graded quizzes, flashcards, personal notes and a completion certificate', pk5: 'Every field open to subscribers',
       pMonth: '1 month', pQuarter: '3 months (quarter)', pSemester: '6 months (semester)', pYear: '1 year', perMo: 'about {p} $ per month', bestV: 'Best value', activateSel: 'Activate for {p} $', daysN: '{n} days',
       notesT: 'My notes', notesPh: 'Write what you want to remember from this lesson…', notesSaved: 'Notes saved', reviewB: 'Review flashcards', reviewT: 'Review', reviewEmpty: 'Open a few lessons: their flashcards will appear here for review.', cardN: 'Card {a} of {b}', shuffleB: 'Shuffle',
-      attestB: 'Completion certificate', attestT: 'Certificate of completion', attestBody: 'has followed and completed the learning path', attestMeta: '{n} lessons · {l} level', attestDate: 'Issued on {d}', attestPrint: 'Print or save as PDF', attestNote: 'Personal progress document issued by the Academy. It is not an official diploma.',
+      certB: 'My certificate', attestB: 'Completion certificate', attestT: 'Certificate of completion', attestBody: 'has followed and completed the learning path', attestMeta: '{n} lessons · {l} level', attestDate: 'Issued on {d}', attestPrint: 'Print or save as PDF', attestNote: 'Personal progress document issued by the Academy. It is not an official diploma.',
       paywallT: 'Your free trial is over', paywallS: 'Keep studying with a plan: complete courses, a tutor every day, any subject.',
       listen: 'Listen', saveL: 'Save', savedL: 'Saved', exportL: 'Export', exportT: 'Export the lesson', savedT: 'Saved lessons', savedRow: 'Saved lessons', savedRowS: '{n} on this device, readable offline',
       savedS: 'These lessons are kept on your phone and open even without a connection.', savedEmpty: 'No saved lessons yet. Tap "Save" in a lesson to keep it on your phone, even offline.',
@@ -309,6 +309,39 @@
     }
     sc.addEventListener('load', function () { cb(window.CNVisual || null); });
   }
+  // Module « cours complet + certificat » : chargé à la demande, comme le module d'images.
+  var PACK_JS = 'academy-pack.js?v=20261212';
+  var PACK_LBL = ['Télécharger le cours complet', 'Download the full course', 'Descargar el curso completo', 'Scarica il corso completo', 'Baixar o curso completo', 'Gesamten Kurs herunterladen', 'Pakua kozi kamili', 'Kozwa mateya nyonso'];
+  var PACK_LG = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln'];
+  function packLabel() { var i = PACK_LG.indexOf(lang()); return PACK_LBL[i < 0 ? 1 : i]; }
+  function withPack(cb) {
+    if (window.CNAcadPack) { cb(window.CNAcadPack); return; }
+    var sc = document.querySelector('script[data-cn-ap]');
+    if (!sc) {
+      sc = document.createElement('script');
+      sc.src = PACK_JS; sc.async = true; sc.setAttribute('data-cn-ap', '1');
+      sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); cb(null); };
+      document.head.appendChild(sc);
+    }
+    sc.addEventListener('load', function () { cb(window.CNAcadPack || null); });
+  }
+  function packInfo() { var c = S.cfg && S.cfg.pack ? S.cfg.pack : {}, g = S.packInfo || {}; return { enabled: (g.enabled !== undefined ? g.enabled : c.enabled) !== false, price: g.price !== undefined ? g.price : (c.price || 0) }; }
+  function packCtx() {
+    var p = S.path, cat = catOf(p.domain).c;
+    return {
+      path: p, pack: packInfo(), certPrice: S.cfg && S.cfg.certPrice ? S.cfg.certPrice : 0,
+      call: call, tx: tx, sheet: sheet, closeSheet: closeSheet, ic: ic, errMsg: errMsg, toast: toast, fmtDate: fmtDate, slug: slug, docInner: docInner, docFoot: tx('docFoot'),
+      levelLabel: levelName(p.level, p.domain), domainLabel: L2(cat.label) || '', userName: (me() && (me().name || me().username)) || '',
+      balance: function () { return me() && typeof me().balance === 'number' ? me().balance : null; },
+      setBalance: function (n) { try { if (me()) me().balance = n; var w = $('wallet-balance'); if (w) w.textContent = Number(n).toFixed(2) + '$'; } catch (e) { /* ignore */ } },
+      recharge: function () { try { showDashTab('wallet'); } catch (e) { /* ignore */ } }
+    };
+  }
+  function openPack() { if (!S.path) return; withPack(function (P) { if (P) P.open(packCtx()); else toast(tx('fail'), 'error'); }); }
+  function openCert() {
+    if (!S.path) return;
+    withPack(function (P) { if (P) P.certificate(packCtx()); else openAttest(); });
+  }
   function setRoot(html) {
     var b = box();
     if (!b) return;
@@ -364,6 +397,7 @@
       case 'cat': renderCat(a.id); break;
       case 'group': renderGroup(a.c, a.g); break;
       case 'create': renderCreate(a.c, a.g, a.topic); break;
+      case 'pickcat': renderPickCat(a.q); break;
       case 'path': if (S.path && S.path.id === a.id) renderPath(); else openPath(a.id); break;
       case 'lesson': if (S.lesson && S.lessonId === a.id && S.path) renderLesson(); else openLesson(a.id); break;
       case 'review': openReview(); break;
@@ -414,7 +448,8 @@
     return h + '</div>';
   }
   function renderHome() {
-    var c = S.cfg, h = '';
+    var c = S.cfg, h = '', searching = String(S.gq || '').trim().length > 1;
+    h += '<input type="search" class="cnh-input" data-f="gall" placeholder="' + esc(tx('searchAll')) + '" value="' + esc(S.gq || '') + '" style="margin:0 0 12px" autocomplete="off" enterkeyhint="search"><div id="cnh-gres">' + (searching ? globalResults(S.gq) : '') + '</div><div id="cnh-home-rest"' + (searching ? ' hidden' : '') + '>';
     h += '<div class="cnh-stats">' +
       '<div class="cnh-stat"><b>' + ic('flame') + (c.stats.streak || 0) + '</b><span>' + esc(tx('sStreak')) + '</span></div>' +
       '<div class="cnh-stat"><b>' + ic('star') + (c.stats.xp || 0) + '</b><span>' + esc(tx('sXp')) + '</span></div>' +
@@ -442,8 +477,53 @@
     (S.cat || []).forEach(function (d, i) {
       h += '<button type="button" class="cnh-tile" data-act="cat" data-id="' + esc(d.id) + '">' + art(d.id) + '<span class="b"><strong>' + esc(dLabel(d)) + '</strong><small>' + esc(tx('groupsN', { n: d.groups.length })) + '</small></span>' + accBadge(d.id) + '</button>';
     });
-    h += '</div>';
+    h += '</div></div>';
     setRoot(h);
+  }
+
+  /* ---------------------------- Recherche dans tous les domaines ---------------------------- */
+  function nrm(x) { return String(x == null ? '' : x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function globalMatches(q) {
+    var toks = nrm(q).split(' ').filter(function (w) { return w.length > 1 || /^\d$/.test(w); }), out = { groups: [], topics: [] };
+    if (!toks.length) return out;
+    function hit(txt) { var h = nrm(txt); return toks.every(function (w) { return h.indexOf(w) >= 0; }); }
+    (S.cat || []).forEach(function (c, ci) {
+      (c.groups || []).forEach(function (g, gi) {
+        var lbl = (g.label && (g.label.fr || '') + ' ' + (g.label.en || '')) || '';
+        if (hit(lbl)) out.groups.push({ c: c, g: g, ci: ci, gi: gi });
+        (g.topics || []).forEach(function (tp, ti) { if (out.topics.length < 40 && hit((tp.fr || '') + ' ' + (tp.en || '') + ' ' + lbl)) out.topics.push({ c: c, g: g, tp: tp }); });
+      });
+    });
+    return out;
+  }
+  function globalResults(q) {
+    q = String(q || '').trim();
+    if (q.length < 2) return '';
+    var m = globalMatches(q), h = '';
+    if (m.groups.length) {
+      h += '<div class="cnh-eyebrow">' + esc(tx('resG')) + '</div><div class="cnh-glist">' + m.groups.slice(0, 8).map(function (r) {
+        var lb = L2(r.g.label);
+        return '<button type="button" class="cnh-grp" style="--t:' + TINTS[(r.ci + r.gi) % TINTS.length] + '" data-act="group" data-c="' + esc(r.c.id) + '" data-id="' + esc(r.g.id) + '"><span class="l">' + esc(lb.charAt(0).toUpperCase()) + '</span><span class="cnh-grow"><b>' + esc(lb) + '</b><small>' + esc(dLabel(r.c)) + ' · ' + esc(tx('topicsN', { n: r.g.topics.length })) + '</small></span>' + ic('right') + '</button>';
+      }).join('') + '</div>';
+    }
+    var seen = {}, tl = m.topics.filter(function (r) { var k = r.g.id + '/' + r.tp.id; if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 10);
+    if (tl.length) {
+      h += '<div class="cnh-eyebrow" style="margin-top:12px">' + esc(tx('resT')) + '</div>' + tl.map(function (r) {
+        return '<button type="button" class="cnh-topic" data-act="topic-pick" data-c="' + esc(r.c.id) + '" data-g="' + esc(r.g.id) + '" data-id="' + esc(r.tp.id) + '"><span class="n">' + ic('book', 'xs') + '</span><span>' + esc(L2(r.tp)) + '<small class="cnh-sub" style="display:block">' + esc(L2(r.g.label)) + '</small></span>' + ic('right') + '</button>';
+      }).join('');
+    }
+    if (!m.groups.length && !tl.length) h += '<p class="cnh-sub" style="text-align:center;padding:10px 0 4px">' + esc(tx('noResult')) + '</p>';
+    // Le domaine n'existe pas : l'élève l'écrit et l'Académie crée le cours sur son sujet exact.
+    h += '<div class="cnh-card cnh-own" style="margin:14px 0 16px"><b class="cnh-h cnh-h3">' + esc(tx('ownCreate')) + '</b><p class="cnh-sub" style="margin:4px 0 12px">' + esc(tx('ownCreateS')) + '</p><button type="button" class="cnh-btn primary block" data-act="gcreate" data-q="' + esc(q.slice(0, 80)) + '">' + ic('spark') + esc(tx('ownCreateB', { q: q.slice(0, 60) })) + '</button></div>';
+    return h;
+  }
+  function renderPickCat(q) {
+    S.view = 'pickcat'; setTop(tx('createT'));
+    var h = '<div class="cnh-formhead"><div class="cnh-grow"><h3 class="cnh-h cnh-h2">' + esc(tx('pickCatT', { q: q })) + '</h3><p class="cnh-sub">' + esc(tx('pickCatS')) + '</p></div></div><div class="cnh-tiles">';
+    (S.cat || []).forEach(function (d) {
+      h += '<button type="button" class="cnh-tile" data-act="own-cat" data-c="' + esc(d.id) + '" data-q="' + esc(q) + '">' + art(d.id) + '<span class="b"><strong>' + esc(dLabel(d)) + '</strong><small>' + esc(tx('groupsN', { n: d.groups.length })) + '</small></span></button>';
+    });
+    setRoot(h + '</div>');
   }
 
   /* ---------------------------- Catégorie > domaines ---------------------------- */
@@ -566,7 +646,7 @@
   function nextLessonOf(p) { var fl = flatLessons(p), done = p.completed || []; for (var i = 0; i < fl.length; i++) if (done.indexOf(fl[i].id) < 0) return fl[i]; return null; }
   async function openPath(id) {
     setRoot(skeleton(4)); S.view = 'path';
-    try { var r = await call('academy_study', { op: 'get_path', pathId: id }); S.path = r.path; S.chat = []; renderPath(); }
+    try { var r = await call('academy_study', { op: 'get_path', pathId: id }); S.path = r.path; S.packInfo = r.pack || null; S.chat = []; renderPath(); }
     catch (e) { setRoot(errorBox(errMsg(e), 'back')); }
   }
   function renderPath() {
@@ -592,7 +672,8 @@
     h += '<div class="cnh-eyebrow">' + esc(tx('askT')) + '</div><div class="cnh-todo">' +
       '<button type="button" class="cnh-btn soft" data-act="tutor">' + ic('chat') + esc(tx('tutorT')) + '</button>' +
       '<button type="button" class="cnh-btn soft" data-act="review">' + ic('cards') + esc(tx('reviewB')) + '</button>' +
-      (!nx && fl.length ? '<button type="button" class="cnh-btn primary" data-act="attest">' + ic('cap') + esc(tx('attestB')) + '</button>' : '') +
+      (fl.length && (packInfo().enabled || p.packOwned) ? '<button type="button" class="cnh-btn soft" data-act="pack">' + ic('download') + esc(packLabel()) + '</button>' : '') +
+      (!nx && fl.length ? '<button type="button" class="cnh-btn primary" data-act="cert">' + ic('cap') + esc(tx('certB')) + '</button>' : '') +
       '<button type="button" class="cnh-btn danger" data-act="delete">' + ic('trash') + esc(tx('delPath')) + '</button></div>';
     setRoot(h);
   }
@@ -677,7 +758,7 @@
     setRoot(h);
     paintCard(); if ((l.quiz || []).length) paintQuiz();
     var lid = S.lessonId;
-    withVisual(function (Vz) { if (Vz && S.view === 'lesson' && S.lessonId === lid && S.lesson === l) Vz.hydrate(box(), { lesson: l, scope: 'fs' }); });
+    withVisual(function (Vz) { if (Vz && S.view === 'lesson' && S.lessonId === lid && S.lesson === l) Vz.hydrate(box(), { lesson: l, scope: 'fs', domain: p.domain }); });
     withVoice(function () { /* le moteur de voix (voix pro, micro) se prépare pendant que l'élève lit : le premier clic est alors immédiat */ });
   }
   function paintCard() {
@@ -731,7 +812,7 @@
       btn.className = 'cnh-btn ' + (S.lesson.done ? 'soft' : 'primary');
       btn.querySelector('span').textContent = S.lesson.done ? tx('completed') : tx('complete');
       if (r.done && r.xpGained) toast(tx('gained', { n: r.xpGained }) + ' · ' + tx('streakNow', { n: r.streak }), 'success');
-      if (r.pathDone) toast(tx('allDone'), 'success');
+      if (r.pathDone) { toast(tx('allDone'), 'success'); withPack(function (P) { if (P && S.path) setTimeout(function () { P.celebrate(packCtx()); }, 700); }); }
       loadHome(true);
     } catch (e) { toast(errMsg(e), 'error'); }
     btn.disabled = false;
@@ -964,7 +1045,8 @@
     return '<div class="cnh-tools">' +
       '<button type="button" class="cnh-chip" id="cnh-listen-btn" data-act="speak-lesson">' + ic('volume', 'sm') + '<span>' + esc(tx('listen')) + '</span></button>' +
       '<button type="button" class="cnh-chip' + (saved ? ' on' : '') + '" id="cnh-save-btn" data-act="save-lesson">' + ic('bookmark', 'sm') + '<span>' + esc(tx(saved ? 'savedL' : 'saveL')) + '</span></button>' +
-      '<button type="button" class="cnh-chip" data-act="export">' + ic('download', 'sm') + '<span>' + esc(tx('exportL')) + '</span></button></div>';
+      '<button type="button" class="cnh-chip" data-act="export">' + ic('download', 'sm') + '<span>' + esc(tx('exportL')) + '</span></button>' +
+      (S.path && !S.sv && (packInfo().enabled || S.path.packOwned) ? '<button type="button" class="cnh-chip" data-act="pack">' + ic('book', 'sm') + '<span>' + esc(packLabel()) + '</span></button>' : '') + '</div>';
   }
   function lessonReadText(l) {
     var parts = [l.title, l.objective, l.content];
@@ -997,27 +1079,31 @@
     o.push('Coeurnoh Universe · Académie');
     return o.join('\n');
   }
-  function docHtml(d) {
-    var l = d.l, esc2 = esc, rows = '';
+  function docInner(d) {
+    var l = d.l, esc2 = esc;
     function sec(title, body) { return body ? '<section><h2>' + esc2(title) + '</h2>' + body + '</section>' : ''; }
     var tables = (l.tables || []).map(function (t) { return '<h3>' + esc2(t.title || tx('tableT')) + '</h3><table><thead><tr>' + t.headers.map(function (h) { return '<th>' + esc2(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (r) { r = r.c || r; return '<tr>' + r.map(function (c) { return '<td>' + esc2(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>'; }).join('');
     var vocab = l.vocabulary && l.vocabulary.length ? '<table><thead><tr><th>' + esc2(tx('termT')) + '</th><th>' + esc2(tx('phoneticT')) + '</th><th>' + esc2(tx('meaningT')) + '</th><th>' + esc2(tx('exampleT')) + '</th></tr></thead><tbody>' + l.vocabulary.map(function (v) { return '<tr><td><b>' + esc2(v.term) + '</b></td><td>' + esc2(v.phonetic || '') + '</td><td>' + esc2(v.meaning) + '</td><td>' + esc2(v.example || '') + '</td></tr>'; }).join('') + '</tbody></table>' : '';
     var phr = l.phrases && l.phrases.length ? '<table><thead><tr><th>' + esc2(tx('phraseT')) + '</th><th>' + esc2(tx('phoneticT')) + '</th><th>' + esc2(tx('meaningT')) + '</th></tr></thead><tbody>' + l.phrases.map(function (p) { return '<tr><td><b>' + esc2(p.text) + '</b></td><td>' + esc2(p.phonetic || '') + '</td><td>' + esc2(p.translation || '') + '</td></tr>'; }).join('') + '</tbody></table>' : '';
     var cards = l.flashcards && l.flashcards.length ? '<table><tbody>' + l.flashcards.map(function (c) { return '<tr><td><b>' + esc2(c.front) + '</b></td><td>' + esc2(c.back) + '</td></tr>'; }).join('') + '</tbody></table>' : '';
     var ex = l.exercise && l.exercise.prompt ? '<div class="md">' + md(l.exercise.prompt) + '</div>' + (l.exercise.hint ? '<p><i>' + esc2(tx('hint')) + ' : ' + esc2(l.exercise.hint) + '</i></p>' : '') + (l.exercise.solution ? '<div class="sol"><b>' + esc2(tx('solution')) + '</b><div class="md">' + md(l.exercise.solution) + '</div></div>' : '') : '';
-    var css = 'body{font-family:Georgia,"Times New Roman",serif;color:#111;line-height:1.6;margin:0;background:#fff}article{max-width:760px;margin:0 auto;padding:28px 22px}' +
+    return (l.objective ? '<div class="obj">' + esc2(l.objective) + '</div>' : '') + '<div class="md">' + md(l.content) + '</div>' +
+      sec(tx('keyT'), l.keyPoints && l.keyPoints.length ? '<ul>' + l.keyPoints.map(function (k) { return '<li>' + inline(k) + '</li>'; }).join('') + '</ul>' : '') +
+      sec(tx('tableT'), tables) + sec(tx('vocabT'), vocab) + sec(tx('phrasesT'), phr) + sec(tx('exT'), l.example ? '<div class="md">' + md(l.example) + '</div>' : '') +
+      sec(tx('mnemoT'), l.mnemonic ? '<p>' + esc2(l.mnemonic) + '</p>' : '') + sec(tx('exerciseT'), ex) + sec(tx('summaryT'), l.summary ? '<div class="md">' + md(l.summary) + '</div>' : '') +
+      sec(tx('cardsT'), cards) + sec(tx('notesT'), l.note ? '<p>' + esc2(l.note) + '</p>' : '');
+  }
+  var DOC_CSS = 'body{font-family:Georgia,"Times New Roman",serif;color:#111;line-height:1.6;margin:0;background:#fff}article{max-width:760px;margin:0 auto;padding:28px 22px}' +
       '.kick{font:700 11px/1 Arial,sans-serif;letter-spacing:.01em;text-transform:none;color:#28374f;margin:0 0 10px}h1{font:700 26px/1.25 Arial,sans-serif;margin:0 0 4px}.meta{font:13px Arial,sans-serif;color:#555;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #28374f}' +
       'h2{font:700 15px Arial,sans-serif;text-transform:none;letter-spacing:.01em;color:#28374f;margin:22px 0 8px}h3{font:700 14px Arial,sans-serif;margin:14px 0 6px}h4{font:700 16px Arial,sans-serif;margin:16px 0 6px}p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:22px}' +
       'table{border-collapse:collapse;width:100%;margin:6px 0 12px;font:13px Arial,sans-serif}th,td{border:1px solid #c9d2de;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef3f9}' +
       '.obj{background:#eef1f6;border-left:4px solid #28374f;padding:10px 12px;margin:0 0 14px;font-style:italic}.sol{background:#e8f4ec;padding:8px 12px;border-radius:6px;margin-top:8px}pre{background:#f3f4f6;padding:10px;overflow:auto;font-size:12px}code{font-family:Menlo,monospace}' +
       'footer{margin-top:28px;padding-top:10px;border-top:1px solid #ccc;font:11px Arial,sans-serif;color:#666}@page{margin:16mm}@media print{article{padding:0}section{break-inside:avoid}}';
-    return '<!doctype html><html lang="' + esc2(lang()) + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc2(d.title || 'Cours') + '</title><style>' + css + '</style></head><body><article>' +
+  function docHtml(d) {
+    var esc2 = esc;
+    return '<!doctype html><html lang="' + esc2(lang()) + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc2(d.title || 'Cours') + '</title><style>' + DOC_CSS + '</style></head><body><article>' +
       '<div class="kick">Coeurnoh Universe · Académie</div><h1>' + esc2(d.title || '') + '</h1><div class="meta">' + esc2(d.pathTitle || '') + ' · ' + esc2(fmtDate(Date.now())) + '</div>' +
-      (l.objective ? '<div class="obj">' + esc2(l.objective) + '</div>' : '') + '<div class="md">' + md(l.content) + '</div>' +
-      sec(tx('keyT'), l.keyPoints && l.keyPoints.length ? '<ul>' + l.keyPoints.map(function (k) { return '<li>' + inline(k) + '</li>'; }).join('') + '</ul>' : '') +
-      sec(tx('tableT'), tables) + sec(tx('vocabT'), vocab) + sec(tx('phrasesT'), phr) + sec(tx('exT'), l.example ? '<div class="md">' + md(l.example) + '</div>' : '') +
-      sec(tx('mnemoT'), l.mnemonic ? '<p>' + esc2(l.mnemonic) + '</p>' : '') + sec(tx('exerciseT'), ex) + sec(tx('summaryT'), l.summary ? '<div class="md">' + md(l.summary) + '</div>' : '') +
-      sec(tx('cardsT'), cards) + sec(tx('notesT'), l.note ? '<p>' + esc2(l.note) + '</p>' : '') +
+      docInner(d) +
       '<footer>coeurnohuniverse.com · ' + esc2(tx('docFoot')) + '</footer></article></body></html>';
   }
   function slug(s) { return String(s || 'cours').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'cours'; }
@@ -1075,7 +1161,7 @@
       lessonBodyHtml(e.lesson) +
       ((e.lesson.flashcards || []).length ? '<div class="cnh-eyebrow cnh-row">' + ic('cards', 'sm') + esc(tx('cardsT')) + '</div>' + e.lesson.flashcards.map(function (c) { return '<div class="cnh-box"><b>' + esc(c.front) + '</b><div class="cnh-sub" style="margin-top:4px">' + esc(c.back) + '</div></div>'; }).join('') : '');
     var b = $('cnh-sheet-b'); if (b) { b.innerHTML = h; b.scrollTop = 0; }
-    withVisual(function (Vz) { var bb = $('cnh-sheet-b'); if (Vz && bb && S.sv === e) Vz.hydrate(bb, { lesson: e.lesson, scope: 'sheet' }); });
+    withVisual(function (Vz) { var bb = $('cnh-sheet-b'); if (Vz && bb && S.sv === e) Vz.hydrate(bb, { lesson: e.lesson, scope: 'sheet', domain: e.domain }); });
   }
   function savedBackToList() {
     var list = savedList(), b = $('cnh-sheet-b'); S.sv = null; if (!b) return;
@@ -1203,6 +1289,8 @@
       case 'review': go('review', { id: S.path && S.path.id }); break;
       case 'shuffle': S.cards = shuffle(S.cards); S.card = 0; paintCard(); break;
       case 'attest': openAttest(); break;
+      case 'pack': openPack(); break;
+      case 'cert': openCert(); break;
       case 'attest-print': printAttest(); break;
       case 'unlock': doUnlock(id); break;
       case 'recharge': closeSheet(); try { showDashTab('wallet'); } catch (x) { /* ignore */ } break;
@@ -1214,6 +1302,8 @@
         if (cg) cg.topics.forEach(function (x) { if (x.id === id) tpk = x; });
         if (cg && tpk) go('create', { c: el.getAttribute('data-c'), g: cg.id, topic: topicText(cg, tpk) });
         break;
+      case 'gcreate': var gq = String(el.getAttribute('data-q') || '').trim(); if (gq.length >= 2) go('pickcat', { q: gq.slice(0, 80) }); break;
+      case 'own-cat': S.form = null; go('create', { c: el.getAttribute('data-c'), g: '', topic: String(el.getAttribute('data-q') || '').slice(0, 80) }); break;
       case 'own':
         var own = (S.own || '').trim();
         if (own.length < 2) { var oi = $('cnh-fs-body') && $('cnh-fs-body').querySelector('[data-f="own"]'); if (oi) oi.focus(); break; }
@@ -1268,6 +1358,7 @@
     var f = e.target.getAttribute && e.target.getAttribute('data-f');
     if (!f) return;
     var cur = S.stack[S.stack.length - 1];
+    if (f === 'gall') { S.gq = e.target.value; var gr = $('cnh-gres'), tl2 = $('cnh-home-rest'); if (gr) gr.innerHTML = globalResults(S.gq); if (tl2) tl2.hidden = String(S.gq || '').trim().length > 1; return; }
     if (f === 'gsearch' && cur && cur.view === 'cat') { var x = catOf(cur.args.id), gl = $('cnh-glist'); if (gl) gl.innerHTML = groupsHtml(x.c, e.target.value, x.i); return; }
     if (f === 'tsearch' && cur && cur.view === 'group') { var g = groupOf(cur.args.c, cur.args.g), tl = $('cnh-tlist'); if (g && tl) tl.innerHTML = topicsHtml(cur.args.c, g, e.target.value); return; }
     if (f === 'own') { S.own = e.target.value; return; }

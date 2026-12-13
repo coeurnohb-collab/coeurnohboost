@@ -394,7 +394,7 @@ var MOCKUP_AI_ENABLED = false;
     tool_font: ['Texte stylé pour bio', 'Stylish bio text', 'Texto con estilo para bio', 'Testo stilizzato per bio', 'Texto estilizado para bio', 'Maandishi ya mtindo kwa wasifu', 'Maloba ya kitoko mpo na bio'],
     tool_font_d: ['Gras, cursif, bulles… pour TikTok, Instagram', 'Bold, script, bubbles… for TikTok, Instagram', 'Negrita, cursiva, burbujas… para TikTok, Instagram', 'Grassetto, corsivo, bolle… per TikTok, Instagram', 'Negrito, cursivo, bolhas… para TikTok, Instagram', 'Herufi nzito, mshazari, viputo… kwa TikTok, Instagram', 'Ba lettres makasi, ya kolala, ba bulles… mpo na TikTok, Instagram'],
     tool_fx: ['Convertisseur de devises', 'Currency converter', 'Conversor de divisas', 'Convertitore di valuta', 'Conversor de moedas', 'Kibadilisha sarafu', 'Esaleli ya kobongola mbongo'],
-    tool_fx_d: ['USD, CDF, FCFA, EUR… taux du jour', 'USD, CDF, XOF, EUR… daily rates', 'USD, CDF, XOF, EUR… tasas del día', 'USD, CDF, XOF, EUR… tassi del giorno', 'USD, CDF, XOF, EUR… taxas do dia', 'USD, CDF, FCFA, EUR… viwango vya leo', 'USD, CDF, FCFA, EUR… ntalo ya lelo'],
+    tool_fx_d: ['USD, CDF, FCFA, EUR… taux en direct', 'USD, CDF, XOF, EUR… live rates', 'USD, CDF, XOF, EUR… tasas en vivo', 'USD, CDF, XOF, EUR… tassi in diretta', 'USD, CDF, XOF, EUR… taxas ao vivo', 'USD, CDF, FCFA, EUR… viwango vya moja kwa moja', 'USD, CDF, FCFA, EUR… ntalo na ntango oyo'],
     tool_meme: ["Générateur d'affiches", 'Poster generator', 'Generador de carteles', 'Generatore di poster', 'Gerador de cartazes', 'Kitengeneza mabango', 'Esali ya ba affiches'],
     tool_meme_d: ['Texte stylé sur fond noir ou sur ta photo', 'Styled text on black or on your photo', 'Texto con estilo en negro o en tu foto', 'Testo in stile su nero o sulla tua foto', 'Texto estilizado em preto ou na sua foto', 'Maandishi ya mtindo kwenye mandhari nyeusi au kwenye picha yako', 'Maloba ya kitoko likolo ya moindo to likolo ya photo na yo'],
     tool_mockup: ['Mockups produits', 'Product mockups', 'Mockups de producto', 'Mockup di prodotto', 'Mockups de produto', 'Mockup za bidhaa', 'Ba mockups ya bapaleli'],
@@ -570,7 +570,7 @@ var MOCKUP_AI_ENABLED = false;
     "tool_font": "Stilvoller Text für die Bio",
     "tool_font_d": "Fett, kursiv, Bubbles… für TikTok, Instagram",
     "tool_fx": "Währungsrechner",
-    "tool_fx_d": "USD, CDF, FCFA, EUR… Tageskurse",
+    "tool_fx_d": "USD, CDF, FCFA, EUR… Live-Kurse",
     "tool_meme": "Poster-Generator",
     "tool_meme_d": "Stilvoller Text auf schwarzem Hintergrund oder auf deinem Foto",
     "tool_mockup": "Produkt-Mockups",
@@ -807,7 +807,7 @@ var MOCKUP_AI_ENABLED = false;
     { id: 't_qr', grp: 'tool', lk: 'tool_qr', dk: 'tool_qr_d', ic: 'qr', c: ['#495057', '#212529'], b: '', tool: 'qr', kw: 'qr code scan lien link' },
     { id: 't_wa', grp: 'tool', lk: 'tool_wa', dk: 'tool_wa_d', ic: 'chat', c: ['#40c057', '#2b8a3e'], b: '', tool: 'wa', kw: 'whatsapp wa.me contact message lien' },
     { id: 't_font', grp: 'tool', lk: 'tool_font', dk: 'tool_font_d', ic: 'type', c: ['#f06595', '#c2255c'], b: '', tool: 'font', kw: 'texte style police bio gras cursif font fancy instagram tiktok' },
-    { id: 't_fx', grp: 'tool', lk: 'tool_fx', dk: 'tool_fx_d', ic: 'exchange', c: ['#15aabf', '#0b7285'], b: '', tool: 'fx', kw: 'devise change taux dollar franc cdf fcfa euro currency exchange convert' },
+    { id: 't_fx', grp: 'tool', lk: 'tool_fx', dk: 'tool_fx_d', ic: 'exchange', c: ['#15aabf', '#0b7285'], b: 'badge_new', tool: 'fx', kw: 'devise change taux dollar franc cdf fcfa euro currency exchange convert' },
     { id: 't_meme', grp: 'tool', lk: 'tool_meme', dk: 'tool_meme_d', ic: 'meme', c: ['#ffd43b', '#f2b600'], b: '', tool: 'meme', kw: 'affiche citation texte image meme generateur photo jaune noir poster quote' },
     { id: 't_mockup', grp: 'tool', lk: 'tool_mockup', dk: 'tool_mockup_d', ic: 'mockup', c: ['#6c5ce7', '#4b3fb0'], b: '', tool: 'mockup', kw: 'mockup produit t-shirt tshirt emballage packaging design vetement pochette sachet' },
     { id: 't_hash', grp: 'tool', lk: 'tool_hash', dk: 'tool_hash_d', ic: 'hash', c: ['#7950f2', '#5f3dc4'], b: '', tool: 'hash', kw: 'hashtag tags tiktok instagram viral' },
@@ -1263,6 +1263,23 @@ var MOCKUP_AI_ENABLED = false;
   }
   function openLocationCenter(tab) { withLocationModule(function (lc) { lc.open(tab); }); }
 
+  /* ---------- Boîte à outils v2 (module chargé à la demande : toolbox-pro.js) ---------- */
+  var TOOLBOX_SRC = 'toolbox-pro.js?v=20261212';
+  var TOOLBOX_IDS = { qr: 1, wa: 1, font: 1, fx: 1, meme: 1, hash: 1 };
+  var tbWaiting = null;
+  function withToolbox(ok, fail) {
+    if (root.CNToolbox) { ok(root.CNToolbox); return; }
+    if (tbWaiting) { tbWaiting.push([ok, fail]); return; }
+    tbWaiting = [[ok, fail]];
+    var s = document.createElement('script');
+    s.src = TOOLBOX_SRC; s.async = true;
+    function done(good) { var q = tbWaiting; tbWaiting = null; q.forEach(function (c) { try { if (good && root.CNToolbox) c[0](root.CNToolbox); else c[1](); } catch (e) { console.warn('[menu-pro] boîte à outils', e); } }); }
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  }
+  function toolboxCtx() { return { lang: curLang(), t: L, toast: toast, svg: svg, getUser: getUser, openTool: openTool }; }
+
   function openTool(id) {
     if (id === 'loc') { openLocationCenter(); return; }
     if (!enhanced) return;
@@ -1272,8 +1289,19 @@ var MOCKUP_AI_ENABLED = false;
     var body = $('mp-tool-body');
     body.innerHTML = '';
     var builders = { qr: buildQr, wa: buildWa, font: buildFont, fx: buildFx, meme: buildMeme, mockup: buildMockup, hash: buildHash };
-    try { if (builders[id]) builders[id](body); }
-    catch (e) { console.warn('[menu-pro] outil', id, e); body.innerHTML = '<div class="mp-empty">' + esc(L('unavailable')) + '</div>'; }
+    function legacy() {
+      body.innerHTML = '';
+      try { if (builders[id]) builders[id](body); }
+      catch (e) { console.warn('[menu-pro] outil', id, e); body.innerHTML = '<div class="mp-empty">' + esc(L('unavailable')) + '</div>'; }
+    }
+    if (TOOLBOX_IDS[id]) {
+      body.innerHTML = '<div class="mp-empty">' + esc(L('fx_loading')) + '</div>';
+      withToolbox(function (tb) {
+        if (!body.isConnected) return;
+        body.innerHTML = '';
+        try { tb.build(id, body, toolboxCtx()); } catch (e) { console.warn('[menu-pro] boîte à outils', id, e); legacy(); }
+      }, legacy);
+    } else legacy();
     var panel = document.querySelector('#main-menu-modal .main-menu-panel');
     if (panel) panel.scrollTop = 0;
   }
@@ -1649,7 +1677,7 @@ var MOCKUP_AI_ENABLED = false;
         var img = new Image();
         img.onload = function () { state.photoImg = img; draw(); };
         img.src = URL.createObjectURL(f);
-        var lblTxt = $('mp-meme-photo-text'); if (lblTxt) lblTxt.textContent = '✅ ' + f.name;
+        var lblTxt = $('mp-meme-photo-text'); if (lblTxt) lblTxt.textContent = '\u2713 ' + f.name;
         var lblWrap = $('mp-meme-photo-label'); if (lblWrap) lblWrap.classList.add('has-file');
       });
       var dl = $('mp-meme-dl');
@@ -1694,7 +1722,7 @@ var MOCKUP_AI_ENABLED = false;
           : '<div class="mp-field"><label for="mp-meme-photo">' + esc(L('meme_choose_photo')) + '</label>' +
             '<input type="file" id="mp-meme-photo" class="file-input-hidden" accept="image/*">' +
             '<label for="mp-meme-photo" class="file-picker-btn' + (state.photoFile ? ' has-file' : '') + '" id="mp-meme-photo-label">' +
-              '<span class="file-picker-icon">🖼️</span><span class="file-picker-text" id="mp-meme-photo-text">' + esc(state.photoFile ? ('✅ ' + state.photoFile.name) : L('meme_choose_photo')) + '</span>' +
+              '<span class="file-picker-icon">' + svg('file', 20) + '</span><span class="file-picker-text" id="mp-meme-photo-text">' + esc(state.photoFile ? ('\u2713 ' + state.photoFile.name) : L('meme_choose_photo')) + '</span>' +
             '</label>' +
             '<div class="mp-field" style="margin-top:12px"><label for="mp-meme-banner">' + esc(L('meme_banner_label')) + '</label>' +
             '<textarea id="mp-meme-banner" class="text-input" rows="2" maxlength="140" placeholder="' + esc(L('meme_banner_ph')) + '"></textarea></div>') +
@@ -1805,10 +1833,10 @@ var MOCKUP_AI_ENABLED = false;
           '<span>' + esc(t.name) + '</span></button>';
       }).join('');
       var ownCard = '<button type="button" class="mockup-tpl-card mockup-tpl-own" data-tpl="__own__">' +
-        '<span class="mockup-tpl-own-icon">📷</span><span>' + esc(L('mockup_own_photo')) + '</span></button>';
+        '<span class="mockup-tpl-own-icon">' + svg('file', 18) + '</span><span>' + esc(L('mockup_own_photo')) + '</span></button>';
       var adminCard = isAdminUser
         ? '<button type="button" class="mockup-tpl-card mockup-tpl-admin" data-tpl="__admin__">' +
-          '<span class="mockup-tpl-own-icon">➕</span><span>' + esc(L('mockup_admin_add')) + '</span></button>'
+          '<span class="mockup-tpl-own-icon">+</span><span>' + esc(L('mockup_admin_add')) + '</span></button>'
         : '';
       body.innerHTML =
         '<p class="mp-hint" style="margin-bottom:10px">' + esc(L('mockup_pick_hint')) + '</p>' +
@@ -2018,7 +2046,7 @@ var MOCKUP_AI_ENABLED = false;
         var img = new Image();
         img.onload = function () { state.baseImg = img; draw(); };
         img.src = URL.createObjectURL(f);
-        var lblTxt = $('mp-mockup-base-text'); if (lblTxt) lblTxt.textContent = '✅ ' + f.name;
+        var lblTxt = $('mp-mockup-base-text'); if (lblTxt) lblTxt.textContent = '\u2713 ' + f.name;
         var lblWrap = $('mp-mockup-base-label'); if (lblWrap) lblWrap.classList.add('has-file');
       });
       var designInput = $('mp-mockup-design');
@@ -2030,7 +2058,7 @@ var MOCKUP_AI_ENABLED = false;
         var img = new Image();
         img.onload = function () { state.designImg = img; draw(); };
         img.src = URL.createObjectURL(f);
-        var lblTxt = $('mp-mockup-design-text'); if (lblTxt) lblTxt.textContent = '✅ ' + f.name;
+        var lblTxt = $('mp-mockup-design-text'); if (lblTxt) lblTxt.textContent = '\u2713 ' + f.name;
         var lblWrap = $('mp-mockup-design-label'); if (lblWrap) lblWrap.classList.add('has-file');
       });
 
@@ -2091,12 +2119,12 @@ var MOCKUP_AI_ENABLED = false;
           : '<div class="mp-field"><label for="mp-mockup-base">' + esc(L('mockup_choose_base')) + '</label>' +
             '<input type="file" id="mp-mockup-base" class="file-input-hidden" accept="image/*">' +
             '<label for="mp-mockup-base" class="file-picker-btn' + (state.baseFile ? ' has-file' : '') + '" id="mp-mockup-base-label">' +
-              '<span class="file-picker-icon">📦</span><span class="file-picker-text" id="mp-mockup-base-text">' + esc(state.baseFile ? ('✅ ' + state.baseFile.name) : L('mockup_choose_base')) + '</span>' +
+              '<span class="file-picker-icon">' + svg('mockup', 20) + '</span><span class="file-picker-text" id="mp-mockup-base-text">' + esc(state.baseFile ? ('\u2713 ' + state.baseFile.name) : L('mockup_choose_base')) + '</span>' +
             '</label></div>') +
         '<div class="mp-field"><label for="mp-mockup-design">' + esc(L('mockup_choose_design')) + '</label>' +
           '<input type="file" id="mp-mockup-design" class="file-input-hidden" accept="image/*">' +
           '<label for="mp-mockup-design" class="file-picker-btn' + (state.designFile ? ' has-file' : '') + '" id="mp-mockup-design-label">' +
-            '<span class="file-picker-icon">🎨</span><span class="file-picker-text" id="mp-mockup-design-text">' + esc(state.designFile ? ('✅ ' + state.designFile.name) : L('mockup_choose_design')) + '</span>' +
+            '<span class="file-picker-icon">' + svg('palette', 20) + '</span><span class="file-picker-text" id="mp-mockup-design-text">' + esc(state.designFile ? ('\u2713 ' + state.designFile.name) : L('mockup_choose_design')) + '</span>' +
           '</label>' +
         '</div>' +
         '<div class="mp-qr-stage mp-meme-stage"><canvas id="mp-mockup-canvas" width="1080" height="1080" class="mp-mockup-canvas"></canvas></div>' +
@@ -2113,7 +2141,7 @@ var MOCKUP_AI_ENABLED = false;
             '</button>' +
             '<p class="mp-hint small">' + esc(L('mockup_ai_hint').replace('{q}', state.pricingQuota).replace('{p}', state.pricingPrice.toFixed(2))) + '</p>' +
             (state.aiError ? '<p class="mp-hint err">' + esc(state.aiError) + '</p>' : '') +
-            (state.aiErrorIsBalance ? '<button type="button" class="btn btn-outline" id="mp-mockup-ai-recharge" style="width:100%;justify-content:center;margin-top:6px">💳 ' + esc(L('mockup_ai_recharge_btn')) + '</button>' : '')
+            (state.aiErrorIsBalance ? '<button type="button" class="btn btn-outline" id="mp-mockup-ai-recharge" style="width:100%;justify-content:center;margin-top:6px">' + esc(L('mockup_ai_recharge_btn')) + '</button>' : '')
             ) : '')
         ) +
         '<p class="mp-hint err" id="mp-mockup-msg"></p>' +
@@ -2165,7 +2193,7 @@ var MOCKUP_AI_ENABLED = false;
         var img = new Image();
         img.onload = function () { state.newBaseImg = img; state.ox = 0.5; state.oy = 0.5; state.scale = 0.34; state.rot = 0; drawAdminZone(); };
         img.src = URL.createObjectURL(f);
-        var lblTxt = $('mp-mockup-new-base-text'); if (lblTxt) lblTxt.textContent = '✅ ' + f.name;
+        var lblTxt = $('mp-mockup-new-base-text'); if (lblTxt) lblTxt.textContent = '\u2713 ' + f.name;
         var lblWrap = $('mp-mockup-new-base-label'); if (lblWrap) lblWrap.classList.add('has-file');
       });
       var canvas = $('mp-mockup-canvas');
@@ -2214,7 +2242,7 @@ var MOCKUP_AI_ENABLED = false;
         '<div class="mp-field"><label for="mp-mockup-new-base">' + esc(L('mockup_choose_base')) + '</label>' +
           '<input type="file" id="mp-mockup-new-base" class="file-input-hidden" accept="image/*">' +
           '<label for="mp-mockup-new-base" class="file-picker-btn' + (state.newBaseFile ? ' has-file' : '') + '" id="mp-mockup-new-base-label">' +
-            '<span class="file-picker-icon">📦</span><span class="file-picker-text" id="mp-mockup-new-base-text">' + esc(state.newBaseFile ? ('✅ ' + state.newBaseFile.name) : L('mockup_choose_base')) + '</span>' +
+            '<span class="file-picker-icon">' + svg('mockup', 20) + '</span><span class="file-picker-text" id="mp-mockup-new-base-text">' + esc(state.newBaseFile ? ('\u2713 ' + state.newBaseFile.name) : L('mockup_choose_base')) + '</span>' +
           '</label></div>' +
         '<div class="mp-qr-stage mp-meme-stage"><canvas id="mp-mockup-canvas" width="1080" height="1080" class="mp-mockup-canvas"></canvas></div>' +
         '<p class="mp-hint">' + esc(L('mockup_admin_zone_hint')) + '</p>' +
@@ -2410,9 +2438,9 @@ var MOCKUP_AI_ENABLED = false;
   /*idle-gate:end*/
   function later(fn) { if (typeof root.__cnIdleGate === 'function') root.__cnIdleGate(fn); else fn(); }
   function loadAuthGuard() {
-    loadHelper('auth-guard.js?v=20261211', 'data-cn-ag');   // connexion plus stable (tout de suite : elle protège la connexion)
-    later(function () { loadHelper('login-pro.js?v=20261211', 'data-cn-lp'); });   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
-    later(function () { loadHelper('messaging-pro.js?v=20261211', 'data-cn-ms'); });   // messagerie privée en temps réel (chargée à part : jamais bloquante)
+    loadHelper('auth-guard.js?v=20261212', 'data-cn-ag');   // connexion plus stable (tout de suite : elle protège la connexion)
+    later(function () { loadHelper('login-pro.js?v=20261212', 'data-cn-lp'); });   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
+    later(function () { loadHelper('messaging-pro.js?v=20261212', 'data-cn-ms'); });   // messagerie privée en temps réel (chargée à part : jamais bloquante)
   }
   function promptLoginForLink() {
     var note = pending ? 'Connecte-toi pour voir la position partagée avec toi.' : 'Connecte-toi pour ouvrir ce contenu.';

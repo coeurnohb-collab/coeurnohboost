@@ -2648,6 +2648,11 @@ function friendlyErrorMessage(e) {
   if (code === 'not-found') return "Élément introuvable (peut-être déjà supprimé).";
   if (code === 'resource-exhausted') return 'Trop de demandes en même temps. Réessaie dans un instant.';
   if (code && code.startsWith('auth/')) return friendlyAuthError(e);
+  // Message voulu par le serveur (« Solde insuffisant… », « Tu ne peux pas acheter ton propre article »…) : on l'affiche tel quel.
+  // Avant, TOUTE erreur sans code devenait « Une erreur est survenue » : la vraie raison d'un refus restait invisible.
+  const msg = e && e.message ? String(e.message).trim() : '';
+  if (!code && msg && msg.length <= 240 && e instanceof Error && !(e instanceof TypeError || e instanceof ReferenceError || e instanceof SyntaxError || e instanceof RangeError) &&
+      !/Failed to fetch|NetworkError|Load failed|Cannot read|is not a function|is not defined|undefined|\bnull\b|Unexpected token|JSON|firebase|firestore|https?:|status code|aborted|timeout|quota|internal|unexpected|xhr|CORS/i.test(msg)) return msg;
   return 'Une erreur est survenue. Réessaie dans un instant.';
 }
 
@@ -3038,16 +3043,35 @@ function cnRecordSeen(user) {
 }
 
 /* Compteur « membres en ligne » (page d'accueil connectée). Le chiffre est calculé par le serveur (seulement un NOMBRE, jamais de noms),
-   rafraîchi toutes les 90 s tant que l'application est visible. Affiché à partir de 3 personnes en ligne, pour ne pas montrer « 1 en ligne »
-   (c'est soi-même). Silencieux en cas d'erreur : fonctionnalité secondaire. */
-const CN_ONLINE_MIN_SHOWN = 3;
+   rafraîchi toutes les 60 s tant que l'application est visible. Affiché à partir de 2 personnes en ligne, pour ne pas montrer « 1 en ligne »
+   (c'est soi-même). Quand quelqu'un ferme l'application, il sort du compteur tout de suite (cnGoOffline). Silencieux en cas d'erreur : fonctionnalité secondaire. */
+const CN_ONLINE_MIN_SHOWN = 2;
 let cnOnlineTimer = null;
+let cnPresenceTok = null;   // dernier jeton connu : permet d'envoyer « je pars » même quand l'application se ferme
+let cnOfflineTimer = null;
+
+// « Je quitte l'application » : prévient le serveur pour sortir du compteur « en ligne » sans attendre 5 minutes.
+// keepalive = la demande part même si la page se ferme. Silencieux en cas d'erreur.
+async function cnGoOffline() {
+  try {
+    if (!currentUser) return;
+    let tok = cnPresenceTok && Date.now() - cnPresenceTok.at < 50 * 60 * 1000 ? cnPresenceTok.tok : null;
+    if (!tok && auth && auth.currentUser) tok = await auth.currentUser.getIdToken();
+    if (!tok) return;
+    fetch('/api/payment-initiate', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+      body: JSON.stringify({ provider: 'offline' })
+    }).catch(() => {});
+  } catch (e) { /* secondaire */ }
+}
 async function cnRefreshOnline() {
   const el = document.getElementById('online-now');
   const fu = auth && auth.currentUser; // « currentUser » (variable de l'application) est une simple fiche : le jeton vient du compte Firebase
   if (!el || !currentUser || !fu || document.hidden) return;
   try {
     const tok = await fu.getIdToken();
+    cnPresenceTok = { tok, at: Date.now() };
     const r = await fetch('/api/payment-initiate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
@@ -3078,12 +3102,22 @@ function startPresenceUpdates() {
   if (!window.__cnPresenceVis) {
     window.__cnPresenceVis = true;
     // Retour dans l'application : battement immédiat (on apparaît « en ligne » tout de suite) + chiffre à jour.
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { touchPresence(); cnRefreshOnline(); } });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        clearTimeout(cnOfflineTimer); cnOfflineTimer = null;
+        touchPresence(); cnRefreshOnline();
+      } else {
+        // Reste en arrière-plan plus de 8 s : on prévient le serveur (un simple aller-retour vers une autre application ne compte pas).
+        clearTimeout(cnOfflineTimer);
+        cnOfflineTimer = setTimeout(() => { if (document.hidden) cnGoOffline(); }, 8000);
+      }
+    });
+    window.addEventListener('pagehide', () => { cnGoOffline(); });
     window.addEventListener('online', () => { touchPresence(); });
   }
   if (cnOnlineTimer) clearInterval(cnOnlineTimer);
   setTimeout(cnRefreshOnline, 3500); // après le démarrage : ne ralentit pas l'ouverture
-  cnOnlineTimer = setInterval(cnRefreshOnline, 90 * 1000);
+  cnOnlineTimer = setInterval(cnRefreshOnline, 60 * 1000);
 }
 
 function stopPresenceUpdates() {
@@ -6035,8 +6069,16 @@ async function toggleShopLike(pubId) {
    on filtre simplement cote client tout ce qui a plus de 24h (le document
    reste en base, tres leger, juste invisible). */
 const STORY_LIFETIME_MS = 24 * 60 * 60 * 1000;
+const STORY_IMG_MS = 5000;
 let storyViewerState = null;
 let storyViewerTimer = null;
+let storiesRenderedAt = 0;
+let storyTimerStart = 0;
+let storyRemain = STORY_IMG_MS;
+let storyPaused = false;
+let storyHoldTimer = null;
+let storyHeld = false;
+let storyPress = null;
 // Son coupe par defaut : necessaire pour que la lecture automatique
 // fonctionne sur telephone (les navigateurs bloquent le son automatique
 // sans interaction de l'utilisateur). Un bouton 🔊 permet de l'activer en un
@@ -6053,8 +6095,17 @@ function toggleStoryMute() {
 }
 
 function openStoryPicker() {
-  const input = document.getElementById('story-upload-file');
-  if (input) input.click();
+  if (!currentUser) { openAuth('register'); return; }
+  // Nouvel écran de création (aperçu, texte, statut texte). Si le module ne
+  // peut pas se charger (réseau), on garde l'ancien choix direct d'un fichier.
+  const fallback = () => { const input = document.getElementById('story-upload-file'); if (input) input.click(); };
+  const ctx = () => ({ user: currentUser, db });
+  if (window.CNStories) { window.CNStories.open(null, ctx()); return; }
+  const sc = document.createElement('script');
+  sc.src = 'stories-pro.js?v=20261212';
+  sc.onload = () => { if (window.CNStories) window.CNStories.open(null, ctx()); else fallback(); };
+  sc.onerror = fallback;
+  document.head.appendChild(sc);
 }
 
 async function handleStoryFileChange(event) {
@@ -6126,30 +6177,37 @@ async function renderStoriesBar() {
     const myStories = byUser.get(currentUser.uid) || [];
     byUser.delete(currentUser.uid);
 
+    const mySeen = myStories.length > 0 && myStories.every(s => viewedIds.has(s.id));
     const ownBubble = `
-      <div class="story-bubble">
+      <div class="story-bubble" role="button" tabindex="0" aria-label="Ta story" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${myStories.length ? `openStoryViewer('${currentUser.uid}')` : 'openStoryPicker()'}}">
         <div class="story-add-badge" onclick="${myStories.length ? `openStoryViewer('${currentUser.uid}')` : 'openStoryPicker()'}">
-          <div class="story-ring ${myStories.length ? '' : 'own'}">
-            <div class="story-ring-inner">${renderAvatarHtml(currentUser.name, currentUser.photoURL, 50)}</div>
+          <div class="story-ring ${myStories.length ? (mySeen ? 'seen' : '') : 'own'}">
+            <div class="story-ring-inner">${renderAvatarHtml(currentUser.name, currentUser.photoURL, 54)}</div>
           </div>
-          <div class="story-add-plus" onclick="event.stopPropagation();openStoryPicker()">+</div>
+          <button type="button" class="story-add-plus" aria-label="Ajouter une story" onclick="event.stopPropagation();openStoryPicker()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div class="story-bubble-label">Ta story</div>
       </div>`;
 
-    const otherBubbles = Array.from(byUser.entries()).map(([uid, stories]) => {
-      const latest = stories[0];
+    // Comme Instagram : les stories pas encore vues passent en premier.
+    const groups = Array.from(byUser.entries()).map(([uid, stories]) => {
       const allSeen = stories.every(s => viewedIds.has(s.id));
+      return { uid, stories, latest: stories[0], allSeen };
+    }).sort((a, b) => (a.allSeen - b.allSeen) || String(b.latest.createdAt || '').localeCompare(String(a.latest.createdAt || '')));
+
+    const otherBubbles = groups.map(g => {
+      const nm = (g.latest.name || 'Coeurnoh');
       return `
-      <div class="story-bubble" onclick="openStoryViewer('${uid}')">
-        <div class="story-ring ${allSeen ? 'seen' : ''}">
-          <div class="story-ring-inner">${renderAvatarHtml(latest.name, latest.photoURL, 50)}</div>
+      <div class="story-bubble" role="button" tabindex="0" aria-label="Story de ${escapeHtml(nm)}${g.allSeen ? '' : ' (nouvelle)'}" onclick="openStoryViewer('${g.uid}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoryViewer('${g.uid}')}">
+        <div class="story-ring ${g.allSeen ? 'seen' : ''}">
+          <div class="story-ring-inner">${renderAvatarHtml(g.latest.name, g.latest.photoURL, 54)}</div>
         </div>
-        <div class="story-bubble-label">${escapeHtml((latest.name || 'Coeurnoh').split(' ')[0])}</div>
+        <div class="story-bubble-label ${g.allSeen ? 'seen' : ''}">${escapeHtml(nm.split(' ')[0])}</div>
       </div>`;
     }).join('');
 
     bar.innerHTML = ownBubble + otherBubbles;
+    storiesRenderedAt = Date.now();
   } catch (e) {
     console.log('[stories] chargement non bloquant :', e.message);
   }
@@ -6264,15 +6322,14 @@ function renderStoryViewerFrame() {
       </div>
       <span style="color:rgba(255,255,255,0.7);font-size:0.8rem">${timeAgo(s.createdAt)}</span>
       <div class="story-viewer-header-actions">
-        <button class="story-viewer-menu-btn" onclick="openStoryOptionsMenu('${escapeForJs(s.mediaUrl)}','${s.mediaType}')" aria-label="Options">${ICON_DOTS}</button>
+        <button class="story-viewer-menu-btn" onclick="openStoryOptionsMenu('${escapeForJs(s.mediaUrl)}','${s.mediaType}','${isOwn ? s.id : ''}')" aria-label="Options">${ICON_DOTS}</button>
         <button class="story-viewer-close" onclick="closeStoryViewer()" aria-label="Retour">${ICON_BACK}</button>
       </div>
     </div>
-    <div class="story-viewer-media-wrap">
+    <div class="story-viewer-media-wrap" onpointerdown="storyPointerDown(event)" onpointermove="storyPointerMove(event)" onpointerup="storyPointerUp(event)" onpointercancel="storyPointerCancel(event)">
       ${mediaHtml}
+      ${s.caption ? `<div class="story-caption"><span>${escapeHtml(s.caption)}</span></div>` : ''}
       ${muteBtnHtml}
-      <div class="story-viewer-tap-zone story-viewer-tap-prev" onclick="advanceStory(-1)"></div>
-      <div class="story-viewer-tap-zone story-viewer-tap-next" onclick="advanceStory(1)"></div>
     </div>
     ${footerHtml}`;
 
@@ -6308,17 +6365,140 @@ function renderStoryViewerFrame() {
   }
 
   clearTimeout(storyViewerTimer);
+  storyPaused = false;
+  storyHeld = false;
   if (s.mediaType !== 'video') {
+    startStoryTimer(index, STORY_IMG_MS, 0);
+  } else {
+    // Vidéo : la barre suit la lecture (comme Instagram).
+    const v = document.getElementById('story-current-video');
     const fill = document.getElementById(`story-progress-${index}`);
-    if (fill) {
-      requestAnimationFrame(() => {
-        fill.style.transition = 'width 5s linear';
-        fill.style.width = '100%';
+    if (v && fill) {
+      v.addEventListener('timeupdate', () => {
+        if (v.duration > 0) fill.style.width = Math.min(100, (v.currentTime / v.duration) * 100) + '%';
       });
     }
-    storyViewerTimer = setTimeout(() => advanceStory(1), 5000);
+  }
+  // Prépare la story suivante pour qu'elle s'affiche sans attente.
+  const nx = stories[index + 1];
+  if (nx && nx.mediaType !== 'video') { try { const pre = new Image(); pre.src = normalizeMediaUrl(nx.mediaUrl); } catch (e) {} }
+}
+
+function startStoryTimer(index, remainMs, fromPct) {
+  const fill = document.getElementById(`story-progress-${index}`);
+  clearTimeout(storyViewerTimer);
+  storyTimerStart = Date.now();
+  storyRemain = remainMs;
+  if (fill) {
+    fill.style.transition = 'none';
+    fill.style.width = fromPct + '%';
+    void fill.offsetWidth;
+    fill.style.transition = `width ${remainMs}ms linear`;
+    fill.style.width = '100%';
+  }
+  storyViewerTimer = setTimeout(() => advanceStory(1), remainMs);
+}
+
+// Maintenir le doigt = pause (la barre et la vidéo s'arrêtent, l'en-tête se cache) ;
+// relâcher = reprise. Un appui court = story précédente (bord gauche) ou suivante.
+// Glisser vers le bas = fermer.
+function pauseStory() {
+  if (!storyViewerState || storyPaused) return;
+  storyPaused = true;
+  const overlay = document.getElementById('story-viewer-overlay');
+  if (overlay) overlay.classList.add('story-paused');
+  const v = document.getElementById('story-current-video');
+  if (v) { try { v.pause(); } catch (e) {} return; }
+  clearTimeout(storyViewerTimer);
+  storyRemain = Math.max(0, storyRemain - (Date.now() - storyTimerStart));
+  const fill = document.getElementById(`story-progress-${storyViewerState.index}`);
+  if (fill) {
+    const pct = Math.min(100, (1 - storyRemain / STORY_IMG_MS) * 100);
+    fill.style.transition = 'none';
+    fill.style.width = pct + '%';
   }
 }
+
+function resumeStory() {
+  if (!storyViewerState || !storyPaused) return;
+  storyPaused = false;
+  const overlay = document.getElementById('story-viewer-overlay');
+  if (overlay) overlay.classList.remove('story-paused');
+  const v = document.getElementById('story-current-video');
+  if (v) { try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} return; }
+  const pct = Math.min(100, (1 - storyRemain / STORY_IMG_MS) * 100);
+  startStoryTimer(storyViewerState.index, Math.max(80, storyRemain), pct);
+}
+
+function storyPointerDown(e) {
+  if (!storyViewerState) return;
+  if (e.target.closest && e.target.closest('.story-mute-btn')) return;
+  storyPress = { x: e.clientX, y: e.clientY, t: Date.now(), dy: 0, swipe: false, w: e.currentTarget.getBoundingClientRect().width, left: e.currentTarget.getBoundingClientRect().left };
+  storyHeld = false;
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+  clearTimeout(storyHoldTimer);
+  storyHoldTimer = setTimeout(() => {
+    if (storyPress && !storyPress.swipe) { storyHeld = true; pauseStory(); }
+  }, 220);
+}
+
+function storyPointerMove(e) {
+  if (!storyPress) return;
+  const dx = e.clientX - storyPress.x, dy = e.clientY - storyPress.y;
+  if (!storyPress.swipe && dy > 14 && dy > Math.abs(dx)) {
+    storyPress.swipe = true;
+    clearTimeout(storyHoldTimer);
+    pauseStory();
+  }
+  if (storyPress.swipe) {
+    storyPress.dy = Math.max(0, dy);
+    const overlay = document.getElementById('story-viewer-overlay');
+    if (overlay) {
+      overlay.style.transition = 'none';
+      overlay.style.transform = `translateY(${storyPress.dy}px)`;
+      overlay.style.opacity = String(Math.max(0.35, 1 - storyPress.dy / 420));
+    }
+  }
+}
+
+function storyPointerUp(e) {
+  clearTimeout(storyHoldTimer);
+  const pr = storyPress; storyPress = null;
+  if (!pr || !storyViewerState) return;
+  const overlay = document.getElementById('story-viewer-overlay');
+  if (pr.swipe) {
+    if (pr.dy > 110) { closeStoryViewer(); return; }
+    if (overlay) { overlay.style.transition = 'transform .18s ease, opacity .18s ease'; overlay.style.transform = ''; overlay.style.opacity = ''; }
+    resumeStory();
+    return;
+  }
+  if (storyHeld) { storyHeld = false; resumeStory(); return; }
+  // appui court : bord gauche (35 %) = précédente, sinon suivante
+  const rel = (e.clientX - pr.left) / (pr.w || 1);
+  advanceStory(rel < 0.35 ? -1 : 1);
+}
+
+function storyPointerCancel() {
+  clearTimeout(storyHoldTimer);
+  const pr = storyPress; storyPress = null;
+  const overlay = document.getElementById('story-viewer-overlay');
+  if (overlay) { overlay.style.transform = ''; overlay.style.opacity = ''; }
+  storyHeld = false;
+  if (pr) resumeStory();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!storyViewerState) return;
+  if (document.getElementById('story-viewers-overlay') || document.getElementById('story-options-overlay')) return;
+  if (e.key === 'Escape') closeStoryViewer();
+  else if (e.key === 'ArrowRight') advanceStory(1);
+  else if (e.key === 'ArrowLeft') advanceStory(-1);
+});
+
+// Au retour sur l'application, la barre se remet à jour toute seule (toutes les 3 minutes au plus).
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && currentUser && !storyViewerState && Date.now() - storiesRenderedAt > 3 * 60 * 1000) renderStoriesBar();
+});
 
 /* ================= STORIES : "Vu par" (vues + reactions, façon Facebook) =================
    Ouvre une feuille listant chaque personne ayant vu la story courante,
@@ -6457,7 +6637,7 @@ async function setStoryReaction(storyId, type, btnEl) {
 }
 
 /* ================= STORIES : menu "..." (telecharger / partager) ================= */
-function openStoryOptionsMenu(mediaUrl, mediaType) {
+function openStoryOptionsMenu(mediaUrl, mediaType, ownStoryId) {
   clearTimeout(storyViewerTimer);
   closeStoryOptionsMenu();
   const overlay = document.createElement('div');
@@ -6468,6 +6648,7 @@ function openStoryOptionsMenu(mediaUrl, mediaType) {
     <div class="action-sheet">
       <button class="action-sheet-btn" onclick="storyOptionsDownload('${escapeForJs(mediaUrl)}','${mediaType}')">${ICON_DOWNLOAD} Télécharger</button>
       <button class="action-sheet-btn" onclick="storyOptionsShare('${escapeForJs(mediaUrl)}')">${ICON_SHARE} Partager</button>
+      ${ownStoryId ? `<button class="action-sheet-btn" style="color:var(--red-text,#a3202f)" onclick="deleteOwnStory('${escapeForJs(ownStoryId)}')">${ICON_TRASH} Supprimer cette story</button>` : ''}
       <button class="action-sheet-btn action-sheet-cancel" onclick="closeStoryOptionsMenu()">Annuler</button>
     </div>`;
   document.body.appendChild(overlay);
@@ -6477,6 +6658,26 @@ function closeStoryOptionsMenu() {
   const overlay = document.getElementById('story-options-overlay');
   if (overlay) overlay.remove();
   renderStoryViewerFrame(); // reprend la lecture/le decompte de la story en cours
+}
+
+async function deleteOwnStory(storyId) {
+  if (!storyViewerState || !currentUser) return;
+  const st = storyViewerState.stories.find(x => x.id === storyId);
+  if (!st || st.uid !== currentUser.uid) return;
+  if (!confirm('Supprimer cette story ?')) return;
+  try {
+    await db.collection('stories').doc(storyId).delete();
+  } catch (e) {
+    showToast(friendlyErrorMessage(e), 'error');
+    return;
+  }
+  document.getElementById('story-options-overlay')?.remove();
+  const list = storyViewerState.stories;
+  list.splice(list.indexOf(st), 1);
+  showToast('Story supprimée.', 'success');
+  if (!list.length) { closeStoryViewer(); return; }
+  storyViewerState.index = Math.min(storyViewerState.index, list.length - 1);
+  renderStoryViewerFrame();
 }
 
 function storyOptionsDownload(mediaUrl, mediaType) {
@@ -6515,7 +6716,9 @@ function openStoryPosterProfile(uid, name, verified) {
 
 function closeStoryViewer() {
   clearTimeout(storyViewerTimer);
+  clearTimeout(storyHoldTimer);
   storyViewerTimer = null;
+  storyPress = null; storyPaused = false; storyHeld = false;
   document.getElementById('story-options-overlay')?.remove();
   document.getElementById('story-viewers-overlay')?.remove();
   closeStoryReactionPicker();
@@ -6799,7 +7002,7 @@ async function openProfileModal(sellerUid, sellerName, sellerVerified) {
         if (minutesAgo < 5) {
           onlineStatusHtml = `<p class="muted small" style="color:var(--tint-green-ink)"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tint-green-ink);margin-right:5px"></span>En ligne</p>`;
         } else {
-          onlineStatusHtml = `<p class="muted small">Vu ${timeAgo(presenceDoc.data().lastActiveAt)}</p>`;
+          onlineStatusHtml = `<p class="muted small">Vu ${timeAgo(presenceDoc.data().lastSeenAt || presenceDoc.data().lastActiveAt)}</p>`;
         }
       }
     } catch (e) {
@@ -13659,7 +13862,7 @@ function cnLoadSiteStart(ok, ko) {
 }
 // Galerie des modèles (vrais sites en aperçu) : chargée seulement sur l'écran « Crée ton site » quand la personne n'a pas encore de site.
 function cnLoadSiteGallery() {
-  try { cnLazyModule('data-cn-sg', 'site-gallery.js?v=20261211', () => !!window.__cnSiteGallery, () => {}, () => {}); } catch (e) { /* jamais bloquant */ }
+  try { cnLazyModule('data-cn-sg', 'site-gallery.js?v=20261212', () => !!window.__cnSiteGallery, () => {}, () => {}); } catch (e) { /* jamais bloquant */ }
 }
 function openSiteStart(opts) {
   if (!currentUser) { openAuth('register'); return; }
@@ -14222,7 +14425,7 @@ function cnLoadSiteModels(ok, ko) {
   let sc = document.querySelector('script[data-cn-sm]');
   if (!sc) {
     sc = document.createElement('script');
-    sc.src = 'site-models.js?v=20261211'; sc.async = true; sc.setAttribute('data-cn-sm', '1');
+    sc.src = 'site-models.js?v=20261212'; sc.async = true; sc.setAttribute('data-cn-sm', '1');
     sc.onerror = () => { if (sc.parentNode) sc.parentNode.removeChild(sc); if (ko) ko(); };
     document.head.appendChild(sc);
   }
@@ -18750,7 +18953,7 @@ function buyShopItem(pubId, title, price, itemType) {
     <div class="modal-overlay" id="shop-checkout-modal">
       <div class="modal">
         <button class="modal-close" onclick="closeShopCheckout()" aria-label="Fermer">×</button>
-        <h2><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg> ${escapeHtml(title)}</h2>
+        <h2 class="shop-co-title"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span>${escapeHtml(title)}</span></h2>
         <p class="sub">Prix : <strong>${price.toFixed(2)}$</strong> — Ton solde : <strong>${(currentUser.balance || 0).toFixed(2)}$</strong></p>
         <div class="modal-error hidden" id="shop-checkout-error"></div>
         <div class="hidden" id="shop-checkout-success">
@@ -18788,10 +18991,12 @@ async function confirmShopPurchase(pubId, title, price, itemType) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ idToken, pubId })
     });
-    const data = await response.json();
+    let data = null;
+    try { data = await response.json(); } catch (parseErr) { data = null; }
+    if (!data) throw new Error("Le serveur n'a pas répondu correctement. Vérifie ton solde et tes achats avant de réessayer.");
 
     if (!data.success) {
-      throw new Error(data.error || "Erreur lors de l'achat");
+      throw new Error(data.error || "L'achat n'a pas pu être terminé. Rien n'a été débité.");
     }
 
     currentUser.balance = data.newBalance;

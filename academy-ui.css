@@ -629,3 +629,16 @@ html.cnv-playing .cnvo .cnh-sheet-b{padding-bottom:18px}
 .cnh-pron .pw.bad{background:var(--cnh-warn-bg);color:var(--cnh-warn);text-decoration:underline;text-underline-offset:3px}
 .cnh-pron .cnh-pt2{display:block;margin-top:8px;color:var(--cnh-sub)}
 .cnv-pl-b.on{background:var(--cnh-bad);border-color:var(--cnh-bad);color:#fff}
+
+/* Certificat de fin de parcours (aperçu) et cours complet : academy-pack.js */
+.cnh-cert{border:1px solid var(--cnh-line,#d5dce6);border-radius:10px;overflow:hidden;background:#fff}
+.cnh-cert svg{display:block;width:100%;height:auto}
+
+/* Images des leçons : illustration du domaine tant que (ou si) la photo n'est pas disponible ; pictogrammes de vocabulaire */
+.cnv-ph{position:relative}
+.cnv-ph.cnv-scene .cnh-art{position:absolute;inset:0;aspect-ratio:auto}
+.cnv-photo.loading .cnv-ph.cnv-scene{animation:none}
+.cnv-vimg.cnv-pict{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:12px;background:var(--cnh-soft);color:var(--cnh-night,#14263f)}
+.cnv-pict-svg{display:block}
+
+.cnh-tiles[hidden],#menu-screen-academy #cnh-home-rest[hidden]{display:none}
