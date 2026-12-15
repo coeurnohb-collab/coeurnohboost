@@ -886,10 +886,14 @@ html[data-theme="dark"] .story-ring.own{background:#3a3f49}
 .story-viewer-progress-row{padding:8px 10px 0;gap:3px}
 .story-viewer-progress-track{height:2.5px}
 .story-viewer-header,.story-viewer-footer,.story-viewer-progress-row{transition:opacity .15s ease}
-.story-viewer-overlay.story-paused .story-viewer-header,
-.story-viewer-overlay.story-paused .story-viewer-footer{opacity:0;pointer-events:none}
-.story-caption{position:absolute;left:14px;right:14px;bottom:16px;text-align:center;pointer-events:none}
-.story-caption span{display:inline-block;max-width:100%;padding:8px 14px;border-radius:12px;background:rgba(0,0,0,.6);color:#fff;font-size:1rem;font-weight:600;line-height:1.3;white-space:pre-wrap;word-break:break-word}
+.story-viewer-overlay.story-hold .story-viewer-header,
+.story-viewer-overlay.story-hold .story-viewer-footer,
+.story-viewer-overlay.story-hold .story-viewer-progress-row,
+.story-viewer-overlay.story-hold .story-caption-bar{opacity:0;pointer-events:none}
+.story-caption-bar{padding:10px 20px 4px;text-align:center;color:#fff;max-height:26vh;overflow-y:auto;transition:opacity .15s ease;background:#000}
+.story-caption-bar p{margin:0;font-size:1.02rem;line-height:1.4;font-weight:500;white-space:pre-wrap;word-break:break-word}
+.story-viewer-media-wrap img{pointer-events:none;-webkit-touch-callout:none}
+.story-viewer-media-wrap{-webkit-touch-callout:none}
 
 /* Bas de la visionneuse : "Vu par" (proprio) ou reaction coeur (visiteur) */
 .story-viewer-footer{display:flex;align-items:center;justify-content:center;padding:8px 14px calc(12px + env(safe-area-inset-bottom, 0px))}

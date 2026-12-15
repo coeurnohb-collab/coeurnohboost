@@ -642,3 +642,31 @@ html.cnv-playing .cnvo .cnh-sheet-b{padding-bottom:18px}
 .cnv-pict-svg{display:block}
 
 .cnh-tiles[hidden],#menu-screen-academy #cnh-home-rest[hidden]{display:none}
+
+/* ---------- Examen final sécurisé (plein écran) ---------- */
+.cnh-exo{position:fixed;inset:0;z-index:100003;background:var(--cnh-page);display:flex;flex-direction:column;animation:cnh-fade .18s ease;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cnh-exo-bar{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:var(--cnh-card);border-bottom:1px solid var(--cnh-line)}
+.cnh-exo-t{flex:1;font-size:var(--cnh-fs-md);font-weight:700;color:var(--cnh-brand-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnh-exo-clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:var(--cnh-fs-md);padding:6px 12px;border-radius:99px;background:var(--cnh-soft);color:var(--cnh-night-text)}
+.cnh-exo-clock.low{background:var(--cnh-bad-bg);color:var(--cnh-bad)}
+.cnh-exo-prog{padding:0 14px;background:var(--cnh-card)}
+.cnh-exo-prog .cnh-bar{margin:0 0 10px}
+.cnh-exo-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px;max-width:680px;width:100%;margin:0 auto}
+.cnh-exo-foot{padding:12px 16px max(14px,env(safe-area-inset-bottom));background:var(--cnh-card);border-top:1px solid var(--cnh-line);max-width:680px;width:100%;margin:0 auto}
+.cnh-exo-foot:empty{display:none}
+.cnh-exo-q{font-size:var(--cnh-fs-lg);margin:0 0 16px}
+.cnh-ex-rules{list-style:none;margin:0;padding:0}
+.cnh-ex-rules li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--cnh-line);font-size:var(--cnh-fs-sm);line-height:1.55}
+.cnh-ex-rules li:last-child{border-bottom:0}
+.cnh-ex-rules svg{width:16px;height:16px;flex:0 0 auto;margin-top:3px;color:var(--cnh-night-text)}
+.cnh-ex-card.ok{border-color:var(--cnh-ok)}
+.cnh-exo .cnh-box ul{margin:8px 0 0;padding-left:20px}
+@media (min-width:760px){.cnh-exo-body{padding:28px 20px}}
+
+/* ---------- Révisions espacées (académie) ---------- */
+.cnh-rv-card{padding:22px 18px;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.cnh-rv-front{font-size:19px;font-weight:700;line-height:1.4;color:#14263f}
+.cnh-rv-back{margin-top:4px;padding-top:14px;border-top:1px solid #d6dde8;font-size:16px;line-height:1.5;color:#28374f;text-align:left}
+.cnh-rv-back[hidden]{display:none}
+.cnh-rev .cnh-score b{font-size:40px;color:#14263f}
+@media (min-width:760px){.cnh-rv-card{max-width:560px;margin:0 auto}.cnh-rv-front{font-size:22px}}

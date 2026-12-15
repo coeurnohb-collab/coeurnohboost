@@ -4793,6 +4793,12 @@ async function showLibrary() {
     await loadShopFeed();
   }
   renderLibraryFeed();
+  // La Bibliotheque ne montre que les livres : on charge les pages suivantes pour que tous les livres des vendeurs apparaissent.
+  for (let g = 0; g < 8 && shopHasMore; g++) {
+    const got = await loadMoreShopItems();
+    if (!got) break;
+    renderLibraryFeed();
+  }
 }
 
 function renderLibraryFeed() {
@@ -5276,71 +5282,80 @@ function loadShopFeed(force) {
   return shopLoadBusy;
 }
 
+// Boutique en pages : AVANT, une seule requete lisait 200 articles ; au-dela (ou si l'index manquait et que le fil
+// d'accueil noyait la liste) les articles des autres vendeurs et les livres disparaissaient. MAINTENANT :
+//  1) pages de 100 articles tries du plus recent, "Voir plus" charge la suite (jusqu'a 1000) ;
+//  2) si cette requete est refusee (index manquant) ou renvoie 0 article : une requete par type, egalite seulement
+//     (aucun index requis), triee ensuite sur le telephone.
+let shopCursor = null, shopHasMore = false, shopMoreBusy = null, shopPaged = true;
+const SHOP_PAGE = 100, SHOP_CAP = 1000;
+function shopTime(it) {
+  const v = it && it.createdAt;
+  if (!v) return 0;
+  if (typeof v === 'string') { const n = Date.parse(v); return isNaN(n) ? 0 : n; }
+  if (typeof v.toMillis === 'function') { try { return v.toMillis(); } catch (e) { return 0; } }
+  if (typeof v.seconds === 'number') return v.seconds * 1000;
+  return typeof v === 'number' ? v : 0;
+}
+async function fetchShopBatch(first) {
+  if (first) { shopPaged = true; shopCursor = null; shopHasMore = false; }
+  if (shopPaged) {
+    try {
+      let q = db.collection('publications').where('status', '==', 'published')
+        .where('type', 'in', ['book', 'product']).orderBy('createdAt', 'desc');
+      if (!first && shopCursor) q = q.startAfter(shopCursor);
+      const snap = await q.limit(SHOP_PAGE).get();
+      if (snap.docs.length) shopCursor = snap.docs[snap.docs.length - 1];
+      shopHasMore = snap.docs.length >= SHOP_PAGE && (shopFeedItems.length + snap.docs.length) < SHOP_CAP;
+      if (snap.docs.length || !first) return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch (e) {
+      if (!first) throw e;
+      console.log('[boutique] repli sans index compose :', e && e.message);
+    }
+    shopPaged = false;
+  }
+  shopHasMore = false;
+  let lastErr = null, ok = 0;
+  const lists = await Promise.all(['book', 'product'].map(type =>
+    db.collection('publications').where('type', '==', type).where('status', '==', 'published').limit(400).get()
+      .then(sn => { ok++; return sn.docs.map(d => ({ id: d.id, ...d.data() })); })
+      .catch(err => { lastErr = err; return []; })));
+  if (!ok && lastErr) throw lastErr;
+  return lists[0].concat(lists[1]).sort((x, y) => shopTime(y) - shopTime(x));
+}
+async function shopLikeStates(items, known) {
+  const out = {};
+  if (!currentUser || !items.length) return out;
+  await Promise.all(items.map(async (item) => {
+    if (known && item.id in known) { out[item.id] = known[item.id]; return; }
+    try {
+      const c = await db.collection('publication_likes').doc(`${item.id}_${currentUser.uid}`).get();
+      out[item.id] = c.exists ? (c.data().type || 'love') : null;
+    } catch (e) { /* non bloquant */ }
+  }));
+  return out;
+}
+
 async function loadShopFeedNow(uid) {
   const feedEl = document.getElementById('shop-feed');
   const pro = !!(window.cnShopPro && window.cnShopPro.active());
   if (pro) window.cnShopPro.loading(); else feedEl.innerHTML = renderFeedSkeletons(4);
   try {
-    // AVANT : cette requete ne filtrait QUE sur status=='published', sans
-    // filtrer par type -- elle recuperait donc les 200 publications les
-    // PLUS RECENTES tous types confondus (photos/videos/textes du fil
-    // d'accueil INCLUS), puis ne gardait que les articles apres coup en
-    // JavaScript. Comme le fil d'accueil publie generalement bien plus
-    // souvent que la Boutique, les 200 publications les plus recentes
-    // etaient tres majoritairement des posts sans rapport -- un article
-    // en Boutique un peu ancien pouvait donc disparaitre completement de
-    // la liste des 200, alors qu'il etait toujours actif en base. Ca
-    // donnait l'impression qu'un article "disparaissait au hasard" selon
-    // l'activite du fil d'accueil ce jour-la. Le filtre par type se fait
-    // desormais directement dans la requete Firestore (meme index deja
-    // utilise par le fil d'accueil pour status+type+date), donc les 200
-    // resultats sont bien 200 VRAIS articles de Boutique/Bibliotheque.
-    let snap;
-    try {
-      snap = await db.collection('publications')
-        .where('status', '==', 'published')
-        .where('type', 'in', ['book', 'product'])
-        .orderBy('createdAt', 'desc')
-        .limit(200)
-        .get();
-    } catch (indexErr) {
-      // Filet de securite : si l'index compose necessaire pour cette
-      // requete n'est pas (encore) deploye cote Firebase, on retombe sur
-      // l'ancienne requete (sans filtre de type) + le filtrage cote
-      // telephone, pour que la Boutique continue de fonctionner quoi
-      // qu'il arrive, le temps que l'index se cree.
-      console.log('[boutique] repli sans index compose :', indexErr.message);
-      snap = await db.collection('publications')
-        .where('status', '==', 'published')
-        .orderBy('createdAt', 'desc')
-        .limit(200)
-        .get();
-    }
-
-    shopFeedItems = snap.docs
-      .map(doc => ({ id: doc.id, ...doc.data() }))
-      .filter(item => item.type === 'book' || item.type === 'product');
+    const batch = await fetchShopBatch(true);
+    shopFeedItems = batch.filter(item => item.type === 'book' || item.type === 'product');
     const knownLikes = uid === shopLoadedUid ? shopLikedMap : {};
     shopLikedMap = {};
     shopPurchasedSet = new Set();
 
     if (currentUser) {
-      // Verifie en parallele les likes et les achats deja effectues (acces
-      // livres). Isole dans son propre try/catch : si ca echoue, la
-      // boutique s'affiche quand meme (juste sans ces etats precalcules)
-      // au lieu de disparaitre completement derriere un message d'erreur.
+      // Likes et achats deja faits (acces livres) : isoles dans leur propre try/catch, la boutique s'affiche quand
+      // meme (sans ces etats) si ca echoue.
       try {
-        const [likeChecks, ordersSnap] = await Promise.all([
-          Promise.all(shopFeedItems.map(item => (item.id in knownLikes)
-            ? Promise.resolve({ known: true, v: knownLikes[item.id] })
-            : db.collection('publication_likes').doc(`${item.id}_${currentUser.uid}`).get()
-          )),
-          db.collection('shop_orders')
-            .where('uid', '==', currentUser.uid)
-            .where('status', '==', 'completed')
-            .limit(200).get()
+        const [likes, ordersSnap] = await Promise.all([
+          shopLikeStates(shopFeedItems, knownLikes),
+          db.collection('shop_orders').where('uid', '==', currentUser.uid).where('status', '==', 'completed').limit(300).get()
         ]);
-        shopFeedItems.forEach((item, i) => { const c = likeChecks[i]; shopLikedMap[item.id] = c.known ? c.v : (c.exists ? (c.data().type || 'love') : null); });
+        Object.assign(shopLikedMap, likes);
         ordersSnap.docs.forEach(doc => shopPurchasedSet.add(doc.data().pubId));
       } catch (e) {
         console.log('[shop like/achat] non bloquant :', e.message);
@@ -5358,6 +5373,30 @@ async function loadShopFeedNow(uid) {
   } catch (e) {
     if (pro) window.cnShopPro.fail(e); else renderLoadError(feedEl, () => loadShopFeed(true), e);
   }
+}
+
+// "Voir plus" : charge la page suivante (100 articles) et rafraichit la vitrine. Renvoie true si de nouveaux articles sont arrives.
+function shopRemoteHasMore() { return !!shopHasMore; }
+function loadMoreShopItems() {
+  if (!shopHasMore) return Promise.resolve(false);
+  if (shopMoreBusy) return shopMoreBusy;
+  shopMoreBusy = (async () => {
+    try {
+      const batch = await fetchShopBatch(false);
+      const have = new Set(shopFeedItems.map(i => i.id));
+      const fresh = batch.filter(i => (i.type === 'book' || i.type === 'product') && !have.has(i.id));
+      if (!fresh.length) return false;
+      shopFeedItems = shopFeedItems.concat(fresh);
+      try { Object.assign(shopLikedMap, await shopLikeStates(fresh, null)); } catch (e) { /* non bloquant */ }
+      try { await enrichItemsWithPublicProfiles(fresh); } catch (e) { /* non bloquant */ }
+      renderShopFeed();
+      return true;
+    } catch (e) {
+      console.log('[boutique] page suivante :', e && e.message);
+      return false;
+    } finally { shopMoreBusy = null; }
+  })();
+  return shopMoreBusy;
 }
 
 function renderShopFeed() {
@@ -6102,7 +6141,7 @@ function openStoryPicker() {
   const ctx = () => ({ user: currentUser, db });
   if (window.CNStories) { window.CNStories.open(null, ctx()); return; }
   const sc = document.createElement('script');
-  sc.src = 'stories-pro.js?v=20261212';
+  sc.src = 'stories-pro.js?v=20261215';
   sc.onload = () => { if (window.CNStories) window.CNStories.open(null, ctx()); else fallback(); };
   sc.onerror = fallback;
   document.head.appendChild(sc);
@@ -6272,6 +6311,19 @@ async function openStoryViewer(uid) {
   }
 }
 
+// Le texte d'une story (légende) est affiché SOUS l'image, comme sur WhatsApp / Facebook / Instagram.
+// Il est enregistré dans le champ « caption ». Si les règles de la base refusent ce champ, le texte voyage
+// à la fin du lien du média (« #cap=… », ignoré par le serveur d'images) : on le retire ici avant d'afficher.
+function storyParts(s) {
+  let url = String((s && s.mediaUrl) || ''), cap = s && s.caption ? String(s.caption) : '';
+  const i = url.indexOf('#cap=');
+  if (i >= 0) {
+    if (!cap) { try { cap = decodeURIComponent(url.slice(i + 5)); } catch (e) { /* texte illisible : ignoré */ } }
+    url = url.slice(0, i);
+  }
+  return { url, caption: cap.slice(0, 200) };
+}
+
 function renderStoryViewerFrame() {
   if (!storyViewerState) return;
   const { stories, index } = storyViewerState;
@@ -6283,7 +6335,8 @@ function renderStoryViewerFrame() {
     `<div class="story-viewer-progress-track"><div class="story-viewer-progress-fill ${i < index ? 'done' : ''}" id="story-progress-${i}"></div></div>`
   ).join('');
 
-  const rawUrl = normalizeMediaUrl(s.mediaUrl);
+  const parts = storyParts(s);
+  const rawUrl = normalizeMediaUrl(parts.url);
   // AVANT : object-fit:cover en CSS recadrait/zoomait l'image ou la video.
   // La CSS a ete corrigee (object-fit:contain) pour toujours montrer le
   // media en entier, sans coupe ni zoom.
@@ -6293,7 +6346,7 @@ function renderStoryViewerFrame() {
   // le petit avertissement "Media indisponible" habituel.
   const mediaHtml = s.mediaType === 'video'
     ? `<video id="story-current-video" src="${escapeHtml(rawUrl)}" autoplay playsinline ${storyMuted ? 'muted' : ''} onended="advanceStory(1)" onerror="mediaLoadError(this)"></video>`
-    : `<img src="${escapeHtml(rawUrl)}" alt="" onerror="mediaLoadError(this)">`;
+    : `<img src="${escapeHtml(rawUrl)}" alt="" draggable="false" onerror="mediaLoadError(this)">`;
   const muteBtnHtml = s.mediaType === 'video'
     ? `<button class="story-mute-btn" id="story-mute-btn" onclick="toggleStoryMute()" aria-label="Activer/couper le son">${storyMuted ? ICON_VOLUME_OFF : ICON_VOLUME_ON}</button>`
     : '';
@@ -6322,15 +6375,15 @@ function renderStoryViewerFrame() {
       </div>
       <span style="color:rgba(255,255,255,0.7);font-size:0.8rem">${timeAgo(s.createdAt)}</span>
       <div class="story-viewer-header-actions">
-        <button class="story-viewer-menu-btn" onclick="openStoryOptionsMenu('${escapeForJs(s.mediaUrl)}','${s.mediaType}','${isOwn ? s.id : ''}')" aria-label="Options">${ICON_DOTS}</button>
+        <button class="story-viewer-menu-btn" onclick="openStoryOptionsMenu('${escapeForJs(parts.url)}','${s.mediaType}','${isOwn ? s.id : ''}')" aria-label="Options">${ICON_DOTS}</button>
         <button class="story-viewer-close" onclick="closeStoryViewer()" aria-label="Retour">${ICON_BACK}</button>
       </div>
     </div>
-    <div class="story-viewer-media-wrap" onpointerdown="storyPointerDown(event)" onpointermove="storyPointerMove(event)" onpointerup="storyPointerUp(event)" onpointercancel="storyPointerCancel(event)">
+    <div class="story-viewer-media-wrap" oncontextmenu="return false" onpointerdown="storyPointerDown(event)" onpointermove="storyPointerMove(event)" onpointerup="storyPointerUp(event)" onpointercancel="storyPointerCancel(event)">
       ${mediaHtml}
-      ${s.caption ? `<div class="story-caption"><span>${escapeHtml(s.caption)}</span></div>` : ''}
       ${muteBtnHtml}
     </div>
+    ${parts.caption ? `<div class="story-caption-bar" id="story-caption-bar"><p>${escapeHtml(parts.caption)}</p></div>` : ''}
     ${footerHtml}`;
 
   // Marque comme vue (id deterministe storyId_viewerUid : idempotent, pas
@@ -6367,6 +6420,9 @@ function renderStoryViewerFrame() {
   clearTimeout(storyViewerTimer);
   storyPaused = false;
   storyHeld = false;
+  overlay.classList.remove('story-hold');
+  overlay.style.transform = '';
+  overlay.style.opacity = '';
   if (s.mediaType !== 'video') {
     startStoryTimer(index, STORY_IMG_MS, 0);
   } else {
@@ -6381,7 +6437,7 @@ function renderStoryViewerFrame() {
   }
   // Prépare la story suivante pour qu'elle s'affiche sans attente.
   const nx = stories[index + 1];
-  if (nx && nx.mediaType !== 'video') { try { const pre = new Image(); pre.src = normalizeMediaUrl(nx.mediaUrl); } catch (e) {} }
+  if (nx && nx.mediaType !== 'video') { try { const pre = new Image(); pre.src = normalizeMediaUrl(storyParts(nx).url); } catch (e) {} }
 }
 
 function startStoryTimer(index, remainMs, fromPct) {
@@ -6405,8 +6461,6 @@ function startStoryTimer(index, remainMs, fromPct) {
 function pauseStory() {
   if (!storyViewerState || storyPaused) return;
   storyPaused = true;
-  const overlay = document.getElementById('story-viewer-overlay');
-  if (overlay) overlay.classList.add('story-paused');
   const v = document.getElementById('story-current-video');
   if (v) { try { v.pause(); } catch (e) {} return; }
   clearTimeout(storyViewerTimer);
@@ -6423,23 +6477,28 @@ function resumeStory() {
   if (!storyViewerState || !storyPaused) return;
   storyPaused = false;
   const overlay = document.getElementById('story-viewer-overlay');
-  if (overlay) overlay.classList.remove('story-paused');
+  if (overlay) overlay.classList.remove('story-hold');
   const v = document.getElementById('story-current-video');
   if (v) { try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} return; }
   const pct = Math.min(100, (1 - storyRemain / STORY_IMG_MS) * 100);
   startStoryTimer(storyViewerState.index, Math.max(80, storyRemain), pct);
 }
 
+// Comme WhatsApp : la story s'ARRÊTE dès que le doigt la touche (barre et vidéo figées), et repart exactement
+// là où elle était quand on relâche. Après 0,2 s de maintien, l'en-tête et le texte se cachent.
+// Un appui très court (moins de 0,26 s) = story précédente (bord gauche) ou suivante. Glisser vers le bas = fermer.
 function storyPointerDown(e) {
   if (!storyViewerState) return;
   if (e.target.closest && e.target.closest('.story-mute-btn')) return;
-  storyPress = { x: e.clientX, y: e.clientY, t: Date.now(), dy: 0, swipe: false, w: e.currentTarget.getBoundingClientRect().width, left: e.currentTarget.getBoundingClientRect().left };
-  storyHeld = false;
-  try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+  const r = e.currentTarget.getBoundingClientRect();
+  storyPress = { x: e.clientX, y: e.clientY, t: Date.now(), dy: 0, swipe: false, w: r.width, left: r.left };
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* capture non disponible */ }
+  pauseStory();
   clearTimeout(storyHoldTimer);
   storyHoldTimer = setTimeout(() => {
-    if (storyPress && !storyPress.swipe) { storyHeld = true; pauseStory(); }
-  }, 220);
+    const o = document.getElementById('story-viewer-overlay');
+    if (storyPress && !storyPress.swipe && o) o.classList.add('story-hold');
+  }, 200);
 }
 
 function storyPointerMove(e) {
@@ -6448,7 +6507,6 @@ function storyPointerMove(e) {
   if (!storyPress.swipe && dy > 14 && dy > Math.abs(dx)) {
     storyPress.swipe = true;
     clearTimeout(storyHoldTimer);
-    pauseStory();
   }
   if (storyPress.swipe) {
     storyPress.dy = Math.max(0, dy);
@@ -6464,27 +6522,31 @@ function storyPointerMove(e) {
 function storyPointerUp(e) {
   clearTimeout(storyHoldTimer);
   const pr = storyPress; storyPress = null;
-  if (!pr || !storyViewerState) return;
   const overlay = document.getElementById('story-viewer-overlay');
+  if (overlay) overlay.classList.remove('story-hold');
+  if (!pr || !storyViewerState) return;
   if (pr.swipe) {
     if (pr.dy > 110) { closeStoryViewer(); return; }
     if (overlay) { overlay.style.transition = 'transform .18s ease, opacity .18s ease'; overlay.style.transform = ''; overlay.style.opacity = ''; }
     resumeStory();
     return;
   }
-  if (storyHeld) { storyHeld = false; resumeStory(); return; }
-  // appui court : bord gauche (35 %) = précédente, sinon suivante
-  const rel = (e.clientX - pr.left) / (pr.w || 1);
-  advanceStory(rel < 0.35 ? -1 : 1);
+  const still = Math.abs(e.clientX - pr.x) < 12 && Math.abs(e.clientY - pr.y) < 12;
+  if (still && Date.now() - pr.t < 260) {
+    // appui court : bord gauche (35 %) = précédente, sinon suivante
+    const rel = (e.clientX - pr.left) / (pr.w || 1);
+    advanceStory(rel < 0.35 ? -1 : 1);
+    return;
+  }
+  resumeStory(); // maintien : la story repart où elle s'était arrêtée
 }
 
 function storyPointerCancel() {
   clearTimeout(storyHoldTimer);
-  const pr = storyPress; storyPress = null;
+  storyPress = null;
   const overlay = document.getElementById('story-viewer-overlay');
-  if (overlay) { overlay.style.transform = ''; overlay.style.opacity = ''; }
-  storyHeld = false;
-  if (pr) resumeStory();
+  if (overlay) { overlay.classList.remove('story-hold'); overlay.style.transform = ''; overlay.style.opacity = ''; }
+  resumeStory();
 }
 
 document.addEventListener('keydown', (e) => {
@@ -13862,7 +13924,7 @@ function cnLoadSiteStart(ok, ko) {
 }
 // Galerie des modèles (vrais sites en aperçu) : chargée seulement sur l'écran « Crée ton site » quand la personne n'a pas encore de site.
 function cnLoadSiteGallery() {
-  try { cnLazyModule('data-cn-sg', 'site-gallery.js?v=20261212', () => !!window.__cnSiteGallery, () => {}, () => {}); } catch (e) { /* jamais bloquant */ }
+  try { cnLazyModule('data-cn-sg', 'site-gallery.js?v=20261215', () => !!window.__cnSiteGallery, () => {}, () => {}); } catch (e) { /* jamais bloquant */ }
 }
 function openSiteStart(opts) {
   if (!currentUser) { openAuth('register'); return; }
@@ -14425,7 +14487,7 @@ function cnLoadSiteModels(ok, ko) {
   let sc = document.querySelector('script[data-cn-sm]');
   if (!sc) {
     sc = document.createElement('script');
-    sc.src = 'site-models.js?v=20261212'; sc.async = true; sc.setAttribute('data-cn-sm', '1');
+    sc.src = 'site-models.js?v=20261215'; sc.async = true; sc.setAttribute('data-cn-sm', '1');
     sc.onerror = () => { if (sc.parentNode) sc.parentNode.removeChild(sc); if (ko) ko(); };
     document.head.appendChild(sc);
   }

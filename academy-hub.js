@@ -116,6 +116,31 @@
       ttsNo: 'Voice playback is not available in this browser.', noVoice: 'No "{l}" voice on this device: pronunciation may be approximate. Install it in Settings, Language, Text-to-speech.'
     }
   };
+  // « Je n'ai pas compris » : 8 langues pour l'interface ; la question envoyée au tuteur est en français ou en anglais (le tuteur répond dans la langue du cours).
+  var DOUBT = {
+    doubtT: ["Tu n'as pas compris un passage ?", "Didn't understand a part?", '¿No entendiste algún pasaje?', 'Non hai capito un passaggio?', 'Não entendeu algum trecho?', 'Etwas nicht verstanden?', 'Hukuelewa sehemu fulani?', 'Oyokaki ndenge moko te?'],
+    doubtS: ['Pose ta question au tuteur : il répond à partir de cette leçon, aussi simplement que nécessaire, autant de fois que tu veux.', 'Ask the tutor: it answers from this lesson, as simply as needed, as many times as you want.', 'Pregunta al tutor: responde a partir de esta lección, tan sencillo como haga falta, las veces que quieras.', 'Chiedi al tutor: risponde a partire da questa lezione, nel modo più semplice, quante volte vuoi.', 'Pergunte ao tutor: ele responde a partir desta lição, de forma simples, quantas vezes quiser.', 'Frag den Tutor: Er antwortet auf Basis dieser Lektion, so einfach wie nötig, so oft du willst.', 'Muulize mkufunzi: anajibu kutokana na somo hili, kwa urahisi, mara nyingi uwezavyo.', 'Tuna mokambi: azali kopesa eyano na mateya oyo, na pete, mbala nyonso olingi.'],
+    doubtSimple: ['Explique-moi plus simplement', 'Explain it more simply', 'Explícamelo más fácil', 'Spiegamelo più semplice', 'Explique de forma mais simples', 'Erkläre es einfacher', 'Nieleze kwa urahisi zaidi', 'Limbolela ngai na pete'],
+    doubtEx: ['Donne-moi un autre exemple', 'Give me another example', 'Dame otro ejemplo', 'Dammi un altro esempio', 'Dê outro exemplo', 'Gib mir ein anderes Beispiel', 'Nipe mfano mwingine', 'Pesa ngai ndakisa mosusu'],
+    doubtOwn: ['Poser ma propre question', 'Ask my own question', 'Hacer mi propia pregunta', 'Fare la mia domanda', 'Fazer minha pergunta', 'Eigene Frage stellen', 'Uliza swali langu', 'Kotuna motuna na ngai'],
+    doubtQ: ['Je ne comprends pas cette réponse', "I don't understand this answer", 'No entiendo esta respuesta', 'Non capisco questa risposta', 'Não entendo esta resposta', 'Ich verstehe diese Antwort nicht', 'Sielewi jibu hili', 'Nayebi eyano oyo te']
+  };
+  var REVH = {
+    revRow: ['Révisions', 'Reviews', 'Repasos', 'Ripassi', 'Revisões', 'Wiederholung', 'Marudio', 'Kozongela'],
+    revRowS: ['Revois tes cours au bon moment', 'Review your courses at the right time', 'Repasa tus cursos en el momento justo', 'Ripassa i tuoi corsi al momento giusto', 'Reveja seus cursos na hora certa', 'Wiederhole deine Kurse zur richtigen Zeit', 'Rudia kozi zako wakati sahihi', 'Zongela mateya na yo na ntango ekoki'],
+    revRowDue: ["{n} carte(s) à revoir aujourd'hui", '{n} card(s) to review today', '{n} tarjeta(s) por repasar hoy', '{n} carta/e da ripassare oggi', '{n} cartão(ões) para rever hoje', '{n} Karte(n) heute zu wiederholen', 'Kadi {n} za kurudia leo', 'Karte {n} mpo na kozongela lelo']
+  };
+  (function () { var LGS = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln']; Object.keys(REVH).forEach(function (k) { LGS.forEach(function (lg, i) { HX[lg] = HX[lg] || {}; if (!HX[lg][k]) HX[lg][k] = REVH[k][i]; }); }); })();
+  var DOUBT_P = {
+    fr: { simple: 'Je n\'ai pas compris la leçon « {t} ». Explique-la-moi plus simplement, étape par étape, avec un exemple de la vie de tous les jours.', example: 'Donne-moi un autre exemple concret pour bien comprendre la leçon « {t} ».', quiz: 'Dans le quiz de la leçon « {t} », je ne comprends pas cette question : « {q} ». Explique-moi la bonne réponse et pourquoi les autres sont fausses.' },
+    en: { simple: 'I did not understand the lesson "{t}". Explain it more simply, step by step, with an everyday example.', example: 'Give me another concrete example so I understand the lesson "{t}".', quiz: 'In the quiz of the lesson "{t}", I do not understand this question: "{q}". Explain the right answer and why the others are wrong.' }
+  };
+  (function () { var LGS = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln']; Object.keys(DOUBT).forEach(function (k) { LGS.forEach(function (lg, i) { HX[lg] = HX[lg] || {}; if (!HX[lg][k]) HX[lg][k] = DOUBT[k][i]; }); }); })();
+  function doubtPrompt(kind, vars) {
+    var t = (DOUBT_P[lang()] || DOUBT_P.en)[kind] || '';
+    for (var n in vars) if (Object.prototype.hasOwnProperty.call(vars, n)) t = t.split('{' + n + '}').join(vars[n]);
+    return t;
+  }
   function lang() { try { if (typeof currentLang !== 'undefined' && currentLang) return currentLang; } catch (e) { /* ignore */ } return 'fr'; }
   function tx(k, v) {
     var l = lang(), s = (HX[l] && HX[l][k]) || (l === 'fr' ? '' : HX.en[k]) || HX.fr[k] || '';
@@ -155,6 +180,7 @@
     users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2M17 11a3 3 0 1 0 0-6M22 21v-1a5 5 0 0 0-4-4.9"/>', alert: '<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
     sport: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>', print: '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/>', note: '<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5"/>', refresh: '<path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/>', shield: '<path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
     volume: '<path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>', download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>', share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>', copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>', eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
     lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>', right: '<path d="m9 6 6 6-6 6"/>'
   };
   function ic(name, cls) { return '<svg class="cnh-ico ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || '') + '</svg>'; }
@@ -310,7 +336,7 @@
     sc.addEventListener('load', function () { cb(window.CNVisual || null); });
   }
   // Module « cours complet + certificat » : chargé à la demande, comme le module d'images.
-  var PACK_JS = 'academy-pack.js?v=20261212';
+  var PACK_JS = 'academy-pack.js?v=20261215';
   var PACK_LBL = ['Télécharger le cours complet', 'Download the full course', 'Descargar el curso completo', 'Scarica il corso completo', 'Baixar o curso completo', 'Gesamten Kurs herunterladen', 'Pakua kozi kamili', 'Kozwa mateya nyonso'];
   var PACK_LG = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln'];
   function packLabel() { var i = PACK_LG.indexOf(lang()); return PACK_LBL[i < 0 ? 1 : i]; }
@@ -325,6 +351,47 @@
     }
     sc.addEventListener('load', function () { cb(window.CNAcadPack || null); });
   }
+  // Module « examen final sécurisé » : chargé à la demande.
+  var EXAM_JS = 'academy-exam-ui.js?v=20261215';
+  function withExam(cb) {
+    if (window.CNAcadExam) { cb(window.CNAcadExam); return; }
+    var sc = document.querySelector('script[data-cn-ax]');
+    if (!sc) {
+      sc = document.createElement('script');
+      sc.src = EXAM_JS; sc.async = true; sc.setAttribute('data-cn-ax', '1');
+      sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); cb(null); };
+      document.head.appendChild(sc);
+    }
+    sc.addEventListener('load', function () { cb(window.CNAcadExam || null); });
+  }
+  function examCtx() {
+    var p = S.path;
+    return { path: p, call: call, errMsg: errMsg, toast: toast, ic: ic, sheet: sheet, closeSheet: closeSheet, certificate: openCert, refresh: function () { if (S.path) openPath(S.path.id); } };
+  }
+  var REVIEW_JS = 'academy-review-ui.js?v=20261215';
+  function withReview(cb) {
+    if (window.CNAcadReview) { cb(window.CNAcadReview); return; }
+    var sc = document.querySelector('script[data-cn-arv]');
+    if (!sc) {
+      sc = document.createElement('script');
+      sc.src = REVIEW_JS; sc.async = true; sc.setAttribute('data-cn-arv', '1');
+      sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); cb(null); };
+      document.head.appendChild(sc);
+    }
+    sc.addEventListener('load', function () { cb(window.CNAcadReview || null); });
+  }
+  function revCtx() { return { call: call, errMsg: errMsg, toast: toast, ic: ic, onDone: function () { if (S.view === 'home') loadRevBadge(); } }; }
+  function openRev(pathId) { withReview(function (R) { if (R) R.open(revCtx(), { pathId: pathId || '' }); else toast(tx('fail'), 'error'); }); }
+  function revSub() { return S.revDue > 0 ? tx('revRowDue', { n: S.revDue }) : tx('revRowS'); }
+  // Nombre de cartes déjà vues et à revoir : lecture légère (un seul document), sans bloquer l'accueil.
+  function loadRevBadge() {
+    if (!S.paths || !S.paths.length) return;
+    call('academy_study', { op: 'review_stats' }).then(function (r) {
+      S.revDue = Number(r && r.dueSeen) || 0;
+      var e = $('cnh-rev-sub'); if (e) e.textContent = revSub();
+    }).catch(function () { /* ignore */ });
+  }
+  function openExam() { if (!S.path) return; withExam(function (X) { if (X) X.open(examCtx()); else toast(tx('fail'), 'error'); }); }
   function packInfo() { var c = S.cfg && S.cfg.pack ? S.cfg.pack : {}, g = S.packInfo || {}; return { enabled: (g.enabled !== undefined ? g.enabled : c.enabled) !== false, price: g.price !== undefined ? g.price : (c.price || 0) }; }
   function packCtx() {
     var p = S.path, cat = catOf(p.domain).c;
@@ -334,7 +401,8 @@
       levelLabel: levelName(p.level, p.domain), domainLabel: L2(cat.label) || '', userName: (me() && (me().name || me().username)) || '',
       balance: function () { return me() && typeof me().balance === 'number' ? me().balance : null; },
       setBalance: function (n) { try { if (me()) me().balance = n; var w = $('wallet-balance'); if (w) w.textContent = Number(n).toFixed(2) + '$'; } catch (e) { /* ignore */ } },
-      recharge: function () { try { showDashTab('wallet'); } catch (e) { /* ignore */ } }
+      recharge: function () { try { showDashTab('wallet'); } catch (e) { /* ignore */ } },
+      keepOffline: function (cache) { return keepPathLessons(p, cache); }
     };
   }
   function openPack() { if (!S.path) return; withPack(function (P) { if (P) P.open(packCtx()); else toast(tx('fail'), 'error'); }); }
@@ -420,7 +488,7 @@
       var r = await Promise.all([call('academy_study', { op: 'config' }), call('academy_study', { op: 'paths' }), S.cat ? Promise.resolve(null) : call('academy_study', { op: 'catalog' })]);
       S.cfg = r[0]; S.paths = r[1].paths || []; if (r[2]) S.cat = r[2].categories || [];
       if (S.fs) { if (S.view === 'cat' || S.view === 'create') renderEntry(); return; }
-      if (!silent || S.view === 'home') { S.view = 'home'; renderHome(); }
+      if (!silent || S.view === 'home') { S.view = 'home'; renderHome(); loadRevBadge(); }
     } catch (e) { if (!silent) setRoot(errorBox(errMsg(e) === tx('fail') ? tx('loadFail') : errMsg(e), 'reload')); }
   }
   function meter(label, used, max) {
@@ -463,6 +531,7 @@
         '<span class="cnh-grow"><b class="cnh-ellipsis" style="display:block">' + esc(last.title) + '</b><span class="cnh-sub cnh-ellipsis" style="display:block">' + esc(tx('lessonsN', { a: last.done, b: last.lessonsTotal })) + '</span></span><span class="cnh-btn primary sm" style="pointer-events:none">' + esc(tx('resume')) + '</span></button></div>';
     }
     h += planCard(c);
+    if (S.paths.length) h += '<button type="button" class="cnh-card cnh-path" data-act="rev"><span class="cnh-dom">' + ic('cards') + '</span><span class="cnh-grow"><b style="display:block">' + esc(tx('revRow')) + '</b><span class="cnh-sub" id="cnh-rev-sub" style="display:block">' + esc(revSub()) + '</span></span>' + ic('right') + '</button>';
     h += '<button type="button" class="cnh-card cnh-path" data-act="saved"><span class="cnh-dom">' + ic('bookmark') + '</span><span class="cnh-grow"><b style="display:block">' + esc(tx('savedRow')) + '</b><span class="cnh-sub" style="display:block">' + esc(tx('savedRowS', { n: savedList().length })) + '</span></span>' + ic('right') + '</button>';
     if (S.paths.length > 1) {
       h += '<div class="cnh-eyebrow">' + esc(tx('myPaths')) + '</div>';
@@ -646,7 +715,7 @@
   function nextLessonOf(p) { var fl = flatLessons(p), done = p.completed || []; for (var i = 0; i < fl.length; i++) if (done.indexOf(fl[i].id) < 0) return fl[i]; return null; }
   async function openPath(id) {
     setRoot(skeleton(4)); S.view = 'path';
-    try { var r = await call('academy_study', { op: 'get_path', pathId: id }); S.path = r.path; S.packInfo = r.pack || null; S.chat = []; renderPath(); }
+    try { var r = await call('academy_study', { op: 'get_path', pathId: id }); S.path = r.path; S.packInfo = r.pack || null; S.chat = []; withExam(function () { if (S.view === 'path' && S.path && S.path.id === id) renderPath(); }); }
     catch (e) { setRoot(errorBox(errMsg(e), 'back')); }
   }
   function renderPath() {
@@ -659,6 +728,7 @@
     if (nx) h += '<button type="button" class="cnh-btn primary block" style="margin-top:14px" data-act="lesson" data-id="' + esc(nx.id) + '">' + ic('right') + esc(done.length ? tx('continueL', { t: nx.title }) : tx('start')) + '</button>';
     else h += '<div class="cnh-notice ok" style="margin:14px 0 0">' + ic('check') + '<span>' + esc(tx('allDone')) + '</span></div>';
     h += '</div>';
+    if (fl.length && window.CNAcadExam && p.exam) h += window.CNAcadExam.cardHtml(examCtx());
     if (p.outcomes && p.outcomes.length) h += '<div class="cnh-card"><b class="cnh-h cnh-h3">' + esc(tx('outcomes')) + '</b><ul class="cnh-outcomes">' + p.outcomes.map(function (o) { return '<li>' + ic('check') + '<span>' + esc(o) + '</span></li>'; }).join('') + '</ul></div>';
     (p.modules || []).forEach(function (m, mi) {
       var md0 = (m.lessons || []).filter(function (l) { return done.indexOf(l.id) >= 0; }).length;
@@ -672,8 +742,9 @@
     h += '<div class="cnh-eyebrow">' + esc(tx('askT')) + '</div><div class="cnh-todo">' +
       '<button type="button" class="cnh-btn soft" data-act="tutor">' + ic('chat') + esc(tx('tutorT')) + '</button>' +
       '<button type="button" class="cnh-btn soft" data-act="review">' + ic('cards') + esc(tx('reviewB')) + '</button>' +
+      (done.length > 0 ? '<button type="button" class="cnh-btn soft" data-act="rev" data-id="' + esc(p.id) + '">' + ic('refresh') + esc(tx('revRow')) + '</button>' : '') +
       (fl.length && (packInfo().enabled || p.packOwned) ? '<button type="button" class="cnh-btn soft" data-act="pack">' + ic('download') + esc(packLabel()) + '</button>' : '') +
-      (!nx && fl.length ? '<button type="button" class="cnh-btn primary" data-act="cert">' + ic('cap') + esc(tx('certB')) + '</button>' : '') +
+      (!nx && fl.length && (!window.CNAcadExam || !p.exam || p.exam.passed) ? '<button type="button" class="cnh-btn primary" data-act="cert">' + ic('cap') + esc(tx('certB')) + '</button>' : '') +
       '<button type="button" class="cnh-btn danger" data-act="delete">' + ic('trash') + esc(tx('delPath')) + '</button></div>';
     setRoot(h);
   }
@@ -745,6 +816,7 @@
     h += '<h2 class="cnh-h cnh-h1" style="margin:0 0 10px">' + esc(l.title || meta.title) + '</h2>';
     h += toolbarHtml(!!savedFind(p.id, S.lessonId));
     h += lessonBodyHtml(l);
+    h += doubtBlock();
     if (S.cards.length) {
       h += '<div class="cnh-eyebrow cnh-row">' + ic('cards', 'sm') + esc(tx('cardsT')) + '</div>' +
         '<div class="cnh-fc" id="cnh-fc"><div class="cnh-fc-in" data-act="flip"><div class="cnh-fc-f" id="cnh-fc-f"></div><div class="cnh-fc-b" id="cnh-fc-b"></div></div></div>' +
@@ -783,6 +855,7 @@
         h += '<button type="button" class="cnh-opt ' + cls + '" data-act="qopt" data-q="' + qi + '" data-o="' + oi + '"' + (res ? ' disabled' : '') + '><span class="k">' + String.fromCharCode(65 + oi) + '</span><span>' + inline(o) + '</span></button>';
       });
       if (res && res.review[qi].why) h += '<p class="cnh-why">' + inline(res.review[qi].why) + '</p>';
+      if (res && st.answers[qi] !== res.review[qi].answer) h += '<button type="button" class="cnh-btn ghost sm" data-act="doubt" data-k="quiz" data-qi="' + qi + '">' + ic('chat') + esc(tx('doubtQ')) + '</button>';
       h += '</div>';
     });
     h += res ? '<button type="button" class="cnh-btn block" data-act="qretry">' + esc(tx('retry')) + '</button>' : '<button type="button" class="cnh-btn primary block" data-act="qsubmit">' + esc(tx('validate')) + '</button>';
@@ -812,7 +885,11 @@
       btn.className = 'cnh-btn ' + (S.lesson.done ? 'soft' : 'primary');
       btn.querySelector('span').textContent = S.lesson.done ? tx('completed') : tx('complete');
       if (r.done && r.xpGained) toast(tx('gained', { n: r.xpGained }) + ' · ' + tx('streakNow', { n: r.streak }), 'success');
-      if (r.pathDone) { toast(tx('allDone'), 'success'); withPack(function (P) { if (P && S.path) setTimeout(function () { P.celebrate(packCtx()); }, 700); }); }
+      if (r.pathDone) {
+        toast(tx('allDone'), 'success');
+        if (S.path && S.path.exam) S.path.exam.missing = 0;
+        withExam(function (X) { if (X && S.path) setTimeout(function () { X.celebrate(examCtx()); }, 700); else withPack(function (P) { if (P && S.path) setTimeout(function () { P.celebrate(packCtx()); }, 700); }); });
+      }
       loadHome(true);
     } catch (e) { toast(errMsg(e), 'error'); }
     btn.disabled = false;
@@ -956,7 +1033,7 @@
   }
 
   /* ---------------------------- Cours enregistrés (sur cet appareil) ---------------------------- */
-  var SAVE_KEY = 'cnh_saved_v1';
+  var SAVE_KEY = 'cnh_saved_v1', SAVE_MAX = 300;
   function uidKey() { var u = me(); return u && u.uid ? u.uid : 'anon'; }
   function savedAll() { try { var j = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); return j && typeof j === 'object' ? j : {}; } catch (e) { return {}; } }
   function savedList() { var l = savedAll()[uidKey()]; return Array.isArray(l) ? l : []; }
@@ -964,6 +1041,24 @@
   function savedIndex(list, pid, lid) { for (var i = 0; i < list.length; i++) if (list[i].pathId === pid && list[i].lessonId === lid) return i; return -1; }
   function savedFind(pid, lid) { var l = savedList(), i = savedIndex(l, pid, lid); return i >= 0 ? l[i] : null; }
   function slimLesson(l) { var o = {}; for (var k in l) if (Object.prototype.hasOwnProperty.call(l, k) && k !== 'quiz' && k !== 'done' && k !== 'best') o[k] = l[k]; return o; }
+  // Garde plusieurs leçons d'un coup (bouton « Garder dans l'application » du cours complet). Si l'espace manque, on réduit au lieu de refuser.
+  function keepPathLessons(p, cache) {
+    var fresh = [], seen = {};
+    (p.modules || []).forEach(function (m) {
+      (m.lessons || []).forEach(function (l) {
+        var les = cache && cache[l.id]; if (!les || seen[l.id]) return; seen[l.id] = 1;
+        fresh.push({ pathId: p.id, lessonId: l.id, title: les.title || l.title || '', pathTitle: p.title || '', domain: p.domain || '', savedAt: Date.now(), lesson: slimLesson(les) });
+      });
+    });
+    if (!fresh.length) return { kept: 0, total: 0 };
+    var others = savedList().filter(function (x) { return !(x.pathId === p.id && seen[x.lessonId]); });
+    var keepO = Math.min(others.length, Math.max(0, SAVE_MAX - fresh.length)), nf = fresh.length;
+    for (var guard = 0; guard < 14; guard++) {
+      if (savedWrite(fresh.slice(0, nf).concat(others.slice(0, keepO)))) { paintSaveBtn(); return { kept: nf, total: fresh.length }; }
+      if (keepO > 0) keepO = Math.floor(keepO / 2); else if (nf > 0) nf = Math.floor(nf / 2); else break;
+    }
+    return { kept: 0, total: fresh.length };
+  }
   function paintSaveBtn() {
     var b = $('cnh-save-btn'); if (!b || !S.path) return;
     var on = !!savedFind(S.path.id, S.lessonId);
@@ -976,7 +1071,7 @@
     if (i >= 0) { list.splice(i, 1); savedWrite(list); toast(tx('savedRemoved'), 'info'); }
     else {
       list.unshift({ pathId: p.id, lessonId: S.lessonId, title: l.title || '', pathTitle: p.title || '', domain: p.domain || '', savedAt: Date.now(), lesson: slimLesson(l) });
-      if (!savedWrite(list.slice(0, 80))) { toast(tx('savedFull'), 'error'); return; }
+      if (!savedWrite(list.slice(0, SAVE_MAX))) { toast(tx('savedFull'), 'error'); return; }
       toast(tx('savedOk'), 'success');
     }
     paintSaveBtn();
@@ -1110,8 +1205,9 @@
   function downloadDoc(d) {
     try {
       var blob = new Blob([docHtml(d)], { type: 'text/html;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = 'cours-' + slug(d.title) + '.html'; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 4000);
+      if (!('download' in a)) { var wn = window.open(url, '_blank'); if (!wn) return false; setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 600000); toast(tx('dlOk'), 'success'); return true; }
+      a.href = url; a.download = 'cours-' + slug(d.title) + '.html'; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 60000);
       toast(tx('dlOk'), 'success'); return true;
     } catch (e) { return false; }
   }
@@ -1182,7 +1278,7 @@
   }
   function closeSheet() { var o = $('cnh-ov'); if (o) o.remove(); S.sv = null; try { if (window.CNVisual) window.CNVisual.stop('sheet'); } catch (e) { /* ignore */ } }
 
-  function openTutor() {
+  function openTutor(prefill, autoSend) {
     var h = '<div id="cnh-chat"></div>';
     var foot = '<form id="cnh-chat-f" class="cnh-inline"><input class="cnh-input" id="cnh-chat-i" maxlength="1200" autocomplete="off" placeholder="' + esc(tx('tutorPh')) + '"><button type="submit" class="cnh-btn primary cnh-iconbtn" aria-label="' + esc(tx('send')) + '">' + ic('send') + '</button></form>';
     var ov = sheet(tx('tutorT'), h, foot);
@@ -1228,7 +1324,24 @@
       } catch (err) { S.chat.pop(); inp.value = msg; toast(errMsg(err), 'error'); if (isPaywall(err) && hasOffers()) { call('academy_study', { op: 'config' }).then(function (c) { S.cfg = c; }).catch(function () { /* ignore */ }); S.chatBusy = false; closeSheet(); openPlus(); return; } }
       S.chatBusy = false; paint();
     });
-    setTimeout(function () { var i = $('cnh-chat-i'); if (i) i.focus(); }, 250);
+    setTimeout(function () {
+      var i = $('cnh-chat-i'), f = $('cnh-chat-f'); if (!i) return;
+      if (prefill) { i.value = prefill; if (autoSend && f) { try { f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); } catch (x) { /* ignore */ } return; } }
+      i.focus();
+    }, 250);
+  }
+  // Bloc « Je n'ai pas compris » : questions prêtes pour le tuteur, ou question libre.
+  function doubtBlock() {
+    return '<div class="cnh-card cnh-doubt"><div class="cnh-row">' + ic('chat') + '<div class="cnh-grow"><b>' + esc(tx('doubtT')) + '</b><div class="cnh-sub">' + esc(tx('doubtS')) + '</div></div></div>' +
+      '<div class="cnh-todo" style="margin-top:12px"><button type="button" class="cnh-btn soft" data-act="doubt" data-k="simple">' + esc(tx('doubtSimple')) + '</button>' +
+      '<button type="button" class="cnh-btn soft" data-act="doubt" data-k="example">' + esc(tx('doubtEx')) + '</button>' +
+      '<button type="button" class="cnh-btn" data-act="doubt" data-k="own">' + esc(tx('doubtOwn')) + '</button></div></div>';
+  }
+  function doubt(kind, qi) {
+    var t = (S.lesson && S.lesson.title) || '';
+    if (kind === 'own') { openTutor(); return; }
+    if (kind === 'quiz') { var q = ((S.lesson && S.lesson.quiz) || [])[qi]; openTutor(doubtPrompt('quiz', { t: t, q: q ? String(q.q).replace(/\*\*/g, '') : '' }), true); return; }
+    openTutor(doubtPrompt(kind, { t: t }), true);
   }
 
   var PLAN_KEY = { month: 'pMonth', quarter: 'pQuarter', semester: 'pSemester', year: 'pYear' };
@@ -1291,6 +1404,7 @@
       case 'attest': openAttest(); break;
       case 'pack': openPack(); break;
       case 'cert': openCert(); break;
+      case 'exam': openExam(); break;
       case 'attest-print': printAttest(); break;
       case 'unlock': doUnlock(id); break;
       case 'recharge': closeSheet(); try { showDashTab('wallet'); } catch (x) { /* ignore */ } break;
@@ -1316,6 +1430,7 @@
       case 'delete': doDelete(); break;
       case 'lesson': go('lesson', { id: id }); break;
       case 'tutor': openTutor(); break;
+      case 'doubt': doubt(el.getAttribute('data-k'), +el.getAttribute('data-qi')); break;
       case 'speak': speak(el.getAttribute('data-s'), el.getAttribute('data-l') || '', el, el.hasAttribute('data-nc')); break;
       case 'speak-lesson':
         var cd = curDoc() || (S.sv ? { l: S.sv.lesson } : null);
@@ -1336,6 +1451,7 @@
       case 'ex-copy': if (S.exDoc) copyText(plainText(S.exDoc)); break;
       case 'ex-share': if (S.exDoc && navigator.share) { try { navigator.share({ title: S.exDoc.title || 'Cours', text: plainText(S.exDoc) }).catch(function () { /* annulé */ }); } catch (x) { /* ignore */ } } break;
       case 'saved': openSaved(); break;
+      case 'rev': openRev(id); break;
       case 'saved-open': openSavedEntry(id); break;
       case 'saved-back': savedBackToList(); break;
       case 'saved-del': var kd = String(id).split('|'), ll = savedList(), ki = savedIndex(ll, kd[0], kd[1]); if (ki >= 0) { ll.splice(ki, 1); savedWrite(ll); } savedBackToList(); loadHome(true); break;

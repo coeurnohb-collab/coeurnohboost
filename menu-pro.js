@@ -1264,7 +1264,7 @@ var MOCKUP_AI_ENABLED = false;
   function openLocationCenter(tab) { withLocationModule(function (lc) { lc.open(tab); }); }
 
   /* ---------- Boîte à outils v2 (module chargé à la demande : toolbox-pro.js) ---------- */
-  var TOOLBOX_SRC = 'toolbox-pro.js?v=20261212';
+  var TOOLBOX_SRC = 'toolbox-pro.js?v=20261215';
   var TOOLBOX_IDS = { qr: 1, wa: 1, font: 1, fx: 1, meme: 1, hash: 1 };
   var tbWaiting = null;
   function withToolbox(ok, fail) {
@@ -2438,9 +2438,9 @@ var MOCKUP_AI_ENABLED = false;
   /*idle-gate:end*/
   function later(fn) { if (typeof root.__cnIdleGate === 'function') root.__cnIdleGate(fn); else fn(); }
   function loadAuthGuard() {
-    loadHelper('auth-guard.js?v=20261212', 'data-cn-ag');   // connexion plus stable (tout de suite : elle protège la connexion)
-    later(function () { loadHelper('login-pro.js?v=20261212', 'data-cn-lp'); });   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
-    later(function () { loadHelper('messaging-pro.js?v=20261212', 'data-cn-ms'); });   // messagerie privée en temps réel (chargée à part : jamais bloquante)
+    loadHelper('auth-guard.js?v=20261215', 'data-cn-ag');   // connexion plus stable (tout de suite : elle protège la connexion)
+    later(function () { loadHelper('login-pro.js?v=20261215', 'data-cn-lp'); });   // Apple, numéro de téléphone (SMS), Facebook, Microsoft
+    later(function () { loadHelper('messaging-pro.js?v=20261215', 'data-cn-ms'); });   // messagerie privée en temps réel (chargée à part : jamais bloquante)
   }
   function promptLoginForLink() {
     var note = pending ? 'Connecte-toi pour voir la position partagée avec toi.' : 'Connecte-toi pour ouvrir ce contenu.';

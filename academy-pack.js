@@ -51,6 +51,15 @@
     packFile: ['Télécharger le fichier', 'Download the file', 'Descargar el archivo', 'Scarica il file', 'Baixar o arquivo', 'Datei herunterladen', 'Pakua faili', 'Kozwa fichier'],
     packPdf: ['Imprimer ou enregistrer en PDF', 'Print or save as PDF', 'Imprimir o guardar en PDF', 'Stampa o salva in PDF', 'Imprimir ou salvar em PDF', 'Drucken oder als PDF speichern', 'Chapisha au hifadhi kama PDF', 'Pimela to bomba na PDF'],
     packFail: ["{n} leçon(s) n'ont pas pu être préparées. Réessaie pour les compléter.", '{n} lesson(s) could not be prepared. Try again to complete them.', '{n} lección(es) no se pudieron preparar. Inténtalo de nuevo para completarlas.', '{n} lezione/i non sono state preparate. Riprova per completarle.', '{n} lição(ões) não puderam ser preparadas. Tente de novo para completá-las.', '{n} Lektion(en) konnten nicht erstellt werden. Versuche es erneut, um sie zu ergänzen.', 'Somo {n} halikuweza kuandaliwa. Jaribu tena kuvikamilisha.', 'Lisolo {n} ebongisamaki te. Meka lisusu mpo na kosilisa.'],
+    packShare: ['Partager ou envoyer le fichier', 'Share or send the file', 'Compartir o enviar el archivo', 'Condividi o invia il file', 'Compartilhar ou enviar o arquivo', 'Datei teilen oder senden', 'Shiriki au tuma faili', 'Kabola to tinda fichier'],
+    packOpen: ['Ouvrir pour lire', 'Open to read', 'Abrir para leer', 'Apri per leggere', 'Abrir para ler', 'Zum Lesen öffnen', 'Fungua kusoma', 'Fungola mpo na kotanga'],
+    packKeep: ["Garder dans l'application", 'Keep inside the app', 'Guardar en la aplicación', "Tieni nell'app", 'Guardar no aplicativo', 'In der App behalten', 'Hifadhi ndani ya programu', 'Bomba na application'],
+    packKept: ["{n} leçons gardées dans l'application, lisibles sans connexion.", '{n} lessons kept in the app, readable offline.', '{n} lecciones guardadas en la aplicación, legibles sin conexión.', "{n} lezioni salvate nell'app, leggibili offline.", '{n} lições guardadas no aplicativo, legíveis sem internet.', '{n} Lektionen in der App gespeichert, offline lesbar.', 'Masomo {n} yamehifadhiwa ndani ya programu, yanasomeka bila mtandao.', 'Mateya {n} ebombami na application, ekotangama na internet te.'],
+    packKeptPart: ["Espace limité : {n} leçons gardées sur {t}. Le fichier complet reste disponible.", 'Limited space: {n} of {t} lessons kept. The full file is still available.', 'Espacio limitado: {n} de {t} lecciones guardadas. El archivo completo sigue disponible.', 'Spazio limitato: {n} lezioni su {t} salvate. Il file completo resta disponibile.', 'Espaço limitado: {n} de {t} lições guardadas. O arquivo completo continua disponível.', 'Wenig Platz: {n} von {t} Lektionen gespeichert. Die ganze Datei bleibt verfügbar.', 'Nafasi ndogo: masomo {n} kati ya {t} yamehifadhiwa. Faili kamili bado ipo.', 'Esika moke: mateya {n} na {t} ebombami. Fichier mobimba ezali naino.'],
+    packKeptNone: ["Impossible de garder les leçons ici : l'espace de l'appareil est plein. Utilise le fichier.", 'Could not keep the lessons here: device storage is full. Use the file instead.', 'No se pudieron guardar aquí: el espacio del dispositivo está lleno. Usa el archivo.', 'Impossibile salvarle qui: lo spazio del dispositivo è pieno. Usa il file.', 'Não foi possível guardar aqui: o espaço do aparelho está cheio. Use o arquivo.', 'Hier nicht speicherbar: der Gerätespeicher ist voll. Nutze die Datei.', 'Haiwezekani kuhifadhi hapa: nafasi ya simu imejaa. Tumia faili.', 'Ekoki te kobomba awa: esika ya telefone etondi. Salela fichier.'],
+    packBuilding: ['Préparation du fichier…', 'Preparing the file…', 'Preparando el archivo…', 'Preparazione del file…', 'Preparando o arquivo…', 'Datei wird vorbereitet…', 'Inaandaa faili…', 'Ezali kobongisa fichier…'],
+    packOpenFail: ['Ton téléphone a bloqué l\'ouverture. Autorise les fenêtres ou utilise « Télécharger le fichier ».', 'Your phone blocked the page. Allow pop-ups or use "Download the file".', 'Tu teléfono bloqueó la apertura. Permite ventanas emergentes o usa «Descargar el archivo».', 'Il telefono ha bloccato l\'apertura. Consenti i popup o usa «Scarica il file».', 'O celular bloqueou a abertura. Permita pop-ups ou use «Baixar o arquivo».', 'Dein Handy hat das Öffnen blockiert. Erlaube Pop-ups oder nutze «Datei herunterladen».', 'Simu imezuia kufungua. Ruhusu madirisha au tumia «Pakua faili».', 'Telefone ekangi kofungola. Pesa ndingisa to salela «Télécharger le fichier».'],
+    packPartial: ['Continuer avec les leçons déjà prêtes', 'Continue with the lessons already ready', 'Continuar con las lecciones ya listas', 'Continua con le lezioni già pronte', 'Continuar com as lições já prontas', 'Mit den fertigen Lektionen weitermachen', 'Endelea na masomo yaliyo tayari', 'Kokoba na mateya oyo ebongisami'],
     packRetry: ['Réessayer', 'Try again', 'Reintentar', 'Riprova', 'Tentar de novo', 'Erneut versuchen', 'Jaribu tena', 'Meka lisusu'],
     packPartial: ['Télécharger ce qui est prêt', 'Download what is ready', 'Descargar lo que está listo', 'Scarica ciò che è pronto', 'Baixar o que está pronto', 'Fertiges herunterladen', 'Pakua kilicho tayari', 'Kozwa oyo ebongisami'],
     packStop: ['Arrêter', 'Stop', 'Detener', 'Ferma', 'Parar', 'Stopp', 'Simamisha', 'Telema'],
@@ -75,7 +84,14 @@
     cHours: ['Durée', 'Duration', 'Duración', 'Durata', 'Duração', 'Dauer', 'Muda', 'Ntango'],
     cScore: ['Moyenne aux quiz', 'Quiz average', 'Promedio en los quiz', 'Media nei quiz', 'Média nos quizzes', 'Quiz-Durchschnitt', 'Wastani wa maswali', 'Moyenne ya quiz'],
     cDate: ['Délivré le {d}', 'Issued on {d}', 'Emitido el {d}', 'Rilasciato il {d}', 'Emitido em {d}', 'Ausgestellt am {d}', 'Imetolewa {d}', 'Epesami {d}'],
+    cSkills: ['Compétences validées', 'Validated skills', 'Competencias validadas', 'Competenze acquisite', 'Competências validadas', 'Erworbene Kompetenzen', 'Ujuzi uliothibitishwa', 'Bokoki ezali endimami'],
     cSign: ["Direction de l'Académie", 'Academy Management', 'Dirección de la Academia', "Direzione dell'Accademia", 'Direção da Academia', 'Leitung der Akademie', 'Uongozi wa Akademia', 'Bokambi ya Akademi'],
+    cExam: ['Examen final', 'Final exam', 'Examen final', 'Esame finale', 'Exame final', 'Abschlussprüfung', 'Mtihani wa mwisho', 'Ndenge ya nsuka'],
+    cMention: ['Mention', 'Grade', 'Mención', 'Giudizio', 'Menção', 'Prädikat', 'Daraja', 'Mention'],
+    cM1: ['Excellent', 'Excellent', 'Sobresaliente', 'Eccellente', 'Excelente', 'Ausgezeichnet', 'Bora kabisa', 'Malamu mingi'],
+    cM2: ['Très bien', 'Very good', 'Notable', 'Molto buono', 'Muito bom', 'Sehr gut', 'Nzuri sana', 'Malamu'],
+    cM3: ['Réussite', 'Passed', 'Aprobado', 'Superato', 'Aprovado', 'Bestanden', 'Amefaulu', 'Olongi'],
+    cSecure: ['Délivré après un examen final chronométré, couvrant les leçons étudiées par le titulaire.', 'Issued after a timed final exam covering the lessons the holder studied.', 'Emitido tras un examen final cronometrado sobre las lecciones que estudió el titular.', 'Rilasciato dopo un esame finale a tempo sulle lezioni studiate dal titolare.', 'Emitido após um exame final cronometrado sobre as lições estudadas pelo titular.', 'Ausgestellt nach einer zeitlich begrenzten Abschlussprüfung über die vom Inhaber gelernten Lektionen.', 'Imetolewa baada ya mtihani wa mwisho wa muda unaohusu masomo aliyosoma mwenye cheti.', 'Epesami nsima ya ndenge ya nsuka na ntango, na mateya oyo mokambi ayekolaki.'],
     cScan: ['Scanne le QR code ou saisis le code sur coeurnohuniverse.com pour vérifier ce certificat.', 'Scan the QR code or enter the code at coeurnohuniverse.com to verify this certificate.', 'Escanea el código QR o introduce el código en coeurnohuniverse.com para verificar este certificado.', 'Scansiona il QR code o inserisci il codice su coeurnohuniverse.com per verificare questo certificato.', 'Escaneie o QR code ou digite o código em coeurnohuniverse.com para verificar este certificado.', 'Scanne den QR-Code oder gib den Code auf coeurnohuniverse.com ein, um dieses Zertifikat zu prüfen.', 'Skani msimbo wa QR au weka msimbo kwenye coeurnohuniverse.com kuthibitisha cheti hiki.', 'Skani QR code to tia code na coeurnohuniverse.com mpo na kotala satifika oyo.'],
     cPng: ["Télécharger l'image (PNG)", 'Download image (PNG)', 'Descargar imagen (PNG)', 'Scarica immagine (PNG)', 'Baixar imagem (PNG)', 'Bild herunterladen (PNG)', 'Pakua picha (PNG)', 'Kozwa elilingi (PNG)'],
     cShare: ['Partager', 'Share', 'Compartir', 'Condividi', 'Compartilhar', 'Teilen', 'Shiriki', 'Kokabola'],
@@ -144,6 +160,10 @@
       if (act === 'recharge') { ctx.closeSheet(); if (ctx.recharge) ctx.recharge(); }
       else if (act === 'go') start(ctx, st, ov);
       else if (act === 'file') saveFile(ctx);
+      else if (act === 'share') shareFile(ctx);
+      else if (act === 'open') openFile(ctx);
+      else if (act === 'keep') keepApp(ctx);
+      else if (act === 'partial') finishView(ctx);
       else if (act === 'print') printCourse(ctx);
       else if (act === 'stop') { if (RUN) RUN.stop = true; }
       else if (act === 'retry') start(ctx, st, ov);
@@ -173,6 +193,29 @@
     await generate(ctx);
   }
 
+  // Seules ces réponses arrêtent tout (réessayer ne servirait à rien). Le reste (réseau lent, assistant occupé…) est retenté.
+  function isFatal(e) {
+    var m = e && e.message ? String(e.message) : '';
+    if (m === 'login') return true;
+    return /^\[ESSAI\]|solde insuffisant|acad[ée]mie plus|momentan[ée]ment ferm|limite du jour|d[ée]bloque cette cat/i.test(m);
+  }
+  async function fetchLesson(ctx, path, it, run) {
+    var last = null;
+    for (var t = 0; t < 3; t++) {
+      if (run.stop) return null;
+      try {
+        var r = await ctx.call('academy_study', { op: 'lesson', pathId: path.id, lessonId: it.id, pack: true });
+        if (r && r.lesson) return r.lesson;
+        last = new Error('empty');
+      } catch (e) {
+        if (isFatal(e)) throw e;
+        last = e;
+      }
+      if (t < 2) await sleep(1500 + t * 1500);
+    }
+    throw last || new Error('fail');
+  }
+
   async function generate(ctx) {
     var path = ctx.path, list = flat(path), total = list.length;
     var cache = CACHE[path.id] = CACHE[path.id] || {};
@@ -189,13 +232,13 @@
       while (!run.stop && !fatal && alive()) {
         var it = pending[idx++]; if (!it) return;
         try {
-          var r = await ctx.call('academy_study', { op: 'lesson', pathId: path.id, lessonId: it.id, pack: true });
-          cache[it.id] = r.lesson;
-          if ((path.generated || []).indexOf(it.id) < 0) (path.generated = path.generated || []).push(it.id);
+          var l = await fetchLesson(ctx, path, it, run);
+          if (l) {
+            cache[it.id] = l;
+            if ((path.generated || []).indexOf(it.id) < 0) (path.generated = path.generated || []).push(it.id);
+          }
         } catch (e) {
-          var m = e && e.message ? e.message : '';
-          if (/solde|insuffisant|ferm|essai|plus|connect|login/i.test(m) && !/sollicit|incompl|indisponible/i.test(m)) { fatal = e; }
-          else run.failed.push(it.id);
+          if (isFatal(e)) fatal = e; else run.failed.push(it.id);
         }
         done++; paint(done);
       }
@@ -203,7 +246,7 @@
     await Promise.all([worker(), worker()]);
     run.busy = false;
     if (!alive()) return;
-    if (fatal) { body('<div class="cnh-notice bad">' + icon(ctx, 'alert') + '<span>' + esc(ctx.errMsg(fatal)) + '</span></div><button type="button" class="cnh-btn primary block" style="margin-top:12px" data-pk="retry">' + esc(T('packRetry')) + '</button>'); return; }
+    if (fatal) { body('<div class="cnh-notice bad">' + icon(ctx, 'alert') + '<span>' + esc(ctx.errMsg(fatal)) + '</span></div><button type="button" class="cnh-btn primary block" style="margin-top:12px" data-pk="retry">' + esc(T('packRetry')) + '</button>' + (readyCount(ctx) > 0 ? '<button type="button" class="cnh-btn block" style="margin-top:10px" data-pk="partial">' + esc(T('packPartial')) + '</button>' : '')); return; }
     if (run.stop) { body('<div class="cnh-notice">' + icon(ctx, 'alert') + '<span>' + esc(T('packStopped')) + '</span></div><button type="button" class="cnh-btn primary block" style="margin-top:12px" data-pk="retry">' + esc(T('packRetry')) + '</button>'); return; }
     run.docReady = true;
     finishView(ctx);
@@ -216,8 +259,11 @@
     if (!have) { body('<div class="cnh-notice bad">' + icon(ctx, 'alert') + '<span>' + esc(T('packFail', { n: total })) + '</span></div><button type="button" class="cnh-btn primary block" style="margin-top:12px" data-pk="retry">' + esc(T('packRetry')) + '</button>'); return; }
     var h = '<div class="cnh-empty" style="padding:6px 0 14px"><span class="cnh-dom">' + icon(ctx, 'check') + '</span><h3 class="cnh-h cnh-h2" style="margin:0 0 4px">' + esc(T('packReady')) + '</h3><p class="cnh-sub" style="margin:0">' + esc(T('packReadyS', { n: have })) + '</p></div>';
     if (failed > 0) h += '<div class="cnh-notice" style="margin:0 0 12px">' + icon(ctx, 'alert') + '<span>' + esc(T('packFail', { n: failed })) + '</span></div><button type="button" class="cnh-btn block" style="margin:0 0 10px" data-pk="retry">' + esc(T('packRetry')) + '</button>';
-    h += '<button type="button" class="cnh-btn primary block" data-pk="file">' + icon(ctx, 'download') + esc(T('packFile')) + '</button>' +
+    h += '<button type="button" class="cnh-btn primary block" data-pk="file">' + icon(ctx, 'download') + esc(T('packFile')) + '</button>';
+    if (canShareFiles()) h += '<button type="button" class="cnh-btn block" style="margin-top:10px" data-pk="share">' + icon(ctx, 'share') + esc(T('packShare')) + '</button>';
+    h += '<button type="button" class="cnh-btn block" style="margin-top:10px" data-pk="open">' + icon(ctx, 'eye') + esc(T('packOpen')) + '</button>' +
       '<button type="button" class="cnh-btn block" style="margin-top:10px" data-pk="print">' + icon(ctx, 'print') + esc(T('packPdf')) + '</button>';
+    if (typeof ctx.keepOffline === 'function') h += '<button type="button" class="cnh-btn block" style="margin-top:10px" data-pk="keep">' + icon(ctx, 'bookmark') + esc(T('packKeep')) + '</button>';
     body(h);
   }
 
@@ -281,6 +327,21 @@
     } catch (e) { return ''; }
   }
 
+  // Les photos sont cherchées 4 par 4 avec 25 secondes au total : une photo lente ne bloque plus jamais le fichier (le schéma la remplace).
+  async function prefetchPhotos(ctx, list, cache) {
+    var out = {}, idx = 0, deadline = Date.now() + 25000;
+    async function w() {
+      while (Date.now() < deadline) {
+        var m = list[idx++]; if (!m) return;
+        var l = cache[m.id]; if (!l) continue;
+        var f = await Promise.race([photoFor(ctx, l), sleep(Math.max(500, deadline - Date.now())).then(function () { return ''; })]);
+        if (f) out[m.id] = f;
+      }
+    }
+    await Promise.all([w(), w(), w(), w()]);
+    return out;
+  }
+
   var BUILT = {};            // pathId -> html (dernière fabrication)
   async function buildHtml(ctx) {
     var path = ctx.path, cache = CACHE[path.id] || {}, list = flat(path), now = ctx.fmtDate(Date.now());
@@ -291,10 +352,11 @@
       if (items) toc += '<h3>' + esc(T('dModule', { n: mi + 1 })) + ' — ' + esc(m.title) + '</h3><ol>' + items + '</ol>';
     });
     n = 0;
+    var photos = await prefetchPhotos(ctx, list, cache);
     for (var i = 0; i < list.length; i++) {
       var meta = list[i], l = cache[meta.id]; if (!l) continue;
       n++;
-      var fig = await photoFor(ctx, l); if (!fig) fig = figureFor(ctx, l); else fig += figureFor(ctx, l);
+      var fig = (photos[meta.id] || '') + figureFor(ctx, l);
       var inner = ctx.docInner({ l: l, title: l.title || meta.title, pathTitle: path.title });
       lessons += '<section class="lesson" id="L' + n + '"><h1 class="lt">' + esc(T('dLesson', { n: n })) + ' — ' + esc(l.title || meta.title) + '</h1><div class="lm">' + esc(T('dModule', { n: meta.mi + 1 })) + ' · ' + esc(path.modules[meta.mi].title) + '</div>' + fig + inner + quizHtml(l) + '</section>';
     }
@@ -312,16 +374,73 @@
     if (BUILT[ctx.path.id] && readyCount(ctx) === (BUILT[ctx.path.id + ':n'] || -1)) return BUILT[ctx.path.id];
     var h = await buildHtml(ctx); BUILT[ctx.path.id + ':n'] = readyCount(ctx); return h;
   }
-  async function saveFile(ctx) {
-    var b = document.querySelector('[data-pk="file"]'); if (b) b.disabled = true;
+  function fileName(ctx) { return 'cours-' + ctx.slug(ctx.path.title) + '-complet.html'; }
+  async function makeBlob(ctx) { var html = await ensureBuilt(ctx); return new Blob([html], { type: 'text/html;charset=utf-8' }); }
+  function revokeLater(url, ms) { setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, ms); }
+  function canShareFiles() {
     try {
-      var html = await ensureBuilt(ctx);
-      var blob = new Blob([html], { type: 'text/html;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = 'cours-' + ctx.slug(ctx.path.title) + '-complet.html'; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 5000);
-      ctx.toast(T('packSaved'), 'success');
-    } catch (e) { ctx.toast(ctx.errMsg(e), 'error'); }
-    if (b) b.disabled = false;
+      if (!navigator.share || !navigator.canShare || typeof File !== 'function') return false;
+      return !!navigator.canShare({ files: [new File(['x'], 'a.html', { type: 'text/html' })] });
+    } catch (e) { return false; }
+  }
+  // Bouton occupé : le texte change pendant la fabrication (qui peut durer quelques secondes) puis revient.
+  async function busy(sel, label, fn) {
+    var b = document.querySelector(sel), keep = b ? b.innerHTML : '';
+    if (b) { if (b.disabled) return; b.disabled = true; b.textContent = label; }
+    try { await fn(); } finally { var nb = document.querySelector(sel); if (nb) { nb.disabled = false; nb.innerHTML = keep; } }
+  }
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
+    revokeLater(url, 90000);
+  }
+  // Renvoie true si le partage a eu lieu (ou si la personne l'a fermé), false si le téléphone ne sait pas partager un fichier.
+  async function shareBlob(ctx, blob, name) {
+    if (!canShareFiles()) return false;
+    try {
+      await navigator.share({ files: [new File([blob], name, { type: 'text/html' })], title: ctx.path.title });
+      return true;
+    } catch (e) { return !!(e && e.name === 'AbortError'); }
+  }
+  function openBlob(ctx, blob) {
+    var url = URL.createObjectURL(blob), w = null;
+    try { w = window.open(url, '_blank'); } catch (e) { w = null; }
+    if (!w) { try { location.href = url; return; } catch (e2) { /* ignore */ } ctx.toast(T('packOpenFail'), 'error'); }
+    revokeLater(url, 600000);
+  }
+  async function saveFile(ctx) {
+    await busy('[data-pk="file"]', T('packBuilding'), async function () {
+      try {
+        var blob = await makeBlob(ctx), name = fileName(ctx);
+        if (!('download' in document.createElement('a'))) {
+          if (await shareBlob(ctx, blob, name)) return;
+          openBlob(ctx, blob); return;
+        }
+        downloadBlob(blob, name);
+        ctx.toast(T('packSaved'), 'success');
+      } catch (e) { ctx.toast(ctx.errMsg(e), 'error'); }
+    });
+  }
+  async function shareFile(ctx) {
+    await busy('[data-pk="share"]', T('packBuilding'), async function () {
+      try {
+        var blob = await makeBlob(ctx), name = fileName(ctx);
+        if (!(await shareBlob(ctx, blob, name))) downloadBlob(blob, name);
+      } catch (e) { ctx.toast(ctx.errMsg(e), 'error'); }
+    });
+  }
+  async function openFile(ctx) {
+    await busy('[data-pk="open"]', T('packBuilding'), async function () {
+      try { openBlob(ctx, await makeBlob(ctx)); } catch (e) { ctx.toast(ctx.errMsg(e), 'error'); }
+    });
+  }
+  // Copie dans l'application : les leçons restent lisibles sans connexion (liste « Mes cours enregistrés »).
+  function keepApp(ctx) {
+    var r = null;
+    try { r = ctx.keepOffline(CACHE[ctx.path.id] || {}); } catch (e) { r = null; }
+    if (!r || !r.kept) ctx.toast(T('packKeptNone'), 'error');
+    else if (r.kept < r.total) ctx.toast(T('packKeptPart', { n: r.kept, t: r.total }), 'info');
+    else ctx.toast(T('packKept', { n: r.kept }), 'success');
   }
   async function printCourse(ctx) {
     try {
@@ -359,13 +478,19 @@
     var d = new Date(c.issuedAt), date = isNaN(d) ? '' : d.toLocaleDateString(lang(), { day: 'numeric', month: 'long', year: 'numeric' });
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '"' + (o.size ? ' width="' + W + '" height="' + H + '"' : ' width="100%"') + ' role="img" aria-label="' + esc(T('cTitle') + ' — ' + name) + '" font-family="Georgia, \'Times New Roman\', serif">';
     s += '<rect width="' + W + '" height="' + H + '" fill="#ffffff"/>';
+    s += '<g fill="none" stroke="#e8edf4" stroke-width="1.4"><circle cx="' + W / 2 + '" cy="430" r="300"/><circle cx="' + W / 2 + '" cy="430" r="282"/><circle cx="' + W / 2 + '" cy="430" r="264"/><circle cx="' + W / 2 + '" cy="430" r="246" stroke-dasharray="2 7"/></g>';
     s += '<rect x="22" y="22" width="' + (W - 44) + '" height="' + (H - 44) + '" fill="none" stroke="' + NAVY + '" stroke-width="7"/>';
     s += '<rect x="40" y="40" width="' + (W - 80) + '" height="' + (H - 80) + '" fill="none" stroke="' + GOLD + '" stroke-width="1.6"/>';
     [[40, 40], [W - 40, 40], [40, H - 40], [W - 40, H - 40]].forEach(function (p) { s += '<rect x="' + (p[0] - 7) + '" y="' + (p[1] - 7) + '" width="14" height="14" fill="' + GOLD + '"/>'; });
+    [[40, 40, 1, 1], [W - 40, 40, -1, 1], [40, H - 40, 1, -1], [W - 40, H - 40, -1, -1]].forEach(function (q) {
+      s += '<path d="M' + (q[0] + q[2] * 44) + ' ' + q[1] + ' A44 44 0 0 ' + (q[2] * q[3] > 0 ? 1 : 0) + ' ' + q[0] + ' ' + (q[1] + q[3] * 44) + '" fill="none" stroke="' + GOLD + '" stroke-width="1.2"/>';
+    });
     // marque
-    s += '<text x="' + W / 2 + '" y="104" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="4" fill="' + SLATE + '">' + esc(('Coeurnoh Universe · ' + T('cBrand')).toUpperCase()) + '</text>';
-    // sceau
-    s += '<g transform="translate(' + W / 2 + ' 160)"><circle r="34" fill="' + NAVY + '"/><circle r="29" fill="none" stroke="' + '#ffffff' + '" stroke-width="1.5"/>' +
+    s += '<text x="' + W / 2 + '" y="92" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="4" fill="' + SLATE + '">' + esc(('Coeurnoh Universe · ' + T('cBrand')).toUpperCase()) + '</text>';
+    // sceau : rosette dorée, rubans et diplôme
+    var rp = []; for (var k = 0; k < 48; k++) { var ag = Math.PI * 2 * k / 48, rr = k % 2 ? 35 : 39; rp.push((Math.cos(ag) * rr).toFixed(1) + ',' + (Math.sin(ag) * rr).toFixed(1)); }
+    s += '<g transform="translate(' + W / 2 + ' 142)"><path d="M-20 30 L-32 58 L-19 50 L-10 61 L-4 34z" fill="' + GOLD + '"/><path d="M20 30 L32 58 L19 50 L10 61 L4 34z" fill="' + GOLD + '"/>' +
+      '<polygon points="' + rp.join(' ') + '" fill="' + NAVY + '"/><circle r="30" fill="none" stroke="' + GOLD + '" stroke-width="1.4"/><circle r="27" fill="none" stroke="#ffffff" stroke-width="1"/>' +
       '<path d="M-17 -3 0 -12 17 -3 0 6z" fill="#ffffff"/><path d="M-10 2v9c0 3 5 6 10 6s10-3 10-6V2L0 9z" fill="#ffffff"/><path d="M17 -3v13" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></g>';
     s += '<text x="' + W / 2 + '" y="260" text-anchor="middle" font-size="46" font-weight="700" fill="' + NAVY + '">' + esc(T('cTitle')) + '</text>';
     s += '<text x="' + W / 2 + '" y="304" text-anchor="middle" font-size="19" font-style="italic" fill="' + GREY + '">' + esc(T('cGiven')) + '</text>';
@@ -373,6 +498,11 @@
     s += '<line x1="270" y1="390" x2="' + (W - 270) + '" y2="390" stroke="' + GOLD + '" stroke-width="1.6"/>';
     s += '<text x="' + W / 2 + '" y="428" text-anchor="middle" font-size="19" font-style="italic" fill="' + GREY + '">' + esc(T('cFor')) + '</text>';
     tl.forEach(function (ln, i) { s += '<text x="' + W / 2 + '" y="' + (474 + i * (tSize + 8)) + '" text-anchor="middle" font-size="' + tSize + '" font-weight="700" fill="' + SLATE + '">' + esc(ln) + '</text>'; });
+    // compétences validées (les titres des modules) : seulement si le titre tient sur 2 lignes
+    if (c.skills && c.skills.length && tl.length <= 2) {
+      var sk = c.skills.slice(0, 4).map(function (x) { x = String(x || '').trim(); return x.length > 34 ? x.slice(0, 33) + '…' : x; }).filter(Boolean).join('  ·  ');
+      if (sk) s += '<text x="' + W / 2 + '" y="552" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="' + GREY + '"><tspan font-weight="700" fill="' + SLATE + '">' + esc(T('cSkills')) + ' : </tspan>' + esc(sk.length > 120 ? sk.slice(0, 119) + '…' : sk) + '</text>';
+    }
     // faits
     var facts = [];
     if (c.levelLabel) facts.push([T('cLevel'), c.levelLabel]);
@@ -380,16 +510,24 @@
     if (c.lessons) facts.push([T('cLessons'), String(c.lessons)]);
     if (c.hours) facts.push([T('cHours'), '≈ ' + c.hours + ' h']);
     if (c.quizAvg != null && c.quizAvg !== '') facts.push([T('cScore'), c.quizAvg + ' %']);
-    var gap = 190, x0 = W / 2 - (facts.length - 1) * gap / 2;
+    if (c.examScore != null && c.examScore !== '' && Number(c.examScore) > 0) {
+      var ex = Number(c.examScore);
+      facts.push([T('cExam'), ex + ' %']);
+      facts.push([T('cMention'), T(ex >= 90 ? 'cM1' : ex >= 80 ? 'cM2' : 'cM3')]);
+    }
+    if (facts.length > 6) facts = facts.filter(function (f) { return f[0] !== T('cHours'); });   // 7 faits ne tiennent pas dans le cadre
+    var gap = facts.length > 5 ? 165 : 190, x0 = W / 2 - (facts.length - 1) * gap / 2;
     facts.forEach(function (f, i) {
       var x = x0 + i * gap;
       s += '<text x="' + x + '" y="578" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="' + GREY + '">' + esc(f[0].toUpperCase()) + '</text>';
       s += '<text x="' + x + '" y="604" text-anchor="middle" font-size="' + (f[1].length > 26 ? 12.5 : f[1].length > 20 ? 14 : f[1].length > 14 ? 16 : 19) + '" font-weight="700" fill="' + NAVY + '">' + esc(f[1].length > 34 ? f[1].slice(0, 33) + '…' : f[1]) + '</text>';
     });
     // signature
-    s += '<text x="190" y="668" text-anchor="middle" font-size="16" fill="' + NAVY + '">' + esc(T('cDate', { d: date })) + '</text>';
+    s += '<text x="190" y="680" text-anchor="middle" font-size="27" font-style="italic" font-family="\'Brush Script MT\',\'Segoe Script\',\'Lucida Handwriting\',cursive" fill="' + NAVY + '">Coeurnoh Universe</text>';
+    s += '<text x="190" y="734" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="' + GREY + '">' + esc(T('cDate', { d: date })) + '</text>';
     s += '<line x1="90" y1="690" x2="290" y2="690" stroke="' + SLATE + '" stroke-width="1.2"/>';
     s += '<text x="190" y="712" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="' + GREY + '">' + esc(T('cSign')) + '</text>';
+    if (c.examScore != null && Number(c.examScore) > 0) s += '<text x="' + W / 2 + '" y="634" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-style="italic" fill="' + GREY + '">' + esc(T('cSecure')) + '</text>';
     // vérification
     var sc = wrapLines(T('cScan'), 58, 3);
     sc.forEach(function (ln, i) { s += '<text x="' + (W / 2 - 40) + '" y="' + (660 + i * 18) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="' + GREY + '">' + esc(ln) + '</text>'; });
@@ -405,7 +543,7 @@
     if (window.CNQR) { cb(); return; }
     var sc = document.querySelector('script[data-cn-qr]');
     if (!sc) {
-      sc = document.createElement('script'); sc.src = 'qr-lite.js?v=20261212'; sc.async = true; sc.setAttribute('data-cn-qr', '1');
+      sc = document.createElement('script'); sc.src = 'qr-lite.js?v=20261215'; sc.async = true; sc.setAttribute('data-cn-qr', '1');
       sc.onerror = function () { cb(); };
       document.head.appendChild(sc);
     }
@@ -472,7 +610,7 @@
       var r = await ctx.call('academy_study', { op: 'cert', pathId: ctx.path.id });
       ctx.path.certCode = r.code;
       if (!r.already && price > 0 && typeof r.newBalance === 'number') ctx.setBalance(r.newBalance);
-      showCert(ctx, { code: r.code, studentName: r.studentName, courseTitle: r.courseTitle, issuedAt: r.issuedAt, quizAvg: r.quizAvg, lessons: r.lessons, level: r.level, levelLabel: ctx.levelLabel, domainLabel: r.domainLabel || ctx.domainLabel, hours: r.hours });
+      showCert(ctx, { code: r.code, studentName: r.studentName, courseTitle: r.courseTitle, issuedAt: r.issuedAt, quizAvg: r.quizAvg, examScore: r.examScore, lessons: r.lessons, level: r.level, levelLabel: ctx.levelLabel, domainLabel: r.domainLabel || ctx.domainLabel, hours: r.hours, skills: (ctx.path.modules || []).map(function (m) { return m && m.title; }).filter(Boolean).slice(0, 4) });
     } catch (e) { ctx.toast(ctx.errMsg(e), 'error'); }
   }
 
@@ -489,5 +627,5 @@
     });
   }
 
-  window.CNAcadPack = { open: open, certificate: certificate, celebrate: celebrate, showCert: showCert, certSvg: certSvg, T: T, D: D, LG: LG, verifyUrl: verifyUrl, loadQr: loadQr };
+  window.CNAcadPack = { isFatal: isFatal, open: open, certificate: certificate, celebrate: celebrate, showCert: showCert, certSvg: certSvg, T: T, D: D, LG: LG, verifyUrl: verifyUrl, loadQr: loadQr };
 })();

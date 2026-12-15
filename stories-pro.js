@@ -1,9 +1,9 @@
 /* ================= STATUTS (STORIES) : écran de création façon Instagram =================
    Module chargé à la demande quand on touche « Ta story » (voir openStoryPicker dans script.js).
    - Choix de la source : galerie, appareil photo, ou statut texte sur fond de couleur.
-   - Aperçu plein écran, texte à ajouter (photo : écrit dans l'image ; vidéo : enregistré à côté).
-   - Statut texte : dessiné dans une image 1080x1920 puis envoyé comme une photo normale
-     (aucune règle Firestore à changer : le document « stories » garde les mêmes champs).
+   - Aperçu plein écran, texte (légende) à ajouter : il s'affiche SOUS l'image dans la visionneuse (comme WhatsApp / Facebook /
+     Instagram), jamais dessiné sur la photo. Enregistré dans le champ « caption » (repli : fin du lien du média « #cap=… »).
+   - Statut texte : dessiné dans une image 1080x1920 puis envoyé comme une photo normale.
    - Un seul envoi à la fois, barre de progression, bouton Annuler, messages clairs.
    Couleurs : anneau et fonds de statuts aux couleurs d'Instagram (exception demandée pour les statuts). */
 (function (root) {
@@ -15,14 +15,14 @@
   var MAX_VIDEO_SEC = 120;
 
   var D = {
-    fr: { title: 'Nouvelle story', close: 'Fermer', gallery: 'Galerie', camera: 'Appareil photo', text: 'Texte', pickT: 'Ajoute à ta story', pickS: 'Elle reste visible 24 heures.', change: 'Changer', publish: 'Publier', sending: 'Envoi en cours', cancel: 'Annuler', cap: 'Ajoute un texte…', capShort: 'Texte', typeHere: 'Écris ton statut', bg: 'Couleur de fond', tooBig: 'Fichier trop volumineux (max {n} Mo).', tooLong: 'Vidéo trop longue (max {n} secondes).', notMedia: 'Choisis une photo ou une vidéo.', empty: 'Écris quelque chose avant de publier.', done: 'Story publiée.', fail: "L'envoi a échoué. Réessaie.", retry: 'Réessayer', noRender: "Impossible de préparer l'image." },
-    en: { title: 'New story', close: 'Close', gallery: 'Gallery', camera: 'Camera', text: 'Text', pickT: 'Add to your story', pickS: 'It stays visible for 24 hours.', change: 'Change', publish: 'Share', sending: 'Uploading', cancel: 'Cancel', cap: 'Add text…', capShort: 'Text', typeHere: 'Write your status', bg: 'Background colour', tooBig: 'File too large (max {n} MB).', tooLong: 'Video too long (max {n} seconds).', notMedia: 'Choose a photo or a video.', empty: 'Write something before sharing.', done: 'Story shared.', fail: 'Upload failed. Try again.', retry: 'Try again', noRender: 'Could not prepare the image.' },
-    es: { title: 'Nueva historia', close: 'Cerrar', gallery: 'Galería', camera: 'Cámara', text: 'Texto', pickT: 'Añade a tu historia', pickS: 'Se ve durante 24 horas.', change: 'Cambiar', publish: 'Publicar', sending: 'Enviando', cancel: 'Cancelar', cap: 'Añade un texto…', capShort: 'Texto', typeHere: 'Escribe tu estado', bg: 'Color de fondo', tooBig: 'Archivo demasiado grande (máx. {n} MB).', tooLong: 'Vídeo demasiado largo (máx. {n} segundos).', notMedia: 'Elige una foto o un vídeo.', empty: 'Escribe algo antes de publicar.', done: 'Historia publicada.', fail: 'El envío falló. Inténtalo de nuevo.', retry: 'Reintentar', noRender: 'No se pudo preparar la imagen.' },
-    it: { title: 'Nuova storia', close: 'Chiudi', gallery: 'Galleria', camera: 'Fotocamera', text: 'Testo', pickT: 'Aggiungi alla tua storia', pickS: 'Resta visibile per 24 ore.', change: 'Cambia', publish: 'Pubblica', sending: 'Invio in corso', cancel: 'Annulla', cap: 'Aggiungi un testo…', capShort: 'Testo', typeHere: 'Scrivi il tuo stato', bg: 'Colore di sfondo', tooBig: 'File troppo grande (max {n} MB).', tooLong: 'Video troppo lungo (max {n} secondi).', notMedia: 'Scegli una foto o un video.', empty: 'Scrivi qualcosa prima di pubblicare.', done: 'Storia pubblicata.', fail: 'Invio non riuscito. Riprova.', retry: 'Riprova', noRender: "Impossibile preparare l'immagine." },
-    pt: { title: 'Novo story', close: 'Fechar', gallery: 'Galeria', camera: 'Câmara', text: 'Texto', pickT: 'Adiciona ao teu story', pickS: 'Fica visível durante 24 horas.', change: 'Mudar', publish: 'Publicar', sending: 'A enviar', cancel: 'Cancelar', cap: 'Adiciona um texto…', capShort: 'Texto', typeHere: 'Escreve o teu estado', bg: 'Cor de fundo', tooBig: 'Ficheiro demasiado grande (máx. {n} MB).', tooLong: 'Vídeo demasiado longo (máx. {n} segundos).', notMedia: 'Escolhe uma foto ou um vídeo.', empty: 'Escreve algo antes de publicar.', done: 'Story publicado.', fail: 'O envio falhou. Tenta de novo.', retry: 'Tentar de novo', noRender: 'Não foi possível preparar a imagem.' },
-    de: { title: 'Neue Story', close: 'Schließen', gallery: 'Galerie', camera: 'Kamera', text: 'Text', pickT: 'Zu deiner Story hinzufügen', pickS: 'Sie bleibt 24 Stunden sichtbar.', change: 'Ändern', publish: 'Teilen', sending: 'Wird gesendet', cancel: 'Abbrechen', cap: 'Text hinzufügen…', capShort: 'Text', typeHere: 'Schreibe deinen Status', bg: 'Hintergrundfarbe', tooBig: 'Datei zu groß (max. {n} MB).', tooLong: 'Video zu lang (max. {n} Sekunden).', notMedia: 'Wähle ein Foto oder ein Video.', empty: 'Schreibe etwas, bevor du teilst.', done: 'Story geteilt.', fail: 'Senden fehlgeschlagen. Versuche es erneut.', retry: 'Erneut versuchen', noRender: 'Das Bild konnte nicht vorbereitet werden.' },
-    sw: { title: 'Hadithi mpya', close: 'Funga', gallery: 'Picha zilizohifadhiwa', camera: 'Kamera', text: 'Maandishi', pickT: 'Ongeza kwenye hadithi yako', pickS: 'Inaonekana kwa saa 24.', change: 'Badilisha', publish: 'Chapisha', sending: 'Inatuma', cancel: 'Ghairi', cap: 'Ongeza maandishi…', capShort: 'Maandishi', typeHere: 'Andika hali yako', bg: 'Rangi ya nyuma', tooBig: 'Faili ni kubwa mno (kiwango cha juu {n} MB).', tooLong: 'Video ni ndefu mno (kiwango cha juu sekunde {n}).', notMedia: 'Chagua picha au video.', empty: 'Andika kitu kabla ya kuchapisha.', done: 'Hadithi imechapishwa.', fail: 'Kutuma kumeshindwa. Jaribu tena.', retry: 'Jaribu tena', noRender: 'Imeshindwa kuandaa picha.' },
-    ln: { title: 'Story ya sika', close: 'Kanga', gallery: 'Biloko ya telefone', camera: 'Kamera', text: 'Makomi', pickT: 'Bakisa na story na yo', pickS: 'Emonani mpo na ngonga 24.', change: 'Bongola', publish: 'Pesa', sending: 'Ezali kotinda', cancel: 'Tika', cap: 'Bakisa makomi…', capShort: 'Makomi', typeHere: 'Koma makambo na yo', bg: 'Langi ya nsima', tooBig: 'Fichier monene mingi (mingi {n} Mo).', tooLong: 'Video molai mingi (mingi sekonde {n}).', notMedia: 'Pona foto to video.', empty: 'Koma eloko liboso ya kopesa.', done: 'Story epesami.', fail: 'Kotinda ekweyi. Meka lisusu.', retry: 'Meka lisusu', noRender: 'Foto ekokaki te kobongisama.' }
+    fr: { capHint: 'Le texte s’affiche sous l’image.', title: 'Nouvelle story', close: 'Fermer', gallery: 'Galerie', camera: 'Appareil photo', text: 'Texte', pickT: 'Ajoute à ta story', pickS: 'Elle reste visible 24 heures.', change: 'Changer', publish: 'Publier', sending: 'Envoi en cours', cancel: 'Annuler', cap: 'Ajoute un texte…', capShort: 'Texte', typeHere: 'Écris ton statut', bg: 'Couleur de fond', tooBig: 'Fichier trop volumineux (max {n} Mo).', tooLong: 'Vidéo trop longue (max {n} secondes).', notMedia: 'Choisis une photo ou une vidéo.', empty: 'Écris quelque chose avant de publier.', done: 'Story publiée.', fail: "L'envoi a échoué. Réessaie.", retry: 'Réessayer', noRender: "Impossible de préparer l'image." },
+    en: { capHint: 'The text is shown under the image.', title: 'New story', close: 'Close', gallery: 'Gallery', camera: 'Camera', text: 'Text', pickT: 'Add to your story', pickS: 'It stays visible for 24 hours.', change: 'Change', publish: 'Share', sending: 'Uploading', cancel: 'Cancel', cap: 'Add text…', capShort: 'Text', typeHere: 'Write your status', bg: 'Background colour', tooBig: 'File too large (max {n} MB).', tooLong: 'Video too long (max {n} seconds).', notMedia: 'Choose a photo or a video.', empty: 'Write something before sharing.', done: 'Story shared.', fail: 'Upload failed. Try again.', retry: 'Try again', noRender: 'Could not prepare the image.' },
+    es: { capHint: 'El texto se muestra debajo de la imagen.', title: 'Nueva historia', close: 'Cerrar', gallery: 'Galería', camera: 'Cámara', text: 'Texto', pickT: 'Añade a tu historia', pickS: 'Se ve durante 24 horas.', change: 'Cambiar', publish: 'Publicar', sending: 'Enviando', cancel: 'Cancelar', cap: 'Añade un texto…', capShort: 'Texto', typeHere: 'Escribe tu estado', bg: 'Color de fondo', tooBig: 'Archivo demasiado grande (máx. {n} MB).', tooLong: 'Vídeo demasiado largo (máx. {n} segundos).', notMedia: 'Elige una foto o un vídeo.', empty: 'Escribe algo antes de publicar.', done: 'Historia publicada.', fail: 'El envío falló. Inténtalo de nuevo.', retry: 'Reintentar', noRender: 'No se pudo preparar la imagen.' },
+    it: { capHint: 'Il testo appare sotto l’immagine.', title: 'Nuova storia', close: 'Chiudi', gallery: 'Galleria', camera: 'Fotocamera', text: 'Testo', pickT: 'Aggiungi alla tua storia', pickS: 'Resta visibile per 24 ore.', change: 'Cambia', publish: 'Pubblica', sending: 'Invio in corso', cancel: 'Annulla', cap: 'Aggiungi un testo…', capShort: 'Testo', typeHere: 'Scrivi il tuo stato', bg: 'Colore di sfondo', tooBig: 'File troppo grande (max {n} MB).', tooLong: 'Video troppo lungo (max {n} secondi).', notMedia: 'Scegli una foto o un video.', empty: 'Scrivi qualcosa prima di pubblicare.', done: 'Storia pubblicata.', fail: 'Invio non riuscito. Riprova.', retry: 'Riprova', noRender: "Impossibile preparare l'immagine." },
+    pt: { capHint: 'O texto aparece por baixo da imagem.', title: 'Novo story', close: 'Fechar', gallery: 'Galeria', camera: 'Câmara', text: 'Texto', pickT: 'Adiciona ao teu story', pickS: 'Fica visível durante 24 horas.', change: 'Mudar', publish: 'Publicar', sending: 'A enviar', cancel: 'Cancelar', cap: 'Adiciona um texto…', capShort: 'Texto', typeHere: 'Escreve o teu estado', bg: 'Cor de fundo', tooBig: 'Ficheiro demasiado grande (máx. {n} MB).', tooLong: 'Vídeo demasiado longo (máx. {n} segundos).', notMedia: 'Escolhe uma foto ou um vídeo.', empty: 'Escreve algo antes de publicar.', done: 'Story publicado.', fail: 'O envio falhou. Tenta de novo.', retry: 'Tentar de novo', noRender: 'Não foi possível preparar a imagem.' },
+    de: { capHint: 'Der Text erscheint unter dem Bild.', title: 'Neue Story', close: 'Schließen', gallery: 'Galerie', camera: 'Kamera', text: 'Text', pickT: 'Zu deiner Story hinzufügen', pickS: 'Sie bleibt 24 Stunden sichtbar.', change: 'Ändern', publish: 'Teilen', sending: 'Wird gesendet', cancel: 'Abbrechen', cap: 'Text hinzufügen…', capShort: 'Text', typeHere: 'Schreibe deinen Status', bg: 'Hintergrundfarbe', tooBig: 'Datei zu groß (max. {n} MB).', tooLong: 'Video zu lang (max. {n} Sekunden).', notMedia: 'Wähle ein Foto oder ein Video.', empty: 'Schreibe etwas, bevor du teilst.', done: 'Story geteilt.', fail: 'Senden fehlgeschlagen. Versuche es erneut.', retry: 'Erneut versuchen', noRender: 'Das Bild konnte nicht vorbereitet werden.' },
+    sw: { capHint: 'Maandishi yanaonekana chini ya picha.', title: 'Hadithi mpya', close: 'Funga', gallery: 'Picha zilizohifadhiwa', camera: 'Kamera', text: 'Maandishi', pickT: 'Ongeza kwenye hadithi yako', pickS: 'Inaonekana kwa saa 24.', change: 'Badilisha', publish: 'Chapisha', sending: 'Inatuma', cancel: 'Ghairi', cap: 'Ongeza maandishi…', capShort: 'Maandishi', typeHere: 'Andika hali yako', bg: 'Rangi ya nyuma', tooBig: 'Faili ni kubwa mno (kiwango cha juu {n} MB).', tooLong: 'Video ni ndefu mno (kiwango cha juu sekunde {n}).', notMedia: 'Chagua picha au video.', empty: 'Andika kitu kabla ya kuchapisha.', done: 'Hadithi imechapishwa.', fail: 'Kutuma kumeshindwa. Jaribu tena.', retry: 'Jaribu tena', noRender: 'Imeshindwa kuandaa picha.' },
+    ln: { capHint: 'Makomi emonani na nse ya foto.', title: 'Story ya sika', close: 'Kanga', gallery: 'Biloko ya telefone', camera: 'Kamera', text: 'Makomi', pickT: 'Bakisa na story na yo', pickS: 'Emonani mpo na ngonga 24.', change: 'Bongola', publish: 'Pesa', sending: 'Ezali kotinda', cancel: 'Tika', cap: 'Bakisa makomi…', capShort: 'Makomi', typeHere: 'Koma makambo na yo', bg: 'Langi ya nsima', tooBig: 'Fichier monene mingi (mingi {n} Mo).', tooLong: 'Video molai mingi (mingi sekonde {n}).', notMedia: 'Pona foto to video.', empty: 'Koma eloko liboso ya kopesa.', done: 'Story epesami.', fail: 'Kotinda ekweyi. Meka lisusu.', retry: 'Meka lisusu', noRender: 'Foto ekokaki te kobongisama.' }
   };
 
   // Fonds des statuts texte : les trois couleurs de l'anneau Instagram + des couleurs unies.
@@ -77,8 +77,7 @@
     '.cns-opt .cns-oi{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888);color:#fff;flex:none}',
     '.cns-prev{position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000}',
     '.cns-prev img,.cns-prev video{max-width:100%;max-height:100%;object-fit:contain;display:block}',
-    '.cns-capshow{position:absolute;left:12px;right:12px;bottom:18%;text-align:center;pointer-events:none}',
-    '.cns-capshow span{display:inline-block;max-width:100%;padding:8px 14px;border-radius:12px;background:rgba(0,0,0,.62);color:#fff;font-size:1.05rem;font-weight:600;line-height:1.3;white-space:pre-wrap;word-break:break-word}',
+    '.cns-hint{font-size:.78rem;color:rgba(255,255,255,.6);text-align:center;margin:-4px 0 0}',
     '.cns-bar{padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;background:#000}',
     '.cns-cap{width:100%;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:12px 16px;font:inherit;font-size:.95rem;outline:none}',
     '.cns-cap::placeholder{color:rgba(255,255,255,.55)}',
@@ -174,48 +173,6 @@
     return canvasToFile(c, 'statut-' + Date.now() + '.jpg');
   }
 
-  function loadImage(file) {
-    return new Promise(function (resolve, reject) {
-      var url = root.URL.createObjectURL(file), im = new root.Image();
-      im.onload = function () { resolve({ im: im, url: url }); };
-      im.onerror = function () { root.URL.revokeObjectURL(url); reject(new Error(T('noRender'))); };
-      im.src = url;
-    });
-  }
-
-  function renderPhotoWithText(file, text) {
-    return loadImage(file).then(function (o) {
-      var im = o.im, max = 1600, k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
-      var w = Math.max(1, Math.round(im.naturalWidth * k)), h = Math.max(1, Math.round(im.naturalHeight * k));
-      var c = root.document.createElement('canvas');
-      c.width = w; c.height = h;
-      var ctx = c.getContext('2d');
-      ctx.drawImage(im, 0, 0, w, h);
-      root.URL.revokeObjectURL(o.url);
-      var size = Math.round(Math.max(26, Math.min(w, h) * 0.055)), lines;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (;;) {
-        ctx.font = fontStack().replace('{s}', size);
-        lines = wrapLines(ctx, text, w * 0.84);
-        if (lines.length <= 4 || size <= 22) break;
-        size -= 3;
-      }
-      var lh = size * 1.3, padX = size * 0.7, padY = size * 0.45, bw = 0;
-      lines.forEach(function (l) { bw = Math.max(bw, ctx.measureText(l).width); });
-      var boxW = Math.min(w * 0.92, bw + padX * 2), boxH = lines.length * lh + padY * 2;
-      var bx = (w - boxW) / 2, by = h * 0.8 - boxH / 2, r = size * 0.5;
-      ctx.fillStyle = 'rgba(0,0,0,.62)';
-      ctx.beginPath();
-      ctx.moveTo(bx + r, by); ctx.lineTo(bx + boxW - r, by); ctx.quadraticCurveTo(bx + boxW, by, bx + boxW, by + r);
-      ctx.lineTo(bx + boxW, by + boxH - r); ctx.quadraticCurveTo(bx + boxW, by + boxH, bx + boxW - r, by + boxH);
-      ctx.lineTo(bx + r, by + boxH); ctx.quadraticCurveTo(bx, by + boxH, bx, by + boxH - r);
-      ctx.lineTo(bx, by + r); ctx.quadraticCurveTo(bx, by, bx + r, by); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#fff';
-      lines.forEach(function (ln, i) { ctx.fillText(ln, w / 2, by + padY + lh / 2 + i * lh); });
-      return canvasToFile(c, 'story-' + Date.now() + '.jpg');
-    });
-  }
-
   function videoDuration(file) {
     return new Promise(function (resolve) {
       var v = root.document.createElement('video'), url = root.URL.createObjectURL(file), done = false;
@@ -265,8 +222,8 @@
     var media = isVideo
       ? '<video src="' + st.url + '" playsinline muted loop autoplay></video>'
       : '<img src="' + st.url + '" alt="">';
-    shell('<div class="cns-prev">' + media + '<div class="cns-capshow" hidden><span></span></div></div>' +
-      '<div class="cns-bar"><input type="text" class="cns-cap" maxlength="' + MAX_CAPTION + '" placeholder="' + esc(T('cap')) + '" data-cns="cap" autocomplete="off">' +
+    shell('<div class="cns-prev">' + media + '</div>' +
+      '<div class="cns-bar"><input type="text" class="cns-cap" maxlength="' + MAX_CAPTION + '" placeholder="' + esc(T('cap')) + '" data-cns="cap" autocomplete="off" aria-describedby="cns-hint"><div class="cns-hint" id="cns-hint">' + esc(T('capHint')) + '</div>' +
       '<div class="cns-prog"><i></i></div><div class="cns-msg" role="status"></div>' +
       '<div class="cns-row"><button type="button" class="cns-btn" data-cns="change">' + esc(T('change')) + '</button><button type="button" class="cns-btn cns-main" data-cns="publish">' + esc(T('publish')) + '</button></div></div>');
   }
@@ -352,7 +309,7 @@
       var inp = st.el.querySelector('.cns-cap');
       caption = ((inp && inp.value) || '').trim().slice(0, MAX_CAPTION);
       isVideo = st.file.type.indexOf('video/') === 0;
-      prep = (!isVideo && caption) ? renderPhotoWithText(st.file, caption) : Promise.resolve(st.file);
+      prep = Promise.resolve(st.file);
     }
     setBusy(true); progress(3);
     prep.then(function (file) {
@@ -367,12 +324,12 @@
           mediaType: vid ? 'video' : 'image',
           createdAt: new Date().toISOString()
         };
-        // Vidéo : le texte est gardé à côté (champ « caption »). Si les règles de la base
-        // refusent ce champ, la story est quand même publiée sans le texte.
-        if (vid && caption) {
+        // Le texte est gardé à côté du média (champ « caption ») et s'affiche sous l'image. Si les règles de la base
+        // refusent ce champ, il voyage à la fin du lien du média (« #cap=… ») : la story n'est jamais publiée sans lui.
+        if (caption) {
           return db.collection('stories').add(Object.assign({ caption: caption }, base)).catch(function (e) {
-            if (isPermission(e)) return db.collection('stories').add(base);
-            throw e;
+            if (!isPermission(e)) throw e;
+            return db.collection('stories').add(Object.assign({}, base, { mediaUrl: base.mediaUrl + '#cap=' + encodeURIComponent(caption) }));
           });
         }
         return db.collection('stories').add(base);
@@ -408,10 +365,6 @@
     if (!st || !t || !t.getAttribute) return;
     var a = t.getAttribute('data-cns');
     if (a === 'ttext') fitText(t);
-    if (a === 'cap') {
-      var box = st.el.querySelector('.cns-capshow'), sp = box && box.querySelector('span');
-      if (box && sp) { sp.textContent = t.value; box.hidden = !t.value.trim(); }
-    }
   }
 
   // ctx = { user, db } : fournis par script.js (currentUser et db n'y sont pas des variables globales de window).

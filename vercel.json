@@ -329,6 +329,22 @@
       "destination": "/api/render-site?books=feed"
     },
     {
+      "source": "/boutique",
+      "destination": "/api/render-site?shop=list"
+    },
+    {
+      "source": "/boutique/:id",
+      "destination": "/api/render-site?shop=item&id=:id"
+    },
+    {
+      "source": "/sitemap-boutique.xml",
+      "destination": "/api/render-site?shop=sitemap"
+    },
+    {
+      "source": "/flux-boutique.xml",
+      "destination": "/api/render-site?shop=feed"
+    },
+    {
       "source": "/sante",
       "destination": "/api/render-site?health=1"
     },

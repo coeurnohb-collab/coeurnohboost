@@ -255,6 +255,7 @@
   function bought() { try { return shopPurchasedSet || new Set(); } catch (e) { return new Set(); } }
   function cart() { try { return cartItems || []; } catch (e) { return []; } }
   function me() { try { return (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null; } catch (e) { return null; } }
+  function remoteMore() { try { return typeof shopRemoteHasMore === 'function' && shopRemoteHasMore(); } catch (e) { return false; } }
   function call(fn) { try { if (typeof window[fn] === 'function') return window[fn].apply(null, [].slice.call(arguments, 1)); } catch (e) { /* ignore */ } }
   function toast(m, k) { try { showToast(m, k || 'info'); } catch (e) { /* ignore */ } }
   function viewEl() { return document.getElementById('view-shop'); }
@@ -591,7 +592,7 @@
       '<select class="sx-sel" id="sx-sort" aria-label="' + esc(T('sort')) + '">' + sortOptions() + '</select></div>' + pillsHtml();
     if (!n) return head + tool + emptyHtml();
     return head + tool + '<div class="sx-grid">' + shown.map(function (i) { return cardHtml(i); }).join('') + '</div>' +
-      (n > shown.length ? '<div class="sx-more"><button type="button" class="sx-btn sx-out" data-a="more">' + esc(T('more')) + '</button></div>' : '') +
+      ((n > shown.length || remoteMore()) ? '<div class="sx-more"><button type="button" class="sx-btn sx-out" data-a="more">' + esc(T('more')) + '</button></div>' : '') +
       '<div class="sx-more"><button type="button" class="sx-btn sx-out" data-a="refresh">' + svg('refresh', 15) + esc(T('refresh')) + '</button></div>';
   }
   function homeHtml() {
@@ -900,6 +901,18 @@
   /* ---------- Actions ---------- */
   function scrollTop() { try { var v = viewEl(); if (v && v.scrollIntoView) v.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); } catch (e) { /* ignore */ } }
   function byId(id) { return feed().filter(function (i) { return i.id === id; })[0]; }
+  /* Recherche : on charge les pages suivantes (jusqu'à 8 de 100) pour chercher dans tout le marché, pas seulement dans les premiers articles. */
+  var fillBusy = false;
+  function fillForSearch() {
+    if (fillBusy || !remoteMore()) return;
+    fillBusy = true;
+    var guard = 0;
+    (function step() {
+      if (guard++ >= 8 || !remoteMore() || !S.q) { fillBusy = false; return; }
+      var p = call('loadMoreShopItems');
+      if (p && p.then) p.then(function (ok) { if (ok) step(); else fillBusy = false; }, function () { fillBusy = false; }); else fillBusy = false;
+    })();
+  }
   function resetFilters() { S.q = ''; S.type = 'all'; S.cat = 'all'; S.promo = S.verified = S.fav = false; S.min = S.max = ''; S.shown = PAGE; var q = document.getElementById('sx-q'); if (q) q.value = ''; }
   function go(fn) { S.shown = PAGE; renderBody(); if (fn !== false) scrollTop(); }
   function act(a, el) {
@@ -934,7 +947,15 @@
       case 'clear': resetFilters(); S.seller = ''; S.page = 'catalog'; go(false); break;
       case 'unset': { var k = el.getAttribute('data-k'); if (k === 'type') S.type = 'all'; else if (k === 'cat') S.cat = 'all'; else if (k === 'min' || k === 'max') S[k] = ''; else S[k] = false; go(false); break; }
       case 'clearq': S.q = ''; var q2 = document.getElementById('sx-q'); if (q2) { q2.value = ''; q2.focus(); } go(false); break;
-      case 'more': S.shown += PAGE; renderBody(); break;
+      case 'more': {
+        S.shown += PAGE;
+        if (S.shown > results().length && remoteMore()) {
+          el.disabled = true; el.textContent = '…';
+          var pm = call('loadMoreShopItems');
+          if (pm && pm.then) pm.then(function () { renderBody(); }, function () { renderBody(); }); else renderBody();
+        } else renderBody();
+        break;
+      }
       case 'refresh': S.state = 'loading'; call('loadShopFeed', true); break;
       case 'cartopen': call('openCart'); break;
       case 'seeall': {
@@ -957,7 +978,7 @@
   function onInput(e) {
     if (!e.target || e.target.id !== 'sx-q') return;
     var v = e.target.value; clearTimeout(qTimer);
-    qTimer = setTimeout(function () { S.q = v.trim(); S.shown = PAGE; if (S.q) S.page = 'catalog'; renderBody(); }, 220);
+    qTimer = setTimeout(function () { S.q = v.trim(); S.shown = PAGE; if (S.q) S.page = 'catalog'; renderBody(); if (S.q) fillForSearch(); }, 220);
   }
   function onChange(e) {
     if (e.target && e.target.id === 'sx-sort') { S.sort = e.target.value; S.shown = PAGE; renderBody(); }
