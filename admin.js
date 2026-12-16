@@ -634,6 +634,38 @@ async function recheckSaspay(id) {
   } catch (e) { alert('Erreur : ' + e.message); }
   loadDepositsAdmin();
 }
+// Diagnostic du webhook SasPay : réglages présents + dernières notifications reçues et réponse donnée.
+const SASPAY_HOOK_STATUS = { ok: 'Traitée', partial: 'Réponse envoyée, vérification à reprendre', test: 'Test de SasPay', ignored: 'Ignorée (sans action)', config: 'Clé API absente dans Vercel', error: 'Erreur de traitement', rejected: 'Refusée (signature fausse)', received: 'Reçue (traitement non terminé)' };
+async function showSaspayWebhookStatus() {
+  const box = document.getElementById('saspay-webhook-result');
+  if (!box) return;
+  box.textContent = 'Lecture…';
+  try {
+    const j = await saspayAdminCall({ action: 'webhook_status' });
+    const c = j.config || {};
+    const warn = [];
+    if (!c.webhookSecret) warn.push('Le secret du webhook manque dans Vercel (variable SASPAY_WEBHOOK_SECRET) : toutes les notifications seront refusées.');
+    if (c.secretLooksLikeApiKey) warn.push('Le secret du webhook commence par « sk_ » : c\'est probablement la clé API, pas le secret du webhook. Copiez le secret affiché à côté du webhook dans SasPay.');
+    if (!c.apiKey) warn.push('La clé API SasPay est absente dans Vercel (variable SASPAY_API_KEY, commence par sk_live_).');
+    const rows = (j.logs || []).slice().sort(function (a, b) { return String(b.lastAt || '').localeCompare(String(a.lastAt || '')); }).map(function (l) {
+      const t = l.tally || {};
+      const when = l.lastAt ? new Date(l.lastAt).toLocaleString('fr-FR') : '?';
+      const bilan = l.tally ? (' · ' + (t.credited || 0) + ' créditée(s), ' + (t.pending || 0) + ' en attente') : '';
+      return '<div class="admin-row-meta">' + escapeHtml(when) + ' · <b>' + escapeHtml(l.event || (l.status === 'rejected' ? 'refusée' : '?')) + '</b> · ' +
+        escapeHtml(SASPAY_HOOK_STATUS[l.status] || l.status || '?') + ' · HTTP ' + escapeHtml(String(l.httpStatus || '?')) +
+        (l.ms != null ? ' · ' + escapeHtml(String(l.ms)) + ' ms' : '') + (l.attempts > 1 ? ' · reçue ' + escapeHtml(String(l.attempts)) + ' fois' : '') + bilan +
+        (l.unresolved ? ' · <b>à reprendre : appuyez sur « Revérifier tous les paiements SasPay »</b>' : '') +
+        (l.note ? '<br>' + escapeHtml(l.note) : '') + '</div>';
+    });
+    box.innerHTML =
+      '<div class="admin-row-meta">Adresse à saisir dans SasPay : <b>' + escapeHtml(j.url || '') + '</b></div>' +
+      '<div class="admin-row-meta">Réglages Vercel : clé API ' + (c.apiKey ? 'présente' + (c.live ? ' (réelle)' : ' (test)') : '<b>absente</b>') +
+      ' · secret du webhook ' + (c.webhookSecret ? 'présent (' + escapeHtml(String(c.secretLength || 0)) + ' caractères)' : '<b>absent</b>') + '</div>' +
+      warn.map(function (w) { return '<div class="admin-row-meta"><b>' + escapeHtml(w) + '</b></div>'; }).join('') +
+      (j.logsError ? '<div class="admin-row-meta">' + escapeHtml(j.logsError) + '</div>' : '') +
+      (rows.length ? rows.join('') : '<div class="admin-row-meta">Aucune notification de SasPay reçue pour le moment (le journal commence avec cette version).</div>');
+  } catch (e) { box.textContent = 'Erreur : ' + e.message; }
+}
 async function recheckAllSaspay() {
   const box = document.getElementById('saspay-recheck-result');
   if (box) box.textContent = 'Contrôle en cours chez SasPay…';
@@ -692,6 +724,11 @@ async function loadDepositsAdmin() {
         <div class="admin-row-meta">Recharges Mobile Money : si de l'argent est arrivé chez SasPay mais pas dans le portefeuille, appuyez ici.</div>
         <div class="admin-row-actions"><button class="btn btn-primary btn-sm" onclick="recheckAllSaspay()">Revérifier tous les paiements SasPay</button></div>
         <div class="admin-row-meta" id="saspay-recheck-result"></div>
+      </div>
+      <div class="admin-row">
+        <div class="admin-row-meta">Notifications automatiques de SasPay (webhook) : voir si elles arrivent bien et ce que le serveur a répondu.</div>
+        <div class="admin-row-actions"><button class="btn btn-outline btn-sm" onclick="showSaspayWebhookStatus()">Voir les notifications SasPay</button></div>
+        <div id="saspay-webhook-result"></div>
       </div>
       <div class="admin-row">
         <div class="admin-row-meta" id="mm-provider-state">Mobile Money : lecture…</div>

@@ -91,7 +91,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|ico|woff2)",
+      "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|ico|woff2|woff)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -214,6 +214,10 @@
     },
     {
       "source": "/api/webhooks/saspay",
+      "destination": "/api/payment-webhook?provider=saspay"
+    },
+    {
+      "source": "/api/webhooks/saspay/",
       "destination": "/api/payment-webhook?provider=saspay"
     },
     {
