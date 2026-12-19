@@ -3088,11 +3088,145 @@ async function cnRefreshOnline() {
       label.textContent = t('online_now_n').replace('{n}', n.toLocaleString(currentLang === 'fr' ? 'fr-FR' : undefined));
       el.appendChild(dot);
       el.appendChild(label);
+      el.appendChild(cnOnlineChevron());
       el.classList.remove('hidden');
+      cnBindOnlineChip(el);
     } else {
       el.classList.add('hidden');
     }
   } catch (e) { /* secondaire */ }
+}
+
+/* ================= LISTE DES MEMBRES EN LIGNE =================
+   Un clic (ou la touche Entrée) sur « N membres en ligne » ouvre la liste : photo, nom, badge et @pseudo PUBLICS,
+   rien d'autre (jamais d'e-mail ni de téléphone). Chacun peut « Rester discret » : il reste compté dans le nombre
+   mais son nom n'est pas affiché. La liste est donnée par le serveur (provider « online_list »), gardée 20 s en mémoire
+   là-bas : ouvrir et rouvrir l'écran ne coûte presque rien. Un toucher sur une ligne ouvre le profil de la personne. */
+let cnOnlineSheetTimer = null;
+function cnOnlineChevron() {
+  const c = document.createElement('span');
+  c.className = 'online-chev';
+  c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>';
+  return c;
+}
+function cnBindOnlineChip(el) {
+  if (el.dataset.bound === '1') return;
+  el.dataset.bound = '1';
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('aria-haspopup', 'dialog');
+  el.addEventListener('click', () => { openOnlineMembers(); });
+  el.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openOnlineMembers(); }
+  });
+}
+async function cnOnlineCall(body) {
+  const fu = auth && auth.currentUser;
+  if (!fu) { const e = new Error('auth'); e.status = 401; throw e; }
+  const tok = await fu.getIdToken();
+  const r = await fetch('/api/payment-initiate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+    body: JSON.stringify(body)
+  });
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j || j.ok === false) { const e = new Error('http'); e.status = r.status; throw e; }
+  return j;
+}
+function cnOnlineRowHtml(m) {
+  const name = String(m.name || '');
+  const sub = m.username ? '@' + String(m.username).replace(/^@/, '') : '';
+  return '<button type="button" class="cn-on-row" data-uid="' + escapeHtml(m.uid) + '" data-name="' + escapeHtml(name) + '" data-verified="' + (m.verified ? '1' : '0') + '">'
+    + '<span class="cn-on-av">' + renderAvatarHtml(name, m.photoURL, 44) + '<i class="cn-on-dot" aria-hidden="true"></i></span>'
+    + '<span class="cn-on-txt"><b>' + escapeHtml(name) + (m.verified ? ICON_VERIFIED_BADGE : '') + '</b>'
+    + '<small>' + (sub ? escapeHtml(sub) + ' · ' : '') + escapeHtml(t('onl_here')) + '</small></span>'
+    + '<span class="cn-on-go" aria-hidden="true"></span></button>';
+}
+function cnOnlinePaint(root, j) {
+  const list = root.querySelector('.cn-on-list');
+  const head = root.querySelector('.cn-on-count');
+  if (!list) return;
+  const nf = (n) => n.toLocaleString(currentLang === 'fr' ? 'fr-FR' : undefined);
+  if (head) head.textContent = t('online_now_n').replace('{n}', nf(Number(j.total) || 0));
+  const members = Array.isArray(j.members) ? j.members : [];
+  let html = members.map(cnOnlineRowHtml).join('');
+  if (!members.length) html = '<p class="cn-on-empty">' + escapeHtml(t('onl_empty')) + '</p>';
+  const others = Number(j.othersCount) || 0;
+  if (others > 0) {
+    html += '<p class="cn-on-others">' + escapeHtml(others === 1 ? t('onl_other_1') : t('onl_other_n').replace('{n}', nf(others))) + '</p>';
+  }
+  list.innerHTML = html;
+  const chk = root.querySelector('#cn-on-hide');
+  if (chk && document.activeElement !== chk) chk.checked = !!j.selfHidden;
+}
+async function cnOnlineLoad(root, silent) {
+  const list = root.querySelector('.cn-on-list');
+  if (!silent && list) list.innerHTML = '<p class="cn-on-empty">' + escapeHtml(t('onl_load')) + '</p>';
+  try {
+    const j = await cnOnlineCall({ provider: 'online_list' });
+    if (!root.isConnected) return;
+    cnOnlinePaint(root, j);
+  } catch (e) {
+    if (!root.isConnected || !list) return;
+    if (silent) return; // pendant un rafraîchissement automatique, on garde ce qui est déjà affiché
+    const msg = e && e.status === 429 ? t('onl_wait') : t('onl_err');
+    list.innerHTML = '<p class="cn-on-empty">' + escapeHtml(msg) + '</p><button type="button" class="cn-on-retry">' + escapeHtml(t('onl_retry')) + '</button>';
+    const b = list.querySelector('.cn-on-retry');
+    if (b) b.addEventListener('click', () => { cnOnlineLoad(root, false); });
+  }
+}
+function closeOnlineMembers() {
+  clearInterval(cnOnlineSheetTimer); cnOnlineSheetTimer = null;
+  const old = document.getElementById('cn-online');
+  if (old) old.remove();
+}
+function openOnlineMembers() {
+  if (!currentUser) return;
+  closeOnlineMembers();
+  const ov = document.createElement('div');
+  ov.className = 'modal-overlay cn-online-ov';
+  ov.id = 'cn-online';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.setAttribute('aria-label', t('onl_title'));
+  ov.innerHTML = '<div class="modal cn-on-modal">'
+    + '<button type="button" class="modal-close" aria-label="' + escapeHtml(t('st_retour_e5be')) + '"></button>'
+    + '<div class="cn-on-head"><h3>' + escapeHtml(t('onl_title')) + '</h3>'
+    + '<p class="cn-on-count"></p><p class="cn-on-note">' + escapeHtml(t('onl_note')) + '</p></div>'
+    + '<div class="cn-on-list" aria-live="polite"></div>'
+    + '<label class="cn-on-switch"><input type="checkbox" id="cn-on-hide"><span class="cn-on-sw" aria-hidden="true"></span>'
+    + '<span class="cn-on-swt"><b>' + escapeHtml(t('onl_hide')) + '</b><small>' + escapeHtml(t('onl_hide_hint')) + '</small></span></label>'
+    + '</div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click', (ev) => { if (ev.target === ov) closeOnlineMembers(); });
+  ov.querySelector('.modal-close').addEventListener('click', closeOnlineMembers);
+  ov.querySelector('.cn-on-list').addEventListener('click', (ev) => {
+    const row = ev.target.closest('.cn-on-row');
+    if (!row) return;
+    openProfileModal(row.dataset.uid, row.dataset.name, row.dataset.verified === '1');
+  });
+  const chk = ov.querySelector('#cn-on-hide');
+  chk.addEventListener('change', async () => {
+    const want = chk.checked;
+    chk.disabled = true;
+    try {
+      await cnOnlineCall({ provider: 'online_hide', hide: want });
+      showToast(t(want ? 'onl_hide_ok' : 'onl_show_ok'), 'success');
+      cnOnlineLoad(ov, true);
+    } catch (e) {
+      chk.checked = !want;
+      showToast(e && e.status === 429 ? t('onl_wait') : t('onl_err'), 'error');
+    } finally { chk.disabled = false; }
+  });
+  cnOnlineLoad(ov, false);
+  // Mise à jour toute seule tant que l'écran est ouvert (et seulement si l'application est visible).
+  cnOnlineSheetTimer = setInterval(() => {
+    if (!document.getElementById('cn-online')) { closeOnlineMembers(); return; }
+    if (!document.hidden) cnOnlineLoad(ov, true);
+  }, 30000);
+  const first = ov.querySelector('.modal-close');
+  if (first && first.focus) first.focus({ preventScroll: true });
 }
 
 function startPresenceUpdates() {
@@ -3125,6 +3259,7 @@ function stopPresenceUpdates() {
   presenceInterval = null;
   if (cnOnlineTimer) clearInterval(cnOnlineTimer);
   cnOnlineTimer = null;
+  closeOnlineMembers();
   const el = document.getElementById('online-now');
   if (el) el.classList.add('hidden');
 }
@@ -4777,7 +4912,7 @@ function showShop(opts) {
   // Vitrine « Boutique » (fichier shop-pro.js, chargé à la première ouverture). Si le fichier ne vient pas,
   // l'ancienne liste reste affichée : la Boutique ne disparaît jamais.
   if (window.cnShopPro) { window.cnShopPro.open(opts); return; }
-  cnLazyModule('data-cn-shop', 'shop-pro.js?v=20261125', () => !!window.cnShopPro, () => window.cnShopPro.open(opts), () => loadShopFeed());
+  cnLazyModule('data-cn-shop', 'shop-pro.js?v=20261218', () => !!window.cnShopPro, () => window.cnShopPro.open(opts), () => loadShopFeed());
 }
 
 /* ================= BIBLIOTHEQUE (livres uniquement, espace dedie) =================

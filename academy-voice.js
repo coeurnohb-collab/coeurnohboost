@@ -109,7 +109,9 @@
   // Qualité : « hd » = voix naturelle / réseau, « std » = voix de l'appareil, « basic » = voix de synthèse ancienne.
   function tier(v) {
     var s = String(v.name || '') + ' ' + String(v.voiceURI || '');
-    if (/espeak|compact|festival|flite|mbrola|robot/i.test(s)) return 'basic';
+    // « basic » = voix robotiques ou de fantaisie (celles d'Apple comme Zarvox, Bells, Whisper… chantent ou grésillent :
+    // elles ne doivent JAMAIS être proposées pour lire une leçon tant qu'une vraie voix existe pour la langue).
+    if (/espeak|compact|festival|flite|mbrola|robot|\b(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox)\b/i.test(s)) return 'basic';
     if (/natural|neural|online|studio|wavenet|premium|enhanced|siri|multilingual/i.test(s)) return 'hd';
     if (v.localService === false || /network/i.test(s)) return 'hd';
     return 'std';
@@ -164,6 +166,9 @@
     });
     var out = order.map(function (k) { return best[k]; });
     out.sort(function (a, c) { return c.score - a.score || String(a.v.name).localeCompare(String(c.v.name)); });
+    // S'il existe au moins une vraie voix pour cette langue, on n'affiche pas les voix robotiques.
+    var real = out.filter(function (x) { return x.tier !== 'basic'; });
+    if (real.length) out = real;
     out = out.slice(0, MAX_DEVICE_VOICES);
     var chosen = ST.by[b];
     if (chosen && !out.some(function (x) { return x.id === chosen; })) {

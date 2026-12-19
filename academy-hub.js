@@ -18,7 +18,10 @@
     fr: {
       tab: 'Auto-études', loginT: 'Étudie à ton rythme avec un tuteur personnel', loginS: 'Connecte-toi pour créer ton premier parcours personnalisé.', loginB: 'Se connecter',
       sStreak: 'Série', sXp: 'Points', sDone: 'Leçons', days: '{n} j',
-      planFree: 'Version gratuite', planPlus: 'Académie Plus', plusUntil: "Actif jusqu'au {d}", goPlus: 'Passer à Plus',
+      planFree: 'Version gratuite', planPlus: 'Académie Plus', plusUntil: "Actif jusqu'au {d}",
+      plusLeft1: '1 jour restant', plusLeftN: '{n} jours restants', extendBtn: 'Prolonger mon accès', extendT: 'Mon abonnement Académie Plus',
+      extendNote: "Ton accès court jusqu'au {d}. Ce que tu ajoutes s'AJOUTE à ta période restante : tu ne perds aucun jour.", extendSel: 'Prolonger pour {p} $',
+      newEnd: "Nouvelle fin d'accès : {d}", plusExt: 'Accès prolongé jusqu\'au {d}.', plusExpired: 'Ton accès Plus a pris fin le {d}. Tu peux le renouveler quand tu veux.', myPerks: 'Mes avantages', goPlus: 'Passer à Plus',
       mLessons: 'Leçons d\'aujourd\'hui', mTutor: 'Questions au tuteur', mPaths: 'Parcours',
       resume: 'Reprendre', myPaths: 'Mes parcours', newPath: 'Nouveau parcours', newPathS: 'Choisis un domaine : ton tuteur construit un parcours sur mesure.',
       noPaths: 'Tu n\'as pas encore de parcours. Choisis un domaine ci-dessous pour commencer.', lessonsN: '{a}/{b} leçons', topicsN: '{n} sujets',
@@ -68,7 +71,10 @@
     en: {
       tab: 'Self-study', loginT: 'Study at your own pace with a personal tutor', loginS: 'Sign in to create your first personalised learning path.', loginB: 'Sign in',
       sStreak: 'Streak', sXp: 'Points', sDone: 'Lessons', days: '{n} d',
-      planFree: 'Free plan', planPlus: 'Academy Plus', plusUntil: 'Active until {d}', goPlus: 'Upgrade to Plus',
+      planFree: 'Free plan', planPlus: 'Academy Plus', plusUntil: 'Active until {d}',
+      plusLeft1: '1 day left', plusLeftN: '{n} days left', extendBtn: 'Extend my access', extendT: 'My Academy Plus subscription',
+      extendNote: 'Your access runs until {d}. Whatever you add is ADDED to your remaining time: you lose no day.', extendSel: 'Extend for {p} $',
+      newEnd: 'New access end: {d}', plusExt: 'Access extended until {d}.', plusExpired: 'Your Plus access ended on {d}. You can renew it any time.', myPerks: 'My benefits', goPlus: 'Upgrade to Plus',
       mLessons: "Today's lessons", mTutor: 'Tutor questions', mPaths: 'Paths',
       resume: 'Resume', myPaths: 'My paths', newPath: 'New path', newPathS: 'Pick a field: your tutor builds a path made for you.',
       noPaths: "You don't have a path yet. Pick a field below to get started.", lessonsN: '{a}/{b} lessons', topicsN: '{n} topics',
@@ -128,6 +134,8 @@
   var REVH = {
     revRow: ['Révisions', 'Reviews', 'Repasos', 'Ripassi', 'Revisões', 'Wiederholung', 'Marudio', 'Kozongela'],
     revRowS: ['Revois tes cours au bon moment', 'Review your courses at the right time', 'Repasa tus cursos en el momento justo', 'Ripassa i tuoi corsi al momento giusto', 'Reveja seus cursos na hora certa', 'Wiederhole deine Kurse zur richtigen Zeit', 'Rudia kozi zako wakati sahihi', 'Zongela mateya na yo na ntango ekoki'],
+    libRow: ["Bibliothèque d'examens", 'Exam library', 'Biblioteca de exámenes', 'Biblioteca degli esami', 'Biblioteca de exames', 'Prüfungsbibliothek', 'Maktaba ya mitihani', 'Bibliotɛkɛ ya ba examen'],
+    libRowS: ['Anciens sujets, corrigés et tests par pays', 'Past papers, answers and tests by country', 'Exámenes anteriores, soluciones y tests por país', 'Prove passate, soluzioni e test per paese', 'Provas anteriores, correções e testes por país', 'Frühere Prüfungen, Lösungen und Tests nach Land', 'Mitihani ya zamani, majibu na majaribio kwa nchi', 'Ba examen ya kala, biyano mpe ba test na mboka'],
     revRowDue: ["{n} carte(s) à revoir aujourd'hui", '{n} card(s) to review today', '{n} tarjeta(s) por repasar hoy', '{n} carta/e da ripassare oggi', '{n} cartão(ões) para rever hoje', '{n} Karte(n) heute zu wiederholen', 'Kadi {n} za kurudia leo', 'Karte {n} mpo na kozongela lelo']
   };
   (function () { var LGS = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln']; Object.keys(REVH).forEach(function (k) { LGS.forEach(function (lg, i) { HX[lg] = HX[lg] || {}; if (!HX[lg][k]) HX[lg][k] = REVH[k][i]; }); }); })();
@@ -336,7 +344,7 @@
     sc.addEventListener('load', function () { cb(window.CNVisual || null); });
   }
   // Module « cours complet + certificat » : chargé à la demande, comme le module d'images.
-  var PACK_JS = 'academy-pack.js?v=20261215';
+  var PACK_JS = 'academy-pack.js?v=20261218';
   var PACK_LBL = ['Télécharger le cours complet', 'Download the full course', 'Descargar el curso completo', 'Scarica il corso completo', 'Baixar o curso completo', 'Gesamten Kurs herunterladen', 'Pakua kozi kamili', 'Kozwa mateya nyonso'];
   var PACK_LG = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln'];
   function packLabel() { var i = PACK_LG.indexOf(lang()); return PACK_LBL[i < 0 ? 1 : i]; }
@@ -352,7 +360,7 @@
     sc.addEventListener('load', function () { cb(window.CNAcadPack || null); });
   }
   // Module « examen final sécurisé » : chargé à la demande.
-  var EXAM_JS = 'academy-exam-ui.js?v=20261215';
+  var EXAM_JS = 'academy-exam-ui.js?v=20261218';
   function withExam(cb) {
     if (window.CNAcadExam) { cb(window.CNAcadExam); return; }
     var sc = document.querySelector('script[data-cn-ax]');
@@ -368,7 +376,7 @@
     var p = S.path;
     return { path: p, call: call, errMsg: errMsg, toast: toast, ic: ic, sheet: sheet, closeSheet: closeSheet, certificate: openCert, refresh: function () { if (S.path) openPath(S.path.id); } };
   }
-  var REVIEW_JS = 'academy-review-ui.js?v=20261215';
+  var REVIEW_JS = 'academy-review-ui.js?v=20261218';
   function withReview(cb) {
     if (window.CNAcadReview) { cb(window.CNAcadReview); return; }
     var sc = document.querySelector('script[data-cn-arv]');
@@ -382,6 +390,20 @@
   }
   function revCtx() { return { call: call, errMsg: errMsg, toast: toast, ic: ic, onDone: function () { if (S.view === 'home') loadRevBadge(); } }; }
   function openRev(pathId) { withReview(function (R) { if (R) R.open(revCtx(), { pathId: pathId || '' }); else toast(tx('fail'), 'error'); }); }
+  // Bibliothèque internationale d'examens : module chargé à la demande.
+  var LIB_JS = 'academy-exams.js?v=20261218';
+  function withLib(cb) {
+    if (window.CNAcadExamLib) { cb(window.CNAcadExamLib); return; }
+    var sc = document.querySelector('script[data-cn-alb]');
+    if (!sc) {
+      sc = document.createElement('script');
+      sc.src = LIB_JS; sc.async = true; sc.setAttribute('data-cn-alb', '1');
+      sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); cb(null); };
+      document.head.appendChild(sc);
+    }
+    sc.addEventListener('load', function () { cb(window.CNAcadExamLib || null); });
+  }
+  function openLib() { withLib(function (X) { if (X) X.open({ call: call, errMsg: errMsg, toast: toast, ic: ic }); else toast(tx('fail'), 'error'); }); }
   function revSub() { return S.revDue > 0 ? tx('revRowDue', { n: S.revDue }) : tx('revRowS'); }
   // Nombre de cartes déjà vues et à revoir : lecture légère (un seul document), sans bloquer l'accueil.
   function loadRevBadge() {
@@ -505,13 +527,17 @@
   function planCard(c) {
     var plus = c.plus.active, tr = c.trial, offers = hasOffers();
     if (plus) {
+      var left = Number(c.plus.daysLeft) || 0;
       return '<div class="cnh-card"><div class="cnh-row cnh-between"><span class="cnh-pill ok">' + ic('crown', 'sm') + esc(tx('planPlus')) + '</span><span class="cnh-sub">' + esc(tx('plusUntil', { d: fmtDate(c.plus.untilMs) })) + '</span></div>' +
-        meter(tx('dailyLessons'), c.usage.lessons, c.limits.lessons) + meter(tx('dailyTutor'), c.usage.tutor, c.limits.tutor) + '</div>';
+        (left ? '<p class="cnh-sub" style="margin:8px 0 0">' + esc(txN('plusLeftN', 'plusLeft1', left)) + '</p>' : '') +
+        meter(tx('dailyLessons'), c.usage.lessons, c.limits.lessons) + meter(tx('dailyTutor'), c.usage.tutor, c.limits.tutor) +
+        (offers ? '<button type="button" class="cnh-btn soft block" style="margin-top:14px" data-act="plus">' + ic('crown') + esc(tx('extendBtn')) + '</button>' : '') + '</div>';
     }
     var h = '<div class="cnh-card"><div class="cnh-trial"><span class="cnh-dom">' + ic('bulb') + '</span><div class="cnh-grow"><b class="cnh-h cnh-h3">' + esc(tx('trialT')) + '</b>';
     if (tr.over) h += '<p class="cnh-sub" style="margin:4px 0 0">' + esc(tx('trialOver')) + '</p>';
     else h += '<p class="cnh-sub" style="margin:4px 0 0">' + esc(tx('trialS', { a: tr.lessons.max, b: tr.tutor.max })) + '</p>';
     h += '</div></div>' + meter(tx('trialLessons'), Math.min(tr.lessons.used, tr.lessons.max), tr.lessons.max) + meter(tx('trialTutor'), Math.min(tr.tutor.used, tr.tutor.max), tr.tutor.max);
+    if (c.plus.lastUntilMs > 0) h += '<p class="cnh-sub" style="margin:10px 0 0">' + esc(tx('plusExpired', { d: fmtDate(c.plus.lastUntilMs) })) + '</p>';
     if (offers) h += '<button type="button" class="cnh-btn ' + (tr.over ? 'primary' : 'soft') + ' block" style="margin-top:14px" data-act="plus">' + ic('crown') + esc(tx('seeOffers')) + '</button>';
     return h + '</div>';
   }
@@ -531,6 +557,7 @@
         '<span class="cnh-grow"><b class="cnh-ellipsis" style="display:block">' + esc(last.title) + '</b><span class="cnh-sub cnh-ellipsis" style="display:block">' + esc(tx('lessonsN', { a: last.done, b: last.lessonsTotal })) + '</span></span><span class="cnh-btn primary sm" style="pointer-events:none">' + esc(tx('resume')) + '</span></button></div>';
     }
     h += planCard(c);
+    h += '<button type="button" class="cnh-card cnh-path" data-act="lib"><span class="cnh-dom">' + ic('book') + '</span><span class="cnh-grow"><b style="display:block">' + esc(tx('libRow')) + '</b><span class="cnh-sub" style="display:block">' + esc(tx('libRowS')) + '</span></span>' + ic('right') + '</button>';
     if (S.paths.length) h += '<button type="button" class="cnh-card cnh-path" data-act="rev"><span class="cnh-dom">' + ic('cards') + '</span><span class="cnh-grow"><b style="display:block">' + esc(tx('revRow')) + '</b><span class="cnh-sub" id="cnh-rev-sub" style="display:block">' + esc(revSub()) + '</span></span>' + ic('right') + '</button>';
     h += '<button type="button" class="cnh-card cnh-path" data-act="saved"><span class="cnh-dom">' + ic('bookmark') + '</span><span class="cnh-grow"><b style="display:block">' + esc(tx('savedRow')) + '</b><span class="cnh-sub" style="display:block">' + esc(tx('savedRowS', { n: savedList().length })) + '</span></span>' + ic('right') + '</button>';
     if (S.paths.length > 1) {
@@ -906,7 +933,7 @@
   function withVoice(cb) {
     if (window.CNVoice) { cb(window.CNVoice); return; }
     var sc = document.querySelector('script[data-cn-voice]');
-    if (!sc) { sc = document.createElement('script'); sc.src = 'academy-voice.js?v=20261202'; sc.async = true; sc.setAttribute('data-cn-voice', '1'); document.head.appendChild(sc); }
+    if (!sc) { sc = document.createElement('script'); sc.src = 'academy-voice.js?v=20261218'; sc.async = true; sc.setAttribute('data-cn-voice', '1'); document.head.appendChild(sc); }
     sc.addEventListener('load', function () { cb(window.CNVoice || null); });
     sc.addEventListener('error', function () { cb(null); });
   }
@@ -921,6 +948,8 @@
         if (l === t0) s = 3; else if (l.split('-')[0] === b) s = 2;
         if (s < 0) return;
         if (/google|natural|neural|online/i.test(v.name || '')) s += 0.5;
+        // voix robotiques ou de fantaisie : jamais choisies si une autre voix de la langue existe
+        if (/espeak|compact|festival|flite|mbrola|robot|\b(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox)\b/i.test(v.name || '')) s -= 1.5;
         if (s > score) { score = s; best = v; }
       });
       return { voice: best, any: vs.length > 0 };
@@ -1357,18 +1386,27 @@
     if (!ok) { var q = offers.filter(function (o) { return o.plan === 'quarter'; })[0]; S.planSel = (q || offers[0] || {}).plan; }
     var best = null;
     if (offers.length > 1) offers.forEach(function (o) { if (!best || perMonth(o) < perMonth(best)) best = o; });
-    var h = '<p class="cnh-sub" style="margin:0 0 14px">' + esc(tx('plansS')) + '</p>' +
+    var active = !!(c.plus && c.plus.active);
+    var h = (active ? '<div class="cnh-notice ok">' + ic('crown') + '<span>' + esc(tx('extendNote', { d: fmtDate(c.plus.untilMs) })) + '</span></div>' : '') +
+      '<p class="cnh-sub" style="margin:0 0 14px">' + esc(tx('plansS')) + '</p>' +
       '<ul class="cnh-perks">' + [tx('pk1'), tx('pk2', { a: pl.lessons, b: pl.tutor }), tx('pk3', { n: pl.paths }), tx('pk4'), tx('pk5')].map(function (t0) { return '<li>' + ic('check') + '<span>' + esc(t0) + '</span></li>'; }).join('') + '</ul>' +
       '<div class="cnh-offers" id="cnh-offers">' + offers.map(function (o) { return offerBtn(o, S.planSel, best && best.plan === o.plan); }).join('') + '</div>' +
-      (bal !== null ? '<p class="cnh-sub" style="text-align:center;margin:0">' + esc(tx('balance', { b: bal.toFixed(2) })) + '</p>' : '') + '<div id="cnh-plus-msg" style="margin-top:12px"></div>';
-    var foot = offers.length ? '<button type="button" class="cnh-btn primary block" id="cnh-plus-go" data-act="plus-go" data-plan="' + esc(S.planSel) + '">' + ic('crown') + '<span>' + esc(tx('activateSel', { p: priceOfPlan(S.planSel) })) + '</span></button>' : '<p class="cnh-sub">' + esc(tx('plusNA')) + '</p>';
-    sheet(tx('plansT'), h, foot);
+      (bal !== null ? '<p class="cnh-sub" style="text-align:center;margin:0">' + esc(tx('balance', { b: bal.toFixed(2) })) + '</p>' : '') + (active ? '<p class="cnh-sub" id="cnh-newend" style="text-align:center;margin:8px 0 0;font-weight:700">' + esc(newEndText(S.planSel)) + '</p>' : '') + '<div id="cnh-plus-msg" style="margin-top:12px"></div>';
+    var foot = offers.length ? '<button type="button" class="cnh-btn primary block" id="cnh-plus-go" data-act="plus-go" data-plan="' + esc(S.planSel) + '">' + ic('crown') + '<span>' + esc(tx(active ? 'extendSel' : 'activateSel', { p: priceOfPlan(S.planSel) })) + '</span></button>' : '<p class="cnh-sub">' + esc(tx('plusNA')) + '</p>';
+    sheet(tx(active ? 'extendT' : 'plansT'), h, foot);
+  }
+  // Date de fin après achat : même calcul que le serveur (la nouvelle durée s'ajoute à ce qui reste).
+  function newEndText(plan) {
+    var c = S.cfg, days = 0; ((c && c.plus.offers) || []).forEach(function (o) { if (o.plan === plan) days = o.days; });
+    if (!days) return '';
+    return tx('newEnd', { d: fmtDate(Math.max(Date.now(), Number(c.plus.untilMs) || 0) + days * 86400000) });
   }
   function priceOfPlan(plan) { var r = ''; ((S.cfg && S.cfg.plus.offers) || []).forEach(function (o) { if (o.plan === plan) r = o.price; }); return r; }
   function pickPlan(plan) {
     S.planSel = plan;
     [].forEach.call(document.querySelectorAll('#cnh-offers .cnh-offer'), function (b) { b.classList.toggle('on', b.getAttribute('data-plan') === plan); });
-    var go = $('cnh-plus-go'); if (go) { go.setAttribute('data-plan', plan); var sp = go.querySelector('span'); if (sp) sp.textContent = tx('activateSel', { p: priceOfPlan(plan) }); }
+    var go = $('cnh-plus-go'); if (go) { go.setAttribute('data-plan', plan); var sp = go.querySelector('span'); if (sp) sp.textContent = tx(S.cfg && S.cfg.plus && S.cfg.plus.active ? 'extendSel' : 'activateSel', { p: priceOfPlan(plan) }); }
+    var ne = $('cnh-newend'); if (ne) ne.textContent = newEndText(plan);
   }
   async function doPlus(plan, btn) {
     var msg = $('cnh-plus-msg'); if (!btn || btn.disabled) return;
@@ -1376,7 +1414,7 @@
     try {
       var r = await call('academy_study', { op: 'subscribe', plan: plan });
       try { if (me() && typeof r.newBalance === 'number') { me().balance = r.newBalance; var w = $('wallet-balance'); if (w) w.textContent = r.newBalance.toFixed(2) + '$'; } } catch (e) { /* ignore */ }
-      closeSheet(); toast(tx('plusOn'), 'success'); S.cfg = await call('academy_study', { op: 'config' }); if (S.fs) renderEntry(); else renderHome();
+      closeSheet(); toast(r && r.extended && r.untilMs ? tx('plusExt', { d: fmtDate(r.untilMs) }) : tx('plusOn'), 'success'); S.cfg = await call('academy_study', { op: 'config' }); if (S.fs) renderEntry(); else renderHome();
     } catch (e) {
       var m = errMsg(e), low = /solde/i.test(m);
       if (msg) msg.innerHTML = '<div class="cnh-notice bad">' + ic('alert') + '<span>' + esc(m) + '</span></div>' + (low ? '<button type="button" class="cnh-btn soft block" data-act="recharge">' + esc(tx('recharge')) + '</button>' : '');
@@ -1452,6 +1490,7 @@
       case 'ex-share': if (S.exDoc && navigator.share) { try { navigator.share({ title: S.exDoc.title || 'Cours', text: plainText(S.exDoc) }).catch(function () { /* annulé */ }); } catch (x) { /* ignore */ } } break;
       case 'saved': openSaved(); break;
       case 'rev': openRev(id); break;
+      case 'lib': openLib(); break;
       case 'saved-open': openSavedEntry(id); break;
       case 'saved-back': savedBackToList(); break;
       case 'saved-del': var kd = String(id).split('|'), ll = savedList(), ki = savedIndex(ll, kd[0], kd[1]); if (ki >= 0) { ll.splice(ki, 1); savedWrite(ll); } savedBackToList(); loadHome(true); break;

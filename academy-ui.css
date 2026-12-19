@@ -670,3 +670,20 @@ html.cnv-playing .cnvo .cnh-sheet-b{padding-bottom:18px}
 .cnh-rv-back[hidden]{display:none}
 .cnh-rev .cnh-score b{font-size:40px;color:#14263f}
 @media (min-width:760px){.cnh-rv-card{max-width:560px;margin:0 auto}.cnh-rv-front{font-size:22px}}
+
+/* ---------- Bibliothèque d'examens (academy-exams.js) ---------- */
+.cnh-lb a.cnh-btn{text-decoration:none}
+.cnh-lb-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.cnh-lb-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cnh-lb-f select.cnh-input{padding-right:10px;text-overflow:ellipsis}
+.cnh-lb-item{align-items:flex-start;margin:0}
+.cnh-lb-item>svg{margin-top:4px;flex:0 0 auto}
+.cnh-lb-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0 0 4px}
+.cnh-lb-meta div{display:flex;flex-direction:column;min-width:0}
+.cnh-lb-meta b{font-size:var(--cnh-fs-sm);font-weight:600;overflow-wrap:anywhere}
+.cnh-lb-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:var(--cnh-fs);padding:14px;border:1px solid var(--cnh-line);border-radius:var(--cnh-r);background:var(--cnh-card)}
+.cnh-lb-rev{margin:0 0 12px}
+.cnh-lb-rev.ok{border-color:var(--cnh-ok)}.cnh-lb-rev.ko{border-color:var(--cnh-bad)}
+.cnh-lb .cnh-score{justify-content:center;padding:0;background:transparent}
+.cnh-lb .cnh-score b{color:var(--cnh-ink)}
+@media (min-width:640px){.cnh-lb-grid{grid-template-columns:1fr 1fr}.cnh-lb .cnh-exo-body{max-width:760px;margin:0 auto;width:100%}}

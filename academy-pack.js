@@ -76,6 +76,8 @@
     dPhoto: ['Image : Wikipédia (licence libre)', 'Image: Wikipedia (free licence)', 'Imagen: Wikipedia (licencia libre)', 'Immagine: Wikipedia (licenza libera)', 'Imagem: Wikipédia (licença livre)', 'Bild: Wikipedia (freie Lizenz)', 'Picha: Wikipedia (leseni huru)', 'Elilingi: Wikipedia (licence ya ofele)'],
     cBrand: ['Académie', 'Academy', 'Academia', 'Accademia', 'Academia', 'Akademie', 'Akademia', 'Akademi'],
     cTitle: ['Certificat de réussite', 'Certificate of Achievement', 'Certificado de logro', 'Certificato di merito', 'Certificado de conclusão', 'Erfolgszertifikat', 'Cheti cha mafanikio', 'Satifika ya elonga'],
+    cWord: ['CERTIFICAT', 'CERTIFICATE', 'CERTIFICADO', 'CERTIFICATO', 'CERTIFICADO', 'ZERTIFIKAT', 'CHETI', 'SATIFIKA'],
+    cOf: ['DE RÉUSSITE', 'OF ACHIEVEMENT', 'DE LOGRO', 'DI MERITO', 'DE CONCLUSÃO', 'ÜBER ERFOLG', 'CHA MAFANIKIO', 'YA ELONGA'],
     cGiven: ['Ce certificat est décerné à', 'This certificate is awarded to', 'Este certificado se otorga a', 'Questo certificato è conferito a', 'Este certificado é concedido a', 'Dieses Zertifikat wird verliehen an', 'Cheti hiki kinatolewa kwa', 'Satifika oyo epesami na'],
     cFor: ['pour avoir terminé avec succès le cours', 'for successfully completing the course', 'por completar con éxito el curso', 'per aver completato con successo il corso', 'por concluir com sucesso o curso', 'für den erfolgreichen Abschluss des Kurses', 'kwa kumaliza kwa mafanikio kozi ya', 'mpo na kosilisa malamu mateya ya'],
     cLevel: ['Niveau', 'Level', 'Nivel', 'Livello', 'Nível', 'Niveau', 'Kiwango', 'Level'],
@@ -468,42 +470,51 @@
   function verifyUrl(code) { return 'https://coeurnohuniverse.com/?cert=' + encodeURIComponent(code); }
 
   // c = { code, studentName, courseTitle, issuedAt, quizAvg, lessons, level, domainLabel, hours, ownerName, levelLabel }
+  // Modèle « Master Class » : carte blanche, panneau marine à angle + liseré orange à gauche, grand titre orange, rosette à rubans.
+  // Le logo (CERT_ASSETS.logo) et les polices (CERT_ASSETS.css) sont intégrés dans l'image pour que le PNG et l'impression
+  // soient identiques à l'écran ; si leur chargement échoue, des polices et un logo de secours s'affichent.
+  var CERT_ASSETS = { logo: '', css: '', ready: false };
+  var CO = '#e0581c', CN = '#1f2a3a', CG = '#5b6778';
+  var F_HEAD = "'CNCert Head','Montserrat','Arial Black',Arial,Helvetica,sans-serif";
+  var F_BODY = "'CNCert Body','Montserrat',Arial,Helvetica,sans-serif";
+  var F_SCRIPT = "'CNCert Script','Segoe Script','Brush Script MT','Lucida Handwriting',cursive";
   function certSvg(c, o) {
     o = o || {};
-    var NAVY = '#14263f', SLATE = '#28374f', GOLD = '#9a7b2f', GREY = '#5b6778';
     var name = String(c.studentName || '').trim() || '—';
-    var title = String(c.courseTitle || '');
-    var nameSize = name.length > 34 ? 34 : name.length > 26 ? 42 : 52;
-    var tSize = title.length > 96 ? 24 : title.length > 62 ? 27 : 32, tl = wrapLines(title, title.length > 96 ? 62 : title.length > 62 ? 54 : 46, 3);
+    var title = String(c.courseTitle || '').toUpperCase();
+    var nameSize = name.length > 34 ? 34 : name.length > 26 ? 42 : name.length > 18 ? 52 : 62;
+    var tSize = title.length > 96 ? 20 : title.length > 62 ? 23 : 28, tl = wrapLines(title, title.length > 96 ? 52 : title.length > 62 ? 46 : 38, 3);
     var d = new Date(c.issuedAt), date = isNaN(d) ? '' : d.toLocaleDateString(lang(), { day: 'numeric', month: 'long', year: 'numeric' });
-    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '"' + (o.size ? ' width="' + W + '" height="' + H + '"' : ' width="100%"') + ' role="img" aria-label="' + esc(T('cTitle') + ' — ' + name) + '" font-family="Georgia, \'Times New Roman\', serif">';
+    var word = T('cWord'), CX = 690;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '"' + (o.size ? ' width="' + W + '" height="' + H + '"' : ' width="100%"') + ' role="img" aria-label="' + esc(T('cTitle') + ' — ' + name) + '" font-family="' + F_BODY + '">';
+    if (CERT_ASSETS.css) s += '<defs><style>' + CERT_ASSETS.css + '</style></defs>';
     s += '<rect width="' + W + '" height="' + H + '" fill="#ffffff"/>';
-    s += '<g fill="none" stroke="#e8edf4" stroke-width="1.4"><circle cx="' + W / 2 + '" cy="430" r="300"/><circle cx="' + W / 2 + '" cy="430" r="282"/><circle cx="' + W / 2 + '" cy="430" r="264"/><circle cx="' + W / 2 + '" cy="430" r="246" stroke-dasharray="2 7"/></g>';
-    s += '<rect x="22" y="22" width="' + (W - 44) + '" height="' + (H - 44) + '" fill="none" stroke="' + NAVY + '" stroke-width="7"/>';
-    s += '<rect x="40" y="40" width="' + (W - 80) + '" height="' + (H - 80) + '" fill="none" stroke="' + GOLD + '" stroke-width="1.6"/>';
-    [[40, 40], [W - 40, 40], [40, H - 40], [W - 40, H - 40]].forEach(function (p) { s += '<rect x="' + (p[0] - 7) + '" y="' + (p[1] - 7) + '" width="14" height="14" fill="' + GOLD + '"/>'; });
-    [[40, 40, 1, 1], [W - 40, 40, -1, 1], [40, H - 40, 1, -1], [W - 40, H - 40, -1, -1]].forEach(function (q) {
-      s += '<path d="M' + (q[0] + q[2] * 44) + ' ' + q[1] + ' A44 44 0 0 ' + (q[2] * q[3] > 0 ? 1 : 0) + ' ' + q[0] + ' ' + (q[1] + q[3] * 44) + '" fill="none" stroke="' + GOLD + '" stroke-width="1.2"/>';
-    });
-    // marque
-    s += '<text x="' + W / 2 + '" y="92" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="4" fill="' + SLATE + '">' + esc(('Coeurnoh Universe · ' + T('cBrand')).toUpperCase()) + '</text>';
-    // sceau : rosette dorée, rubans et diplôme
-    var rp = []; for (var k = 0; k < 48; k++) { var ag = Math.PI * 2 * k / 48, rr = k % 2 ? 35 : 39; rp.push((Math.cos(ag) * rr).toFixed(1) + ',' + (Math.sin(ag) * rr).toFixed(1)); }
-    s += '<g transform="translate(' + W / 2 + ' 142)"><path d="M-20 30 L-32 58 L-19 50 L-10 61 L-4 34z" fill="' + GOLD + '"/><path d="M20 30 L32 58 L19 50 L10 61 L4 34z" fill="' + GOLD + '"/>' +
-      '<polygon points="' + rp.join(' ') + '" fill="' + NAVY + '"/><circle r="30" fill="none" stroke="' + GOLD + '" stroke-width="1.4"/><circle r="27" fill="none" stroke="#ffffff" stroke-width="1"/>' +
-      '<path d="M-17 -3 0 -12 17 -3 0 6z" fill="#ffffff"/><path d="M-10 2v9c0 3 5 6 10 6s10-3 10-6V2L0 9z" fill="#ffffff"/><path d="M17 -3v13" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></g>';
-    s += '<text x="' + W / 2 + '" y="260" text-anchor="middle" font-size="46" font-weight="700" fill="' + NAVY + '">' + esc(T('cTitle')) + '</text>';
-    s += '<text x="' + W / 2 + '" y="304" text-anchor="middle" font-size="19" font-style="italic" fill="' + GREY + '">' + esc(T('cGiven')) + '</text>';
-    s += '<text x="' + W / 2 + '" y="372" text-anchor="middle" font-size="' + nameSize + '" font-weight="700" fill="' + NAVY + '">' + esc(name) + '</text>';
-    s += '<line x1="270" y1="390" x2="' + (W - 270) + '" y2="390" stroke="' + GOLD + '" stroke-width="1.6"/>';
-    s += '<text x="' + W / 2 + '" y="428" text-anchor="middle" font-size="19" font-style="italic" fill="' + GREY + '">' + esc(T('cFor')) + '</text>';
-    tl.forEach(function (ln, i) { s += '<text x="' + W / 2 + '" y="' + (474 + i * (tSize + 8)) + '" text-anchor="middle" font-size="' + tSize + '" font-weight="700" fill="' + SLATE + '">' + esc(ln) + '</text>'; });
-    // compétences validées (les titres des modules) : seulement si le titre tient sur 2 lignes
+    // panneau marine + liseré orange (angle en bas à gauche) et petits angles orange en haut / en bas à droite
+    s += '<polygon points="0,0 232,0 232,520 470,794 0,794" fill="' + CN + '"/>';
+    s += '<polygon points="232,0 256,0 256,520 494,794 470,794 232,520" fill="' + CO + '"/>';
+    s += '<polygon points="1055,0 1123,0 1123,68" fill="' + CO + '"/><polygon points="1123,794 1123,742 1071,794" fill="' + CO + '"/>';
+    s += '<text transform="translate(120 400) rotate(-90)" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="9" fill="#ffffff" fill-opacity="0.16">' + esc(('Coeurnoh Universe · ' + T('cBrand')).toUpperCase()) + '</text>';
+    // logo + marque
+    var logo = CERT_ASSETS.logo || 'logo-mark.png';
+    s += '<image href="' + logo + '" x="' + (CX - 112) + '" y="30" width="224" height="104" preserveAspectRatio="xMidYMid meet"/>';
+    s += '<line x1="' + (CX - 170) + '" y1="164" x2="' + (CX - 112) + '" y2="164" stroke="' + CN + '" stroke-width="1.6"/><line x1="' + (CX + 112) + '" y1="164" x2="' + (CX + 170) + '" y2="164" stroke="' + CN + '" stroke-width="1.6"/>';
+    s += '<text x="' + CX + '" y="169" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="5" fill="' + CN + '">' + esc(T('cBrand').toUpperCase()) + '</text>';
+    // grand titre
+    s += '<text x="' + CX + '" y="256" text-anchor="middle" font-family="' + F_HEAD + '" font-size="' + (word.length > 10 ? 70 : 80) + '" font-weight="800" letter-spacing="3" fill="' + CO + '">' + esc(word) + '</text>';
+    s += '<text x="' + CX + '" y="298" text-anchor="middle" font-family="' + F_HEAD + '" font-size="25" font-weight="500" letter-spacing="4" fill="' + CN + '">' + esc(T('cOf')) + '</text>';
+    s += '<text x="' + CX + '" y="342" text-anchor="middle" font-size="15.5" fill="' + CG + '">' + esc(T('cGiven')) + '</text>';
+    // nom + trait
+    s += '<text x="' + (CX - 20) + '" y="412" text-anchor="middle" font-family="' + F_SCRIPT + '" font-size="' + nameSize + '" fill="' + CN + '">' + esc(name) + '</text>';
+    s += '<line x1="390" y1="430" x2="950" y2="430" stroke="' + CN + '" stroke-width="1.5"/>';
+    s += '<text x="' + CX + '" y="468" text-anchor="middle" font-size="15.5" fill="' + CG + '">' + esc(T('cFor')) + '</text>';
+    tl.forEach(function (ln, i) { s += '<text x="' + CX + '" y="' + (508 + i * (tSize + 9)) + '" text-anchor="middle" font-family="' + F_HEAD + '" font-size="' + tSize + '" font-weight="800" letter-spacing="1" fill="' + CO + '">' + esc(ln) + '</text>'; });
+    var yb = 508 + (tl.length - 1) * (tSize + 9);
+    // compétences validées (titres des modules) : seulement si le titre tient sur 2 lignes
     if (c.skills && c.skills.length && tl.length <= 2) {
-      var sk = c.skills.slice(0, 4).map(function (x) { x = String(x || '').trim(); return x.length > 34 ? x.slice(0, 33) + '…' : x; }).filter(Boolean).join('  ·  ');
-      if (sk) s += '<text x="' + W / 2 + '" y="552" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="' + GREY + '"><tspan font-weight="700" fill="' + SLATE + '">' + esc(T('cSkills')) + ' : </tspan>' + esc(sk.length > 120 ? sk.slice(0, 119) + '…' : sk) + '</text>';
+      var sk = c.skills.slice(0, 4).map(function (x) { x = String(x || '').trim(); return x.length > 30 ? x.slice(0, 29) + '…' : x; }).filter(Boolean).join('  ·  ');
+      if (sk) s += '<text x="' + CX + '" y="' + (yb + 34) + '" text-anchor="middle" font-size="12.5" fill="' + CG + '"><tspan font-weight="700" fill="' + CN + '">' + esc(T('cSkills')) + ' : </tspan>' + esc(sk.length > 112 ? sk.slice(0, 111) + '…' : sk) + '</text>';
     }
-    // faits
+    // faits (niveau, domaine, leçons, notes, mention)
     var facts = [];
     if (c.levelLabel) facts.push([T('cLevel'), c.levelLabel]);
     if (c.domainLabel) facts.push([T('cDomain'), c.domainLabel]);
@@ -515,40 +526,75 @@
       facts.push([T('cExam'), ex + ' %']);
       facts.push([T('cMention'), T(ex >= 90 ? 'cM1' : ex >= 80 ? 'cM2' : 'cM3')]);
     }
-    if (facts.length > 6) facts = facts.filter(function (f) { return f[0] !== T('cHours'); });   // 7 faits ne tiennent pas dans le cadre
-    var gap = facts.length > 5 ? 165 : 190, x0 = W / 2 - (facts.length - 1) * gap / 2;
+    [T('cHours'), T('cDomain'), T('cLevel')].forEach(function (k) { if (facts.length > 5) facts = facts.filter(function (f) { return f[0] !== k; }); });
+    var fy = Math.max(yb + 74, 618), gap = 138, x0 = 735 - (facts.length - 1) * gap / 2;
     facts.forEach(function (f, i) {
-      var x = x0 + i * gap;
-      s += '<text x="' + x + '" y="578" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="' + GREY + '">' + esc(f[0].toUpperCase()) + '</text>';
-      s += '<text x="' + x + '" y="604" text-anchor="middle" font-size="' + (f[1].length > 26 ? 12.5 : f[1].length > 20 ? 14 : f[1].length > 14 ? 16 : 19) + '" font-weight="700" fill="' + NAVY + '">' + esc(f[1].length > 34 ? f[1].slice(0, 33) + '…' : f[1]) + '</text>';
+      var x = x0 + i * gap, v = f[1].length > 34 ? f[1].slice(0, 33) + '…' : f[1];
+      s += '<text x="' + x + '" y="' + fy + '" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="' + CG + '">' + esc(f[0].toUpperCase()) + '</text>';
+      s += '<text x="' + x + '" y="' + (fy + 23) + '" text-anchor="middle" font-family="' + F_HEAD + '" font-size="' + (v.length > 22 ? 11 : v.length > 16 ? 13 : v.length > 11 ? 15 : 19) + '" font-weight="800" fill="' + CN + '">' + esc(v) + '</text>';
     });
+    if (c.examScore != null && Number(c.examScore) > 0) wrapLines(T('cSecure'), 80, 2).forEach(function (ln, i) { s += '<text x="690" y="' + (fy + 52 + i * 14) + '" text-anchor="middle" font-size="11" font-style="italic" fill="' + CG + '">' + esc(ln) + '</text>'; });
     // signature
-    s += '<text x="190" y="680" text-anchor="middle" font-size="27" font-style="italic" font-family="\'Brush Script MT\',\'Segoe Script\',\'Lucida Handwriting\',cursive" fill="' + NAVY + '">Coeurnoh Universe</text>';
-    s += '<text x="190" y="734" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="' + GREY + '">' + esc(T('cDate', { d: date })) + '</text>';
-    s += '<line x1="90" y1="690" x2="290" y2="690" stroke="' + SLATE + '" stroke-width="1.2"/>';
-    s += '<text x="190" y="712" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="' + GREY + '">' + esc(T('cSign')) + '</text>';
-    if (c.examScore != null && Number(c.examScore) > 0) s += '<text x="' + W / 2 + '" y="634" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-style="italic" fill="' + GREY + '">' + esc(T('cSecure')) + '</text>';
-    // vérification
-    var sc = wrapLines(T('cScan'), 58, 3);
-    sc.forEach(function (ln, i) { s += '<text x="' + (W / 2 - 40) + '" y="' + (660 + i * 18) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="' + GREY + '">' + esc(ln) + '</text>'; });
-    // QR
+    s += '<text x="565" y="720" text-anchor="middle" font-family="' + F_SCRIPT + '" font-size="34" fill="' + CN + '">Coeurnoh Universe</text>';
+    s += '<line x1="445" y1="730" x2="685" y2="730" stroke="' + CN + '" stroke-width="1.3"/>';
+    s += '<text x="565" y="750" text-anchor="middle" font-size="12" font-weight="700" fill="' + CN + '">' + esc(T('cSign')) + '</text>';
+    s += '<text x="565" y="768" text-anchor="middle" font-size="12" fill="' + CG + '">' + esc(T('cDate', { d: date })) + '</text>';
+    // vérification : texte + QR + code
+    wrapLines(T('cScan'), 34, 4).forEach(function (ln, i) { s += '<text x="800" y="' + (704 + i * 16) + '" text-anchor="middle" font-size="11" fill="' + CG + '">' + esc(ln) + '</text>'; });
     var qr = '';
-    try { if (window.CNQR && window.CNQR.svg && c.code) qr = window.CNQR.svg(verifyUrl(c.code), { fg: NAVY, bg: '#ffffff', margin: 1 }); } catch (e) { qr = ''; }
-    if (qr) s += qr.replace('<svg ', '<svg x="' + (W - 188) + '" y="630" width="88" height="88" ');
-    s += '<text x="' + (W - 144) + '" y="736" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="' + NAVY + '">' + esc(c.code || '') + '</text>';
+    try { if (window.CNQR && window.CNQR.svg && c.code) qr = window.CNQR.svg(verifyUrl(c.code), { fg: CN, bg: '#ffffff', margin: 1 }); } catch (e) { qr = ''; }
+    if (qr) s += qr.replace('<svg ', '<svg x="940" y="668" width="84" height="84" ');
+    s += '<text x="982" y="766" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="' + CN + '">' + esc(c.code || '') + '</text>';
+    // rosette : anneau orange festonné, disque marine, orbite et globe, deux rubans
+    var rp = []; for (var k = 0; k < 48; k++) { var ag = Math.PI * 2 * k / 48, rr = k % 2 ? 41 : 46; rp.push((Math.cos(ag) * rr).toFixed(1) + ',' + (Math.sin(ag) * rr).toFixed(1)); }
+    s += '<g transform="translate(1012 338)"><path d="M-20 34 L-34 80 L-18 70 L-8 86 L0 40z" fill="' + CO + '"/><path d="M20 34 L34 80 L18 70 L8 86 L0 40z" fill="' + CO + '"/>' +
+      '<polygon points="' + rp.join(' ') + '" fill="' + CO + '"/><circle r="36" fill="' + CN + '"/><circle r="36" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 4"/>' +
+      '<ellipse rx="28" ry="10" transform="rotate(-24)" fill="none" stroke="#f5a623" stroke-width="3"/><circle r="14" cx="0" cy="0" fill="' + CO + '"/><circle cx="-4" cy="-4" r="5" fill="#f5a623"/><circle cx="24" cy="-17" r="3.4" fill="#f5a623"/></g>';
     s += '</svg>';
     return s;
   }
+  // Logo et polices du certificat : lus une seule fois (même site, déjà en cache), puis intégrés dans l'image.
+  function toB64(buf) { var a = new Uint8Array(buf), out = '', i; for (i = 0; i < a.length; i += 0x8000) out += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(out); }
+  function loadCertAssets(cb) {
+    if (CERT_ASSETS.ready || typeof fetch !== 'function' || typeof Image === 'undefined') { cb(); return; }
+    var left = 2, done = false;
+    function one() { if (--left === 0 && !done) { done = true; CERT_ASSETS.ready = true; cb(); } }
+    // logo réduit (le fichier fait 720 px de large : 460 px suffisent pour une page A4)
+    try {
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var cv = document.createElement('canvas'); cv.width = 460; cv.height = Math.round(460 * im.naturalHeight / im.naturalWidth);
+          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); CERT_ASSETS.logo = cv.toDataURL('image/png');
+        } catch (e) { /* logo de secours */ }
+        one();
+      };
+      im.onerror = one; im.src = 'logo-mark.png';
+    } catch (e) { one(); }
+    var fonts = [['CNCert Head', 'cn-f-mont-800.woff', 'woff', 800], ['CNCert Body', 'cn-f-mont-500.woff', 'woff', 500], ['CNCert Script', 'cn-cho-400.woff2', 'woff2', 400]], css = '', n = fonts.length;
+    function fin() { if (--n === 0) { CERT_ASSETS.css = css; one(); } }
+    fonts.forEach(function (f) {
+      try {
+        fetch(f[1]).then(function (r) { if (!r.ok) throw new Error('font'); return r.arrayBuffer(); }).then(function (b) {
+          css += "@font-face{font-family:'" + f[0] + "';font-weight:" + f[3] + ';src:url(data:font/' + f[2] + ';base64,' + toB64(b) + ') format("' + f[2] + '")}'; fin();
+        }).catch(fin);
+      } catch (e) { fin(); }
+    });
+    setTimeout(function () { if (!done) { done = true; cb(); } }, 5000);
+  }
   function loadQr(cb) {
-    if (window.CNQR) { cb(); return; }
+    var n = 2, once = false;
+    function step() { if (--n === 0 && !once) { once = true; cb(); } }
+    loadCertAssets(step);
+    if (window.CNQR) { step(); return; }
     var sc = document.querySelector('script[data-cn-qr]');
     if (!sc) {
       sc = document.createElement('script'); sc.src = 'qr-lite.js?v=20261215'; sc.async = true; sc.setAttribute('data-cn-qr', '1');
-      sc.onerror = function () { cb(); };
+      sc.onerror = function () { step(); };
       document.head.appendChild(sc);
     }
-    sc.addEventListener('load', function () { cb(); }); sc.addEventListener('error', function () { cb(); });
-    setTimeout(cb, 4000);
+    sc.addEventListener('load', function () { step(); }); sc.addEventListener('error', function () { step(); });
+    setTimeout(function () { if (!once) { once = true; cb(); } }, 5500);
   }
 
   function certPrintHtml(svg, title) {

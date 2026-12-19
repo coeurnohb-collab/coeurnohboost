@@ -100,7 +100,7 @@
   function shell(ctx) {
     var ov = document.createElement('div');
     ov.className = 'cnh-root cnh-exo'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-    ov.innerHTML = '<div class="cnh-exo-bar"><button type="button" class="cnh-btn ghost cnh-iconbtn" data-xo="close" aria-label="' + esc(T('exClose')) + '">' + icon(ctx, 'close') + '</button><b class="cnh-exo-t" id="cnh-exo-t">' + esc(T('exT')) + '</b><span class="cnh-exo-clock" id="cnh-exo-c" hidden></span></div>' +
+    ov.innerHTML = '<div class="cnh-exo-bar"><button type="button" class="cnh-btn ghost cnh-iconbtn" data-xo="close" aria-label="' + esc(T('exClose')) + '">' + icon(ctx, 'x') + '</button><b class="cnh-exo-t" id="cnh-exo-t">' + esc(T('exT')) + '</b><span class="cnh-exo-clock" id="cnh-exo-c" hidden></span></div>' +
       '<div class="cnh-exo-prog" id="cnh-exo-p" hidden><div class="cnh-bar"><i style="width:0"></i></div></div><div class="cnh-exo-body" id="cnh-exo-b"></div><div class="cnh-exo-foot" id="cnh-exo-f"></div>';
     document.body.appendChild(ov); lock(true);
     ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(function (n) { ov.addEventListener(n, block); });

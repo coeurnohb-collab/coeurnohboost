@@ -389,8 +389,8 @@ var MOCKUP_AI_ENABLED = false;
 
     tool_qr: ['Générateur de QR Code', 'QR Code generator', 'Generador de código QR', 'Generatore di QR Code', 'Gerador de QR Code', 'Kitengeneza msimbo wa QR', 'Esali ya QR Code'],
     tool_qr_d: ['Pour ton site, ton profil ou ton WhatsApp', 'For your site, profile or WhatsApp', 'Para tu sitio, perfil o WhatsApp', 'Per il tuo sito, profilo o WhatsApp', 'Para seu site, perfil ou WhatsApp', 'Kwa tovuti yako, wasifu wako au WhatsApp yako', 'Mpo na site na yo, profil na yo to WhatsApp na yo'],
-    tool_wa: ['Lien WhatsApp direct', 'WhatsApp direct link', 'Enlace directo de WhatsApp', 'Link diretto WhatsApp', 'Link direto do WhatsApp', 'Kiungo cha moja kwa moja cha WhatsApp', 'Lien ya WhatsApp ya mbala moko'],
-    tool_wa_d: ['Un clic pour te contacter, message pré-rempli', 'One tap to chat, message pre-filled', 'Un toque para escribirte, mensaje prellenado', 'Un tocco per scriverti, messaggio precompilato', 'Um toque para falar, mensagem pré-preenchida', 'Bonyeza mara moja kuwasiliana, ujumbe umeandikwa tayari', 'Finga mbala moko mpo na kosolola, message ekomami liboso'],
+    tool_wa: ['Liens de contact', 'Contact links', 'Enlaces de contacto', 'Link di contatto', 'Links de contacto', 'Viungo vya mawasiliano', 'Bilɛ ya kosolola'],
+    tool_wa_d: ['WhatsApp, Telegram, Instagram… et 17 catégories de messages prêts', 'WhatsApp, Telegram, Instagram… and 17 categories of ready messages', 'WhatsApp, Telegram, Instagram… y 17 categorías de mensajes listos', 'WhatsApp, Telegram, Instagram… e 17 categorie di messaggi pronti', 'WhatsApp, Telegram, Instagram… e 17 categorias de mensagens prontas', 'WhatsApp, Telegram, Instagram… na makundi 17 ya ujumbe tayari', 'WhatsApp, Telegram, Instagram… mpe bibale 17 ya mikanda ya kosalela'],
     tool_font: ['Texte stylé pour bio', 'Stylish bio text', 'Texto con estilo para bio', 'Testo stilizzato per bio', 'Texto estilizado para bio', 'Maandishi ya mtindo kwa wasifu', 'Maloba ya kitoko mpo na bio'],
     tool_font_d: ['Gras, cursif, bulles… pour TikTok, Instagram', 'Bold, script, bubbles… for TikTok, Instagram', 'Negrita, cursiva, burbujas… para TikTok, Instagram', 'Grassetto, corsivo, bolle… per TikTok, Instagram', 'Negrito, cursivo, bolhas… para TikTok, Instagram', 'Herufi nzito, mshazari, viputo… kwa TikTok, Instagram', 'Ba lettres makasi, ya kolala, ba bulles… mpo na TikTok, Instagram'],
     tool_fx: ['Convertisseur de devises', 'Currency converter', 'Conversor de divisas', 'Convertitore di valuta', 'Conversor de moedas', 'Kibadilisha sarafu', 'Esaleli ya kobongola mbongo'],
@@ -565,8 +565,8 @@ var MOCKUP_AI_ENABLED = false;
     "unavailable": "Funktion derzeit nicht verfügbar.",
     "tool_qr": "QR-Code-Generator",
     "tool_qr_d": "Für deine Website, dein Profil oder dein WhatsApp",
-    "tool_wa": "Direkter WhatsApp-Link",
-    "tool_wa_d": "Ein Tipp, um dich zu kontaktieren – Nachricht vorausgefüllt",
+    "tool_wa": "Kontaktlinks",
+    "tool_wa_d": "WhatsApp, Telegram, Instagram … und 17 Kategorien fertiger Nachrichten",
     "tool_font": "Stilvoller Text für die Bio",
     "tool_font_d": "Fett, kursiv, Bubbles… für TikTok, Instagram",
     "tool_fx": "Währungsrechner",
@@ -805,7 +805,7 @@ var MOCKUP_AI_ENABLED = false;
 
     // ---- Boîte à outils (100 % gratuite) ----
     { id: 't_qr', grp: 'tool', lk: 'tool_qr', dk: 'tool_qr_d', ic: 'qr', c: ['#495057', '#212529'], b: '', tool: 'qr', kw: 'qr code scan lien link' },
-    { id: 't_wa', grp: 'tool', lk: 'tool_wa', dk: 'tool_wa_d', ic: 'chat', c: ['#40c057', '#2b8a3e'], b: '', tool: 'wa', kw: 'whatsapp wa.me contact message lien' },
+    { id: 't_wa', grp: 'tool', lk: 'tool_wa', dk: 'tool_wa_d', ic: 'chat', c: ['#40c057', '#2b8a3e'], b: '', tool: 'wa', kw: 'whatsapp wa.me contact message lien telegram instagram facebook tiktok youtube linkedin snapchat pinterest messenger sms email' },
     { id: 't_font', grp: 'tool', lk: 'tool_font', dk: 'tool_font_d', ic: 'type', c: ['#f06595', '#c2255c'], b: '', tool: 'font', kw: 'texte style police bio gras cursif font fancy instagram tiktok' },
     { id: 't_fx', grp: 'tool', lk: 'tool_fx', dk: 'tool_fx_d', ic: 'exchange', c: ['#15aabf', '#0b7285'], b: 'badge_new', tool: 'fx', kw: 'devise change taux dollar franc cdf fcfa euro currency exchange convert' },
     { id: 't_meme', grp: 'tool', lk: 'tool_meme', dk: 'tool_meme_d', ic: 'meme', c: ['#ffd43b', '#f2b600'], b: '', tool: 'meme', kw: 'affiche citation texte image meme generateur photo jaune noir poster quote' },
@@ -1264,7 +1264,7 @@ var MOCKUP_AI_ENABLED = false;
   function openLocationCenter(tab) { withLocationModule(function (lc) { lc.open(tab); }); }
 
   /* ---------- Boîte à outils v2 (module chargé à la demande : toolbox-pro.js) ---------- */
-  var TOOLBOX_SRC = 'toolbox-pro.js?v=20261215';
+  var TOOLBOX_SRC = 'toolbox-pro.js?v=20261218';
   var TOOLBOX_IDS = { qr: 1, wa: 1, font: 1, fx: 1, meme: 1, hash: 1 };
   var tbWaiting = null;
   function withToolbox(ok, fail) {

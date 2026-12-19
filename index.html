@@ -233,7 +233,7 @@
    écrits par `node tools/build.js`. Si le fichier ne vient pas (pas de réseau), le texte reste en français et l'application
    réessaie dès que la connexion revient (voir translations.js). */
 (function(){try{
-  var LV=/*lv*/{"en":"e5a662fac5","es":"0ccce93332","it":"3f82b193f5","pt":"454e2fab9b","de":"11416892c4","sw":"2ae13b4f13","ln":"16e4876345"}/*end-lv*/;
+  var LV=/*lv*/{"en":"d5a45d4b65","es":"3dbc42d987","it":"c114eb8b3e","pt":"4a93ef991a","de":"7c06e55a82","sw":"334dcf1a99","ln":"bd8b35d41c"}/*end-lv*/;
   window.__cnLV=LV;
   var S=['fr','en','es','it','pt','de','sw','ln'],l=null;
   try{l=localStorage.getItem('coeurnoh_lang');}catch(e){}
@@ -249,14 +249,14 @@
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-<link rel="stylesheet" href="app.min.css?v=2ccf6faa66" onerror="['style','polish','menu-pro','pro'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href=n+'.css';document.head.appendChild(l)})">
+<link rel="stylesheet" href="app.min.css?v=a9c14a07bb" onerror="['style','polish','menu-pro','pro'].forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href=n+'.css';document.head.appendChild(l)})">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js" defer></script>
 <script src="app-check.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js" defer></script>
-<link rel="preload" href="app.min.js?v=34d66ff23c" as="script" fetchpriority="high">
+<link rel="preload" href="app.min.js?v=e9d7cf5cd1" as="script" fetchpriority="high">
 <link rel="preload" href="cn-inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="cn-inter-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="cn-pop-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -590,8 +590,8 @@ sp.addEventListener('click',function(){window.__cnSkipIntro=true;drop();},{once:
            avec le menu ☰ → Services CoeurNoh qui sert déjà à ça). Elle reste
            présente sur la page publique (view-home) pour les visiteurs non
            connectés. -->
-      <!-- Membres en ligne : chiffre donné par le serveur (nombre seulement), visible à partir de 3 personnes. Rempli par cnRefreshOnline() dans script.js. -->
-      <div id="online-now" class="online-now hidden" role="status" aria-live="polite"></div>
+      <!-- Membres en ligne : chiffre donné par le serveur, visible à partir de 3 personnes. Rempli par cnRefreshOnline() dans script.js ; un clic ouvre la liste (openOnlineMembers). -->
+      <div id="online-now" class="online-now hidden" role="button" tabindex="0" aria-haspopup="dialog"></div>
       <!-- Barre de stories facon Facebook/Instagram (bulles rondes, 24h).
            Remplie par renderStoriesBar() dans script.js. -->
       <div id="stories-bar" class="stories-bar"></div>
@@ -2470,7 +2470,7 @@ sp.addEventListener('click',function(){window.__cnSkipIntro=true;drop();},{once:
   </div>
 </div>
 
-<script src="app.min.js?v=34d66ff23c" defer onerror="(function(){function f(){['translations','catalog-data','script','polish','menu-pro','staff-panel','push-center'].forEach(function(n){var x=document.createElement('script');x.src=n+'.js';x.async=false;document.body.appendChild(x)})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()})()"></script>
+<script src="app.min.js?v=e9d7cf5cd1" defer onerror="(function(){function f(){['translations','catalog-data','script','polish','menu-pro','staff-panel','push-center'].forEach(function(n){var x=document.createElement('script');x.src=n+'.js';x.async=false;document.body.appendChild(x)})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()})()"></script>
 
 <!-- PWA : activation du service worker (installation en app) -->
 <script>

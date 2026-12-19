@@ -96,6 +96,22 @@
     hs_add: ["Ajouter mon hashtag", "Add my hashtag", "Añadir mi hashtag", "Aggiungi il mio hashtag", "Adicionar a minha hashtag", "Eigenen Hashtag hinzufügen", "Ongeza hashtag yangu", "Bakisa hashtag na ngai"],
     hs_add_btn: ["Ajouter", "Add", "Añadir", "Aggiungi", "Adicionar", "Hinzufügen", "Ongeza", "Bakisa"],
     hs_copy_col: ["Copier en colonne", "Copy as a column", "Copiar en columna", "Copia in colonna", "Copiar em coluna", "Als Spalte kopieren", "Nakili kama safu", "Kopi na colonne"],
+    hs_cap: ["Légende pour la publication", "Caption for your post", "Texto para tu publicación", "Didascalia per il post", "Legenda para a publicação", "Beschreibung für den Beitrag", "Maelezo ya chapisho", "Mokomo ya publication"],
+    hs_cap_hint: ["Texte prêt à coller sous votre photo ou vidéo. Modifiez-le avant de publier.", "Ready-to-paste text for your photo or video. Edit it before posting.", "Texto listo para pegar bajo tu foto o vídeo. Edítalo antes de publicar.", "Testo pronto da incollare sotto la foto o il video. Modificalo prima di pubblicare.", "Texto pronto para colar na sua foto ou vídeo. Edite antes de publicar.", "Fertiger Text für Ihr Foto oder Video. Bearbeiten Sie ihn vor dem Veröffentlichen.", "Maandishi tayari ya kubandika chini ya picha au video yako. Yahariri kabla ya kuchapisha.", "Texte ya kotia na nse ya photo to video na yo. Bongola yango liboso ya kotia."],
+    hs_tone: ["Ton", "Tone", "Tono", "Tono", "Tom", "Ton", "Mtindo", "Ton"],
+    hs_tone_warm: ["Chaleureux", "Warm", "Cálido", "Caloroso", "Caloroso", "Herzlich", "Wa joto", "Na bolingo"],
+    hs_tone_pro: ["Pro", "Pro", "Profesional", "Professionale", "Profissional", "Professionell", "Kitaalamu", "Professionnel"],
+    hs_tone_insp: ["Inspirant", "Inspiring", "Inspirador", "Ispirante", "Inspirador", "Inspirierend", "Wa kuhamasisha", "Ya kolendisa"],
+    hs_tone_promo: ["Promo", "Promo", "Promo", "Promo", "Promo", "Aktion", "Ofa", "Promo"],
+    hs_len: ["Longueur", "Length", "Longitud", "Lunghezza", "Tamanho", "Länge", "Urefu", "Molai"],
+    hs_len_s: ["Courte", "Short", "Corta", "Corta", "Curta", "Kurz", "Fupi", "Ya mokuse"],
+    hs_len_m: ["Moyenne", "Medium", "Media", "Media", "Média", "Mittel", "Wastani", "Ya kati"],
+    hs_len_l: ["Longue", "Long", "Larga", "Lunga", "Longa", "Lang", "Ndefu", "Ya molai"],
+    hs_cap_tags: ["Ajouter les hashtags choisis", "Add the selected hashtags", "Añadir los hashtags elegidos", "Aggiungi gli hashtag scelti", "Adicionar as hashtags escolhidas", "Gewählte Hashtags hinzufügen", "Ongeza hashtag ulizochagua", "Tia ba hashtag oyo opona"],
+    hs_cap_more: ["Autres légendes", "More captions", "Más textos", "Altri testi", "Mais legendas", "Weitere Texte", "Maelezo mengine", "Ba mokomo mosusu"],
+    hs_cap_copy: ["Copier la légende", "Copy caption", "Copiar texto", "Copia testo", "Copiar legenda", "Text kopieren", "Nakili maandishi", "Kopi texte"],
+    hs_cap_count: ["{0} / {1} caractères", "{0} / {1} characters", "{0} / {1} caracteres", "{0} / {1} caratteri", "{0} / {1} caracteres", "{0} / {1} Zeichen", "Herufi {0} / {1}", "Ba lettres {0} / {1}"],
+    hs_cap_fail: ["Les légendes n'ont pas pu se charger. Réessayez avec une meilleure connexion.", "Captions could not load. Try again with a better connection.", "No se pudieron cargar los textos. Inténtalo con mejor conexión.", "Impossibile caricare i testi. Riprova con una connessione migliore.", "Não foi possível carregar as legendas. Tente de novo com uma conexão melhor.", "Die Texte konnten nicht geladen werden. Versuchen Sie es mit besserer Verbindung erneut.", "Maelezo hayakuweza kupakiwa. Jaribu tena na mtandao bora.", "Ba mokomo ekɔtaki te. Meka lisusu na réseau malamu."],
     hs_shuffle: ["Autres idées", "More ideas", "Más ideas", "Altre idee", "Mais ideias", "Weitere Ideen", "Mawazo mengine", "Makanisi mosusu"],
     // --- QR de paiement
     qr_t_pay: ["Paiement", "Payment", "Pago", "Pagamento", "Pagamento", "Zahlung", "Malipo", "Kofuta"],
@@ -129,6 +145,20 @@
     pay_bad_amt: ["Montant invalide.", "Invalid amount.", "Importe no válido.", "Importo non valido.", "Valor inválido.", "Ungültiger Betrag.", "Kiasi si sahihi.", "Motuya ezali malamu te."],
     pay_bad_user: ["Nom PayPal.me invalide.", "Invalid PayPal.me name.", "Nombre PayPal.me no válido.", "Nome PayPal.me non valido.", "Nome PayPal.me inválido.", "Ungültiger PayPal.me-Name.", "Jina la PayPal.me si sahihi.", "Nkombo ya PayPal.me ezali malamu te."],
     pay_crypto_warn: ["Vérifie l'adresse avec soin : un envoi en crypto ne peut pas être annulé.", "Check the address carefully: a crypto transfer cannot be undone.", "Revisa bien la dirección: un envío en cripto no se puede anular.", "Controlla bene l'indirizzo: un invio in cripto non si può annullare.", "Verifique bem o endereço: um envio em cripto não pode ser anulado.", "Prüfe die Adresse sorgfältig: Eine Krypto-Überweisung kann nicht rückgängig gemacht werden.", "Kagua anwani vizuri: kutuma crypto hakuwezi kubatilishwa.", "Tala adrese malamu : kotinda crypto ekoki kozongisama te."],
+    pc_btn: ["Carte de paiement à imprimer", "Printable payment card", "Tarjeta de pago para imprimir", "Cartello di pagamento da stampare", "Cartão de pagamento para imprimir", "Zahlungskarte zum Drucken", "Kadi ya malipo ya kuchapisha", "Carte ya paiement mpo na kobimisa"],
+    pc_share: ["Partager la carte", "Share the card", "Compartir la tarjeta", "Condividi il cartello", "Compartilhar o cartão", "Karte teilen", "Shiriki kadi", "Kabola carte"],
+    pc_title: ["PAYEZ ICI", "PAY HERE", "PAGUE AQUÍ", "PAGA QUI", "PAGUE AQUI", "HIER BEZAHLEN", "LIPA HAPA", "KOPAYA AWA"],
+    pc_net: ["Réseau", "Network", "Red", "Rete", "Rede", "Netzwerk", "Mtandao", "Réseau"],
+    pc_s_momo: ["Scannez, puis envoyez l'argent depuis votre application Mobile Money.", "Scan, then send the money from your Mobile Money app.", "Escanee y envíe el dinero desde su aplicación Mobile Money.", "Scansiona, poi invia il denaro dalla tua app Mobile Money.", "Escaneie e envie o dinheiro pelo seu aplicativo Mobile Money.", "Scannen und das Geld dann in Ihrer Mobile-Money-App senden.", "Skani, kisha tuma pesa kupitia programu yako ya Mobile Money.", "Skani, sima tinda mbongo na application na yo ya Mobile Money."],
+    pc_s_crypto: ["Scannez avec votre portefeuille. Vérifiez bien le réseau avant d'envoyer.", "Scan with your wallet. Check the network carefully before sending.", "Escanee con su billetera. Compruebe bien la red antes de enviar.", "Scansiona con il tuo wallet. Controlla bene la rete prima di inviare.", "Escaneie com sua carteira. Confira bem a rede antes de enviar.", "Mit Ihrer Wallet scannen. Prüfen Sie das Netzwerk genau, bevor Sie senden.", "Skani kwa pochi yako. Hakikisha mtandao kabla ya kutuma.", "Skani na portefeuille na yo. Tala malamu réseau liboso ya kotinda."],
+    pc_s_link: ["Scannez pour payer par carte bancaire.", "Scan to pay by card.", "Escanee para pagar con tarjeta.", "Scansiona per pagare con carta.", "Escaneie para pagar com cartão.", "Scannen und mit Karte bezahlen.", "Skani ulipe kwa kadi.", "Skani mpo na kofuta na carte."],
+    pc_s_paypal: ["Scannez pour payer avec PayPal ou une carte.", "Scan to pay with PayPal or a card.", "Escanee para pagar con PayPal o tarjeta.", "Scansiona per pagare con PayPal o carta.", "Escaneie para pagar com PayPal ou cartão.", "Scannen und mit PayPal oder Karte bezahlen.", "Skani ulipe kwa PayPal au kadi.", "Skani mpo na kofuta na PayPal to carte."],
+    pc_s_bank: ["Scannez avec l'application de votre banque (virement SEPA en euros).", "Scan with your banking app (SEPA transfer in euros).", "Escanee con la app de su banco (transferencia SEPA en euros).", "Scansiona con l'app della tua banca (bonifico SEPA in euro).", "Escaneie com o app do seu banco (transferência SEPA em euros).", "Mit der Banking-App scannen (SEPA-Überweisung in Euro).", "Skani kwa programu ya benki yako (uhamisho wa SEPA kwa euro).", "Skani na application ya banki na yo (virement SEPA na euro)."],
+    pc_foot: ["Carte créée avec Coeurnoh Universe", "Card made with Coeurnoh Universe", "Tarjeta creada con Coeurnoh Universe", "Cartello creato con Coeurnoh Universe", "Cartão criado com Coeurnoh Universe", "Karte erstellt mit Coeurnoh Universe", "Kadi imetengenezwa na Coeurnoh Universe", "Carte esalemi na Coeurnoh Universe"],
+    pf_title: ["Mes profils de paiement", "My payment profiles", "Mis perfiles de pago", "I miei profili di pagamento", "Meus perfis de pagamento", "Meine Zahlungsprofile", "Wasifu wangu wa malipo", "Ba profil na ngai ya paiement"],
+    pf_save: ["Enregistrer ce profil", "Save this profile", "Guardar este perfil", "Salva questo profilo", "Salvar este perfil", "Dieses Profil speichern", "Hifadhi wasifu huu", "Bomba profil oyo"],
+    pf_hint: ["Un profil garde le mode, le numéro ou l'adresse et le nom : vous le réutilisez en un clic. Les dernières valeurs saisies sont aussi gardées dans ce téléphone.", "A profile keeps the method, number or address and name: reuse it in one tap. The last values you typed are also kept on this phone.", "Un perfil guarda el método, el número o la dirección y el nombre: reutilízalo con un toque. Los últimos valores escritos también se guardan en este teléfono.", "Un profilo conserva metodo, numero o indirizzo e nome: riutilizzalo con un tocco. Gli ultimi valori inseriti restano anche su questo telefono.", "Um perfil guarda o método, o número ou endereço e o nome: reutilize com um toque. Os últimos valores digitados também ficam neste telefone.", "Ein Profil speichert Methode, Nummer oder Adresse und Namen: mit einem Tipp wieder verwenden. Die zuletzt eingegebenen Werte bleiben auch auf diesem Telefon.", "Wasifu huhifadhi njia, namba au anwani na jina: utumie tena kwa mguso mmoja. Thamani za mwisho ulizoandika pia hubaki kwenye simu hii.", "Profil ebombaka lolenge, numéro to adresse mpe nkombo: salela yango lisusu na mbala moko. Ba valeurs ya suka oma ebombami mpe na telefone oyo."],
+    pf_saved: ["Profil enregistré.", "Profile saved.", "Perfil guardado.", "Profilo salvato.", "Perfil salvo.", "Profil gespeichert.", "Wasifu umehifadhiwa.", "Profil ebombami."],
     pay_net_note: ["Réseau : {0}. Écris-le à côté du QR pour éviter une erreur d'envoi.", "Network: {0}. Write it next to the QR to avoid a sending mistake.", "Red: {0}. Escríbela junto al QR para evitar un error de envío.", "Rete: {0}. Scrivila accanto al QR per evitare errori di invio.", "Rede: {0}. Escreva-a ao lado do QR para evitar um erro de envio.", "Netzwerk: {0}. Schreibe es neben den QR-Code, um Fehler zu vermeiden.", "Mtandao: {0}. Uandike kando ya QR ili kuepuka kosa la kutuma.", "Réseau : {0}. Koma yango pembeni ya QR mpo na kokima libunga."],
     pay_t_momo: ["Paiement Mobile Money", "Mobile Money payment", "Pago Mobile Money", "Pagamento Mobile Money", "Pagamento Mobile Money", "Mobile-Money-Zahlung", "Malipo ya Mobile Money", "Kofuta na Mobile Money"],
     pay_t_name: ["Nom", "Name", "Nombre", "Nome", "Nome", "Name", "Jina", "Nkombo"],
@@ -273,6 +303,11 @@
     n_auto: ["Auto et moto", "Cars and bikes", "Autos y motos", "Auto e moto", "Carros e motos", "Auto und Motorrad", "Magari na pikipiki", "Motuka na moto"],
     n_events: ["Événements et mariage", "Events and weddings", "Eventos y bodas", "Eventi e matrimoni", "Eventos e casamentos", "Events und Hochzeit", "Matukio na harusi", "Ba fêtes na libala"],
     n_family: ["Famille et enfants", "Family and kids", "Familia y niños", "Famiglia e bambini", "Família e crianças", "Familie und Kinder", "Familia na watoto", "Libota na bana"],
+    ds_img: ["Image design", "Design image", "Imagen de diseño", "Immagine design", "Imagem de design", "Design-Bild", "Picha ya muundo", "Elilingi ya design"],
+    ds_txt: ["Texte à copier", "Text to copy", "Texto para copiar", "Testo da copiare", "Texto para copiar", "Text zum Kopieren", "Maandishi ya kunakili", "Texte ya kokopia"],
+    ds_load: ["Ouverture du studio…", "Opening the studio…", "Abriendo el estudio…", "Apertura dello studio…", "Abrindo o estúdio…", "Studio wird geöffnet…", "Inafungua studio…", "Kofungola studio…"],
+    ds_fail: ["Le studio n'a pas pu s'ouvrir (connexion faible). La version simple est affichée.", "The studio could not open (weak connection). The simple version is shown.", "No se pudo abrir el estudio (conexión débil). Se muestra la versión simple.", "Impossibile aprire lo studio (connessione debole). Viene mostrata la versione semplice.", "Não foi possível abrir o estúdio (conexão fraca). A versão simples é exibida.", "Das Studio konnte nicht geöffnet werden (schwache Verbindung). Die einfache Version wird angezeigt.", "Studio haikuweza kufunguka (mtandao dhaifu). Toleo rahisi linaonyeshwa.", "Studio ekokaki kofungwama te (réseau ya sɛkɛ). Version ya pɛtɛɛ emonisami."],
+    ds_bio_hint: ["Image : à publier comme photo. Texte à copier : pour coller dans une bio (les images ne se collent pas dans une bio).", "Image: to post as a photo. Text to copy: to paste into a bio (images cannot be pasted into a bio).", "Imagen: para publicar como foto. Texto para copiar: para pegar en una bio (las imágenes no se pegan en una bio).", "Immagine: da pubblicare come foto. Testo da copiare: da incollare in una bio (le immagini non si incollano in una bio).", "Imagem: para postar como foto. Texto para copiar: para colar em uma bio (imagens não podem ser coladas em uma bio).", "Bild: als Foto posten. Text zum Kopieren: zum Einfügen in eine Bio (Bilder lassen sich nicht in eine Bio einfügen).", "Picha: ya kuchapisha kama picha. Maandishi ya kunakili: ya kubandika kwenye wasifu (picha hazibandikwi kwenye wasifu).", "Elilingi: mpo na kotia lokola photo. Texte ya kokopia: mpo na kotia na bio (ba elilingi etiyamaka na bio te)."],
     n_art: ["Art et photo", "Art and photo", "Arte y foto", "Arte e foto", "Arte e foto", "Kunst und Foto", "Sanaa na picha", "Art na photo"]
   };
 
@@ -298,6 +333,8 @@
   };
   function q(body, sel) { return body.querySelector(sel); }
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
+  /* Vrai tant que l'outil est à l'écran : ni retiré de la page, ni caché derrière un autre écran. */
+  function live(el) { return !!(el && el.isConnected && !(el.closest && el.closest('.hidden'))); }
   function saveBlob(blob, name) {
     var a = document.createElement('a'), u = URL.createObjectURL(blob);
     a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -373,6 +410,11 @@
       '.tb-tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}' +
       '.tb-tag{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}' +
       '.tb-tag.on{background:#14263f;border-color:#14263f;color:#fff}' +
+      '.tb-cap{border:1px solid var(--line);background:var(--white);border-radius:14px;padding:12px;margin:10px 0}' +
+      '.tb-cap h4{margin:0 0 4px;font-size:.9rem}' +
+      '.tb-cap-t{white-space:pre-wrap;word-break:break-word;font-size:.9rem;line-height:1.5;background:#f6f8fb;border-radius:10px;padding:10px 12px;margin:8px 0}' +
+      '.tb-cap-m{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.76rem;color:#5b6778}' +
+      '.tb-chk{display:flex;align-items:center;gap:8px;font-size:.84rem;margin:8px 0}' +
       '.tb-saved{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--white);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:.84rem}' +
       '.tb-saved span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '.tb-mini{border:none;border-radius:9px;padding:7px 10px;font:inherit;font-size:.74rem;font-weight:800;cursor:pointer;background:var(--btn);color:#fff}' +
@@ -748,7 +790,7 @@
     }
     function layout() {
       body.innerHTML =
-        '<div id="tbq-types"></div><div id="tbq-form"></div>' +
+        '<div id="tbq-types"></div><div id="tbq-form"></div><div id="tbq-prof"></div>' +
         '<div class="tb-card"><h4>' + esc(tr('qr_shape')) + '</h4><div id="tbq-shape"></div>' +
         '<h4>' + esc(tr('qr_colors')) + '</h4><div class="tb-sw" id="tbq-sw"></div>' +
         '<div class="mp-two"><label class="mp-color"><input type="color" id="tbq-fg" value="' + st.fg + '"><span>' + esc(ctx.t('qr_fg')) + '</span></label>' +
@@ -764,7 +806,117 @@
       paintTypes(); paintForm(); paintOptions();
     }
     function paintTypes() { q(body, '#tbq-types').innerHTML = segHtml(QR_TYPES, st.type, 'data-type', function (v) { return tr(QR_TYPE_KEY[v]); }); }
-    function paintForm() { q(body, '#tbq-form').innerHTML = fieldsHtml(); phoneInit(body); }
+    function paintForm() {
+      q(body, '#tbq-form').innerHTML = fieldsHtml(); phoneInit(body);
+      if (st.type === 'pay') { var last = (store.get('cn_tb_qr_last', {}) || {})[st.pay]; if (last) putPayForm(last); }
+      paintProf();
+    }
+    /* ---- mémoire des dernières valeurs, profils de paiement, carte à imprimer ---- */
+    function readPayForm() {
+      var o = { pay: st.pay, f: {}, iso: '', num: '', u: 0 };
+      [].forEach.call(body.querySelectorAll('#tbq-form [data-f]'), function (e) { if (e.type !== 'checkbox') o.f[e.getAttribute('data-f')] = e.value; });
+      var c = q(body, '#tbq-p-c'), n = q(body, '#tbq-p-n');
+      if (c) { o.iso = c.getAttribute('data-v') || ''; o.u = c.hasAttribute('data-user') ? 1 : 0; } if (n) o.num = n.value;
+      return o;
+    }
+    function putPayForm(o) {
+      [].forEach.call(body.querySelectorAll('#tbq-form [data-f]'), function (e) {
+        var v = o.f ? o.f[e.getAttribute('data-f')] : null;
+        if (v == null || e.type === 'checkbox') return;
+        if (e.tagName === 'SELECT' && ![].some.call(e.options, function (op) { return op.value === v; })) return;
+        e.value = v;
+      });
+      var c = q(body, '#tbq-p-c'), n = q(body, '#tbq-p-n');
+      if (c && o.iso) { cbSet(c, o.iso); if (o.u) c.setAttribute('data-user', '1'); }
+      if (n && o.num != null) n.value = o.num;
+    }
+    function rememberPay() {
+      if (st.type !== 'pay') return;
+      var all = store.get('cn_tb_qr_last', {}) || {}; all[st.pay] = readPayForm(); store.set('cn_tb_qr_last', all);
+    }
+    function profList() { var l = store.get('cn_tb_qr_prof', []); return Array.isArray(l) ? l : []; }
+    function profLabel(d) {
+      var f = d.f || {}, main = f.nm || f.u || (f.a ? String(f.a).slice(0, 14) + '…' : '') || (d.num ? prettyNumber(String(fullNumber(dialOf(d.iso || 'CD'), d.num) || '')) : '') || '';
+      return String(main).slice(0, 30) + (main ? ' · ' : '') + tr('pay_m_' + d.pay);
+    }
+    function paintProf() {
+      var box = q(body, '#tbq-prof'); if (!box) return;
+      if (st.type !== 'pay') { box.innerHTML = ''; return; }
+      var list = profList();
+      box.innerHTML = '<div class="tb-card"><h4>' + esc(tr('pf_title')) + '</h4><p class="mp-hint" style="margin:0 0 8px">' + esc(tr('pf_hint')) + '</p>' +
+        '<div class="mp-actions"><button type="button" class="btn btn-outline" id="tbq-psave">' + esc(tr('pf_save')) + '</button></div>' +
+        list.map(function (d, i) {
+          return '<div class="tb-saved"><span>' + esc(profLabel(d)) + '</span><button type="button" class="tb-mini" data-puse="' + i + '">' + esc(tr('hs_use')) + '</button><button type="button" class="tb-mini alt" data-pdel="' + i + '">' + esc(tr('hs_del')) + '</button></div>';
+        }).join('') +
+        '<div class="mp-actions" style="margin-top:10px"><button type="button" class="btn btn-primary" id="tbq-card">' + ctx.svg('download', 16) + ' ' + esc(tr('pc_btn')) + '</button>' +
+        '<button type="button" class="btn btn-outline" id="tbq-cardshare">' + ctx.svg('share', 16) + ' ' + esc(tr('pc_share')) + '</button></div></div>';
+    }
+    function cardInfo() {
+      var m = st.pay, am = get('am'), amN = am ? trimNum(am.replace(',', '.')) : '', L = [], unit = get('cur') || 'USD';
+      if (m === 'momo') {
+        L.push({ t: get('op') || PAY_OPS[0], b: 1 }); if (get('nm')) L.push({ t: get('nm') });
+        L.push({ t: prettyNumber(readPhone(body, 'tbq-p') || ''), b: 1, big: 1 });
+      } else if (m === 'crypto') {
+        var coin = get('coin') || 'USDT', nets = COINS[coin], net = nets ? (get('net') || nets[0]) : '';
+        L.push({ t: coin + (net ? ' · ' + tr('pc_net') + ' ' + net : ''), b: 1 }); if (get('nm')) L.push({ t: get('nm') });
+        L.push({ t: get('a'), mono: 1 }); unit = coin;
+      } else if (m === 'link') {
+        L.push({ t: (get('u') || '').replace(/^https?:\/\//i, '').split('/')[0], b: 1, big: 1 });
+      } else if (m === 'paypal') {
+        L.push({ t: 'paypal.me/' + get('u').replace(/^https?:\/\/(www\.)?paypal\.(me|com\/paypalme)\//i, '').replace(/^(www\.)?paypal\.me\//i, '').replace(/^@/, '').split(/[/?#]/)[0], b: 1, big: 1 });
+      } else {
+        L.push({ t: get('nm'), b: 1 }); L.push({ t: (get('ib') || '').replace(/\s+/g, '').toUpperCase().replace(/(.{4})/g, '$1 ').trim(), mono: 1 }); unit = 'EUR';
+      }
+      if (amN && m !== 'link') L.push({ t: tr('pay_t_amount') + ' : ' + amN + ' ' + unit, b: 1 });
+      if (get('m') && (m === 'momo' || m === 'bank')) L.push({ t: get('m') });
+      return { head: tr('pay_m_' + m), lines: L, step: tr('pc_s_' + m) };
+    }
+    function wrapLines(c2, text, maxW) {
+      var out = [], words = String(text).split(/\s+/), line = '';
+      words.forEach(function (w) {
+        while (c2.measureText(w).width > maxW && w.length > 1) { var k = w.length; while (k > 1 && c2.measureText(w.slice(0, k)).width > maxW) k--; if (line) { out.push(line); line = ''; } out.push(w.slice(0, k)); w = w.slice(k); }
+        var t = line ? line + ' ' + w : w;
+        if (c2.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t;
+      });
+      if (line) out.push(line);
+      return out;
+    }
+    function payCardBlob(cb) {
+      if (st.type !== 'pay' || !current.matrix) { ctx.toast(tr('qr_need')); return; }
+      var info = cardInfo(), W = 1080, M = 70, SANS = '"Montserrat","Helvetica Neue",Arial,sans-serif', MONO = 'ui-monospace,Menlo,Consolas,monospace';
+      function fonts() {
+        if (!(root.FontFace && root.document && document.fonts)) return Promise.resolve();
+        var jobs = [['cn-f-mont-800.woff', '800'], ['cn-f-mont-500.woff', '500']].map(function (f) {
+          return new FontFace('Montserrat', 'url(/' + f[0] + ') format("woff")', { weight: f[1] }).load().then(function (ff) { document.fonts.add(ff); });
+        });
+        return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 2500); })]).catch(function () { /* police système */ });
+      }
+      fonts().then(function () {
+        var cv = document.createElement('canvas'), c2 = cv.getContext('2d'), rows = [], y;
+        cv.width = W; cv.height = 2400; c2.textBaseline = 'alphabetic';
+        info.lines.forEach(function (l) {
+          var size = l.big ? 64 : l.mono ? 34 : l.b ? 46 : 40;
+          c2.font = (l.b ? '800 ' : '500 ') + size + 'px ' + (l.mono ? MONO : SANS);
+          wrapLines(c2, l.t, W - 2 * M).forEach(function (t) { rows.push({ t: t, f: c2.font, size: size, b: l.b }); });
+        });
+        c2.font = '500 36px ' + SANS; var stepRows = wrapLines(c2, info.step, W - 2 * M);
+        var textH = rows.reduce(function (a, r) { return a + r.size * 1.45; }, 0), H = 250 + 90 + 760 + 60 + textH + 40 + stepRows.length * 52 + 150;
+        cv.height = Math.round(H); c2 = cv.getContext('2d'); c2.textBaseline = 'alphabetic';
+        c2.fillStyle = '#ffffff'; c2.fillRect(0, 0, W, cv.height);
+        c2.fillStyle = '#14263f'; c2.fillRect(0, 0, W, 250);
+        c2.fillStyle = '#ffffff'; c2.textAlign = 'center'; c2.font = '800 92px ' + SANS; c2.fillText(tr('pc_title'), W / 2, 130);
+        c2.font = '500 40px ' + SANS; c2.fillStyle = '#c9d6e8'; c2.fillText(info.head, W / 2, 200);
+        var tmp = document.createElement('canvas'); drawQr(tmp, current.matrix, 720, st.fg, st.bg, st.shape);
+        c2.fillStyle = '#ffffff'; c2.strokeStyle = '#dde4ee'; c2.lineWidth = 4; var qx = (W - 760) / 2, qy = 250 + 70;
+        c2.fillRect(qx, qy, 760, 760); c2.strokeRect(qx + 2, qy + 2, 756, 756); c2.drawImage(tmp, qx + 20, qy + 20, 720, 720);
+        y = qy + 760 + 80; c2.fillStyle = '#14263f';
+        rows.forEach(function (r) { y += r.size * 1.1; c2.font = r.f; c2.fillText(r.t, W / 2, y); y += r.size * 0.35; });
+        y += 30; c2.fillStyle = '#1d4f91'; c2.fillRect(W / 2 - 60, y, 120, 6); y += 50;
+        c2.fillStyle = '#5b6778'; c2.font = '500 36px ' + SANS; stepRows.forEach(function (t) { y += 52; c2.fillText(t, W / 2, y - 8); });
+        c2.fillStyle = '#8a95a6'; c2.font = '500 28px ' + SANS; c2.fillText(tr('pc_foot'), W / 2, cv.height - 50);
+        cv.toBlob(function (b) { if (b) cb(b, 'coeurnoh-carte-paiement.png'); }, 'image/png');
+      });
+    }
     function paintOptions() {
       q(body, '#tbq-shape').innerHTML = segHtml(['square', 'rounded', 'dots'], st.shape, 'data-shape', function (v) { return tr(v === 'square' ? 'qr_sq' : v === 'rounded' ? 'qr_rd' : 'qr_dt'); });
       q(body, '#tbq-size').innerHTML = segHtml([512, 1024, 2048], st.size, 'data-size', function (v) { return tr(v === 512 ? 'qr_sz_s' : v === 1024 ? 'qr_sz_m' : 'qr_sz_l') + ' · ' + v + ' px'; });
@@ -899,6 +1051,14 @@
           q(body, '[data-f="la"]').value = pos.coords.latitude.toFixed(6); q(body, '[data-f="ln"]').value = pos.coords.longitude.toFixed(6); render();
         }, function () { ctx.toast(tr('qr_pos_fail')); }, { enableHighAccuracy: true, timeout: 12000 });
       }
+      else if (b.id === 'tbq-psave') { var pl = profList(); pl.unshift(readPayForm()); store.set('cn_tb_qr_prof', pl.slice(0, 8)); paintProf(); ctx.toast(tr('pf_saved')); }
+      else if (b.getAttribute('data-puse') != null) {
+        var d = profList()[+b.getAttribute('data-puse')]; if (!d) return;
+        st.type = 'pay'; st.pay = PAY_METHODS.indexOf(d.pay) >= 0 ? d.pay : 'momo'; st.p = Object.assign({}, d.f || {}); saveSt(); paintTypes(); paintForm(); putPayForm(d); rememberPay(); render();
+      }
+      else if (b.getAttribute('data-pdel') != null) { var l3 = profList(); l3.splice(+b.getAttribute('data-pdel'), 1); store.set('cn_tb_qr_prof', l3); paintProf(); }
+      else if (b.id === 'tbq-card') payCardBlob(function (blob, name) { saveBlob(blob, name); });
+      else if (b.id === 'tbq-cardshare') payCardBlob(function (blob, name) { shareBlob(blob, name, ''); });
       else if (b.id === 'tbq-png') exportBlob('png', function (blob, name) { saveBlob(blob, name); });
       else if (b.id === 'tbq-svg') exportBlob('svg', function (blob, name) { saveBlob(blob, name); });
       else if (b.id === 'tbq-share') exportBlob('png', function (blob, name) { shareBlob(blob, name, current.text.length < 300 ? current.text : ''); });
@@ -906,6 +1066,7 @@
     });
     on(body, 'input', function (ev) {
       var id = ev.target.id;
+      if (ev.target.closest && ev.target.closest('#tbq-form')) rememberPay();
       if (id === 'tbq-fg') { st.fg = ev.target.value; saveSt(); paintOptions(); render(); }
       else if (id === 'tbq-bg') { st.bg = ev.target.value; saveSt(); render(); }
       else if (ev.target.closest && ev.target.closest('#tbq-form')) render();
@@ -913,6 +1074,7 @@
     on(body, 'change', function (ev) {
       var tg = ev.target;
       if (!(tg.closest && tg.closest('#tbq-form'))) return;
+      rememberPay();
       if (st.type === 'pay' && tg.getAttribute && tg.getAttribute('data-f') && tg.tagName === 'SELECT') {
         var id = tg.getAttribute('data-f'); st.p[id] = tg.value; saveSt();
         if (id === 'coin') { var keep = {}; [].forEach.call(body.querySelectorAll('#tbq-form [data-f]'), function (e) { if (e.tagName === 'INPUT') keep[e.getAttribute('data-f')] = e.value; }); paintForm(); Object.keys(keep).forEach(function (k) { var e = q(body, '[data-f="' + k + '"]'); if (e) e.value = keep[k]; }); }
@@ -922,7 +1084,7 @@
   };
 
   /* ================================================================ LIEN WHATSAPP */
-  builders.wa = function (body) {
+  builders.waOld = function (body) {
     var saved = store.get('cn_tb_wa', {}) || {};
     body.innerHTML =
       phoneHtml('tbw', 'wa_number') +
@@ -1096,7 +1258,7 @@
   }
   var STAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
   var STAR_O = STAR.replace('fill="currentColor"', 'fill="none"');
-  builders.font = function (body) {
+  builders.fontText = function (body) {
     var sv = store.get('cn_tb_font2', {}) || {};
     function pick(v, list, d) { return list.indexOf(v) >= 0 ? v : d; }
     var S = {
@@ -1287,11 +1449,11 @@
     refresh(false);
     // Vérification automatique chaque minute tant que l'outil est ouvert (la source principale se met à jour toutes les 5 minutes).
     var timer = setInterval(function () {
-      if (!body.isConnected) { clearInterval(timer); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('online', onNet); return; }
+      if (!live(body)) { clearInterval(timer); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('online', onNet); return; }
       if (!document.hidden) refresh(true);
     }, 60000);
-    function onVis() { if (!document.hidden && body.isConnected && state && Date.now() - state.f > 50000) refresh(true); }
-    function onNet() { if (body.isConnected) refresh(true); }
+    function onVis() { if (!document.hidden && live(body) && state && Date.now() - state.f > 50000) refresh(true); }
+    function onNet() { if (live(body)) refresh(true); }
     document.addEventListener('visibilitychange', onVis); window.addEventListener('online', onNet);
   };
 
@@ -1372,7 +1534,7 @@
   }
   function psInk(hex) { return lum(hex) > 0.45 ? '#111111' : '#ffffff'; }
 
-  builders.meme = function (body) {
+  builders.memeOld = function (body) {
     var saved = store.get('cn_tb_ps2', {}) || {};
     function hex(v, d) { return /^#[0-9a-f]{6}$/i.test(v || '') ? v : d; }
     var S = {
@@ -1704,7 +1866,8 @@
   }
   builders.hash = function (body) {
     var saved = store.get('cn_tb_hs_opt', {}) || {};
-    var o = { niche: HS_PACKS[saved.niche] ? saved.niche : 'general', region: HS_REGIONS[saved.region] ? saved.region : 'cd', plat: HS_PLATFORMS[saved.plat] ? saved.plat : 'instagram', seed: 0 };
+    var o = { niche: HS_PACKS[saved.niche] ? saved.niche : 'general', region: HS_REGIONS[saved.region] ? saved.region : 'cd', plat: HS_PLATFORMS[saved.plat] ? saved.plat : 'instagram', seed: 0,
+      tone: ['warm', 'pro', 'insp', 'promo'].indexOf(saved.tone) >= 0 ? saved.tone : 'warm', len: ['s', 'm', 'l'].indexOf(saved.len) >= 0 ? saved.len : 'm', wt: saved.wt !== false, cs: 0 };
     var cand = [], sel = {};
     function nicheLabel(k) { return T['n_' + k] ? tr('n_' + k) : ctx.t('n_' + k); }
     body.innerHTML =
@@ -1715,7 +1878,7 @@
       '<div class="mp-field"><label for="tbh-reg">' + esc(tr('hs_region')) + '</label><select id="tbh-reg" class="text-input">' +
       HS_REGION_LIST.map(function (k) { return '<option value="' + k + '"' + (k === o.region ? ' selected' : '') + '>' + esc(regionLabel(k)) + '</option>'; }).join('') + '</select></div>' +
       '<div class="mp-field"><label>' + esc(tr('hs_platform')) + '</label><div class="tb-seg sm" id="tbh-plat"></div></div>' +
-      '<div id="tbh-out" aria-live="polite"></div><div id="tbh-saved"></div>';
+      '<div id="tbh-out" aria-live="polite"></div><div id="tbh-cap" class="tb-cap"></div><div id="tbh-saved"></div>';
     var kw = q(body, '#tbh-kw'), city = q(body, '#tbh-city'), niche = q(body, '#tbh-niche'), out = q(body, '#tbh-out');
     function limit() { return HS_PLATFORMS[o.plat]; }
     function paintSegs() {
@@ -1738,6 +1901,25 @@
         '<div class="mp-actions"><button type="button" class="btn btn-outline" id="tbh-col">' + esc(tr('hs_copy_col')) + '</button><button type="button" class="btn btn-outline" id="tbh-shuffle">' + esc(tr('hs_shuffle')) + '</button></div>' +
         '<div class="mp-actions"><button type="button" class="btn btn-outline" id="tbh-save">' + esc(tr('hs_save')) + '</button></div>';
       paintSaved();
+      paintCaps();
+    }
+    var capFail = false, capList = [];
+    function paintCaps() {
+      var box = q(body, '#tbh-cap'); if (!box) return;
+      var head = '<h4>' + esc(tr('hs_cap')) + '</h4><p class="mp-hint" style="margin:0 0 8px">' + esc(tr('hs_cap_hint')) + '</p>' +
+        '<div class="mp-field"><label>' + esc(tr('hs_tone')) + '</label><div class="tb-seg sm" id="tbh-tone">' + ['warm', 'pro', 'insp', 'promo'].map(function (t) { return '<button type="button" data-tone="' + t + '" class="' + (t === o.tone ? 'on' : '') + '">' + esc(tr('hs_tone_' + t)) + '</button>'; }).join('') + '</div></div>' +
+        '<div class="mp-field"><label>' + esc(tr('hs_len')) + '</label><div class="tb-seg sm" id="tbh-len">' + ['s', 'm', 'l'].map(function (t) { return '<button type="button" data-len="' + t + '" class="' + (t === o.len ? 'on' : '') + '">' + esc(tr('hs_len_' + t)) + '</button>'; }).join('') + '</div></div>' +
+        '<label class="tb-chk"><input type="checkbox" id="tbh-wt"' + (o.wt ? ' checked' : '') + '><span>' + esc(tr('hs_cap_tags')) + '</span></label>';
+      if (!root.CNCaptions) { capList = []; box.innerHTML = head + (capFail ? '<p class="mp-hint">' + esc(tr('hs_cap_fail')) + '</p>' : ''); return; }
+      capList = root.CNCaptions.make({ lang: ctx.lang, tone: o.tone, len: o.len, topic: kw.value.trim() || (o.niche !== 'general' ? nicheLabel(o.niche) : ''), city: city.value, platform: o.plat, tags: o.wt ? chosen() : [], seed: o.cs, count: 3 });
+      box.innerHTML = head + capList.map(function (v, i) {
+        return '<div class="tb-cap-t">' + esc(v.text) + '</div><div class="tb-cap-m"><span>' + esc(tr('hs_cap_count', v.chars, v.limit)) + '</span><button type="button" class="tb-mini" data-capcopy="' + i + '">' + esc(tr('hs_cap_copy')) + '</button></div>';
+      }).join('') + '<div class="mp-actions" style="margin-top:10px"><button type="button" class="btn btn-outline" id="tbh-capmore">' + esc(tr('hs_cap_more')) + '</button></div>';
+    }
+    function loadCaps() {
+      paintCaps();
+      if (root.CNCaptions) return;
+      ensureScript('captions-pro.js?v=20261216', function () { return !!root.CNCaptions; }).then(function () { if (body.isConnected) paintCaps(); }, function () { capFail = true; if (body.isConnected) paintCaps(); });
     }
     function paintSaved() {
       var list = store.get('cn_tb_hs_sets', []) || [], box = q(body, '#tbh-saved');
@@ -1755,6 +1937,10 @@
       }
       else if (b.id === 'tbh-copy') { var c = chosen(); if (c.length) copy(c.join(' '), b); }
       else if (b.id === 'tbh-all') copy(cand.join(' '), b);
+      else if ((a = b.getAttribute('data-tone'))) { o.tone = a; store.set('cn_tb_hs_opt', o); paintCaps(); }
+      else if ((a = b.getAttribute('data-len'))) { o.len = a; store.set('cn_tb_hs_opt', o); paintCaps(); }
+      else if (b.id === 'tbh-capmore') { o.cs = (o.cs + 1) % 997; paintCaps(); }
+      else if ((a = b.getAttribute('data-capcopy'))) { var cv = capList[+a]; if (cv) copy(cv.text, b); }
       else if (b.id === 'tbh-col') { var c2 = chosen(); if (c2.length) copy(c2.join('\n'), b); }
       else if (b.id === 'tbh-shuffle') { o.seed = (o.seed + 1) % 997; regenerate(); }
       else if (b.id === 'tbh-addb') {
@@ -1772,10 +1958,67 @@
       else if ((a = b.getAttribute('data-del'))) { var l2 = store.get('cn_tb_hs_sets', []) || []; l2.splice(+a, 1); store.set('cn_tb_hs_sets', l2); paintSaved(); }
     });
     on(kw, 'input', regenerate); on(city, 'input', regenerate);
+    on(body, 'change', function (ev) { if (ev.target && ev.target.id === 'tbh-wt') { o.wt = !!ev.target.checked; store.set('cn_tb_hs_opt', o); paintCaps(); } });
     on(niche, 'change', function () { o.niche = niche.value; o.seed = 0; regenerate(); });
     on(q(body, '#tbh-reg'), 'change', function (ev) { o.region = ev.target.value; o.seed = 0; regenerate(); });
-    paintSegs(); regenerate();
+    paintSegs(); regenerate(); loadCaps();
   };
+
+  /* ---------------------------------------------------------------- studio de design (fichier chargé à la demande) */
+  var DESIGN_SRC = 'design-pro.js?v=20261216';
+  function loadDesign() { return ensureScript(DESIGN_SRC, function () { return !!(root.CNDesign && root.CNDesign.mountStudio); }); }
+  function openDesign(body, kind, fallback) {
+    var withToggle = kind === 'bio';
+    var m = withToggle && store.get('cn_tb_bio_mode', 'img') === 'txt' ? 'txt' : 'img';
+    body.innerHTML = (withToggle ? '<div class="tb-card"><div class="tb-seg" id="tbd-mode" role="group"></div><p class="mp-hint">' + esc(tr('ds_bio_hint')) + '</p></div>' : '') +
+      '<div id="tbd-host"><p class="mp-hint">' + esc(tr('ds_load')) + '</p></div>';
+    var host = q(body, '#tbd-host'), token = 0;
+    function paintMode() {
+      if (!withToggle) return;
+      q(body, '#tbd-mode').innerHTML = [['img', 'ds_img'], ['txt', 'ds_txt']].map(function (r) { return '<button type="button" data-dm="' + r[0] + '" class="' + (m === r[0] ? 'on' : '') + '" aria-pressed="' + (m === r[0]) + '">' + esc(tr(r[1])) + '</button>'; }).join('');
+    }
+    function paint() {
+      var my = ++token; paintMode();
+      if (m === 'txt') { host.innerHTML = ''; fallback(host); return; }
+      host.innerHTML = '<p class="mp-hint">' + esc(tr('ds_load')) + '</p>';
+      loadDesign().then(function () {
+        if (my !== token || !host.isConnected) return;
+        host.innerHTML = '';
+        root.CNDesign[withToggle ? 'mountBio' : 'mountStudio'](host, { ctx: ctx, h: { esc: esc, store: store, saveBlob: saveBlob, shareBlob: shareBlob, copy: copy } });
+      }, function () {
+        if (my !== token || !host.isConnected) return;
+        host.innerHTML = '<p class="mp-hint">' + esc(tr('ds_fail')) + '</p><div id="tbd-fb"></div>'; fallback(q(host, '#tbd-fb'));
+      });
+    }
+    on(body, 'click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-dm]') : null;
+      if (!b || !body.contains(b)) return;
+      m = b.getAttribute('data-dm'); store.set('cn_tb_bio_mode', m); paint();
+    });
+    paint();
+  }
+  /* ================================================================ LIENS DE CONTACT (module contact-links.js, chargé à la demande) */
+  function loadContact() {
+    return ensureScript('contact-links.js?v=20261217', function () { return !!(root.CNContact && root.CNContact.mount); });
+  }
+  builders.wa = function (body) {
+    body.innerHTML = '<p class="mp-hint">' + esc(tr('ds_load')) + '</p>';
+    var host = document.createElement('div');
+    loadContact().then(function () {
+      if (!body.isConnected) return;
+      body.innerHTML = ''; body.appendChild(host);
+      root.CNContact.mount(host, {
+        esc: esc, lang: ctx.lang, store: store, copy: copy, shareText: shareText, t: ctx.t, svg: ctx.svg, toast: ctx.toast,
+        phoneHtml: phoneHtml, phoneInit: phoneInit, readPhone: readPhone,
+        openQr: function (link) { root.CNToolbox.pendingQr = { text: link }; if (ctx.openTool) ctx.openTool('qr'); }
+      });
+    }, function () {
+      if (!body.isConnected) return;
+      body.innerHTML = '<p class="mp-hint">' + esc(tr('ds_fail')) + '</p><div id="tbw-fb"></div>'; builders.waOld(q(body, '#tbw-fb'));
+    });
+  };
+  builders.font = function (body) { openDesign(body, 'bio', builders.fontText); };
+  builders.meme = function (body) { openDesign(body, 'poster', builders.memeOld); };
 
   /* ---------------------------------------------------------------- point d'entrée */
   var api = {
@@ -1787,7 +2030,14 @@
       ctx.lang = LANGS.indexOf(c.lang) >= 0 ? c.lang : 'fr';
       ctx.t = c.t || ctx.t; ctx.toast = c.toast || ctx.toast; ctx.svg = c.svg || ctx.svg; ctx.getUser = c.getUser || ctx.getUser; ctx.openTool = c.openTool || null;
       injectCss();
-      builders[id](body);
+      /* Chaque ouverture reçoit son propre conteneur : les écouteurs et minuteries d'un outil précédent disparaissent avec lui
+         (le conteneur de l'application est le même pour tous les outils et ne serait jamais vidé de ses anciens écouteurs). */
+      var host = body;
+      if (body.ownerDocument && body.ownerDocument.createElement && body.appendChild) {
+        body.innerHTML = '';
+        host = body.ownerDocument.createElement('div'); host.className = 'tb-tool'; body.appendChild(host);
+      }
+      builders[id](host);
       return true;
     },
     _t: { styleText: styleText, fullNumber: fullNumber, makeTags: makeTags, FSTYLES: FS, DECORS: DECORS, FS_FRAMES: FS_FRAMES, applyCase: applyCase, arrange: arrange, composeBio: composeBio, ibanOk: ibanOk, cryptoUri: cryptoUri, toUnits: toUnits, ADDR_RE: ADDR_RE, coinFamily: coinFamily, CDATA: CDATA, norm: norm, TZ_C: TZ_C, FX_SOURCES: FX_SOURCES, T: T, LANGS: LANGS, COUNTRIES: COUNTRIES, qrSvg: qrSvg, wifiEsc: wifiEsc, contrast: contrast }

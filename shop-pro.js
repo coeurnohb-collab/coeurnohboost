@@ -101,7 +101,7 @@
     refresh: ['Actualiser', 'Refresh', 'Actualizar', 'Aggiorna', 'Atualizar', 'Aktualisieren', 'Onyesha upya', 'Bongisa'],
     like: ['J’aime', 'Like', 'Me gusta', 'Mi piace', 'Gosto', 'Gefällt mir', 'Penda', 'Kolinga'],
     comments: ['Commentaires', 'Comments', 'Comentarios', 'Commenti', 'Comentários', 'Kommentare', 'Maoni', 'Ba commentaire'],
-    settings_title: ['Contacts et paiement', 'Contacts and payment', 'Contactos y pago', 'Contatti e pagamento', 'Contactos e pagamento', 'Kontakt und Zahlung', 'Mawasiliano na malipo', 'Kosolola mpe kofuta'],
+    settings_title: ["Vitrine, contacts et paiement", "Storefront, contacts and payment", "Escaparate, contactos y pago", "Vetrina, contatti e pagamento", "Montra, contactos e pagamento", "Auslage, Kontakt und Zahlung", "Vitrini, mawasiliano na malipo", "Vitrine, kosolola mpe kofuta"],
     settings_sub: ['Ces informations s’affichent sur ta vitrine : tes clients te contactent et te paient directement.', 'This information appears on your storefront: customers contact and pay you directly.', 'Esta información aparece en tu escaparate: tus clientes te contactan y te pagan directamente.', 'Queste informazioni compaiono sulla tua vetrina: i clienti ti contattano e ti pagano direttamente.', 'Estas informações aparecem na tua montra: os clientes contactam-te e pagam-te diretamente.', 'Diese Angaben erscheinen in deiner Auslage: Kunden kontaktieren und bezahlen dich direkt.', 'Maelezo haya yanaonekana kwenye vitrini yako: wateja wanawasiliana nawe na kukulipa moja kwa moja.', 'Makambo oyo ekomonana na vitrine na yo: bakiliya bakosolola na yo mpe bakofuta yo na yo moko.'],
     s_contacts: ['Contacts', 'Contacts', 'Contactos', 'Contatti', 'Contactos', 'Kontakt', 'Mawasiliano', 'Kosolola'],
     f_whatsapp: ['WhatsApp (avec l’indicatif, ex. 243812345678)', 'WhatsApp (with country code, e.g. 243812345678)', 'WhatsApp (con prefijo, p. ej. 243812345678)', 'WhatsApp (con prefisso, es. 243812345678)', 'WhatsApp (com indicativo, ex. 243812345678)', 'WhatsApp (mit Landesvorwahl, z. B. 243812345678)', 'WhatsApp (na msimbo wa nchi, mf. 243812345678)', 'WhatsApp (na kode ya ekolo, ndakisa 243812345678)'],
@@ -142,6 +142,33 @@
     contact_title: ['Contacter le vendeur', 'Contact the seller', 'Contactar al vendedor', 'Contatta il venditore', 'Contactar o vendedor', 'Verkäufer kontaktieren', 'Wasiliana na muuzaji', 'Kosolola na motekisi'],
     ch_call: ['Appeler', 'Call', 'Llamar', 'Chiama', 'Ligar', 'Anrufen', 'Piga simu', 'Benga'],
     ch_web: ['Site web', 'Website', 'Sitio web', 'Sito web', 'Site', 'Webseite', 'Tovuti', 'Site ya internet'],
+    tab_sellers: ["Vendeurs", "Sellers", "Vendedores", "Venditori", "Vendedores", "Verkäufer", "Wauzaji", "Batekisi"],
+    f_messenger: ["Messenger (lien ou nom)", "Messenger (link or name)", "Messenger (enlace o nombre)", "Messenger (link o nome)", "Messenger (link ou nome)", "Messenger (Link oder Name)", "Messenger (kiungo au jina)", "Messenger (lien to nkombo)"],
+    f_linkedin: ["LinkedIn (lien ou nom)", "LinkedIn (link or name)", "LinkedIn (enlace o nombre)", "LinkedIn (link o nome)", "LinkedIn (link ou nome)", "LinkedIn (Link oder Name)", "LinkedIn (kiungo au jina)", "LinkedIn (lien to nkombo)"],
+    f_youtube: ["YouTube (lien ou nom)", "YouTube (link or name)", "YouTube (enlace o nombre)", "YouTube (link o nome)", "YouTube (link ou nome)", "YouTube (Link oder Name)", "YouTube (kiungo au jina)", "YouTube (lien to nkombo)"],
+    f_x: ["X (lien ou nom)", "X (link or name)", "X (enlace o nombre)", "X (link o nome)", "X (link ou nome)", "X (Link oder Name)", "X (kiungo au jina)", "X (lien to nkombo)"],
+    f_snapchat: ["Snapchat (lien ou nom)", "Snapchat (link or name)", "Snapchat (enlace o nombre)", "Snapchat (link o nome)", "Snapchat (link ou nome)", "Snapchat (Link oder Name)", "Snapchat (kiungo au jina)", "Snapchat (lien to nkombo)"],
+    f_pinterest: ["Pinterest (lien ou nom)", "Pinterest (link or name)", "Pinterest (enlace o nombre)", "Pinterest (link o nome)", "Pinterest (link ou nome)", "Pinterest (Link oder Name)", "Pinterest (kiungo au jina)", "Pinterest (lien to nkombo)"],
+    s_shop: ["Ma vitrine", "My storefront", "Mi escaparate", "La mia vetrina", "A minha montra", "Meine Auslage", "Vitrini yangu", "Vitrine na ngai"],
+    s_shop_sub: ["Ce que les clients voient dans l’annuaire des vendeurs.", "What customers see in the seller directory.", "Lo que ven los clientes en el directorio de vendedores.", "Ciò che i clienti vedono nell’elenco dei venditori.", "O que os clientes veem no diretório de vendedores.", "Das sehen Kunden im Verkäuferverzeichnis.", "Kile ambacho wateja wanaona kwenye orodha ya wauzaji.", "Oyo bayanoli bamoni na lisiti ya batekisi."],
+    f_shopname: ["Nom de la boutique", "Shop name", "Nombre de la tienda", "Nome del negozio", "Nome da loja", "Name des Shops", "Jina la duka", "Nkombo ya ndako"],
+    f_about: ["Présentation (300 caractères max)", "About your shop (300 characters max)", "Presentación (máx. 300 caracteres)", "Presentazione (max 300 caratteri)", "Apresentação (máx. 300 caracteres)", "Beschreibung (max. 300 Zeichen)", "Maelezo (herufi 300 kwa juu)", "Ndimbola (bilembo 300 mingi)"],
+    f_country: ["Pays", "Country", "País", "Paese", "País", "Land", "Nchi", "Ekolo"],
+    f_country_pick: ["— Choisir un pays —", "— Choose a country —", "— Elige un país —", "— Scegli un paese —", "— Escolhe um país —", "— Land wählen —", "— Chagua nchi —", "— Pona ekolo —"],
+    f_city: ["Ville", "City", "Ciudad", "Città", "Cidade", "Stadt", "Mji", "Engumba"],
+    f_cats: ["Catégories (jusqu’à 5)", "Categories (up to 5)", "Categorías (hasta 5)", "Categorie (fino a 5)", "Categorias (até 5)", "Kategorien (bis zu 5)", "Aina (hadi 5)", "Bolenge (tii 5)"],
+    f_logo: ["Logo ou photo de la boutique", "Shop logo or photo", "Logo o foto de la tienda", "Logo o foto del negozio", "Logótipo ou foto da loja", "Logo oder Foto des Shops", "Nembo au picha ya duka", "Logo to foto ya ndako"],
+    f_cover: ["Photo de couverture", "Cover photo", "Foto de portada", "Foto di copertina", "Foto de capa", "Titelbild", "Picha ya jalada", "Foto monene"],
+    pick_img: ["Choisir une image", "Choose an image", "Elegir una imagen", "Scegli un’immagine", "Escolher uma imagem", "Bild wählen", "Chagua picha", "Pona elilingi"],
+    change_img: ["Changer", "Change", "Cambiar", "Cambia", "Alterar", "Ändern", "Badilisha", "Bongola"],
+    remove_img: ["Retirer", "Remove", "Quitar", "Rimuovi", "Remover", "Entfernen", "Ondoa", "Longola"],
+    f_listed: ["Afficher ma boutique dans l’annuaire des vendeurs", "Show my shop in the seller directory", "Mostrar mi tienda en el directorio de vendedores", "Mostra il mio negozio nell’elenco dei venditori", "Mostrar a minha loja no diretório de vendedores", "Meinen Shop im Verkäuferverzeichnis anzeigen", "Onyesha duka langu kwenye orodha ya wauzaji", "Monisa ndako na ngai na lisiti ya batekisi"],
+    listed_need: ["Il faut un nom de boutique pour apparaître dans l’annuaire.", "A shop name is needed to appear in the directory.", "Hace falta un nombre de tienda para aparecer en el directorio.", "Serve un nome del negozio per comparire nell’elenco.", "É preciso um nome de loja para aparecer no diretório.", "Für das Verzeichnis ist ein Shopname nötig.", "Jina la duka linahitajika ili uonekane kwenye orodha.", "Nkombo ya ndako esengeli mpo na komonana na lisiti."],
+    err_img: ["Image non envoyée. Réessaie avec une autre photo.", "Image not sent. Try another photo.", "Imagen no enviada. Prueba con otra foto.", "Immagine non inviata. Riprova con un’altra foto.", "Imagem não enviada. Tenta com outra foto.", "Bild nicht gesendet. Versuche ein anderes Foto.", "Picha haikutumwa. Jaribu picha nyingine.", "Elilingi etindami te. Meká foto mosusu."],
+    ct_title: ["Contacter {name}", "Contact {name}", "Contactar a {name}", "Contatta {name}", "Contactar {name}", "{name} kontaktieren", "Wasiliana na {name}", "Kosolola na {name}"],
+    ct_none: ["Ce vendeur n’a pas encore ajouté de moyen de contact. Ouvre sa boutique pour voir ses articles.", "This seller has not added a contact method yet. Open the shop to see the items.", "Este vendedor aún no ha añadido un medio de contacto. Abre su tienda para ver sus artículos.", "Questo venditore non ha ancora aggiunto un contatto. Apri il negozio per vedere gli articoli.", "Este vendedor ainda não adicionou um contacto. Abre a loja para ver os artigos.", "Dieser Verkäufer hat noch keinen Kontakt hinterlegt. Öffne den Shop, um die Artikel zu sehen.", "Muuzaji huyu bado hajaongeza njia ya mawasiliano. Fungua duka kuona bidhaa.", "Motekisi oyo atia naino nzela ya kosolola te. Fungola ndako mpo na komona biloko."],
+    ct_hint: ["Tu quittes l’application pour écrire au vendeur. Ne paie jamais avant d’avoir vérifié l’article et le vendeur.", "You leave the app to write to the seller. Never pay before checking the item and the seller.", "Sales de la aplicación para escribir al vendedor. No pagues nunca antes de comprobar el artículo y al vendedor.", "Esci dall’app per scrivere al venditore. Non pagare mai prima di aver controllato articolo e venditore.", "Sais da aplicação para escrever ao vendedor. Nunca pagues antes de verificar o artigo e o vendedor.", "Du verlässt die App, um dem Verkäufer zu schreiben. Zahle nie, bevor du Artikel und Verkäufer geprüft hast.", "Unatoka kwenye programu kumwandikia muuzaji. Usilipe kamwe kabla ya kuangalia bidhaa na muuzaji.", "Okobima na application mpo na kokoma na motekisi. Kofuta soki naino ozali kotala eloko mpe motekisi te."],
+    ct_shop: ["Voir la boutique", "View shop", "Ver tienda", "Vedi negozio", "Ver loja", "Shop ansehen", "Tazama duka", "Tala ndako"],
     wa_hello: ['Bonjour, je vous contacte depuis votre boutique Coeurnoh Universe.', 'Hello, I am contacting you from your Coeurnoh Universe shop.', 'Hola, te contacto desde tu tienda de Coeurnoh Universe.', 'Ciao, ti contatto dal tuo negozio su Coeurnoh Universe.', 'Olá, contacto-te a partir da tua loja na Coeurnoh Universe.', 'Hallo, ich schreibe dir über deinen Shop auf Coeurnoh Universe.', 'Habari, ninakuandikia kutoka duka lako kwenye Coeurnoh Universe.', 'Mbote, nazali kokomela yo uta na ndako na yo na Coeurnoh Universe.'],
     hub_publish: ['Publier un article', 'Publish an item', 'Publicar un artículo', 'Pubblica un articolo', 'Publicar um artigo', 'Artikel veröffentlichen', 'Chapisha bidhaa', 'Pesa eloko'],
     hint_setup: ['Ajouter WhatsApp et paiement', 'Add WhatsApp and payment', 'Añadir WhatsApp y pago', 'Aggiungi WhatsApp e pagamento', 'Adicionar WhatsApp e pagamento', 'WhatsApp und Zahlung hinzufügen', 'Ongeza WhatsApp na malipo', 'Bakisa WhatsApp mpe kofuta'],
@@ -300,7 +327,15 @@
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v5M12 18h.01"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
-    flag: '<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>'
+    flag: '<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',
+    messenger: '<path d="M12 3C7 3 3 6.6 3 11.2c0 2.6 1.3 4.9 3.3 6.4V21l3-1.7c.8.2 1.7.3 2.7.3 5 0 9-3.6 9-8.4S17 3 12 3z"/><path d="m7.5 13.2 3-3.2 2 2 3-3"/>',
+    linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.6v.01M12 17v-6M12 13.5a2.7 2.7 0 0 1 5.4 0V17"/>',
+    youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
+    xnet: '<path d="M4 4h4l12 16h-4z"/><path d="m4 20 6.5-7.2M20 4l-6.5 7.2"/>',
+    snapchat: '<path d="M12 3c3 0 5 2.2 5 5v2.3c.4.7 1.4.9 2.5 1-.3 1-1.5 1.2-2.4 1.5.3 1.3 1.1 1.9 2.4 2.2-.5 1.2-2 1.1-3 1.3-.6.8-1.5 2.2-4.5 2.2s-3.9-1.4-4.5-2.2c-1-.2-2.5-.1-3-1.3 1.3-.3 2.1-.9 2.4-2.2-.9-.3-2.1-.5-2.4-1.5 1.1-.1 2.1-.3 2.5-1V8c0-2.8 2-5 5-5z"/>',
+    pinterest: '<circle cx="12" cy="12" r="9"/><path d="M11 8.5c2.5-.7 4.5.8 4.2 3-.3 2.3-2.4 3.3-3.8 2.4M11.2 10.5 9.8 17"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',
+    pin: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'
   };
   function svg(n, s) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>'; }
 
@@ -320,7 +355,7 @@
     '.sx-amber{background:var(--sx-a);color:var(--sx-ad)}.sx-ghost{background:transparent;color:var(--sx-ink);box-shadow:inset 0 0 0 1.5px var(--sx-line)}' +
     '.sx-green{background:var(--sx-g);color:#fff}.sx-out{background:transparent;color:var(--sx-gl);box-shadow:inset 0 0 0 1.5px var(--sx-gl)}' +
     '.sx-stats{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--sx-mut)}' +
-    '.sx-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--sx-line);margin:14px 0 2px}' +
+    '.sx-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-bottom:1px solid var(--sx-line);margin:14px 0 2px}' +
     '.sx-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;padding:9px 1px 8px;font-size:.7rem;font-weight:700;color:var(--sx-mut);min-width:0}.sx-tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.sx-tab.on{color:var(--sx-ink);border-bottom-color:var(--sx-ink)}.sx-tab i{position:absolute;top:2px;right:calc(50% - 24px);min-width:17px;height:17px;border-radius:9px;background:var(--sx-sel);color:#fff;font-style:normal;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}' +
     '.sx-cats{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sx-cats::-webkit-scrollbar{display:none}' +
@@ -365,6 +400,18 @@
     '.sx-lb{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--sx-line);background:var(--sx-card);color:var(--sx-ink);border-radius:16px;padding:12px 14px;margin-top:10px;font-weight:800;font-size:.92rem;text-align:left}.sx-lb b{flex:0 0 auto;width:42px;height:42px;border-radius:13px;background:var(--sx-gt);color:var(--sx-gl);display:flex;align-items:center;justify-content:center}.sx-lb small{display:block;font-weight:600;color:var(--sx-mut);font-size:.76rem;margin-top:2px}.sx-lb:focus-visible{outline:3px solid var(--sx-a)}' +
     '.sx-chs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sx-ch{width:40px;height:40px;border-radius:12px;background:var(--sx-gt);color:var(--sx-gl);display:flex;align-items:center;justify-content:center;text-decoration:none}.sx-ch:focus-visible{outline:3px solid var(--sx-a);outline-offset:2px}' +
     '.sx-shophead{flex-wrap:wrap}.sx-shophead .sx-sp{flex:1 0 100%}.sx-shophead .sx-btn{margin-top:10px;width:100%}' +
+    '.sx-cvr{flex:1 0 100%;margin:-14px -14px 2px;height:104px;border-radius:19px 19px 0 0;overflow:hidden;background:var(--sx-gt)}.sx-cvr img{width:100%;height:100%;object-fit:cover;display:block}' +
+    '.sx-logo{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:var(--sx-gt);border:1px solid var(--sx-line)}' +
+    '.sx-info{flex:1 0 100%;display:grid;gap:8px}.sx-about{margin:0;color:var(--sx-ink);font-size:.86rem;line-height:1.5;word-break:break-word}.sx-meta{display:flex;align-items:center;gap:6px;color:var(--sx-mut);font-size:.8rem;font-weight:700}.sx-meta svg{flex:0 0 auto;color:var(--sx-slate)}' +
+    '.sx-tgs{display:flex;gap:6px;flex-wrap:wrap}.sx-tg{background:var(--sx-gt);color:var(--sx-slate);border-radius:999px;padding:4px 10px;font-size:.7rem;font-weight:800}' +
+    '.sx-search button[hidden]{display:none}' +
+    '.sx-dir .sx-hero .sx-search,.sx-dir .sx-cats,.sx-dir .sx-stats{display:none}' +
+    '.sx-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.sx-ctl .sx-chip{min-height:38px}' +
+    '.sx-grp{margin-top:14px}.sx-grp>.sx-lbl{display:block;font-size:.78rem;font-weight:700;color:var(--sx-mut);margin-bottom:6px}' +
+    '.sx-selw{display:block;width:100%;max-width:none;border:1.5px solid var(--sx-line);border-radius:12px;padding:11px 12px;background:var(--sx-card);color:var(--sx-ink);font:inherit;font-size:.95rem;min-height:46px}.sx-selw:focus-visible{outline:3px solid var(--sx-ring);outline-offset:2px}' +
+    '.sx-imgrow{display:flex;gap:12px;align-items:center;margin-top:8px}.sx-imgp{flex:0 0 auto;width:72px;height:72px;border-radius:16px;background:var(--sx-gt);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--sx-slate)}.sx-imgp.wide{width:120px;height:68px}.sx-imgp img{width:100%;height:100%;object-fit:cover;display:block}' +
+    '.sx-imgrow .sx-btns{display:grid;gap:8px;flex:1;min-width:0}.sx-imgrow .sx-btn{min-height:40px;padding:8px 10px}' +
+    '.sx-chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.88rem;font-weight:700;color:var(--sx-ink);line-height:1.35}.sx-chk input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--sx-g)}' +
     '.sx-note{display:flex;gap:10px;align-items:flex-start;background:#fff4cc;color:#3a2a00;border-radius:14px;padding:12px;font-size:.8rem;line-height:1.4;font-weight:600;margin:10px 0}.sx-note svg{flex:0 0 auto;margin-top:1px}html[data-theme="dark"] .sx-note{background:#3a2f0a;color:#ffe9a6}' +
     '.sx-fld{display:block;margin-top:12px}.sx-fld span{display:block;font-size:.78rem;font-weight:700;color:var(--sx-mut);margin-bottom:5px}.sx-fld input,.sx-fld textarea{width:100%;border:1.5px solid var(--sx-line);border-radius:12px;padding:11px;font:inherit;font-size:.9rem;background:var(--sx-card);color:var(--sx-ink)}.sx-fld input:focus-visible,.sx-fld textarea:focus-visible{outline:3px solid var(--sx-a);outline-offset:0}' +
     '.sx-pr{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px;padding:10px;border:1px dashed var(--sx-line);border-radius:14px}.sx-pr input{width:100%;border:1.5px solid var(--sx-line);border-radius:12px;padding:10px;font:inherit;font-size:.88rem;background:var(--sx-card);color:var(--sx-ink)}.sx-pr button{justify-self:end;border:0;background:none;color:var(--sx-red);font-weight:800;font-size:.78rem;padding:4px}' +
@@ -386,16 +433,16 @@
     '.sx-zoom{position:fixed;inset:0;z-index:420;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:18px}.sx-zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:16px;padding:10px}';
 
   /* ---------- État ---------- */
-  var S = { page: 'home', q: '', type: 'all', cat: 'all', sort: 'recent', promo: false, verified: false, fav: false, min: '', max: '', seller: '', shown: 20, state: 'idle', err: null };
+  var S = { page: 'home', q: '', type: 'all', cat: 'all', sort: 'recent', promo: false, verified: false, fav: false, min: '', max: '', seller: '', from: '', shown: 20, state: 'idle', err: null };
   var mounted = false, tick = null, qTimer = null, RECENT_KEY = 'cn_shop_recent';
   var PAGE = 20;
 
   /* ---------- Boutique du vendeur : contacts et paiement (enregistrés côté serveur, jamais dans le téléphone) ---------- */
   var PROF = {}, PROF_AT = {}, PROF_TTL = 300000, profTimer = null;
-  var CH = [['whatsapp', 'whatsapp'], ['call', 'phone'], ['email', 'mail'], ['facebook', 'facebook'], ['instagram', 'instagram'], ['tiktok', 'tiktok'], ['telegram', 'telegram'], ['website', 'globe']];
+  var CH = [['whatsapp', 'whatsapp'], ['call', 'phone'], ['email', 'mail'], ['facebook', 'facebook'], ['instagram', 'instagram'], ['tiktok', 'tiktok'], ['telegram', 'telegram'], ['messenger', 'messenger'], ['linkedin', 'linkedin'], ['youtube', 'youtube'], ['x', 'xnet'], ['snapchat', 'snapchat'], ['pinterest', 'pinterest'], ['website', 'globe']];
   function prof(uid) { return (uid && PROF[uid]) || null; }
   function dg(v, min) { var d = String(v == null ? '' : v).replace(/\D/g, ''); return d.length >= (min || 6) && d.length <= 15 ? d : ''; }
-  function chLabel(k) { return { whatsapp: 'WhatsApp', call: T('ch_call'), email: T('f_email'), facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', telegram: 'Telegram', website: T('ch_web') }[k] || k; }
+  function chLabel(k) { return { whatsapp: 'WhatsApp', call: T('ch_call'), email: T('f_email'), facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', telegram: 'Telegram', messenger: 'Messenger', linkedin: 'LinkedIn', youtube: 'YouTube', x: 'X', snapchat: 'Snapchat', pinterest: 'Pinterest', website: T('ch_web') }[k] || k; }
   function chHref(k, v) {
     v = String(v || ''); if (!v) return '';
     if (k === 'whatsapp') { v = dg(v, 8); return v ? 'https://wa.me/' + v + '?text=' + encodeURIComponent(T('wa_hello')) : ''; }
@@ -405,6 +452,18 @@
   }
   function httpsOnly(u) { return /^https:\/\/[^\s"'<>]+$/.test(String(u || '')) ? String(u) : ''; }
   function qrOk(u) { return /^https:\/\/res\.cloudinary\.com\/[^\s"'<>]+\/image\/upload\/[^\s"'<>]+$/.test(String(u || '')) ? String(u) : ''; }
+  var DN = {};
+  function regionName(iso) {
+    var fix = ({ 0: { CD: 'RD Congo' }, 1: { CD: 'DR Congo' }, 7: { CD: 'RD Congo' } })[lang()];
+    if (fix && fix[iso]) return fix[iso];
+    try { var tag = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'fr'][lang()]; var d = DN[tag] || (DN[tag] = new Intl.DisplayNames([tag], { type: 'region' })); return d.of(iso) || iso; } catch (e) { return iso; }
+  }
+  var ISOSORT = {};
+  var ISO = ('AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW').split(' ');
+  // Pays proposé d'office à une nouvelle boutique : celui de la langue du téléphone (ex. fr-CD → CD), seulement s'il est dans la liste.
+  function guessCountry() {
+    try { var l = (navigator.languages && navigator.languages[0]) || navigator.language || '', r = String(l).split('-')[1] || ''; r = r.toUpperCase(); return ISO.indexOf(r) >= 0 ? r : ''; } catch (e) { return ''; }
+  }
   function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
   function apiCall(action, body) {
     var a = null; try { a = auth; } catch (e) { a = null; }
@@ -446,6 +505,7 @@
 
   function filtersState() { return { q: S.q, type: S.type, cat: S.cat, sort: S.sort, promo: S.promo, verified: S.verified, fav: S.fav, min: S.min, max: S.max, seller: S.seller }; }
   function results() { return select(feed(), filtersState(), { liked: likedMap(), now: Date.now() }); }
+  function isDir() { return S.page === 'sellers' && !S.seller; }
   function isCatalog() { return !!(S.q || S.seller || S.page === 'catalog' || activeCount(S) || S.cat !== 'all'); }
 
   /* ---------- Cartes ---------- */
@@ -504,8 +564,8 @@
   function tabsHtml() {
     var n = cart().length;
     function tab(a, ic, label, on, badge) { return '<button type="button" class="sx-tab' + (on ? ' on' : '') + '" data-a="tab" data-tab="' + a + '" role="tab" aria-selected="' + !!on + '">' + svg(ic, 20) + '<span>' + esc(label) + '</span>' + (badge ? '<i>' + badge + '</i>' : '') + '</button>'; }
-    var cat = isCatalog();
-    return tab('home', 'store', T('tab_home'), !cat) + tab('catalog', 'grid', T('tab_catalog'), cat) + tab('lib', 'book', tt('library_title'), false) + tab('cart', 'cart', T('tab_cart'), false, n ? n : 0);
+    var cat = isCatalog(), dir = isDir();
+    return tab('home', 'store', T('tab_home'), !cat && !dir) + tab('catalog', 'grid', T('tab_catalog'), cat) + tab('sellers', 'badge', T('tab_sellers'), dir) + tab('lib', 'book', tt('library_title'), false) + tab('cart', 'cart', T('tab_cart'), false, n ? n : 0);
   }
   function shell() {
     return '<div class="sx" id="sx">' +
@@ -552,15 +612,21 @@
   function sellerHeadHtml() {
     var uid = S.seller, items = feed().filter(function (i) { return i.sellerUid === uid; }), f = items[0], u = me(), own = u && u.uid === uid, pf = prof(uid) || {};
     var name = (f && f.sellerName) || (own && u.name) || '', photo = (f && f.sellerPhotoURL) || (own && u.photoURL) || '', ver = (f && f.sellerVerified);
-    var av = typeof renderAvatarHtml === 'function' ? renderAvatarHtml(name || 'C', photo, 52) : '';
+    var logo = qrOk(pf.logo), cover = qrOk(pf.cover);
+    var av = logo ? '<img class="sx-logo" src="' + imgSrc(logo) + '" alt="" width="52" height="52" decoding="async">' : (typeof renderAvatarHtml === 'function' ? renderAvatarHtml(name || 'C', photo, 52) : '');
+    var title = pf.shopName ? String(pf.shopName) : T('seller_title', { name: name || '…' });
     var extra = contactsHtml(pf, f && f.sellerPhone);
     if (own) extra += '<button type="button" class="sx-btn sx-out" data-a="settings">' + svg('edit', 16) + esc(T('settings_title')) + '</button>';
     else if (pf.pay || pf.payQr) extra += '<button type="button" class="sx-btn sx-green" data-a="pay" data-uid="' + esc(uid) + '">' + svg('wallet', 16) + esc(T('pay_btn')) + '</button>';
-    return '<section class="sx-shophead">' + av + '<div class="sx-sn"><h3>' + esc(T('seller_title', { name: name || '…' })) + (ver && typeof ICON_VERIFIED_BADGE !== 'undefined' ? ICON_VERIFIED_BADGE : '') + '</h3><small>' + esc(TN('stat_items', items.length)) + '</small></div>' +
+    var place = [pf.city, pf.country ? regionName(pf.country) : ''].filter(Boolean).join(', ');
+    var tags = (Array.isArray(pf.cats) ? pf.cats : []).filter(function (c) { return CAT_LABEL[c]; }).slice(0, 5).map(function (c) { return '<span class="sx-tg">' + esc(catLabel(c)) + '</span>'; }).join('');
+    var info = (pf.about ? '<p class="sx-about">' + esc(pf.about) + '</p>' : '') + (place ? '<div class="sx-meta">' + svg('pin', 15) + '<span>' + esc(place) + '</span></div>' : '') + (tags ? '<div class="sx-tgs">' + tags + '</div>' : '');
+    return '<section class="sx-shophead">' + (cover ? '<div class="sx-cvr"><img src="' + imgSrc(cover) + '" alt="" loading="lazy" decoding="async"></div>' : '') + av + '<div class="sx-sn"><h3>' + esc(title) + (ver && typeof ICON_VERIFIED_BADGE !== 'undefined' ? ICON_VERIFIED_BADGE : '') + '</h3><small>' + esc(TN('stat_items', items.length)) + (pf.shopName && name ? ' · ' + esc(name) : '') + '</small></div>' +
       '<button type="button" class="sx-ib" data-a="shareseller" data-uid="' + esc(uid) + '" aria-label="' + esc(T('share')) + '">' + svg('share', 18) + '</button>' +
       (own ? '<button type="button" class="sx-ib" data-a="qr" aria-label="' + esc(T('my_qr')) + '">' + svg('qr', 18) + '</button>' : '') +
+      (info ? '<div class="sx-info">' + info + '</div>' : '') +
       (extra ? '<div class="sx-sp">' + extra + '</div>' : '') + '</section>' +
-      '<div class="sx-pills"><button type="button" class="sx-pill" data-a="exitseller">' + svg('back', 14) + esc(T('all_shop')) + '</button></div>';
+      '<div class="sx-pills"><button type="button" class="sx-pill" data-a="exitseller">' + svg('back', 14) + esc(S.from === 'sellers' ? T('tab_sellers') : T('all_shop')) + '</button></div>';
   }
   function emptyHtml() {
     var own = S.seller && me() && me().uid === S.seller;
@@ -622,16 +688,22 @@
   }
   function renderBody() {
     var body = document.getElementById('sx-body'); if (!body) return;
-    var html;
-    if (S.state === 'loading' && !feed().length) html = skeleton();
-    else if (S.state === 'error' && !feed().length) html = errorHtml();
-    else html = isCatalog() ? catalogHtml() : homeHtml();
-    body.innerHTML = html;
+    var dirNow = isDir();
+    // L'annuaire déjà affiché n'est pas redessiné à chaque mise à jour de la Boutique (sinon le clavier se fermerait pendant la recherche).
+    if (!(dirNow && document.getElementById('sxd'))) {
+      var html;
+      if (dirNow) html = '<div id="sx-dir"></div>';
+      else if (S.state === 'loading' && !feed().length) html = skeleton();
+      else if (S.state === 'error' && !feed().length) html = errorHtml();
+      else html = isCatalog() ? catalogHtml() : homeHtml();
+      body.innerHTML = html;
+      if (dirNow) showDirectory();
+    }
     var st = document.getElementById('sx-stats'); if (st) st.innerHTML = statsHtml();
     var cats = document.getElementById('sx-cats'); if (cats) cats.innerHTML = catsHtml();
     var tabs = document.getElementById('sx-tabs'); if (tabs) tabs.innerHTML = tabsHtml();
     var qx = document.getElementById('sx-qx'); if (qx) qx.hidden = !S.q;
-    var sxEl = document.getElementById('sx'); if (sxEl) sxEl.classList.toggle('sx-compact', isCatalog());
+    var sxEl = document.getElementById('sx'); if (sxEl) { sxEl.classList.toggle('sx-compact', isCatalog() || dirNow); sxEl.classList.toggle('sx-dir', dirNow); }
     cartSync();
     clearTimeout(profTimer); profTimer = setTimeout(scanProfiles, 80);
   }
@@ -754,8 +826,48 @@
     return '<button type="button" class="sx-lb" ' + attr + '><b>' + svg(ic, 20) + '</b><span>' + esc(title) + (small ? '<small>' + esc(small) + '</small>' : '') + '</span></button>';
   }
   function head(title) { return '<h3><span>' + esc(title) + '</span><button type="button" class="sx-ib" data-x="1" aria-label="' + esc(T('close')) + '">' + svg('x', 18) + '</button></h3>'; }
-  function goSeller(uid) { S.seller = uid || ''; S.page = 'catalog'; S.q = ''; var qi = document.getElementById('sx-q'); if (qi) qi.value = ''; go(); }
+  function goSeller(uid, from) { S.seller = uid || ''; S.from = from || ''; S.page = 'catalog'; S.q = ''; var qi = document.getElementById('sx-q'); if (qi) qi.value = ''; go(); }
   function needLogin() { toast(T('qr_login'), 'info'); call('openAuth', 'register'); }
+  /* ---------- Annuaire des vendeurs (module shop-directory.js, chargé à la première ouverture de l'onglet « Vendeurs ») ---------- */
+  function thumbsFor(uid) { return feed().filter(function (i) { return i.sellerUid === uid && i.imageUrl; }).slice(0, 3).map(function (i) { return i.imageUrl; }); }
+  function dirEnv() {
+    return {
+      api: apiCall, esc: esc, svg: svg, img: imgSrc, catLabel: catLabel, thumbs: thumbsFor, lang: lang, me: me, needLogin: needLogin,
+      badge: function () { return typeof ICON_VERIFIED_BADGE !== 'undefined' ? ICON_VERIFIED_BADGE : ''; },
+      openSeller: function (uid) { goSeller(uid, 'sellers'); },
+      contact: openContact, toast: toast,
+      isAdmin: function () { try { return !!(currentUser && currentUser.uid === ADMIN_UID); } catch (e) { return false; } },
+      openSettings: function () { if (!me()) needLogin(); else openSettings(); }
+    };
+  }
+  function showDirectory() {
+    var host = document.getElementById('sx-dir'); if (!host) return;
+    host.innerHTML = '<div class="sx-empty" aria-busy="true"><b>' + esc(T('loading_profile')) + '</b></div>';
+    call('cnLazyModule', 'data-cn-shopdir', 'shop-directory.js?v=20261218', function () { return !!(window.CNShopDir && window.CNShopDir.mount); },
+      function () { var h = document.getElementById('sx-dir'); if (h && isDir()) window.CNShopDir.mount(h, dirEnv()); },
+      function () { var h = document.getElementById('sx-dir'); if (h) h.innerHTML = errorHtml().replace('data-a="refresh"', 'data-a="tab" data-tab="sellers"'); });
+  }
+  // « Contacter » depuis l'annuaire : tous les moyens de contact du vendeur dans une seule fenêtre (WhatsApp avec un message prêt, appel, e-mail, réseaux, site).
+  function openContact(uid, name) {
+    if (!me()) { needLogin(); return; }
+    function body() {
+      var pf = prof(uid) || {}, rows = '';
+      CH.forEach(function (c) {
+        var href = chHref(c[0], pf[c[0]]); if (!href) return;
+        var ext = c[0] !== 'call' && c[0] !== 'email';
+        rows += '<a class="sx-lb" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><b>' + svg(c[1], 20) + '</b><span>' + esc(chLabel(c[0])) + '</span></a>';
+      });
+      return head(T('ct_title', { name: name || '…' })) + (rows ? '<p class="sx-sub">' + esc(T('ct_hint')) + '</p>' + rows : '<p class="sx-sub">' + esc(T('ct_none')) + '</p>') +
+        '<div class="sx-sheet-acts"><button type="button" class="sx-btn sx-green" data-shop="1">' + esc(T('ct_shop')) + '</button></div>';
+    }
+    var o = openOv(head(T('ct_title', { name: name || '…' })) + '<p class="sx-sub">' + esc(T('loading_profile')) + '</p>');
+    o.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      if (b.getAttribute('data-x')) { closeOv(); return; }
+      if (b.getAttribute('data-shop')) { closeOv(); goSeller(uid, 'sellers'); }
+    });
+    wantProfiles([uid], true).then(function () { var sh = o.querySelector('.sx-sheet'); if (sh && document.getElementById('sx-ov') === o) sh.innerHTML = body(); });
+  }
   function openHub() {
     var u = me(); if (!u) { needLogin(); return; }
     function body() {
@@ -783,12 +895,43 @@
   }
   function build(o, u) {
     var base = prof(u.uid) || {}, blocked = !!base.payBlocked;
-    var ST = { pay: (base.pay || []).map(function (r) { return { label: r.label || '', url: r.url || '' }; }), qr: qrOk(base.payQr), busy: false, up: false, err: '', note: base.payNote || '' };
+    var ST = { pay: (base.pay || []).map(function (r) { return { label: r.label || '', url: r.url || '' }; }), qr: qrOk(base.payQr), busy: false, up: false, err: '', note: base.payNote || '',
+      logo: qrOk(base.logo), cover: qrOk(base.cover), cats: (Array.isArray(base.cats) ? base.cats : []).filter(function (c) { return CAT_LABEL[c]; }).slice(0, 5), listed: base.listed !== false, pick: '' };
     var vals = {}; CH.forEach(function (c) { vals[c[0]] = base[c[0]] || ''; });
+    vals.shopName = base.shopName || ''; vals.about = base.about || ''; vals.city = base.city || ''; vals.country = base.country || (base.shopName ? '' : guessCountry());
     if (!ST.pay.length) ST.pay.push({ label: '', url: '' });
     function field(k) {
       var type = (k === 'whatsapp' || k === 'call') ? 'tel' : (k === 'email' ? 'email' : (k === 'website' ? 'url' : 'text'));
       return '<label class="sx-fld"><span>' + esc(T('f_' + k)) + '</span><input type="' + type + '" inputmode="' + (type === 'tel' ? 'tel' : (type === 'text' ? 'text' : type)) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="300" data-f="' + k + '" value="' + esc(vals[k]) + '"></label>';
+    }
+    function idField(k, label, max) {
+      return '<label class="sx-fld"><span>' + esc(label) + '</span><input type="text" autocomplete="off" maxlength="' + max + '" data-f="' + k + '" value="' + esc(vals[k]) + '"></label>';
+    }
+    function imgBlock(kind, label, wide) {
+      var url = ST[kind], busy = ST.up === kind;
+      return '<div class="sx-grp"><span class="sx-lbl">' + esc(label) + '</span><div class="sx-imgrow"><div class="sx-imgp' + (wide ? ' wide' : '') + '">' + (url ? '<img src="' + imgSrc(url) + '" alt="">' : svg('image', 26)) + '</div>' +
+        '<div class="sx-btns"><button type="button" class="sx-btn sx-out" data-img="' + kind + '"' + (ST.up ? ' disabled' : '') + '>' + esc(busy ? T('uploading') : (url ? T('change_img') : T('pick_img'))) + '</button>' +
+        (url ? '<button type="button" class="sx-btn sx-ghost" data-imgrm="' + kind + '"' + (ST.up ? ' disabled' : '') + '>' + esc(T('remove_img')) + '</button>' : '') + '</div></div></div>';
+    }
+    function idPart() {
+      var opts = '<option value="">' + esc(T('f_country_pick')) + '</option>', list = ISOSORT[lang()];
+      if (!list) {
+        list = ISO.map(function (c) { return [c, regionName(c)]; });
+        try { list.sort(function (a, b) { return a[1].localeCompare(b[1]); }); } catch (e) { /* ordre de la liste suffit */ }
+        ISOSORT[lang()] = list;
+      }
+      list.forEach(function (c) { opts += '<option value="' + c[0] + '"' + (vals.country === c[0] ? ' selected' : '') + '>' + esc(c[1]) + '</option>'; });
+      var chips = CATS.filter(function (c) { return c !== 'all'; }).map(function (c) {
+        var on = ST.cats.indexOf(c) >= 0;
+        return '<button type="button" class="sx-chip' + (on ? ' on' : '') + '" data-ct="' + c + '" aria-pressed="' + on + '"><b>' + svg(c === 'ebooks' ? 'book' : c, 18) + '</b><span>' + esc(catLabel(c)) + '</span></button>';
+      }).join('');
+      return '<p class="sx-sub">' + esc(T('s_shop_sub')) + '</p>' + idField('shopName', T('f_shopname'), 60) +
+        '<label class="sx-fld"><span>' + esc(T('f_about')) + '</span><textarea rows="3" maxlength="300" data-f="about">' + esc(vals.about) + '</textarea></label>' +
+        '<label class="sx-fld"><span>' + esc(T('f_country')) + '</span><select class="sx-selw" data-f="country">' + opts + '</select></label>' + idField('city', T('f_city'), 60) +
+        '<div class="sx-grp"><span class="sx-lbl">' + esc(T('f_cats')) + '</span><div class="sx-ctl">' + chips + '</div></div>' +
+        imgBlock('logo', T('f_logo'), false) + imgBlock('cover', T('f_cover'), true) + '<input type="file" accept="image/*" id="sx-imgfile" hidden>' +
+        '<label class="sx-chk"><input type="checkbox" data-lst="1"' + (ST.listed ? ' checked' : '') + '><span>' + esc(T('f_listed')) + '</span></label>' +
+        '<p class="sx-sub" id="sx-lnote"' + (String(vals.shopName || '').trim() ? ' hidden' : '') + '>' + esc(T('listed_need')) + '</p>';
     }
     function payPart() {
       if (blocked) return '<div class="sx-note">' + svg('alert', 18) + '<span>' + esc(T('blocked_note')) + '</span></div>';
@@ -807,6 +950,7 @@
     }
     function html() {
       return head(T('settings_title')) + '<p class="sx-sub">' + esc(T('settings_sub')) + '</p>' +
+        '<h4>' + esc(T('s_shop')) + '</h4>' + idPart() +
         '<h4>' + esc(T('s_contacts')) + '</h4>' + CH.map(function (c) { return field(c[0]); }).join('') +
         '<h4>' + esc(T('s_pay')) + '</h4>' + payPart() +
         (ST.err ? '<div class="sx-err" role="alert">' + esc(ST.err) + '</div>' : '') +
@@ -814,7 +958,7 @@
     }
     function readForm() {
       var sh = o.querySelector('.sx-sheet'); if (!sh) return;
-      [].forEach.call(sh.querySelectorAll('input[data-f]'), function (i) { vals[i.getAttribute('data-f')] = i.value; });
+      [].forEach.call(sh.querySelectorAll('input[data-f],textarea[data-f],select[data-f]'), function (i) { vals[i.getAttribute('data-f')] = i.value; });
       [].forEach.call(sh.querySelectorAll('input[data-pl]'), function (i) { var n = +i.getAttribute('data-pl'); if (ST.pay[n]) ST.pay[n].label = i.value; });
       [].forEach.call(sh.querySelectorAll('input[data-pu]'), function (i) { var n = +i.getAttribute('data-pu'); if (ST.pay[n]) ST.pay[n].url = i.value; });
       var nt = sh.querySelector('textarea[data-note]'); if (nt) ST.note = nt.value;
@@ -829,6 +973,8 @@
       var body = {}; CH.forEach(function (c) { body[c[0]] = String(vals[c[0]] || '').trim(); });
       body.pay = blocked ? [] : ST.pay.filter(function (r) { return r.label.trim() && r.url.trim(); }).map(function (r) { return { label: r.label.trim(), url: r.url.trim() }; });
       body.payQr = blocked ? '' : ST.qr; body.payNote = blocked ? '' : ST.note.trim();
+      body.shopName = String(vals.shopName || '').trim(); body.about = String(vals.about || '').trim(); body.country = String(vals.country || ''); body.city = String(vals.city || '').trim();
+      body.cats = ST.cats.slice(); body.logo = ST.logo; body.cover = ST.cover; body.listed = !!ST.listed;
       apiCall('shop_profile_save', body).then(function (d) {
         PROF[u.uid] = d.profile || {}; PROF_AT[u.uid] = Date.now();
         toast(T('saved'), 'success'); if (document.getElementById('sx-ov') === o) closeOv(); if (active()) renderBody();
@@ -844,9 +990,29 @@
       if (b.getAttribute('data-add')) { readForm(); if (ST.pay.length < 3) ST.pay.push({ label: '', url: '' }); draw(); return; }
       if (b.getAttribute('data-rm') !== null) { readForm(); ST.pay.splice(+b.getAttribute('data-rm'), 1); if (!ST.pay.length) ST.pay.push({ label: '', url: '' }); draw(); return; }
       if (b.getAttribute('data-qrm')) { readForm(); ST.qr = ''; draw(); return; }
+      if (b.getAttribute('data-ct')) { readForm(); var ck = b.getAttribute('data-ct'), ix = ST.cats.indexOf(ck); if (ix >= 0) ST.cats.splice(ix, 1); else if (ST.cats.length < 5) ST.cats.push(ck); draw(); return; }
+      if (b.getAttribute('data-imgrm')) { readForm(); ST[b.getAttribute('data-imgrm')] = ''; draw(); return; }
+      if (b.getAttribute('data-img')) { ST.pick = b.getAttribute('data-img'); var fj = document.getElementById('sx-imgfile'); if (fj) { fj.value = ''; fj.click(); } return; }
       if (b.getAttribute('data-up')) { var fi = document.getElementById('sx-qrfile'); if (fi) fi.click(); }
     });
+    o.addEventListener('input', function (e) {
+      var t0 = e.target;
+      if (t0 && t0.getAttribute && t0.getAttribute('data-f') === 'shopName') { var ln = document.getElementById('sx-lnote'); if (ln) ln.hidden = !!String(t0.value || '').trim(); }
+    });
     o.addEventListener('change', function (e) {
+      var tg = e.target;
+      if (tg && tg.getAttribute && tg.getAttribute('data-lst')) { ST.listed = !!tg.checked; return; }
+      if (tg && tg.id === 'sx-imgfile') {
+        var kind = ST.pick === 'cover' ? 'cover' : 'logo', fl = tg.files && tg.files[0]; if (!fl) return;
+        if (!/^image\//.test(fl.type || '')) { ST.err = T('err_img'); redraw(); return; }
+        readForm(); ST.up = kind; ST.err = ''; draw();
+        var pi; try { pi = call('uploadFileToStorage', fl, 'boutique-images', { maxSizeMB: 5 }); } catch (x) { pi = null; }
+        Promise.resolve(pi).then(function (r) {
+          if (!r || !qrOk(r.url)) throw new Error('upload');
+          ST[kind] = r.url; ST.up = false; ST.err = ''; draw();
+        }).catch(function () { ST.up = false; ST.err = T('err_img'); draw(); });
+        return;
+      }
       var fi = e.target; if (!fi || fi.id !== 'sx-qrfile' || !fi.files || !fi.files[0]) return;
       var file = fi.files[0];
       if (!/^image\//.test(file.type || '')) { ST.err = T('err'); redraw(); return; }
@@ -926,13 +1092,14 @@
       case 'share': if (it) call('shareShopItem', it.id, it.title || ''); break;
       case 'del': if (id) call('deleteMyPublication', id); break;
       case 'seller': goSeller(el.getAttribute('data-uid')); break;
-      case 'exitseller': S.seller = ''; go(); break;
+      case 'exitseller': S.seller = ''; if (S.from === 'sellers') S.page = 'sellers'; S.from = ''; go(); break;
       case 'shareseller': shareLink(el.getAttribute('data-uid'), ''); break;
       case 'cat': S.cat = el.getAttribute('data-cat') || 'all'; S.page = S.cat === 'all' ? S.page : 'catalog'; go(false); break;
       case 'tab': {
         var tb = el.getAttribute('data-tab');
-        if (tb === 'home') { resetFilters(); S.seller = ''; S.page = 'home'; go(); }
-        else if (tb === 'catalog') { S.page = 'catalog'; S.seller = ''; go(); }
+        if (tb === 'home') { resetFilters(); S.seller = ''; S.from = ''; S.page = 'home'; go(); }
+        else if (tb === 'catalog') { S.page = 'catalog'; S.seller = ''; S.from = ''; go(); }
+        else if (tb === 'sellers') { resetFilters(); S.seller = ''; S.from = ''; S.page = 'sellers'; go(); }
         else if (tb === 'lib') call('showLibrary');
         else if (tb === 'cart') call('openCart');
         break;

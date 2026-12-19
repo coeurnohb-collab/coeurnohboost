@@ -73,7 +73,7 @@
   function shell(ctx) {
     var ov = document.createElement('div');
     ov.className = 'cnh-root cnh-exo cnh-rev'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-    ov.innerHTML = '<div class="cnh-exo-bar"><button type="button" class="cnh-btn ghost cnh-iconbtn" data-rv="close" aria-label="' + esc(T('rvClose')) + '">' + icon(ctx, 'close') + '</button><b class="cnh-exo-t" id="cnh-rv-t">' + esc(T('rvT')) + '</b><span style="width:44px"></span></div>' +
+    ov.innerHTML = '<div class="cnh-exo-bar"><button type="button" class="cnh-btn ghost cnh-iconbtn" data-rv="close" aria-label="' + esc(T('rvClose')) + '">' + icon(ctx, 'x') + '</button><b class="cnh-exo-t" id="cnh-rv-t">' + esc(T('rvT')) + '</b><span style="width:44px"></span></div>' +
       '<div class="cnh-exo-prog" id="cnh-rv-p" hidden><div class="cnh-bar"><i style="width:0"></i></div></div><div class="cnh-exo-body" id="cnh-rv-b"></div><div class="cnh-exo-foot" id="cnh-rv-f"></div>';
     document.body.appendChild(ov); lock(true);
     return ov;

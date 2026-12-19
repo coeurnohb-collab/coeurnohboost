@@ -232,6 +232,7 @@ const ADMIN_GROUPS = [
     { id: "packages", label: "Packages", icon: "📦" },
     { id: "monetization", label: "Monétisation", icon: "💵" },
     { id: "academy", label: "Académie", icon: "🎓" },
+    { id: "exams", label: "Examens (bibliothèque)", icon: "📚" },
     { id: "domains", label: "Prix Site & Entreprise", icon: "🌐" },
     { id: "resellers", label: "API revendeurs", icon: "🔌" } ] },
   { title: "Sites & Entreprises", tabs: [
@@ -294,6 +295,7 @@ function showAdminTab(tab) {
   if (tab === 'packages') loadPackagesAdmin();
   if (tab === 'monetization') { loadMonetizationAdmin(); loadMockupAiPricing(); }
   if (tab === 'academy') loadAcademyAiConfig();
+  if (tab === 'exams' && window.loadExamsAdmin) window.loadExamsAdmin();
   if (tab === 'shop') loadShopAdmin();
   if (tab === 'withdrawals') loadWithdrawalsAdmin();
   if (tab === 'panels' && window.loadPanelsAdmin) window.loadPanelsAdmin();
@@ -2042,7 +2044,9 @@ async function loadReportsAdmin() {
         <div class="admin-row-actions">
           <button class="btn btn-outline btn-sm" onclick="window.open('index.html?produit=${encodeURIComponent(r.targetId || '')}','_blank')">👁️ Voir la publication</button>
           ${r.targetOwnerUid ? `<button class="btn btn-outline btn-sm" data-uid="${escapeHtml(r.targetOwnerUid)}" onclick="blockSellerPay(this.dataset.uid, true)">🔒 Bloquer ses liens de paiement</button>
-          <button class="btn btn-outline btn-sm" data-uid="${escapeHtml(r.targetOwnerUid)}" onclick="blockSellerPay(this.dataset.uid, false)">🔓 Débloquer</button>` : ''}
+          <button class="btn btn-outline btn-sm" data-uid="${escapeHtml(r.targetOwnerUid)}" onclick="blockSellerPay(this.dataset.uid, false)">🔓 Débloquer</button>
+          <button class="btn btn-outline btn-sm" data-uid="${escapeHtml(r.targetOwnerUid)}" onclick="blockSellerDir(this.dataset.uid, true)">🚫 Retirer de l'annuaire</button>
+          <button class="btn btn-outline btn-sm" data-uid="${escapeHtml(r.targetOwnerUid)}" onclick="blockSellerDir(this.dataset.uid, false)">↩️ Remettre dans l'annuaire</button>` : ''}
           ${status === 'pending' ? `
           <button class="btn btn-outline btn-sm" onclick="resolveReport('${doc.id}','resolved')">✅ Marquer comme traité</button>
           <button class="btn btn-outline btn-sm" onclick="resolveReport('${doc.id}','dismissed')">❌ Rejeter</button>
@@ -2071,6 +2075,26 @@ async function blockSellerPay(uid, blocked) {
     if (!data) throw new Error('Le serveur n’est pas à jour : mettez en ligne api/payments-actions.js et api/_lib/payments-core.js puis attendez la fin du déploiement Vercel.');
     if (!data.success) throw new Error(data.error || 'Erreur');
     alert(blocked ? 'Liens de paiement bloqués.' : 'Liens de paiement débloqués.');
+  } catch (e) {
+    alert('Erreur : ' + e.message);
+  }
+}
+
+/* Annuaire des vendeurs : retirer / remettre une boutique (SERVEUR : action shop_directory_block). Ses articles ne sont pas touchés. */
+async function blockSellerDir(uid, blocked) {
+  if (!uid) return;
+  if (!confirm(blocked ? "Retirer cette boutique de l'annuaire des vendeurs ? Ses articles restent en ligne." : "Remettre cette boutique dans l'annuaire des vendeurs ?")) return;
+  try {
+    const idToken = await auth.currentUser.getIdToken();
+    const res = await fetch('/api/payments-actions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken, action: 'shop_directory_block', uid, blocked: !!blocked })
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!data) throw new Error('Le serveur n’est pas à jour : mettez en ligne api/_lib/shop-profile.js et api/_lib/payments-core.js puis attendez la fin du déploiement Vercel.');
+    if (!data.success) throw new Error(data.error || 'Erreur');
+    alert(blocked ? "Boutique retirée de l'annuaire." : "Boutique remise dans l'annuaire.");
   } catch (e) {
     alert('Erreur : ' + e.message);
   }
