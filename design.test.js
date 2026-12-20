@@ -38,9 +38,10 @@ test('toutes les clés utilisées par le code existent dans le dictionnaire', ()
   ['sc', 'lx', 'se', 'sa', 'di', 'fu'].forEach((v) => dyn.push('c_' + v));
   ['mot', 'quo', 'ad', 'slo', 'evt', 'cta'].forEach((c) => { dyn.push('i_' + c); [1, 2, 3, 4].forEach((n) => dyn.push('id_' + c + n)); });
   ['solid', 'lin', 'rad', 'mesh'].forEach((v) => dyn.push('k_' + v));
+  T.TPL_CATS.forEach((v) => dyn.push('tpc_' + v));
   ['none', 'thirds', 'grid', 'center'].forEach((v) => dyn.push('gd_' + v));
   ['top', 'middle', 'bottom', 'left', 'center', 'right'].forEach((v) => dyn.push('al_' + v));
-  ['rect', 'circle', 'ring', 'tri', 'star'].forEach((v) => dyn.push('sh_' + v));
+  ['rect', 'circle', 'ring', 'tri', 'star', 'diamond', 'heart', 'burst', 'arrow'].forEach((v) => dyn.push('sh_' + v));
   ['tpl', 'fmt', 'bg', 'els', 'set', 'prj', 'title', 'subtitle', 'text', 'slogan', 'quote', 'contact', 'price', 'date', 'cta', 'deco'].forEach((v) => dyn.push('t_' + v));
   ['front', 'back', 'up', 'down', 'hide', 'lock', 'dup', 'del', 'text', 'image', 'none'].forEach((v) => dyn.push('l_' + v));
   ['l', 'c', 'r'].forEach((v) => dyn.push('a_' + v));
@@ -80,7 +81,12 @@ test('formats : réseaux sociaux courants et impression', () => {
 test('règles du produit : pas d\'émoji, pas de dégradé CSS, pas de couleur orange interdite, pas de donnée envoyée', () => {
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(src), 'émoji dans design-pro.js');
   assert.ok(!/(linear|radial|conic)-gradient\(/i.test(src), 'dégradé CSS');
-  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(src), 'aucune requête réseau attendue');
+  // Seule recherche autorisée : la lecture (GET) de photos libres sur Wikimedia Commons, sans aucune donnée personnelle envoyée.
+  assert.ok(!/XMLHttpRequest|sendBeacon|WebSocket/.test(src), 'aucune autre méthode réseau');
+  assert.strictEqual((src.match(/fetch\(/g) || []).length, 1, 'un seul appel réseau : la recherche de photos libres');
+  assert.ok(!/method\s*:\s*['"](POST|PUT|PATCH|DELETE)/i.test(src) && !/\bbody\s*:\s*JSON/.test(src), 'jamais d’envoi de données');
+  const hosts = (src.match(/https?:\/\/[a-z0-9.-]+/gi) || []).filter((h) => !/w3\.org/.test(h)).map((h) => h.replace(/^https?:\/\//, ''));
+  hosts.forEach((h) => assert.ok(['commons.wikimedia.org', 'upload.wikimedia.org', 'fonts.googleapis.com'].indexOf(h) >= 0, 'hôte non prévu : ' + h));
 });
 
 test('boîte à outils : « Texte pour bio » et « Générateur d\'affiche » ouvrent le studio, avec secours', () => {
@@ -94,4 +100,19 @@ test('boîte à outils : « Texte pour bio » et « Générateur d\'affiche » o
 
 test('aucune nouvelle fonction api/*.js (limite Vercel gratuite : 12)', () => {
   assert.strictEqual(fs.readdirSync(path.join(root, 'api')).filter((f) => f.endsWith('.js')).length, 12);
+});
+
+test('modèles : plus de 30, rangés par catégorie, chacun avec son nom dans les 8 langues', () => {
+  const real = T.TPLS.filter((id) => id !== 'blank');
+  assert.ok(real.length >= 30, 'au moins 30 modèles, trouvé ' + real.length);
+  assert.strictEqual(new Set(T.TPLS).size, T.TPLS.length, 'identifiants uniques');
+  real.forEach((id) => assert.ok(T.TPL_CATS.indexOf(T.TPL_META[id]) > 0, 'catégorie manquante : ' + id));
+  T.TPL_CATS.slice(1).forEach((c) => assert.ok(real.some((id) => T.TPL_META[id] === c), 'catégorie vide : ' + c));
+  assert.deepStrictEqual(T.MISSING, [], 'traductions manquantes');
+});
+
+test('formes, formats et filtres ajoutés existent et ont leurs textes', () => {
+  ['twt_post', 'fb_event', 'web_banner', 'postcard', 'rollup'].forEach((i) => assert.ok(T.FORMATS.some((f) => f[0] === i), 'format absent : ' + i));
+  ['heart', 'burst', 'arrow', 'diamond'].forEach((k) => assert.ok(/'diamond', 'heart', 'burst', 'arrow'/.test(src) && T.DICT['sh_' + k], 'forme sans texte : ' + k));
+  ['none', 'bw', 'sepia', 'vivid', 'fade', 'warm', 'cool', 'dark'].forEach((k) => assert.ok(T.DICT['fl_' + k], 'filtre sans texte : ' + k));
 });

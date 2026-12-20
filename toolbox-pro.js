@@ -61,6 +61,8 @@
     ft_f_contact: ["Contact", "Contact", "Contacto", "Contatto", "Contacto", "Kontakt", "Mawasiliano", "Contact"],
     ft_over: ["{0} en trop", "{0} over", "{0} de más", "{0} in più", "{0} a mais", "{0} zu viel", "{0} zaidi", "{0} na likolo"],
     ft_fav_aria: ["Favori", "Favorite", "Favorito", "Preferito", "Favorito", "Favorit", "Pendwa", "Favori"],
+    ft_note_img: ["Ces lettres spéciales dépendent de votre téléphone et n’ont ni vraies polices ni couleurs. Pour de vraies polices professionnelles, des couleurs et une image prête pour un statut, passez en mode Image (en haut).", "These special letters depend on your phone and have no real fonts or colours. For real professional fonts, colours and a status-ready image, switch to Image mode (above).", "Estas letras especiales dependen de su teléfono y no tienen fuentes reales ni colores. Para fuentes profesionales, colores y una imagen lista para un estado, pase al modo Imagen (arriba).", "Queste lettere speciali dipendono dal telefono e non hanno font veri né colori. Per font professionali, colori e un’immagine pronta per uno stato, passa alla modalità Immagine (in alto).", "Estas letras especiais dependem do telefone e não têm fontes reais nem cores. Para fontes profissionais, cores e uma imagem pronta para um status, passe ao modo Imagem (acima).", "Diese Sonderbuchstaben hängen von Ihrem Telefon ab und haben weder echte Schriften noch Farben. Für professionelle Schriften, Farben und ein statusfertiges Bild wechseln Sie in den Bildmodus (oben).", "Herufi hizi maalum zinategemea simu yako na hazina fonti halisi wala rangi. Kwa fonti za kitaalamu, rangi na picha tayari kwa hali, tumia hali ya Picha (juu).", "Ba lettre oyo ya mosusu etalaka na telefone na yo mpe ezali na ba polices ya solo te to langi te. Mpo na ba polices ya mayele, ba langi mpe elilingi ya status, pona mode Elilingi (likolo)."],
+    ft_hidden: ["{0} styles masqués : votre téléphone ne sait pas les afficher.", "{0} styles hidden: your phone cannot display them.", "{0} estilos ocultos: su teléfono no puede mostrarlos.", "{0} stili nascosti: il telefono non riesce a mostrarli.", "{0} estilos ocultos: o seu telefone não consegue mostrá-los.", "{0} Stile ausgeblendet: Ihr Telefon kann sie nicht anzeigen.", "Mitindo {0} imefichwa: simu yako haiwezi kuionyesha.", "Ba styles {0} ebombami : telefone na yo ekoki te kolakisa yango."],
     ft_pad_note: ["La position utilise des espaces invisibles : le rendu peut varier un peu selon le réseau.", "Position uses invisible spaces: the result may vary slightly between apps.", "La posición usa espacios invisibles: el resultado puede variar un poco según la app.", "La posizione usa spazi invisibili: il risultato può variare un po' tra le app.", "A posição usa espaços invisíveis: o resultado pode variar um pouco consoante a app.", "Die Position nutzt unsichtbare Leerzeichen: Das Ergebnis kann je nach App leicht abweichen.", "Mahali hutumia nafasi zisizoonekana: matokeo yanaweza kutofautiana kidogo kati ya programu.", "Esika esalelaka bisika ya pamba oyo emonanaka te : ekoki kopesa ndenge mosusu na application."],
     ft_count: ["{0} styles", "{0} styles", "{0} estilos", "{0} stili", "{0} estilos", "{0} Stile", "Mitindo {0}", "Ba styles {0}"],
     // --- affiches (formats, modèles, dégradé)
@@ -1168,7 +1170,37 @@
   [['sansb', 'sans'], ['scriptb', 'sans'], ['bold', 'plain'], ['double', 'plain'], ['sansb', 'plain']].forEach(function (r) {
     addStyle('mx_' + r[0] + '_' + r[1], 'mix', { mix: [{ a: FS_A[r[0]] }, { a: FS_A[r[1]] }] });
   });
-  var FS_CATS = ['all', 'bold', 'elegant', 'clean', 'shape', 'small', 'line', 'space', 'mix', 'fav'];
+  /* Seules les familles lisibles sont proposées : les traits (lettres + signes combinés), les lettres espacées et les mélanges
+     s'affichaient en barres, points ou carrés vides sur beaucoup de téléphones. Leurs définitions restent pour les tests. */
+  var FS_CATS = ['all', 'bold', 'elegant', 'clean', 'shape', 'small', 'fav'];
+  var FS_SHOWN = { bold: 1, elegant: 1, clean: 1, shape: 1, small: 1 };
+  /* Détection de ce que le téléphone sait réellement dessiner : on compare chaque lettre au « carré vide » du système. */
+  var glyphCtx = null, glyphTofu = null, glyphCache = {}, styleOkCache = {};
+  function glyphSig(ch) {
+    var c = glyphCtx; c.clearRect(0, 0, 44, 44); c.fillStyle = '#000'; c.fillText(ch, 4, 32);
+    var d = c.getImageData(0, 0, 44, 44).data, sig = '', ink = 0, i;
+    for (i = 3; i < d.length; i += 4 * 5) { if (d[i] > 40) { ink++; sig += '1'; } else sig += '0'; }
+    return ink ? sig : '';
+  }
+  function glyphOk(ch) {
+    if (glyphCache[ch] !== undefined) return glyphCache[ch];
+    var ok = true;
+    try {
+      if (!glyphCtx) {
+        var cv = document.createElement('canvas'); cv.width = cv.height = 44; glyphCtx = cv.getContext('2d', { willReadFrequently: true }); glyphCtx.font = '28px sans-serif'; glyphCtx.textBaseline = 'alphabetic';
+        glyphTofu = [glyphSig('\u{10FFFE}'), glyphSig('\u{10FFFD}')];
+      }
+      var g = glyphSig(ch); ok = !!g && glyphTofu.indexOf(g) < 0;
+    } catch (e) { ok = true; }
+    glyphCache[ch] = ok; return ok;
+  }
+  function styleSupported(st) {
+    if (styleOkCache[st.id] !== undefined) return styleOkCache[st.id];
+    var ok = true;
+    try { Array.from(styleText('Abc1', st)).forEach(function (ch) { if (ch.trim() && !glyphOk(ch)) ok = false; }); } catch (e) { ok = true; }
+    styleOkCache[st.id] = ok; return ok;
+  }
+  function shownStyles() { return FS.filter(function (st) { return FS_SHOWN[st.cat] && !st.flip && styleSupported(st); }); }
   var FS_FRAMES = { none: ['', ''], dash: ['— ', ' —'], dot: ['· ', ' ·'], bullet: ['• ', ' •'], bar: ['| ', ' |'], bracket: ['[ ', ' ]'], paren: ['( ', ' )'], guill: ['« ', ' »'], corner: ['【 ', ' 】'], wave: ['~ ', ' ~'], star: ['✦ ', ' ✦'], diamond: ['◆ ', ' ◆'], arrow: ['▸ ', ' ◂'], check: ['', ' ✓'] };
   var FS_RULES = { none: '', thin: '─', double: '═', thick: '━', dots: '·' };
   var FS_PLATFORMS = { instagram: ['Instagram', 150], tiktok: ['TikTok', 80], whatsapp: ['WhatsApp', 139], x: ['X', 160], facebook: ['Facebook', 101] };
@@ -1238,11 +1270,11 @@
       if (o.rp === 'bottom' || o.rp === 'both') out.push(r);
       maxW = Math.max(maxW, textW(r));
     }
-    var bw = textW('⠀'); if (bw < 3) bw = textW(' ') || 4.5;
+    var padCh = glyphOk('⠁') ? '⠀' : ' ', bw = textW(padCh); if (bw < 3) bw = textW(' ') || 4.5;
     return out.map(function (l) {
       if (!l) return l;
       var pad = (o.ind | 0) + (o.al === 'c' ? Math.round((maxW - textW(l)) / 2 / bw) : o.al === 'r' ? Math.round((maxW - textW(l)) / bw) : 0);
-      return pad > 0 ? new Array(Math.min(pad, 80) + 1).join('⠀') + l : l;
+      return pad > 0 ? new Array(Math.min(pad, 80) + 1).join(padCh) + l : l;
     });
   }
   var FS_MODELS = ['free', 'pro', 'lines', 'bullets', 'arrow', 'min'];
@@ -1299,14 +1331,14 @@
       '<div class="mp-field"><label>' + esc(tr('ft_rule')) + '</label><div id="tbf-ru"></div><div id="tbf-rp"></div></div>' +
       '<p class="mp-hint">' + esc(tr('ft_pad_note')) + '</p></details>' +
       '<div class="mp-field"><label>' + esc(tr('hs_platform')) + '</label><div id="tbf-pl"></div></div>' +
-      '<div class="mp-field"><label>' + esc(tr('ft_count', FS.length)) + '</label><div id="tbf-cat"></div></div>' +
-      '<div id="tbf-out"></div><p class="mp-hint">' + esc(ctx.t('font_note')) + '</p>';
+      '<div class="mp-field"><label>' + esc(tr('ft_count', shownStyles().length)) + '</label><div id="tbf-cat"></div></div>' +
+      '<div id="tbf-out"></div><p class="mp-hint" id="tbf-hid"></p><p class="mp-hint">' + esc(tr('ft_note_img')) + '</p><p class="mp-hint">' + esc(ctx.t('font_note')) + '</p>';
     var out = q(body, '#tbf-out'), cnt = q(body, '#tbf-count'), rows = [];
     function save() { store.set('cn_tb_font2', S); }
     function render() {
       save();
       var raw = composeBio(S), base = applyCase(raw.trim() ? raw : 'Coeurnoh', S.cs), lim = FS_PLATFORMS[S.pl][1];
-      var list = FS.filter(function (st) { return S.cat === 'all' ? true : S.cat === 'fav' ? S.fav.indexOf(st.id) >= 0 : st.cat === S.cat; });
+      var list = shownStyles().filter(function (st) { return S.cat === 'all' ? true : S.cat === 'fav' ? S.fav.indexOf(st.id) >= 0 : st.cat === S.cat; });
       rows = list.map(function (st) { return arrange(styleText(base, st).split('\n'), S).join('\n'); });
       out.innerHTML = rows.length ? rows.map(function (r, i) {
         var n = Array.from(r).length, over = n > lim, fav = S.fav.indexOf(list[i].id) >= 0;
@@ -1315,6 +1347,7 @@
           '<small class="tb-fsc' + (over ? ' over' : '') + '">' + n + ' / ' + lim + (over ? ' · ' + esc(tr('ft_over', n - lim)) : '') + '</small></div>';
       }).join('') : '<p class="mp-hint">' + esc(tr('pk_none')) + '</p>';
       cnt.textContent = tr('ft_chars', Array.from(raw).length);
+      var hid = FS.filter(function (st) { return FS_SHOWN[st.cat] && !st.flip; }).length - shownStyles().length, hp = q(body, '#tbf-hid'); if (hp) hp.textContent = hid > 0 ? tr('ft_hidden', hid) : '';
       out._list = list;
     }
     on(body, 'click', function (ev) {
@@ -1965,11 +1998,11 @@
   };
 
   /* ---------------------------------------------------------------- studio de design (fichier chargé à la demande) */
-  var DESIGN_SRC = 'design-pro.js?v=20261216';
+  var DESIGN_SRC = 'design-pro.js?v=20261220';
   function loadDesign() { return ensureScript(DESIGN_SRC, function () { return !!(root.CNDesign && root.CNDesign.mountStudio); }); }
   function openDesign(body, kind, fallback) {
     var withToggle = kind === 'bio';
-    var m = withToggle && store.get('cn_tb_bio_mode', 'img') === 'txt' ? 'txt' : 'img';
+    var m = withToggle && store.get('cn_tb_bio_mode2', 'img') === 'txt' ? 'txt' : 'img';
     body.innerHTML = (withToggle ? '<div class="tb-card"><div class="tb-seg" id="tbd-mode" role="group"></div><p class="mp-hint">' + esc(tr('ds_bio_hint')) + '</p></div>' : '') +
       '<div id="tbd-host"><p class="mp-hint">' + esc(tr('ds_load')) + '</p></div>';
     var host = q(body, '#tbd-host'), token = 0;
@@ -1993,7 +2026,7 @@
     on(body, 'click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('[data-dm]') : null;
       if (!b || !body.contains(b)) return;
-      m = b.getAttribute('data-dm'); store.set('cn_tb_bio_mode', m); paint();
+      m = b.getAttribute('data-dm'); store.set('cn_tb_bio_mode2', m); paint();
     });
     paint();
   }
@@ -2040,7 +2073,7 @@
       builders[id](host);
       return true;
     },
-    _t: { styleText: styleText, fullNumber: fullNumber, makeTags: makeTags, FSTYLES: FS, DECORS: DECORS, FS_FRAMES: FS_FRAMES, applyCase: applyCase, arrange: arrange, composeBio: composeBio, ibanOk: ibanOk, cryptoUri: cryptoUri, toUnits: toUnits, ADDR_RE: ADDR_RE, coinFamily: coinFamily, CDATA: CDATA, norm: norm, TZ_C: TZ_C, FX_SOURCES: FX_SOURCES, T: T, LANGS: LANGS, COUNTRIES: COUNTRIES, qrSvg: qrSvg, wifiEsc: wifiEsc, contrast: contrast }
+    _t: { glyphOk: glyphOk, shownStyles: shownStyles, styleText: styleText, fullNumber: fullNumber, makeTags: makeTags, FSTYLES: FS, DECORS: DECORS, FS_FRAMES: FS_FRAMES, applyCase: applyCase, arrange: arrange, composeBio: composeBio, ibanOk: ibanOk, cryptoUri: cryptoUri, toUnits: toUnits, ADDR_RE: ADDR_RE, coinFamily: coinFamily, CDATA: CDATA, norm: norm, TZ_C: TZ_C, FX_SOURCES: FX_SOURCES, T: T, LANGS: LANGS, COUNTRIES: COUNTRIES, qrSvg: qrSvg, wifiEsc: wifiEsc, contrast: contrast }
   };
   root.CNToolbox = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
