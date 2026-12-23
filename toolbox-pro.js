@@ -47,6 +47,13 @@
     ft_cat_line: ["Traits", "Lines", "Líneas", "Linee", "Linhas", "Linien", "Mistari", "Ba traits"],
     ft_cat_space: ["Espacé", "Spaced", "Espaciado", "Spaziato", "Espaçado", "Gesperrt", "Nafasi", "Espacé"],
     ft_cat_mix: ["Mixte", "Mixed", "Mixto", "Misto", "Misto", "Gemischt", "Mchanganyiko", "Mélange"],
+    ft_cat_tf: ["Transformations", "Transformations", "Transformaciones", "Trasformazioni", "Transformações", "Umwandlungen", "Mabadiliko", "Bobongoli"],
+    ft_n_flip: ["Retourné : tête en bas, lu à l’envers", "Upside-down: flipped and read backwards", "Del revés: boca abajo, leído al revés", "Capovolto: sottosopra, letto al contrario", "De cabeça para baixo, lido ao contrário", "Kopfüber: auf den Kopf gestellt, rückwärts gelesen", "Kichwa chini: limegeuzwa na kusomwa kinyume", "Ya nse likolo : elongwami, ebandi na nsima"],
+    ft_n_rot: ["Lettres tournées : tête en bas, sens normal", "Rotated letters: upside-down, normal order", "Letras giradas: boca abajo, orden normal", "Lettere ruotate: sottosopra, ordine normale", "Letras rodadas: de cabeça para baixo, ordem normal", "Gedrehte Buchstaben: kopfüber, normale Reihenfolge", "Herufi zilizogeuzwa: chini juu, mpangilio wa kawaida", "Mokanda ya kobalusama : nse likolo, ndenge ya kawaida"],
+    ft_n_rev: ["Inversé : les lettres dans l’ordre inverse", "Reversed: letters in reverse order", "Invertido: letras en orden inverso", "Invertito: lettere in ordine inverso", "Invertido: letras na ordem inversa", "Umgekehrt: Buchstaben in umgekehrter Reihenfolge", "Kinyume: herufi kwa mpangilio wa kinyume", "Ya nsima : mokanda na ndenge ya nsima"],
+    ft_n_mirror: ["Miroir : inversé, lettres retournées comme dans un miroir", "Mirror: reversed, letters flipped like in a mirror", "Espejo: invertido, letras volteadas como en un espejo", "Specchio: invertito, lettere riflesse come in uno specchio", "Espelho: invertido, letras viradas como num espelho", "Spiegel: umgekehrt, Buchstaben wie im Spiegel gedreht", "Kioo: kinyume, herufi zimegeuzwa kama kwenye kioo", "Talatala : ya nsima, mokanda ebalusami lokola na talatala"],
+    ft_n_sp: ["Espacé", "Spaced", "Espaciado", "Spaziato", "Espaçado", "Gesperrt", "Nafasi", "Espacé"],
+    ft_tf_note: ["Ces transformations utilisent des caractères Unicode : elles se copient et se collent sur WhatsApp, Facebook, Instagram et TikTok. Si ton téléphone ne sait pas dessiner une lettre, elle reste normale pour éviter les carrés vides.", "These transformations use Unicode characters: copy and paste them on WhatsApp, Facebook, Instagram and TikTok. If your phone cannot draw a letter, it stays normal to avoid empty squares.", "Estas transformaciones usan caracteres Unicode: se copian y pegan en WhatsApp, Facebook, Instagram y TikTok. Si tu teléfono no sabe dibujar una letra, queda normal para evitar cuadrados vacíos.", "Queste trasformazioni usano caratteri Unicode: si copiano e incollano su WhatsApp, Facebook, Instagram e TikTok. Se il telefono non sa disegnare una lettera, resta normale per evitare quadrati vuoti.", "Estas transformações usam caracteres Unicode: copie e cole no WhatsApp, Facebook, Instagram e TikTok. Se o seu telefone não souber desenhar uma letra, ela fica normal para evitar quadrados vazios.", "Diese Umwandlungen nutzen Unicode-Zeichen: kopieren und einfügen auf WhatsApp, Facebook, Instagram und TikTok. Kann dein Telefon einen Buchstaben nicht darstellen, bleibt er normal, damit keine leeren Kästchen erscheinen.", "Mabadiliko haya hutumia herufi za Unicode: unaweza kunakili na kubandika kwenye WhatsApp, Facebook, Instagram na TikTok. Simu yako isipoweza kuchora herufi, inabaki ya kawaida ili kuepuka miraba tupu.", "Bobongoli oyo esalelaka mokanda ya Unicode : okoki kokopa mpe kotia na WhatsApp, Facebook, Instagram mpe TikTok. Soki telefone na yo ekoki te kokoma mokanda, ekotikala ya kawaida mpo na kokima ba carrés ya mpamba."],
     ft_cat_fav: ["Favoris", "Favorites", "Favoritos", "Preferiti", "Favoritos", "Favoriten", "Vipendwa", "Ba favoris"],
     ft_model: ["Modèle de bio", "Bio template", "Modelo de bio", "Modello di bio", "Modelo de bio", "Bio-Vorlage", "Kiolezo cha bio", "Modèle ya bio"],
     ft_m_free: ["Libre", "Free", "Libre", "Libero", "Livre", "Frei", "Huru", "Libre"],
@@ -444,6 +451,7 @@
       '.tb-fsb{display:flex;gap:8px;align-items:center;margin-left:auto}' +
       '.tb-star{border:1px solid var(--line);background:var(--white);color:#4a5b73;border-radius:10px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}' +
       '.tb-star.on{color:#14263f;border-color:#14263f}' +
+      '.tb-fsn{flex:1 1 100%;font-size:.72rem;font-weight:800;color:#28374f}' +
       '.tb-fsc{flex:1 1 100%;font-size:.72rem;color:#4a5b73;font-weight:700}.tb-fsc.over{color:#a32020}' +
       '.tb-det2>summary{cursor:pointer;font-weight:800;font-size:.84rem;margin-bottom:8px}' +
       '.tb-add{display:flex;gap:8px}.tb-add input{flex:1;min-width:0}';
@@ -1143,10 +1151,15 @@
     mono: { U: 0x1D670, l: 0x1D68A, d: 0x1D7F6 },
     circle: { U: 0x24B6, l: 0x24D0, circle: 1 },
     square: { U: 0x1F130, l: 0x1F130 },
+    circleb: { U: 0x1F150, l: 0x1F150 },
     paren: { U: 0x1F110, l: 0x249C },
     full: { U: 0xFF21, l: 0xFF41, d: 0xFF10 },
     small: { small: 1 }, sup: { sup: 1 }, sub: { sub: 1 }, flip: { flip: 1 }
   };
+  /* Retournements : lettres tête en bas (majuscules et minuscules) et miroir. Quand le téléphone ne sait pas dessiner UNE lettre précise,
+     on garde la lettre normale : jamais de carré vide. */
+  var FLIPU = { A: '∀', B: 'ᗺ', C: 'Ɔ', D: 'ᗡ', E: 'Ǝ', F: 'Ⅎ', G: '⅁', J: 'ſ', K: '⋊', L: '⅂', M: 'W', P: 'Ԁ', R: 'ᴚ', T: '⊥', U: '∩', V: 'Λ', W: 'M', Y: '⅄' };
+  var MIR = { a: 'ɒ', b: 'd', c: 'ɔ', d: 'b', e: 'ɘ', f: 'ꟻ', p: 'q', q: 'p', r: 'ɿ', s: 'ƨ', '3': 'Ɛ', B: 'ᗺ', C: 'Ɔ', D: 'ᗡ', E: 'Ǝ', F: 'ꟻ', J: 'Ⴑ', K: 'ꓘ', L: '⅃', N: 'И', P: 'ꟼ', Q: 'Ϙ', R: 'Я', S: 'Ƨ', Z: 'Ƹ' };
   var FS_FX = { under: '̲', dunder: '̳', over: '̅', strike: '̶', slash: '̸', dotb: '̣', tildeo: '̴', xb: '͓', tildeb: '̰' };
   var SMALL = { a: 'ᴀ', b: 'ʙ', c: 'ᴄ', d: 'ᴅ', e: 'ᴇ', f: 'ꜰ', g: 'ɢ', h: 'ʜ', i: 'ɪ', j: 'ᴊ', k: 'ᴋ', l: 'ʟ', m: 'ᴍ', n: 'ɴ', o: 'ᴏ', p: 'ᴘ', q: 'ǫ', r: 'ʀ', s: 'ꜱ', t: 'ᴛ', u: 'ᴜ', v: 'ᴠ', w: 'ᴡ', x: 'x', y: 'ʏ', z: 'ᴢ' };
   var SUP = { a: 'ᵃ', b: 'ᵇ', c: 'ᶜ', d: 'ᵈ', e: 'ᵉ', f: 'ᶠ', g: 'ᵍ', h: 'ʰ', i: 'ⁱ', j: 'ʲ', k: 'ᵏ', l: 'ˡ', m: 'ᵐ', n: 'ⁿ', o: 'ᵒ', p: 'ᵖ', r: 'ʳ', s: 'ˢ', t: 'ᵗ', u: 'ᵘ', v: 'ᵛ', w: 'ʷ', x: 'ˣ', y: 'ʸ', z: 'ᶻ', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
@@ -1157,23 +1170,24 @@
   function addStyle(id, cat, o) { o.id = id; o.cat = cat; FS.push(o); }
   [['bold', 'bold'], ['italic', 'elegant'], ['bolditalic', 'bold'], ['scriptb', 'elegant'], ['script', 'elegant'], ['fraktur', 'elegant'], ['frakturb', 'elegant'], ['double', 'elegant'],
     ['sansb', 'bold'], ['sans', 'clean'], ['sansi', 'clean'], ['sansbi', 'bold'], ['mono', 'clean'], ['circle', 'shape'], ['square', 'shape'], ['paren', 'shape'], ['full', 'clean'],
-    ['small', 'small'], ['sup', 'small'], ['sub', 'small'], ['flip', 'mix']].forEach(function (r) { addStyle(r[0], r[1], { a: FS_A[r[0]], flip: r[0] === 'flip' }); });
+    ['small', 'small'], ['sup', 'small'], ['sub', 'small'], ['flip', 'tf'], ['circleb', 'shape']].forEach(function (r) { addStyle(r[0], r[1], { a: FS_A[r[0]], flip: r[0] === 'flip' }); });
+  addStyle('rot', 'tf', { rot: 1 }); addStyle('rev', 'tf', { rev: 1 }); addStyle('mirror', 'tf', { mirror: 1 });
   Object.keys(FS_FX).forEach(function (k) { addStyle('fx_' + k, 'line', { a: FS_A.plain, comb: FS_FX[k] }); });
   ['bold', 'sansb', 'scriptb', 'frakturb', 'mono', 'double'].forEach(function (b) {
     ['under', 'strike', 'over'].forEach(function (fx) { addStyle(b + '_' + fx, 'line', { a: FS_A[b], comb: FS_FX[fx] }); });
   });
   addStyle('bold_dunder', 'line', { a: FS_A.bold, comb: FS_FX.dunder });
   addStyle('sansbi_under', 'line', { a: FS_A.sansbi, comb: FS_FX.under });
-  [['plain', ' '], ['plain', '·'], ['plain', '-'], ['sansb', ' '], ['sansb', '·'], ['small', ' '], ['small', '·'], ['bold', ' '], ['bold', '·'], ['sans', ' ']].forEach(function (r) {
-    addStyle('sp_' + r[0] + '_' + (r[1] === ' ' ? 'sp' : r[1] === '·' ? 'dot' : 'dash'), 'space', { a: FS_A[r[0]], sep: r[1] });
+  [['plain', ' '], ['plain', '·'], ['plain', '-'], ['sansb', ' '], ['sansb', '·'], ['small', ' '], ['small', '·'], ['bold', ' '], ['bold', '·'], ['sans', ' '], ['plain', '•'], ['plain', '✦']].forEach(function (r) {
+    addStyle('sp_' + r[0] + '_' + (r[1] === ' ' ? 'sp' : r[1] === '·' ? 'dot' : r[1] === '•' ? 'bul' : r[1] === '✦' ? 'star' : 'dash'), 'tf', { a: FS_A[r[0]], sep: r[1] });
   });
   [['sansb', 'sans'], ['scriptb', 'sans'], ['bold', 'plain'], ['double', 'plain'], ['sansb', 'plain']].forEach(function (r) {
     addStyle('mx_' + r[0] + '_' + r[1], 'mix', { mix: [{ a: FS_A[r[0]] }, { a: FS_A[r[1]] }] });
   });
   /* Seules les familles lisibles sont proposées : les traits (lettres + signes combinés), les lettres espacées et les mélanges
      s'affichaient en barres, points ou carrés vides sur beaucoup de téléphones. Leurs définitions restent pour les tests. */
-  var FS_CATS = ['all', 'bold', 'elegant', 'clean', 'shape', 'small', 'fav'];
-  var FS_SHOWN = { bold: 1, elegant: 1, clean: 1, shape: 1, small: 1 };
+  var FS_CATS = ['all', 'bold', 'elegant', 'clean', 'shape', 'small', 'tf', 'fav'];
+  var FS_SHOWN = { bold: 1, elegant: 1, clean: 1, shape: 1, small: 1, tf: 1 };
   /* Détection de ce que le téléphone sait réellement dessiner : on compare chaque lettre au « carré vide » du système. */
   var glyphCtx = null, glyphTofu = null, glyphCache = {}, styleOkCache = {};
   function glyphSig(ch) {
@@ -1200,8 +1214,8 @@
     try { Array.from(styleText('Abc1', st)).forEach(function (ch) { if (ch.trim() && !glyphOk(ch)) ok = false; }); } catch (e) { ok = true; }
     styleOkCache[st.id] = ok; return ok;
   }
-  function shownStyles() { return FS.filter(function (st) { return FS_SHOWN[st.cat] && !st.flip && styleSupported(st); }); }
-  var FS_FRAMES = { none: ['', ''], dash: ['— ', ' —'], dot: ['· ', ' ·'], bullet: ['• ', ' •'], bar: ['| ', ' |'], bracket: ['[ ', ' ]'], paren: ['( ', ' )'], guill: ['« ', ' »'], corner: ['【 ', ' 】'], wave: ['~ ', ' ~'], star: ['✦ ', ' ✦'], diamond: ['◆ ', ' ◆'], arrow: ['▸ ', ' ◂'], check: ['', ' ✓'] };
+  function shownStyles() { return FS.filter(function (st) { return FS_SHOWN[st.cat] && styleSupported(st); }); }
+  var FS_FRAMES = { none: ['', ''], dash: ['— ', ' —'], dot: ['· ', ' ·'], bullet: ['• ', ' •'], bar: ['| ', ' |'], bracket: ['[ ', ' ]'], paren: ['( ', ' )'], guill: ['« ', ' »'], corner: ['【 ', ' 】'], wave: ['~ ', ' ~'], star: ['✦ ', ' ✦'], diamond: ['◆ ', ' ◆'], arrow: ['▸ ', ' ◂'], check: ['', ' ✓'], flower: ['✿ ', ' ✿'], heart: ['♡ ', ' ♡'], crown: ['♛ ', ' ♛'], spark: ['✧ ', ' ✧'], leaf: ['❦ ', ' ❦'], cross: ['✞ ', ' ✞'] };
   var FS_RULES = { none: '', thin: '─', double: '═', thick: '━', dots: '·' };
   var FS_PLATFORMS = { instagram: ['Instagram', 150], tiktok: ['TikTok', 80], whatsapp: ['WhatsApp', 139], x: ['X', 160], facebook: ['Facebook', 101] };
   var DECORS = Object.keys(FS_FRAMES);
@@ -1221,12 +1235,26 @@
     Array.from(str).forEach(function (ch) { var c = ch.charCodeAt(0); if (c >= 0x300 && c <= 0x36f && u.length) u[u.length - 1] += ch; else u.push(ch); });
     return u;
   }
+  function okOr(g, d) { return g && glyphOk(g) ? g : d; }
+  function flipChar(ch) {
+    var lo = ch.toLowerCase(), base = FLIP[lo];
+    if (ch !== lo && FLIPU[ch]) return okOr(FLIPU[ch], base || ch);
+    return base ? okOr(base, ch) : ch;
+  }
+  function mirrorUnit(u) { var m = MIR[u.charAt(0)]; return m && glyphOk(m) ? m + u.slice(1) : u; }
   /* Garde les accents : on style la lettre de base, puis on remet les accents combinés après. */
   function styleText(text, st) {
     var s = stripToBase(String(text || '')).replace(/\r/g, ''), chars = Array.from(s), out = '', i, ch, c;
-    if (st.flip) {
-      for (i = chars.length - 1; i >= 0; i--) { ch = chars[i]; if (/[̀-ͯ]/.test(ch)) continue; out += FLIP[ch.toLowerCase()] || ch; }
-      return out;
+    if (st.flip || st.rot) {
+      var fl = [];
+      for (i = 0; i < chars.length; i++) { ch = chars[i]; if (/[̀-ͯ]/.test(ch)) continue; fl.push(flipChar(ch)); }
+      return (st.flip ? fl.reverse() : fl).join('');
+    }
+    if (st.rev || st.mirror) {
+      return s.split('\n').map(function (line) {
+        var u = units(line).reverse();
+        return (st.mirror ? u.map(mirrorUnit) : u).join('');
+      }).join('\n');
     }
     if (st.mix) {
       var m = /^(\s*\S+)([\s\S]*)$/.exec(s);
@@ -1332,7 +1360,7 @@
       '<p class="mp-hint">' + esc(tr('ft_pad_note')) + '</p></details>' +
       '<div class="mp-field"><label>' + esc(tr('hs_platform')) + '</label><div id="tbf-pl"></div></div>' +
       '<div class="mp-field"><label>' + esc(tr('ft_count', shownStyles().length)) + '</label><div id="tbf-cat"></div></div>' +
-      '<div id="tbf-out"></div><p class="mp-hint" id="tbf-hid"></p><p class="mp-hint">' + esc(tr('ft_note_img')) + '</p><p class="mp-hint">' + esc(ctx.t('font_note')) + '</p>';
+      '<p class="mp-hint" id="tbf-tfn"></p><div id="tbf-out"></div><p class="mp-hint" id="tbf-hid"></p><p class="mp-hint">' + esc(tr('ft_note_img')) + '</p><p class="mp-hint">' + esc(ctx.t('font_note')) + '</p>';
     var out = q(body, '#tbf-out'), cnt = q(body, '#tbf-count'), rows = [];
     function save() { store.set('cn_tb_font2', S); }
     function render() {
@@ -1342,12 +1370,13 @@
       rows = list.map(function (st) { return arrange(styleText(base, st).split('\n'), S).join('\n'); });
       out.innerHTML = rows.length ? rows.map(function (r, i) {
         var n = Array.from(r).length, over = n > lim, fav = S.fav.indexOf(list[i].id) >= 0;
-        return '<div class="mp-out tb-fs"><span class="mp-out-text">' + esc(r) + '</span><div class="tb-fsb"><button type="button" class="mp-copy" data-i="' + i + '">' + esc(ctx.t('copy')) + '</button>' +
+        return '<div class="mp-out tb-fs"><span class="mp-out-text">' + esc(r) + '</span>' + (list[i].cat === 'tf' ? '<small class="tb-fsn">' + esc(tr('ft_n_' + (/^sp_/.test(list[i].id) ? 'sp' : list[i].id))) + '</small>' : '') + '<div class="tb-fsb"><button type="button" class="mp-copy" data-i="' + i + '">' + esc(ctx.t('copy')) + '</button>' +
           '<button type="button" class="tb-star' + (fav ? ' on' : '') + '" data-star="' + esc(list[i].id) + '" aria-pressed="' + fav + '" aria-label="' + esc(tr('ft_fav_aria')) + '">' + (fav ? STAR : STAR_O) + '</button></div>' +
           '<small class="tb-fsc' + (over ? ' over' : '') + '">' + n + ' / ' + lim + (over ? ' · ' + esc(tr('ft_over', n - lim)) : '') + '</small></div>';
       }).join('') : '<p class="mp-hint">' + esc(tr('pk_none')) + '</p>';
       cnt.textContent = tr('ft_chars', Array.from(raw).length);
-      var hid = FS.filter(function (st) { return FS_SHOWN[st.cat] && !st.flip; }).length - shownStyles().length, hp = q(body, '#tbf-hid'); if (hp) hp.textContent = hid > 0 ? tr('ft_hidden', hid) : '';
+      var tfn = q(body, '#tbf-tfn'); if (tfn) tfn.textContent = S.cat === 'tf' ? tr('ft_tf_note') : '';
+      var hid = FS.filter(function (st) { return FS_SHOWN[st.cat]; }).length - shownStyles().length, hp = q(body, '#tbf-hid'); if (hp) hp.textContent = hid > 0 ? tr('ft_hidden', hid) : '';
       out._list = list;
     }
     on(body, 'click', function (ev) {
@@ -1998,7 +2027,7 @@
   };
 
   /* ---------------------------------------------------------------- studio de design (fichier chargé à la demande) */
-  var DESIGN_SRC = 'design-pro.js?v=20261220';
+  var DESIGN_SRC = 'design-pro.js?v=20261224';
   function loadDesign() { return ensureScript(DESIGN_SRC, function () { return !!(root.CNDesign && root.CNDesign.mountStudio); }); }
   function openDesign(body, kind, fallback) {
     var withToggle = kind === 'bio';

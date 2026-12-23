@@ -33,44 +33,138 @@
   function mix(h1, h2, t) { var a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16), r = [16, 8, 0].map(function (s) { return Math.round((a >> s & 255) * (1 - t) + (b >> s & 255) * t); }); return '#' + r.map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
 
   /* ================================================================ POLICES */
-  var DXC = ['sc', 'lx', 'se', 'sa', 'di', 'fu'];
+  var DXC = ['sa', 'ge', 'mi', 'lx', 'se', 'di', 'hl', 'ft', 'sc', 'hw', 'fu', 'sm'];
   function fL(id, n, c, fam, files, fb) { var ws = Object.keys(files).map(Number).sort(function (a, b) { return a - b; }); return { id: id, n: n, c: c, fam: fam, files: files, ws: ws, fb: fb, g: '' }; }
   function fG(id, n, c, gfam, ws, fb) { return { id: id, n: n, c: c, fam: n, files: null, ws: ws, fb: fb, g: gfam }; }
   var SER = 'Georgia, serif', SAN = 'Arial, sans-serif', IMP = 'Impact, sans-serif', CUR = 'cursive';
   var FONTS = [
-    fL('cho', 'Chorus', 'sc', 'CN Chorus', { 400: 'cn-cho-400.woff2' }, CUR),
-    fG('gv', 'Great Vibes', 'sc', 'Great+Vibes', [400], CUR), fG('dan', 'Dancing Script', 'sc', 'Dancing+Script:wght@400;700', [400, 700], CUR),
-    fG('pac', 'Pacifico', 'sc', 'Pacifico', [400], CUR), fG('sat', 'Satisfy', 'sc', 'Satisfy', [400], CUR),
-    fG('all', 'Allura', 'sc', 'Allura', [400], CUR), fG('sac', 'Sacramento', 'sc', 'Sacramento', [400], CUR),
-    fG('abr', 'Alex Brush', 'sc', 'Alex+Brush', [400], CUR), fG('par', 'Parisienne', 'sc', 'Parisienne', [400], CUR),
-    fG('yel', 'Yellowtail', 'sc', 'Yellowtail', [400], CUR), fG('kau', 'Kaushan Script', 'sc', 'Kaushan+Script', [400], CUR),
-    fG('lob', 'Lobster', 'sc', 'Lobster', [400], CUR), fG('cav', 'Caveat', 'sc', 'Caveat:wght@400;700', [400, 700], CUR),
-    fG('pla', 'Playfair Display', 'lx', 'Playfair+Display:wght@400;700', [400, 700], SER), fG('cor', 'Cormorant Garamond', 'lx', 'Cormorant+Garamond:wght@400;700', [400, 700], SER),
-    fG('bod', 'Bodoni Moda', 'lx', 'Bodoni+Moda:wght@400;700', [400, 700], SER), fG('cin', 'Cinzel', 'lx', 'Cinzel:wght@400;700', [400, 700], SER),
-    fG('dms', 'DM Serif Display', 'lx', 'DM+Serif+Display', [400], SER), fG('mar', 'Marcellus', 'lx', 'Marcellus', [400], SER),
-    fG('ita', 'Italiana', 'lx', 'Italiana', [400], SER), fG('ten', 'Tenor Sans', 'lx', 'Tenor+Sans', [400], SAN), fG('poi', 'Poiret One', 'lx', 'Poiret+One', [400], SAN),
+    /* Sans modernes */
+    fL('mon', 'Montserrat', 'sa', 'CN Montserrat', { 500: 'cn-f-mont-500.woff', 800: 'cn-f-mont-800.woff' }, SAN),
+    fL('pop', 'Poppins', 'sa', 'CN Pop', { 500: 'cn-pop-500.woff2', 700: 'cn-pop-700.woff2' }, SAN),
+    fL('adv', 'Adventor', 'sa', 'CN Adventor', { 400: 'cn-adv-400.woff2', 700: 'cn-adv-700.woff2' }, SAN),
+    fG('ral', 'Raleway', 'sa', 'Raleway:wght@400;700', [400, 700], SAN),
+    fG('nun', 'Nunito', 'sa', 'Nunito:wght@400;700', [400, 700], SAN),
+    fG('rub', 'Rubik', 'sa', 'Rubik:wght@400;700', [400, 700], SAN),
+    fG('dmsa', 'DM Sans', 'sa', 'DM+Sans:wght@400;700', [400, 700], SAN),
+    fG('man', 'Manrope', 'sa', 'Manrope:wght@400;700', [400, 700], SAN),
+    fG('wor', 'Work Sans', 'sa', 'Work+Sans:wght@400;700', [400, 700], SAN),
+    fG('pjs', 'Plus Jakarta Sans', 'sa', 'Plus+Jakarta+Sans:wght@400;700', [400, 700], SAN),
+    fG('lex', 'Lexend', 'sa', 'Lexend:wght@400;700', [400, 700], SAN),
+    /* Géométriques */
+    fG('lsp', 'League Spartan', 'ge', 'League+Spartan:wght@400;700', [400, 700], SAN),
+    fG('urb', 'Urbanist', 'ge', 'Urbanist:wght@400;700', [400, 700], SAN),
+    fG('out', 'Outfit', 'ge', 'Outfit:wght@400;700', [400, 700], SAN),
+    fG('sor', 'Sora', 'ge', 'Sora:wght@400;700', [400, 700], SAN),
+    fG('jos', 'Josefin Sans', 'ge', 'Josefin+Sans:wght@400;700', [400, 700], SAN),
+    fG('mal', 'Montserrat Alternates', 'ge', 'Montserrat+Alternates:wght@400;700', [400, 700], SAN),
+    fG('syn', 'Syne', 'ge', 'Syne:wght@400;800', [400, 800], SAN),
+    /* Minimalistes */
+    fG('jst', 'Jost', 'mi', 'Jost:wght@400;700', [400, 700], SAN),
+    fG('que', 'Questrial', 'mi', 'Questrial', [400], SAN),
+    fG('kar', 'Karla', 'mi', 'Karla:wght@400;700', [400, 700], SAN),
+    fG('qui', 'Quicksand', 'mi', 'Quicksand:wght@400;700', [400, 700], SAN),
+    fG('ten', 'Tenor Sans', 'mi', 'Tenor+Sans', [400], SAN),
+    fG('poi', 'Poiret One', 'mi', 'Poiret+One', [400], SAN),
+    /* Élégantes */
+    fG('pla', 'Playfair Display', 'lx', 'Playfair+Display:wght@400;700', [400, 700], SER),
+    fG('cor', 'Cormorant Garamond', 'lx', 'Cormorant+Garamond:wght@400;700', [400, 700], SER),
+    fG('bod', 'Bodoni Moda', 'lx', 'Bodoni+Moda:wght@400;700', [400, 700], SER),
+    fG('cin', 'Cinzel', 'lx', 'Cinzel:wght@400;700', [400, 700], SER),
+    fG('dms', 'DM Serif Display', 'lx', 'DM+Serif+Display', [400], SER),
+    fG('mar', 'Marcellus', 'lx', 'Marcellus', [400], SER),
+    fG('ita', 'Italiana', 'lx', 'Italiana', [400], SER),
+    fG('pra', 'Prata', 'lx', 'Prata', [400], SER),
+    fG('gil', 'Gilda Display', 'lx', 'Gilda+Display', [400], SER),
+    fG('bel', 'Bellefair', 'lx', 'Bellefair', [400], SER),
+    /* Éditoriales */
     fL('lora', 'Lora', 'se', 'CN Lora', { 400: 'cn-f-lora-400.woff', 700: 'cn-f-lora-700.woff' }, SER),
     fL('cri', 'Crimson Text', 'se', 'CN Crimson', { 400: 'cn-f-crimson.woff', 700: 'cn-f-crimson-b.woff' }, SER),
     fL('cri_i', 'Crimson Italique', 'se', 'CN Crimson It', { 400: 'cn-f-crimson-i.woff' }, SER),
     fL('car', 'Cardo', 'se', 'CN Cardo', { 400: 'cn-f-cardo.woff', 700: 'cn-f-cardo-b.woff' }, SER),
     fL('car_i', 'Cardo Italique', 'se', 'CN Cardo It', { 400: 'cn-f-cardo-i.woff' }, SER),
     fL('pag', 'Pagella', 'se', 'CN Pagella', { 400: 'cn-pag-400.woff2', 700: 'cn-pag-700.woff2' }, SER),
-    fL('bon', 'Bonum', 'se', 'CN Bonum', { 700: 'cn-bon-700.woff2' }, SER), fL('sch', 'Schola', 'se', 'CN Schola', { 700: 'cn-sch-700.woff2' }, SER),
-    fG('lib', 'Libre Baskerville', 'se', 'Libre+Baskerville:wght@400;700', [400, 700], SER), fG('mer', 'Merriweather', 'se', 'Merriweather:wght@400;700', [400, 700], SER),
-    fL('mon', 'Montserrat', 'sa', 'CN Montserrat', { 500: 'cn-f-mont-500.woff', 800: 'cn-f-mont-800.woff' }, SAN),
-    fL('pop', 'Poppins', 'sa', 'CN Pop', { 500: 'cn-pop-500.woff2', 700: 'cn-pop-700.woff2' }, SAN),
-    fL('adv', 'Adventor', 'sa', 'CN Adventor', { 400: 'cn-adv-400.woff2', 700: 'cn-adv-700.woff2' }, SAN),
-    fG('ral', 'Raleway', 'sa', 'Raleway:wght@400;700', [400, 700], SAN), fG('jos', 'Josefin Sans', 'sa', 'Josefin+Sans:wght@400;700', [400, 700], SAN),
-    fG('nun', 'Nunito', 'sa', 'Nunito:wght@400;700', [400, 700], SAN), fG('rub', 'Rubik', 'sa', 'Rubik:wght@400;700', [400, 700], SAN),
-    fG('mal', 'Montserrat Alternates', 'sa', 'Montserrat+Alternates:wght@400;700', [400, 700], SAN),
-    fL('ant', 'Anton', 'di', 'CN Anton', { 400: 'cn-f-anton.woff' }, IMP), fL('arc', 'Archivo Black', 'di', 'CN Archivo Black', { 400: 'cn-f-archivoblack.woff' }, 'Arial Black, sans-serif'),
-    fG('beb', 'Bebas Neue', 'di', 'Bebas+Neue', [400], IMP), fG('osw', 'Oswald', 'di', 'Oswald:wght@400;700', [400, 700], IMP),
-    fG('tek', 'Teko', 'di', 'Teko:wght@400;700', [400, 700], IMP), fG('abf', 'Abril Fatface', 'di', 'Abril+Fatface', [400], SER),
-    fG('rig', 'Righteous', 'di', 'Righteous', [400], 'Arial Black, sans-serif'), fG('lil', 'Lilita One', 'di', 'Lilita+One', [400], 'Arial Black, sans-serif'),
-    fG('pas', 'Passion One', 'di', 'Passion+One:wght@400;700', [400, 700], IMP), fG('shr', 'Shrikhand', 'di', 'Shrikhand', [400], SER), fG('mon2', 'Monoton', 'di', 'Monoton', [400], IMP),
+    fL('bon', 'Bonum', 'se', 'CN Bonum', { 700: 'cn-bon-700.woff2' }, SER),
+    fL('sch', 'Schola', 'se', 'CN Schola', { 700: 'cn-sch-700.woff2' }, SER),
+    fG('lib', 'Libre Baskerville', 'se', 'Libre+Baskerville:wght@400;700', [400, 700], SER),
+    fG('mer', 'Merriweather', 'se', 'Merriweather:wght@400;700', [400, 700], SER),
+    fG('ssf', 'Source Serif 4', 'se', 'Source+Serif+4:wght@400;700', [400, 700], SER),
+    fG('fra', 'Fraunces', 'se', 'Fraunces:wght@400;700', [400, 700], SER),
+    fG('ebg', 'EB Garamond', 'se', 'EB+Garamond:wght@400;700', [400, 700], SER),
+    fG('spe', 'Spectral', 'se', 'Spectral:wght@400;700', [400, 700], SER),
+    /* Publicité */
+    fL('arc', 'Archivo Black', 'di', 'CN Archivo Black', { 400: 'cn-f-archivoblack.woff' }, 'Arial Black, sans-serif'),
+    fG('abf', 'Abril Fatface', 'di', 'Abril+Fatface', [400], SER),
+    fG('rig', 'Righteous', 'di', 'Righteous', [400], 'Arial Black, sans-serif'),
+    fG('lil', 'Lilita One', 'di', 'Lilita+One', [400], 'Arial Black, sans-serif'),
+    fG('pas', 'Passion One', 'di', 'Passion+One:wght@400;700', [400, 700], IMP),
+    fG('shr', 'Shrikhand', 'di', 'Shrikhand', [400], SER),
+    fG('bow', 'Bowlby One', 'di', 'Bowlby+One', [400], 'Arial Black, sans-serif'),
+    fG('alf', 'Alfa Slab One', 'di', 'Alfa+Slab+One', [400], SER),
+    fG('ram', 'Rammetto One', 'di', 'Rammetto+One', [400], 'Arial Black, sans-serif'),
+    fG('tit', 'Titan One', 'di', 'Titan+One', [400], 'Arial Black, sans-serif'),
+    fG('luc', 'Luckiest Guy', 'di', 'Luckiest+Guy', [400], 'Arial Black, sans-serif'),
+    fG('cha', 'Chango', 'di', 'Chango', [400], 'Arial Black, sans-serif'),
+    /* Titres condensés */
+    fL('ant', 'Anton', 'hl', 'CN Anton', { 400: 'cn-f-anton.woff' }, IMP),
+    fG('beb', 'Bebas Neue', 'hl', 'Bebas+Neue', [400], IMP),
+    fG('osw', 'Oswald', 'hl', 'Oswald:wght@400;700', [400, 700], IMP),
+    fG('tek', 'Teko', 'hl', 'Teko:wght@400;700', [400, 700], IMP),
+    fG('bar', 'Barlow Condensed', 'hl', 'Barlow+Condensed:wght@400;700', [400, 700], IMP),
+    fG('fja', 'Fjalla One', 'hl', 'Fjalla+One', [400], IMP),
+    fG('big', 'Big Shoulders Display', 'hl', 'Big+Shoulders+Display:wght@400;800', [400, 800], IMP),
+    fG('sta', 'Staatliches', 'hl', 'Staatliches', [400], IMP),
+    fG('leg', 'League Gothic', 'hl', 'League+Gothic', [400], IMP),
+    /* Futuristes */
+    fG('orb', 'Orbitron', 'ft', 'Orbitron:wght@400;700', [400, 700], SAN),
+    fG('rus', 'Russo One', 'ft', 'Russo+One', [400], SAN),
+    fG('aud', 'Audiowide', 'ft', 'Audiowide', [400], SAN),
+    fG('exo', 'Exo 2', 'ft', 'Exo+2:wght@400;700', [400, 700], SAN),
+    fG('raj', 'Rajdhani', 'ft', 'Rajdhani:wght@400;700', [400, 700], SAN),
+    fG('mic', 'Michroma', 'ft', 'Michroma', [400], SAN),
+    fG('syc', 'Syncopate', 'ft', 'Syncopate:wght@400;700', [400, 700], SAN),
+    fG('mon2', 'Monoton', 'ft', 'Monoton', [400], IMP),
+    /* Écriture calligraphique */
+    fL('cho', 'Chorus', 'sc', 'CN Chorus', { 400: 'cn-cho-400.woff2' }, CUR),
+    fG('gv', 'Great Vibes', 'sc', 'Great+Vibes', [400], CUR),
+    fG('dan', 'Dancing Script', 'sc', 'Dancing+Script:wght@400;700', [400, 700], CUR),
+    fG('pac', 'Pacifico', 'sc', 'Pacifico', [400], CUR),
+    fG('sat', 'Satisfy', 'sc', 'Satisfy', [400], CUR),
+    fG('all', 'Allura', 'sc', 'Allura', [400], CUR),
+    fG('sac', 'Sacramento', 'sc', 'Sacramento', [400], CUR),
+    fG('abr', 'Alex Brush', 'sc', 'Alex+Brush', [400], CUR),
+    fG('par', 'Parisienne', 'sc', 'Parisienne', [400], CUR),
+    fG('yel', 'Yellowtail', 'sc', 'Yellowtail', [400], CUR),
+    fG('kau', 'Kaushan Script', 'sc', 'Kaushan+Script', [400], CUR),
+    fG('lob', 'Lobster', 'sc', 'Lobster', [400], CUR),
+    fG('cou', 'Courgette', 'sc', 'Courgette', [400], CUR),
+    fG('mrd', 'Mr Dafoe', 'sc', 'Mr+Dafoe', [400], CUR),
+    fG('nor', 'Norican', 'sc', 'Norican', [400], CUR),
+    /* Écriture à la main */
+    fG('cav', 'Caveat', 'hw', 'Caveat:wght@400;700', [400, 700], CUR),
+    fG('per', 'Permanent Marker', 'hw', 'Permanent+Marker', [400], CUR),
+    fG('ama', 'Amatic SC', 'hw', 'Amatic+SC:wght@400;700', [400, 700], CUR),
+    fG('glo', 'Gloria Hallelujah', 'hw', 'Gloria+Hallelujah', [400], CUR),
+    fG('pat', 'Patrick Hand', 'hw', 'Patrick+Hand', [400], CUR),
+    fG('shi', 'Shadows Into Light', 'hw', 'Shadows+Into+Light', [400], CUR),
+    fG('hom', 'Homemade Apple', 'hw', 'Homemade+Apple', [400], CUR),
+    fG('han', 'Handlee', 'hw', 'Handlee', [400], CUR),
+    fG('ree', 'Reenie Beanie', 'hw', 'Reenie+Beanie', [400], CUR),
+    /* Décoratives */
     fL('com', 'Comic Relief', 'fu', 'CN Comic', { 400: 'cn-f-comic.woff', 700: 'cn-f-comic-b.woff' }, 'Comic Sans MS, cursive'),
-    fG('fre', 'Fredoka', 'fu', 'Fredoka:wght@400;700', [400, 700], SAN), fG('per', 'Permanent Marker', 'fu', 'Permanent+Marker', [400], CUR),
-    fG('ama', 'Amatic SC', 'fu', 'Amatic+SC:wght@400;700', [400, 700], CUR), fG('glo', 'Gloria Hallelujah', 'fu', 'Gloria+Hallelujah', [400], CUR), fG('pat', 'Patrick Hand', 'fu', 'Patrick+Hand', [400], CUR)
+    fG('fre', 'Fredoka', 'fu', 'Fredoka:wght@400;700', [400, 700], SAN),
+    fG('bun', 'Bungee', 'fu', 'Bungee', [400], 'Arial Black, sans-serif'),
+    fG('spe2', 'Special Elite', 'fu', 'Special+Elite', [400], 'Courier New, monospace'),
+    fG('rye', 'Rye', 'fu', 'Rye', [400], SER),
+    fG('cab', 'Cabin Sketch', 'fu', 'Cabin+Sketch:wght@400;700', [400, 700], CUR),
+    fG('yes', 'Yeseva One', 'fu', 'Yeseva+One', [400], SER),
+    /* Petits textes */
+    fG('int', 'Inter', 'sm', 'Inter:wght@400;700', [400, 700], SAN),
+    fG('sso', 'Source Sans 3', 'sm', 'Source+Sans+3:wght@400;700', [400, 700], SAN),
+    fG('ops', 'Open Sans', 'sm', 'Open+Sans:wght@400;700', [400, 700], SAN),
+    fG('rob', 'Roboto', 'sm', 'Roboto:wght@400;700', [400, 700], SAN),
+    fG('lat', 'Lato', 'sm', 'Lato:wght@400;700', [400, 700], SAN),
+    fG('nos', 'Noto Sans', 'sm', 'Noto+Sans:wght@400;700', [400, 700], SAN),
+    fG('ibm', 'IBM Plex Sans', 'sm', 'IBM+Plex+Sans:wght@400;700', [400, 700], SAN)
   ];
   var FBY = {}; FONTS.forEach(function (f) { FBY[f.id] = f; });
   var FLEGACY = { mod: 'mon', cla: 'lora', imp: 'ant', dis: 'mon' };
@@ -158,7 +252,10 @@
   function rng(seed) { var s = seed >>> 0 || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
   function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
   var texCache = {}, texKeys = [];
+  var texSmall = {};
   function cached(key, make) {
+    var sz = /(\d+)x(\d+)/.exec(key), small = sz && +sz[1] * +sz[2] <= 60000;
+    if (small) { if (!texSmall[key]) { if (Object.keys(texSmall).length > 160) texSmall = {}; texSmall[key] = make(); } return texSmall[key]; }
     if (texCache[key]) return texCache[key];
     var v = make(); texCache[key] = v; texKeys.push(key); if (texKeys.length > 10) delete texCache[texKeys.shift()];
     return v;
@@ -610,6 +707,100 @@
       c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, y + bh - Math.max(2, m * 0.004), W, Math.max(2, m * 0.004));
     }
   };
+  /* --- Nouvelles scènes : technologie, architecture, abstrait */
+  SC.circuit = function (c, W, H, p, R) {
+    var m = Math.sqrt(W * H), cell = m * 0.045, gx = Math.ceil(W / cell) + 1, gy = Math.ceil(H / cell) + 1, n, j, k;
+    skyV(c, W, H, [[0, dk(p.a, 0.35)], [1, p.b]]);
+    glowAt(c, W * (0.3 + R() * 0.4), H * (0.3 + R() * 0.4), m * 0.7, p.b, 0.4);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    for (k = 0; k < 6; k++) {
+      var cx = Math.round(R() * (gx - 4)) * cell, cy = Math.round(R() * (gy - 3)) * cell, cw = cell * (2 + (R() * 2 | 0)), ch = cell * 2;
+      c.fillStyle = rgba(dk(p.a, 0.3), 0.85); c.strokeStyle = rgba(lt(p.b, 0.3), 0.55); c.lineWidth = Math.max(1.2, m * 0.0028);
+      c.fillRect(cx, cy, cw, ch); c.strokeRect(cx, cy, cw, ch);
+      for (j = 1; j < cw / cell * 2; j++) { c.beginPath(); c.moveTo(cx + j * cell / 2, cy); c.lineTo(cx + j * cell / 2, cy - cell * 0.35); c.moveTo(cx + j * cell / 2, cy + ch); c.lineTo(cx + j * cell / 2, cy + ch + cell * 0.35); c.stroke(); }
+    }
+    for (n = 0; n < 48; n++) {
+      var x = Math.round(R() * gx), y = Math.round(R() * gy), len = 3 + (R() * 8 | 0), col = R() > 0.55 ? p.d : lt(p.b, 0.35), dir = R() * 8 | 0;
+      c.strokeStyle = rgba(col, 0.3 + R() * 0.4); c.lineWidth = Math.max(1.2, m * 0.0028);
+      c.beginPath(); c.moveTo(x * cell, y * cell);
+      for (j = 0; j < len; j++) {
+        if (R() > 0.55) dir = (dir + (R() > 0.5 ? 1 : 7)) % 8;
+        x += Math.round(Math.cos(dir * Math.PI / 4)); y += Math.round(Math.sin(dir * Math.PI / 4)); c.lineTo(x * cell, y * cell);
+      }
+      c.stroke();
+      c.fillStyle = dk(p.a, 0.2); c.strokeStyle = rgba(col, 0.95); c.lineWidth = Math.max(1.4, m * 0.003);
+      c.beginPath(); c.arc(x * cell, y * cell, cell * 0.2, 0, 6.2832); c.fill(); c.stroke();
+    }
+    glowAt(c, W * 0.5, H * 0.5, m * 0.45, p.d, 0.12);
+  };
+  SC.datagrid = function (c, W, H, p, R) {
+    var m = Math.sqrt(W * H), cw = W / 22, cols = Math.ceil(W / cw), sq = cw * 0.62, x, y, cx, r;
+    skyV(c, W, H, [[0, dk(p.a, 0.25)], [1, p.b]]);
+    glowAt(c, W * 0.5, H * 0.9, m * 0.85, p.d, 0.25);
+    c.strokeStyle = rgba(p.d, 0.09); c.lineWidth = 1;
+    for (x = 0; x <= W; x += cw) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+    for (y = H; y >= 0; y -= cw) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    for (cx = 0; cx < cols; cx++) {
+      var hgt = Math.max(2, Math.floor((0.1 + Math.pow(R(), 1.7) * 0.62) * H / cw));
+      for (r = 0; r < hgt; r++) {
+        var t = r / hgt;
+        c.fillStyle = rgba(r === hgt - 1 ? '#ffffff' : p.d, r === hgt - 1 ? 0.85 : (0.1 + 0.5 * (1 - t)) * (0.45 + R() * 0.55));
+        c.fillRect(cx * cw + (cw - sq) / 2, H - (r + 1) * cw + (cw - sq) / 2, sq, sq);
+      }
+    }
+  };
+  SC.skyline = function (c, W, H, p, R) {
+    var m = Math.sqrt(W * H), hz = H * 0.86, L, x, y;
+    skyV(c, W, H, [[0, p.a], [0.55, p.b], [1, lt(p.d, 0.3)]]);
+    glowAt(c, W * (0.25 + R() * 0.5), hz - H * 0.25, m * 0.6, lt(p.d, 0.6), 0.55);
+    for (L = 0; L < 3; L++) {
+      var hmax = H * (0.5 - L * 0.12), bw0 = W * (0.07 + L * 0.012), base = hz + L * H * 0.03, tone = mix(p.b, dk(p.a, 0.7), 0.25 + L * 0.3);
+      x = -bw0 * R() * 0.8;
+      while (x < W) {
+        var bw = bw0 * (0.8 + R() * 0.9), bh = hmax * (0.35 + R() * 0.65), top = base - bh, g = c.createLinearGradient(x, top, x + bw, top);
+        g.addColorStop(0, lt(tone, 0.14)); g.addColorStop(0.55, tone); g.addColorStop(1, dk(tone, 0.25));
+        c.fillStyle = g; c.beginPath();
+        if (R() > 0.7) { c.moveTo(x, H); c.lineTo(x, top + bw * 0.35); c.lineTo(x + bw, top); c.lineTo(x + bw, H); }
+        else { c.rect(x, top, bw, H - top); }
+        c.closePath(); c.fill();
+        c.strokeStyle = rgba(lt(p.d, 0.5), 0.09 + 0.05 * (2 - L)); c.lineWidth = 1;
+        var fl = Math.max(4, m * 0.012 * (1 + L * 0.3));
+        for (y = top + fl; y < base; y += fl) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + bw, y); c.stroke(); }
+        c.fillStyle = rgba('#ffffff', 0.07); c.fillRect(x + bw * 0.15, top, bw * 0.12, H - top);
+        if (R() > 0.78) { c.fillStyle = tone; c.fillRect(x + bw * 0.48, top - bh * 0.16, Math.max(2, bw * 0.04), bh * 0.16); }
+        x += bw + bw0 * 0.05 * R();
+      }
+      mist(c, W, base - H * 0.03, H * 0.1, lt(p.d, 0.4), 0.25);
+    }
+  };
+  SC.facade = function (c, W, H, p, R) {
+    var m = Math.sqrt(W * H), cols = Math.max(5, Math.round(W / (m * 0.11))), cw = W / cols, ch = cw * 1.2, rows = Math.ceil(H / ch) + 1, i, j, gg;
+    c.fillStyle = dk(p.a, 0.4); c.fillRect(0, 0, W, H);
+    for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) {
+      var x = i * cw, y = j * ch, t = R(), base = t > 0.86 ? p.d : t > 0.5 ? lt(p.b, 0.25) : p.b, gap = cw * 0.06, g = c.createLinearGradient(x, y, x + cw, y + ch);
+      g.addColorStop(0, lt(base, 0.18)); g.addColorStop(1, dk(base, 0.35));
+      c.fillStyle = g; c.fillRect(x + gap, y + gap, cw - gap * 2, ch - gap * 2);
+      c.fillStyle = rgba(p.a, 0.4); c.fillRect(x + gap, y + ch * 0.62, cw - gap * 2, gap * 0.8);
+    }
+    c.save(); c.globalCompositeOperation = 'screen';
+    gg = c.createLinearGradient(0, 0, W, H); gg.addColorStop(0, rgba(p.d, 0)); gg.addColorStop(0.45, rgba(p.d, 0.3)); gg.addColorStop(0.62, rgba(p.d, 0));
+    c.fillStyle = gg; c.fillRect(0, 0, W, H); c.restore();
+  };
+  SC.flow = function (c, W, H, p, R) {
+    var m = Math.sqrt(W * H), n = 9, k, x, pts;
+    skyV(c, W, H, [[0, p.a], [1, mix(p.a, p.b, 0.5)]]);
+    for (k = 0; k < n; k++) {
+      var t = k / (n - 1), y0 = H * (0.1 + t * 0.82), amp = H * (0.05 + R() * 0.07), ph = R() * 6.28, fr = 1 + R() * 1.6;
+      var col = t < 0.5 ? mix(p.b, p.d, t * 2) : mix(p.d, lt(p.b, 0.3), (t - 0.5) * 2);
+      pts = [];
+      for (x = 0; x <= W + 1; x += W / 40) pts.push([x, y0 + Math.sin(x / W * 6.2832 * fr + ph) * amp + Math.sin(x / W * 15.7 + ph * 2) * amp * 0.3]);
+      c.beginPath(); c.moveTo(0, H); pts.forEach(function (q) { c.lineTo(q[0], q[1]); }); c.lineTo(W, H); c.closePath();
+      c.fillStyle = rgba(col, 0.3 + R() * 0.25); c.fill();
+      c.beginPath(); pts.forEach(function (q, i) { if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); });
+      c.strokeStyle = rgba(lt(col, 0.6), 0.4); c.lineWidth = Math.max(1, m * 0.0024); c.stroke();
+    }
+    glowAt(c, W * (0.2 + R() * 0.6), H * (0.2 + R() * 0.2), m * 0.5, lt(p.d, 0.4), 0.3);
+  };
   /* Les scènes : id, noms (clé de traduction sc_<id>), couleurs par défaut. */
   var SCENES = [
     ['sunset', '#2b1055', '#c33764', '#ffb347'], ['mountains', '#1b2a49', '#4a6fa5', '#f2b880'], ['ocean', '#0b3d91', '#1f7fb5', '#ffd27a'], ['city', '#10172e', '#5a3d7a', '#ff9a62'],
@@ -618,12 +809,53 @@
     ['neon', '#0a0224', '#3a0a6b', '#ff2d95'], ['stage', '#140826', '#2a1052', '#ff3d8b'], ['silk', '#2a0a3d', '#6a1b6e', '#ff9ac7'], ['glass', '#1d2b64', '#6a82fb', '#ff7eb3'],
     ['bokeh', '#0b132b', '#243b6b', '#ffcf6b'], ['lowpoly', '#0f3057', '#1d6fa5', '#7ee0c3'], ['topo', '#0b3d2e', '#1b6e55', '#9be3c4'], ['halftone', '#1d4f91', '#0b1f3d', '#ffd24d'],
     ['sunburst', '#e63946', '#b3202e', '#ffd24d'], ['stripes', '#14263f', '#1d4f91', '#f2c94c'], ['memphis', '#6a3de8', '#ff5fa2', '#ffd24d'], ['confetti', '#2a1052', '#6a1b9a', '#ff5fa2'],
-    ['wax', '#0b3d2e', '#e08a3c', '#f2c94c'], ['kente', '#14263f', '#e08a3c', '#2f9e44']
+    ['wax', '#0b3d2e', '#e08a3c', '#f2c94c'], ['kente', '#14263f', '#e08a3c', '#2f9e44'],
+    ['circuit', '#04101f', '#0b3a5c', '#35e0ff'], ['datagrid', '#07120f', '#0e3b33', '#5dffb2'], ['skyline', '#2a4f8a', '#7fb0e8', '#ffd9a0'], ['facade', '#0f1c33', '#3a78b8', '#ffcf8a'], ['flow', '#0b1d4a', '#2b6de8', '#ff7ab6']
   ];
   var SC_IDS = SCENES.map(function (s) { return s[0]; }), SC_BY = {}; SCENES.forEach(function (s) { SC_BY[s[0]] = s; });
   /* Palettes rapides : recolorent n'importe quelle scène. */
   var PALS = [['ocean', '#06214d', '#1f6fb5', '#8fd3ff'], ['fire', '#3b0a0a', '#c0392b', '#ffb347'], ['forest', '#08301f', '#2c7a5a', '#c9f27a'], ['royal', '#1a0f4d', '#5b3de8', '#f2c94c'],
     ['rose', '#4a0d3b', '#c2417d', '#ffc2d9'], ['gold', '#0b0b0b', '#3a2f0b', '#e6c15a'], ['ice', '#0e2a47', '#5aa7e8', '#e8f7ff'], ['mono', '#0b1220', '#28374f', '#e8edf4']];
+  /* ---- Bibliothèque de fonds : 15 catégories. Chaque entrée est un fond complet, modifiable ensuite. */
+  function SCI(id, pal, sd) {
+    var d = SC_BY[id], pl = pal == null ? null : PALS[pal];
+    return { k: 'lin', c1: pl ? pl[1] : d[1], c2: pl ? pl[2] : d[2], c3: pl ? pl[3] : d[3], sc: id, sd: sd || 0 };
+  }
+  function SOL(c1, o) { var r = { k: 'solid', c1: c1 }, k; o = o || {}; for (k in o) r[k] = o[k]; return r; }
+  function GRD(c1, c2, a, o) { var r = { k: 'lin', c1: c1, c2: c2, a: a == null ? 135 : a }, k; o = o || {}; for (k in o) r[k] = o[k]; return r; }
+  var BGCATS = ['ph', 'ab', 'gr', 'pa', 'to', 'cr', 'me', 'li', 'ge', 'mi', 'te', 'ad', 'lu', 'na', 'ar'];
+  var BGLIB = {
+    ph: [SCI('aurora'), SCI('clouds'), SCI('heaven'), SCI('bokeh'), SCI('bokeh', 5, 3), SCI('night')],
+    ab: [SCI('liquid'), SCI('liquid', 4, 2), SCI('liquid', 0, 5), SCI('flow'), SCI('flow', 3, 1), SCI('flow', 4, 2), SCI('glass'), SCI('glass', 6, 1), SCI('wax'), SCI('papercut'), SCI('papercut', 4, 2), SCI('silk'), SCI('kente'), PRESETS[40]],
+    gr: [PRESETS[4], PRESETS[8], PRESETS[11], PRESETS[21], PRESETS[23], PRESETS[5], PRESETS[15], PRESETS[20], PRESETS[9], PRESETS[14], PRESETS[1],
+      GRD('#667eea', '#764ba2', 135), GRD('#43e97b', '#38f9d7', 160), GRD('#fa709a', '#fee140', 135), GRD('#30cfd0', '#330867', 160), GRD('#a18cd1', '#fbc2eb', 135),
+      GRD('#0f2027', '#2c5364', 160), GRD('#f12711', '#f5af19', 135), { k: 'rad', c1: '#ffffff', c2: '#9fb8e0' }, { k: 'rad', c1: '#2b5876', c2: '#0b1220' }, { k: 'rad', c1: '#ffe29f', c2: '#ff719a' },
+      { k: 'mesh', c1: '#0f2027', c2: '#2c7be5', c3: '#f45c8b' }, { k: 'mesh', c1: '#fdfcfb', c2: '#c9d6ff', c3: '#f6d5e0' }, { k: 'mesh', c1: '#0b132b', c2: '#00c2a8', c3: '#3a86ff' }],
+    pa: [PRESETS[24], PRESETS[36], SOL('#fffaf0', { tx: 'paper', ti: 80 }), SOL('#f1e6d0', { tx: 'paper', ti: 85 }), SOL('#e8dcc8', { tx: 'paper', ti: 70 }), SOL('#dfe6ec', { tx: 'linen', ti: 70 }),
+      SOL('#f6e8e8', { tx: 'linen', ti: 70 }), SOL('#efefef', { tx: 'grain', ti: 60 }), SOL('#d9d2c3', { tx: 'grain', ti: 70 }), SOL('#c8a57a', { tx: 'paper', ti: 90 }), SOL('#e3ebe3', { tx: 'paper', ti: 75 }), SOL('#f7f0dc', { tx: 'linen', ti: 55 })],
+    to: [PRESETS[27], PRESETS[28], SOL('#1d4f91', { c2: '#f6f1e7', tx: 'torn', ti: 70 }), SOL('#f2c94c', { c2: '#ffffff', tx: 'torn', ti: 60 }), SOL('#2f9e44', { c2: '#fdfaf3', tx: 'torn', ti: 65 }),
+      SOL('#c2185b', { c2: '#fbe9ef', tx: 'torn', ti: 65 }), SOL('#111111', { c2: '#f3ead8', tx: 'torn', ti: 75 }), SOL('#e8dcc8', { c2: '#14263f', tx: 'torn', ti: 50 }), SOL('#6a3de8', { c2: '#f4f0ff', tx: 'torn', ti: 60 })],
+    cr: [PRESETS[25], PRESETS[26], SOL('#ffffff', { tx: 'crumple', ti: 90 }), SOL('#f5e6c8', { tx: 'crumple', ti: 85 }), SOL('#cfe3f5', { tx: 'crumple', ti: 85 }), SOL('#f7d6d6', { tx: 'crumple', ti: 85 }),
+      SOL('#2a2a2a', { tx: 'crumple', ti: 70 }), SOL('#e6c15a', { tx: 'crumple', ti: 85 }), SOL('#c9ced4', { tx: 'crumple', ti: 85 }), SOL('#9ec9a6', { tx: 'crumple', ti: 80 })],
+    me: [PRESETS[31], PRESETS[32], PRESETS[37], SOL('#b87333', { tx: 'brushed', ti: 75 }), SOL('#e6b8a2', { tx: 'brushed', ti: 75 }), SOL('#4a4f57', { tx: 'brushed', ti: 80 }), SOL('#d9dde2', { tx: 'brushed', ti: 90 }),
+      SOL('#d4af37', { tx: 'gold', ti: 100 }), SOL('#c9ced4', { tx: 'silver', ti: 30 }), GRD('#2b2f36', '#5b6470', 160, { tx: 'brushed', ti: 70, fx: 'depth', fxo: 55 })],
+    li: [PRESETS[38], PRESETS[39], SCI('neon'), SCI('neon', 3, 2), SCI('bokeh'), SCI('aurora'), SCI('aurora', 4, 1), SCI('stage'), SCI('stage', 3, 1),
+      GRD('#05070f', '#0f1c3f', 180, { fx: 'glow', fxc: '#4de3ff', fxo: 70 }), GRD('#1a0b2e', '#3a0a6b', 160, { fx: 'flare', fxc: '#ff7ab6', fxo: 70 }), SOL('#000000', { fx: 'glow', fxc: '#ff2d95', fxo: 60 }),
+      GRD('#2a1a05', '#0b0b0b', 180, { fx: 'rays', fxc: '#f2c94c', fxo: 55 }), GRD('#0b3d2e', '#0b1220', 180, { fx: 'flare', fxc: '#9bffc8', fxo: 60 })],
+    ge: [SCI('lowpoly'), SCI('lowpoly', 4, 2), SCI('topo'), SCI('topo', 7, 1), SCI('halftone'), SCI('halftone', 4, 1), SCI('memphis'), SCI('stripes'), SCI('stripes', 4, 3), PRESETS[41], PRESETS[42], PRESETS[19], PRESETS[12],
+      SOL('#ffffff', { p: 'grid', pc: '#1d4f91', po: 8 }), SOL('#14263f', { p: 'tri', pc: '#1d4f91', po: 14 }), SOL('#f4f6fa', { p: 'hex', pc: '#1d4f91', po: 10 }), SOL('#1d4f91', { p: 'diag', pc: '#ffffff', po: 8 })],
+    mi: [SOL('#ffffff'), SOL('#f6f1e7'), SOL('#eef1f5'), SOL('#e9e4da'), SOL('#dfe9f3'), SOL('#e6efe9'), SOL('#f7e9e9'), SOL('#28374f'), SOL('#14263f'), SOL('#111111'),
+      GRD('#ffffff', '#eef1f5', 180), GRD('#f6f1e7', '#e8dcc8', 160), GRD('#14263f', '#0b1220', 180), PRESETS[6], PRESETS[18], PRESETS[16]],
+    te: [SCI('circuit'), SCI('circuit', 3, 2), SCI('circuit', 2, 1), SCI('datagrid'), SCI('datagrid', 0, 1), SCI('datagrid', 3, 2), PRESETS[0], PRESETS[17], PRESETS[7], SCI('neon', 0, 1),
+      SOL('#0b1220', { p: 'grid', pc: '#35e0ff', po: 10, fx: 'glow', fxc: '#35e0ff', fxo: 40 }), GRD('#020617', '#0b2a4a', 170, { p: 'hex', pc: '#35e0ff', po: 14 }), { k: 'mesh', c1: '#020617', c2: '#0ea5e9', c3: '#6366f1' }],
+    ad: [SCI('sunburst'), SCI('sunburst', 1, 2), SCI('sunburst', 3, 1), SCI('confetti'), SCI('confetti', 4, 2), SCI('stripes', 3), SCI('stripes', 1, 2), SCI('halftone', 1, 2), PRESETS[3], PRESETS[20], PRESETS[23], PRESETS[10],
+      SOL('#e63946', { p: 'diag', pc: '#ffffff', po: 10 }), SOL('#f2c94c', { p: 'dots', pc: '#14263f', po: 12 }), SOL('#1d4f91', { p: 'rays', pc: '#ffffff', po: 9 }), SOL('#ffffff', { p: 'dots', pc: '#e63946', po: 10 })],
+    lu: [PRESETS[10], PRESETS[33], PRESETS[34], PRESETS[35], PRESETS[31], SCI('silk', 5), SCI('silk', 5, 2), SCI('liquid', 5, 1), GRD('#0b0b0b', '#2a2112', 160, { fx: 'glow', fxc: '#d4af37', fxo: 50 }),
+      SOL('#14263f', { p: 'rays', pc: '#d4af37', po: 8 }), SOL('#f4f4f4', { c2: '#c9ced4', tx: 'marble', ti: 80 }), SOL('#0b0b0b', { c2: '#9aa4ae', tx: 'marble', ti: 80 }), GRD('#1a1a1a', '#000000', 180, { p: 'diag', pc: '#d4af37', po: 6 })],
+    na: [SCI('sunset'), SCI('sunset', 4, 3), SCI('mountains'), SCI('mountains', 6, 2), SCI('ocean'), SCI('ocean', 1, 2), SCI('forest'), SCI('forest', 2, 3), SCI('dunes'), SCI('dunes', 1, 2), SCI('clouds'), SCI('heaven'), SCI('aurora'), PRESETS[13], PRESETS[22]],
+    ar: [SCI('skyline'), SCI('skyline', 1, 2), SCI('skyline', 6, 1), SCI('facade'), SCI('facade', 6, 1), SCI('facade', 5, 2), SCI('city'), SCI('city', 4, 2), SCI('night', 6, 1),
+      SOL('#9aa0a6', { tx: 'grain', ti: 90 }), SOL('#c9c3b8', { tx: 'grain', ti: 80 }), SOL('#3b4047', { tx: 'grain', ti: 90 }), PRESETS[43]]
+  };
   function drawScenery(c, W, H, b) {
     var f = SC[b.sc]; if (!f) return;
     var p = { a: b.c1, b: b.c2, d: b.c3 }, R = rng(1000 + (b.sd | 0) * 7919 + SC_IDS.indexOf(b.sc) * 131);
@@ -699,11 +931,7 @@
     if (c.roundRect) { c.beginPath(); c.roundRect(x, y, w, h, r); return; }
     c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
   }
-  function elFill(c, el, w, h) {
-    if (!el.col2) return el.col;
-    var an = (el.ga || 0) * Math.PI / 180, dx = Math.sin(an), dy = -Math.cos(an), hw = Math.abs(dx * w) / 2 + Math.abs(dy * h) / 2, g = c.createLinearGradient(-dx * hw, -dy * hw, dx * hw, dy * hw);
-    g.addColorStop(0, el.col); g.addColorStop(1, el.col2); return g;
-  }
+  function elFill(c, el, w, h) { return el.col2 ? gradFor(c, el, w, h) : el.col; }
   /* Texte : dessine l'élément centré sur (0,0) (le repère est déjà placé) et renvoie sa taille. */
   function drawText(c, W, H, el, px) {
     var m = Math.min(W, H), size = Math.max(4, el.sz / 100 * m), f = font(el.f), maxW = Math.max(size, el.w * W), lh = el.lh / 100, lines, wmax = 0, blockH, y0;
@@ -719,10 +947,11 @@
     }
     blockH = (lines.length - 1) * size * lh + size; y0 = -blockH / 2 + size * 0.8;
     var curved = !el.vert && el.curve && Math.abs(el.curve) > 2;
+    var bwid = el.bx && !el.vert && !curved && el.al !== 'c' ? Math.max(wmax, Math.min(maxW, W * 0.96)) : wmax;
     var hp = el.hl && !curved && !el.vert ? size * (el.hlp == null ? 30 : el.hlp) / 100 : 0;
-    if (px) return { w: (curved ? Math.max(wmax, size * 2) : wmax) + hp * 2, h: (curved ? blockH + size : blockH) + hp * 0.7, size: size, n: lines.length };
+    if (px) return { w: (curved ? Math.max(wmax, size * 2) : bwid) + hp * 2, h: (curved ? blockH + size : blockH) + hp * 0.7, size: size, n: lines.length };
     c.textAlign = el.al === 'l' ? 'left' : el.al === 'r' ? 'right' : 'center';
-    var ax = el.al === 'l' ? -wmax / 2 : el.al === 'r' ? wmax / 2 : 0, fill = elFill(c, el, wmax, blockH);
+    var ax = el.al === 'l' ? -bwid / 2 : el.al === 'r' ? bwid / 2 : 0, fill = elFill(c, el, wmax, blockH);
     /* Bandeau coloré derrière chaque ligne (comme un surligneur arrondi). */
     if (hp) {
       var bh = Math.min(size * lh, size * 1.12 + hp * 0.6), rr = bh / 2 * (el.hlr == null ? 30 : el.hlr) / 100;
@@ -734,7 +963,8 @@
       });
       c.restore();
     }
-    if (el.sh) { c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = size * 0.22; c.shadowOffsetY = size * 0.07; }
+    shadowOn(c, el, size, [22, 7]);
+    function underline(s, x, y) { var w = c.measureText(s).width, x0 = el.al === 'l' ? x : el.al === 'r' ? x - w : x - w / 2; c.save(); c.shadowColor = 'transparent'; c.fillStyle = typeof fill === 'string' ? fill : el.col; c.fillRect(x0, y + size * 0.1, w, Math.max(1, size * 0.07)); c.restore(); }
     function paint(s, x, y) {
       var k, N, d;
       if (el.lsh && el.lsl) {
@@ -752,6 +982,7 @@
       if (el.ho) { c.lineJoin = 'round'; c.lineWidth = (el.ol || 4) * size / 40; c.strokeStyle = fill; c.strokeText(s, x, y); return; }
       if (el.ol) { c.lineJoin = 'round'; c.lineWidth = el.ol * size / 40; c.strokeStyle = el.oc; c.strokeText(s, x, y); }
       c.fillStyle = fill; c.fillText(s, x, y);
+      if (el.ul) underline(s, x, y);
     }
     if (curved) {
       var span = Math.abs(el.curve) / 100 * Math.PI * 1.15;
@@ -765,59 +996,276 @@
         }
       });
     } else lines.forEach(function (l, i) { paint(l, ax, y0 + i * size * lh); });
-    return { w: wmax, h: blockH, size: size };
+    return { w: bwid, h: blockH, size: size };
   }
-  var IMG_FLT = { none: '', bw: 'grayscale(1)', sepia: 'sepia(0.85)', vivid: 'saturate(1.6) contrast(1.08)', fade: 'contrast(0.85) brightness(1.1) saturate(0.8)', warm: 'sepia(0.25) saturate(1.3) hue-rotate(-10deg)', cool: 'saturate(1.1) hue-rotate(15deg) brightness(1.03)', dark: 'brightness(0.7) contrast(1.1)' };
-  var IMG_FLT_IDS = ['none', 'bw', 'sepia', 'vivid', 'fade', 'warm', 'cool', 'dark'];
-  var SHAPE_KINDS = ['rect', 'circle', 'ring', 'tri', 'star', 'diamond', 'heart', 'burst', 'arrow'];
-  function shapePath(c, kind, w, h, rad) {
+  /* ---- Retouche photo : réglages par pixels (même résultat sur tous les téléphones, sans dépendre de « ctx.filter »). */
+  var IMG_PRESETS = {
+    none: {}, bw: { as: -100 }, noir: { as: -100, ac: 28, vg: 25 }, sepia: { sp: 1 }, vivid: { as: 38, ac: 12 }, fade: { ac: -16, ab: 9, as: -20 },
+    warm: { at: 32, as: 14 }, cool: { at: -34, as: 6 }, dark: { ab: -24, ac: 10 }, pop: { as: 62, ac: 18 }, matte: { ac: -24, ab: 8, ash: 26 }, drama: { ac: 36, as: -14, vg: 38 }
+  };
+  var IMG_FLT_IDS = ['none', 'bw', 'noir', 'sepia', 'vivid', 'fade', 'warm', 'cool', 'dark', 'pop', 'matte', 'drama'];
+  var MASK_KINDS = ['none', 'circle', 'squircle', 'heart', 'star', 'hex', 'diamond', 'tri'];
+  var FADE_DIRS = ['b', 't', 'l', 'r', 'x', 'y', 'o'];
+  var SHAPE_KINDS = ['rect', 'circle', 'ring', 'rframe', 'tri', 'star', 'diamond', 'heart', 'burst', 'arrow', 'larrow', 'line', 'pent', 'hex', 'oct', 'trap', 'para', 'bubble', 'ticket', 'tag', 'ribbon', 'wave', 'arc', 'cross', 'moon'];
+  function adjOf(el) {
+    var p = IMG_PRESETS[el.fl] || {}, o = {};
+    ['ab', 'ac', 'as', 'ah', 'at', 'ash', 'ahl', 'vg', 'sp'].forEach(function (k) { o[k] = (+el[k] || 0) + (+p[k] || 0); });
+    o.bl = +el.bl || 0; return o;
+  }
+  function adjActive(a) { return !!(a.ab || a.ac || a.as || a.ah || a.at || a.ash || a.ahl || a.vg || a.sp || a.bl); }
+  function applyAdjust(cv, a) {
+    var w = cv.width, h = cv.height, c = cv.getContext('2d'), id, d, i, n, r, g, b, y, hs = a.ah * Math.PI / 180, cs = Math.cos(hs), sn = Math.sin(hs);
+    var cf = a.ac ? (259 * (a.ac * 2.55 + 255)) / (255 * (259 - a.ac * 2.55)) : 1, sat = 1 + a.as / 100, ba = a.ab * 2.55, tr_ = a.at * 0.42, vx = w / 2, vy = h / 2, vm = a.vg ? a.vg / 100 : 0, x, yy, k, dd;
+    try { id = c.getImageData(0, 0, w, h); } catch (e) { return cv; }
+    d = id.data; n = d.length;
+    for (i = 0; i < n; i += 4) {
+      r = d[i]; g = d[i + 1]; b = d[i + 2];
+      if (a.ah) { var r2 = r * (0.213 + cs * 0.787 - sn * 0.213) + g * (0.715 - cs * 0.715 - sn * 0.715) + b * (0.072 - cs * 0.072 + sn * 0.928), g2 = r * (0.213 - cs * 0.213 + sn * 0.143) + g * (0.715 + cs * 0.285 + sn * 0.140) + b * (0.072 - cs * 0.072 - sn * 0.283), b2 = r * (0.213 - cs * 0.213 - sn * 0.787) + g * (0.715 - cs * 0.715 + sn * 0.715) + b * (0.072 + cs * 0.928 + sn * 0.072); r = r2; g = g2; b = b2; }
+      if (a.sp) { var sr = r * 0.393 + g * 0.769 + b * 0.189, sg = r * 0.349 + g * 0.686 + b * 0.168, sb = r * 0.272 + g * 0.534 + b * 0.131; r = sr; g = sg; b = sb; }
+      if (a.as) { y = 0.299 * r + 0.587 * g + 0.114 * b; r = y + (r - y) * sat; g = y + (g - y) * sat; b = y + (b - y) * sat; }
+      if (a.at) { r += tr_; b -= tr_; g += tr_ * 0.1; }
+      if (a.ash || a.ahl) { y = (0.299 * r + 0.587 * g + 0.114 * b) / 255; if (a.ash) { k = (1 - y) * (1 - y) * a.ash * 0.9; r += k; g += k; b += k; } if (a.ahl) { k = y * y * a.ahl * 0.9; r += k; g += k; b += k; } }
+      if (a.ac) { r = cf * (r - 128) + 128; g = cf * (g - 128) + 128; b = cf * (b - 128) + 128; }
+      if (a.ab) { r += ba; g += ba; b += ba; }
+      if (vm) { x = ((i / 4) % w) - vx; yy = Math.floor(i / 4 / w) - vy; dd = Math.min(1, Math.sqrt((x * x) / (vx * vx) + (yy * yy) / (vy * vy)) / 1.35); dd = dd * dd * vm * 0.85; r *= 1 - dd; g *= 1 - dd; b *= 1 - dd; }
+      d[i] = r < 0 ? 0 : r > 255 ? 255 : r; d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g; d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+    }
+    c.putImageData(id, 0, 0); return cv;
+  }
+  function softBlur(cv, px) {
+    if (!(px > 0.4)) return cv; var k = Math.max(2, 1 + px * 0.9), s = mkCanvas(Math.max(2, cv.width / k), Math.max(2, cv.height / k)), sc = s.getContext('2d'), c = cv.getContext('2d');
+    sc.imageSmoothingQuality = 'high'; sc.drawImage(cv, 0, 0, s.width, s.height);
+    var s2 = mkCanvas(Math.max(2, s.width / 1.6), Math.max(2, s.height / 1.6)); s2.getContext('2d').drawImage(s, 0, 0, s2.width, s2.height); sc.clearRect(0, 0, s.width, s.height); sc.drawImage(s2, 0, 0, s.width, s.height);
+    var ca = c.globalCompositeOperation; c.globalCompositeOperation = 'copy'; c.imageSmoothingQuality = 'high'; c.drawImage(s, 0, 0, cv.width, cv.height); c.globalCompositeOperation = ca; return cv;
+  }
+  var ADJ_CACHE = {}, ADJ_ORDER = [];
+  var imgIds = typeof WeakMap === 'function' ? new WeakMap() : null, imgSeq = 0;
+  function imgKeyOf(img) { if (!imgIds) return String(img && img.src ? img.src.length : 0); if (!imgIds.has(img)) imgIds.set(img, ++imgSeq); return imgIds.get(img); }
+  /* Renvoie la zone utile de la photo avec les réglages appliqués : { src, sx, sy, sw, sh } (canevas déjà recadré si réglé). */
+  function adjustedSrc(img, el, b, need) {
+    var a = adjOf(el);
+    if (!adjActive(a)) return { src: img, sx: b.sx, sy: b.sy, sw: b.sw, sh: b.sh };
+    var k = Math.min(1, need / Math.max(b.sw, b.sh)), cw = Math.max(2, Math.round(b.sw * k)), ch = Math.max(2, Math.round(b.sh * k));
+    var key = [imgKeyOf(img), Math.round(b.sx), Math.round(b.sy), Math.round(b.sw), Math.round(b.sh), cw, ch, a.ab, a.ac, a.as, a.ah, a.at, a.ash, a.ahl, a.vg, a.sp, a.bl].join('|');
+    if (ADJ_CACHE[key]) return { src: ADJ_CACHE[key], sx: 0, sy: 0, sw: cw, sh: ch };
+    var cv = mkCanvas(cw, ch); cv.getContext('2d').drawImage(img, b.sx, b.sy, b.sw, b.sh, 0, 0, cw, ch);
+    applyAdjust(cv, a); if (a.bl) softBlur(cv, a.bl * cw / 900);
+    ADJ_CACHE[key] = cv; ADJ_ORDER.push(key); if (ADJ_ORDER.length > 10) delete ADJ_CACHE[ADJ_ORDER.shift()];
+    return { src: cv, sx: 0, sy: 0, sw: cw, sh: ch };
+  }
+  /* ---- Ombres : réglables (couleur, flou, décalage) ; une lueur est une ombre colorée sans décalage. */
+  function shadowOn(c, el, base, df) {
+    if (!el.sh) return;
+    c.shadowColor = rgba(hexOk(el.shc, '#000000'), (el.sha == null ? 45 : el.sha) / 100);
+    c.shadowBlur = Math.max(0, base * (el.shb == null ? df[0] : el.shb) / 100);
+    c.shadowOffsetX = base * (el.shx || 0) / 100; c.shadowOffsetY = base * (el.shy == null ? df[1] : el.shy) / 100;
+  }
+  function gradFor(c, el, w, h, cx, cy) {
+    cx = cx || 0; cy = cy || 0; var g, an;
+    if (el.gt === 'r') g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, Math.hypot(w, h) / 2 * 0.72));
+    else { an = (el.ga || 0) * Math.PI / 180; var dx = Math.sin(an), dy = -Math.cos(an), hw = Math.abs(dx * w) / 2 + Math.abs(dy * h) / 2; g = c.createLinearGradient(cx - dx * hw, cy - dy * hw, cx + dx * hw, cy + dy * hw); }
+    g.addColorStop(0, el.col); if (el.col3) g.addColorStop(0.5, el.col3); g.addColorStop(1, el.col2); return g;
+  }
+  function polyPath(c, n, w, h, a0) { var i, a; for (i = 0; i < n; i++) { a = a0 + i * 2 * PI_ / n; if (i) c.lineTo(Math.cos(a) * w / 2, Math.sin(a) * h / 2); else c.moveTo(Math.cos(a) * w / 2, Math.sin(a) * h / 2); } c.closePath(); }
+  var PI_ = Math.PI;
+  function shapePath(c, kind, w, h, rad, pts) {
     c.beginPath();
-    if (kind === 'circle' || kind === 'ring') { c.ellipse(0, 0, w / 2, h / 2, 0, 0, 6.2832); }
-    else if (kind === 'tri') { c.moveTo(0, -h / 2); c.lineTo(w / 2, h / 2); c.lineTo(-w / 2, h / 2); c.closePath(); }
-    else if (kind === 'diamond') { c.moveTo(0, -h / 2); c.lineTo(w / 2, 0); c.lineTo(0, h / 2); c.lineTo(-w / 2, 0); c.closePath(); }
-    else if (kind === 'heart') { var hw = w / 2, hh = h / 2; c.moveTo(0, hh * 0.92); c.bezierCurveTo(-hw * 1.3, hh * 0.22, -hw * 0.98, -hh * 0.98, 0, -hh * 0.36); c.bezierCurveTo(hw * 0.98, -hh * 0.98, hw * 1.3, hh * 0.22, 0, hh * 0.92); c.closePath(); }
-    else if (kind === 'burst') { var bi, ba, br; for (bi = 0; bi < 56; bi++) { br = bi % 2 ? 0.84 : 1; ba = bi * Math.PI / 28; if (bi === 0) c.moveTo(Math.cos(ba) * br * w / 2, Math.sin(ba) * br * h / 2); else c.lineTo(Math.cos(ba) * br * w / 2, Math.sin(ba) * br * h / 2); } c.closePath(); }
-    else if (kind === 'arrow') { c.moveTo(-w / 2, -h * 0.18); c.lineTo(w * 0.06, -h * 0.18); c.lineTo(w * 0.06, -h / 2); c.lineTo(w / 2, 0); c.lineTo(w * 0.06, h / 2); c.lineTo(w * 0.06, h * 0.18); c.lineTo(-w / 2, h * 0.18); c.closePath(); }
-    else if (kind === 'star') { var i, R = Math.min(w, h) / 2; for (i = 0; i < 10; i++) { var r = i % 2 ? R * 0.42 : R, a = -Math.PI / 2 + i * Math.PI / 5; if (i === 0) c.moveTo(Math.cos(a) * r * (w / Math.min(w, h)), Math.sin(a) * r * (h / Math.min(w, h))); else c.lineTo(Math.cos(a) * r * (w / Math.min(w, h)), Math.sin(a) * r * (h / Math.min(w, h))); } c.closePath(); }
-    else { var rr = Math.min(w, h) / 2 * (rad || 0) / 100; if (rr > 0 && c.roundRect) c.roundRect(-w / 2, -h / 2, w, h, rr); else if (rr > 0) { var x0 = -w / 2, y0 = -h / 2; c.moveTo(x0 + rr, y0); c.arcTo(x0 + w, y0, x0 + w, y0 + h, rr); c.arcTo(x0 + w, y0 + h, x0, y0 + h, rr); c.arcTo(x0, y0 + h, x0, y0, rr); c.arcTo(x0, y0, x0 + w, y0, rr); c.closePath(); } else c.rect(-w / 2, -h / 2, w, h); }
+    var m = Math.min(w, h), hw = w / 2, hh = h / 2, t, n;
+    if (kind === 'circle' || kind === 'ring') { c.ellipse(0, 0, hw, hh, 0, 0, 6.2832); }
+    else if (kind === 'tri') { c.moveTo(0, -hh); c.lineTo(hw, hh); c.lineTo(-hw, hh); c.closePath(); }
+    else if (kind === 'diamond') { c.moveTo(0, -hh); c.lineTo(hw, 0); c.lineTo(0, hh); c.lineTo(-hw, 0); c.closePath(); }
+    else if (kind === 'heart') { c.moveTo(0, hh * 0.92); c.bezierCurveTo(-hw * 1.3, hh * 0.22, -hw * 0.98, -hh * 0.98, 0, -hh * 0.36); c.bezierCurveTo(hw * 0.98, -hh * 0.98, hw * 1.3, hh * 0.22, 0, hh * 0.92); c.closePath(); }
+    else if (kind === 'burst') { var bi, ba, br; for (bi = 0; bi < 56; bi++) { br = bi % 2 ? 0.84 : 1; ba = bi * Math.PI / 28; if (bi === 0) c.moveTo(Math.cos(ba) * br * hw, Math.sin(ba) * br * hh); else c.lineTo(Math.cos(ba) * br * hw, Math.sin(ba) * br * hh); } c.closePath(); }
+    else if (kind === 'arrow') { c.moveTo(-hw, -h * 0.18); c.lineTo(w * 0.06, -h * 0.18); c.lineTo(w * 0.06, -hh); c.lineTo(hw, 0); c.lineTo(w * 0.06, hh); c.lineTo(w * 0.06, h * 0.18); c.lineTo(-hw, h * 0.18); c.closePath(); }
+    else if (kind === 'larrow') { var ah = Math.min(h * 0.95, w * 0.45); t = h * 0.07; c.moveTo(-hw, -t); c.lineTo(hw - ah, -t); c.lineTo(hw - ah, -hh); c.lineTo(hw, 0); c.lineTo(hw - ah, hh); c.lineTo(hw - ah, t); c.lineTo(-hw, t); c.closePath(); }
+    else if (kind === 'star') { var i, R = m / 2; for (i = 0; i < 10; i++) { var r = i % 2 ? R * 0.42 : R, a = -Math.PI / 2 + i * Math.PI / 5; if (i === 0) c.moveTo(Math.cos(a) * r * (w / m), Math.sin(a) * r * (h / m)); else c.lineTo(Math.cos(a) * r * (w / m), Math.sin(a) * r * (h / m)); } c.closePath(); }
+    else if (kind === 'pent') polyPath(c, 5, w, h, -PI_ / 2);
+    else if (kind === 'hex') polyPath(c, 6, w, h, 0);
+    else if (kind === 'oct') polyPath(c, 8, w, h, PI_ / 8);
+    else if (kind === 'trap') { c.moveTo(-w * 0.3, -hh); c.lineTo(w * 0.3, -hh); c.lineTo(hw, hh); c.lineTo(-hw, hh); c.closePath(); }
+    else if (kind === 'para') { c.moveTo(-hw + w * 0.2, -hh); c.lineTo(hw, -hh); c.lineTo(hw - w * 0.2, hh); c.lineTo(-hw, hh); c.closePath(); }
+    else if (kind === 'ticket') { n = h * 0.2; c.moveTo(-hw, -hh); c.lineTo(hw, -hh); c.lineTo(hw, -n); c.arc(hw, 0, n, -PI_ / 2, PI_ / 2, true); c.lineTo(hw, hh); c.lineTo(-hw, hh); c.lineTo(-hw, n); c.arc(-hw, 0, n, PI_ / 2, -PI_ / 2, true); c.closePath(); }
+    else if (kind === 'tag') { var pt = Math.min(h * 0.5, w * 0.4); c.moveTo(-hw, 0); c.lineTo(-hw + pt, -hh); c.lineTo(hw, -hh); c.lineTo(hw, hh); c.lineTo(-hw + pt, hh); c.closePath(); }
+    else if (kind === 'ribbon') { var nt = Math.min(h * 0.4, w * 0.3); c.moveTo(-hw, -hh); c.lineTo(hw, -hh); c.lineTo(hw - nt, 0); c.lineTo(hw, hh); c.lineTo(-hw, hh); c.lineTo(-hw + nt, 0); c.closePath(); }
+    else if (kind === 'bubble') { var bh = h * 0.8, br2 = Math.min(bh * 0.28, w * 0.2), tw = Math.min(w * 0.14, bh * 0.4), tx = -hw + w * 0.2; if (c.roundRect) c.roundRect(-hw, -hh, w, bh, br2); else c.rect(-hw, -hh, w, bh); c.moveTo(tx, -hh + bh - 1); c.lineTo(tx - tw * 0.2, hh); c.lineTo(tx + tw * 1.4, -hh + bh - 1); c.closePath(); }
+    else if (kind === 'wave') { var am = hh * (rad == null || rad === 0 ? 40 : rad) / 100 * 1.0; c.moveTo(-hw, hh); c.lineTo(-hw, -hh + am); c.bezierCurveTo(-hw + w * 0.18, -hh - am * 0.55, -hw + w * 0.32, -hh - am * 0.55, -hw + w * 0.5, -hh + am); c.bezierCurveTo(-hw + w * 0.68, -hh + am * 2.5, -hw + w * 0.82, -hh + am * 2.5, hw, -hh + am * 0.2); c.lineTo(hw, hh); c.closePath(); }
+    else if (kind === 'arc') { var ar = hh * (rad == null || rad === 0 ? 35 : rad) / 100; c.moveTo(-hw, hh); c.lineTo(-hw, -hh + ar); c.quadraticCurveTo(0, -hh - ar, hw, -hh + ar); c.lineTo(hw, hh); c.closePath(); }
+    else if (kind === 'cross') { var cw = Math.min(w, h) * 0.34; c.moveTo(-cw / 2, -hh); c.lineTo(cw / 2, -hh); c.lineTo(cw / 2, -cw / 2); c.lineTo(hw, -cw / 2); c.lineTo(hw, cw / 2); c.lineTo(cw / 2, cw / 2); c.lineTo(cw / 2, hh); c.lineTo(-cw / 2, hh); c.lineTo(-cw / 2, cw / 2); c.lineTo(-hw, cw / 2); c.lineTo(-hw, -cw / 2); c.lineTo(-cw / 2, -cw / 2); c.closePath(); }
+    else if (kind === 'moon') { c.arc(0, 0, m / 2, PI_ * 0.22, PI_ * 1.78, false); c.bezierCurveTo(m * 0.12, -m * 0.34, m * 0.12, m * 0.34, Math.cos(PI_ * 0.22) * m / 2, Math.sin(PI_ * 0.22) * m / 2); c.closePath(); }
+    else if (kind === 'poly' && pts && pts.length > 2) { pts.forEach(function (p, i) { if (i) c.lineTo(p[0] * w, p[1] * h); else c.moveTo(p[0] * w, p[1] * h); }); c.closePath(); }
+    else if (kind === 'line') { var lr = Math.min(w, h) / 2; if (c.roundRect) c.roundRect(-hw, -hh, w, h, lr); else c.rect(-hw, -hh, w, h); }
+    else { var rr = m / 2 * (rad || 0) / 100; if (rr > 0 && c.roundRect) c.roundRect(-hw, -hh, w, h, rr); else if (rr > 0) { var x0 = -hw, y0 = -hh; c.moveTo(x0 + rr, y0); c.arcTo(x0 + w, y0, x0 + w, y0 + h, rr); c.arcTo(x0 + w, y0 + h, x0, y0 + h, rr); c.arcTo(x0, y0 + h, x0, y0, rr); c.arcTo(x0, y0, x0 + w, y0, rr); c.closePath(); } else c.rect(-hw, -hh, w, h); }
   }
+  /* ---- Icônes et autocollants : tracés vectoriels (viewBox 24), colorables ; plusieurs tons à partir d'une seule couleur. */
+  var ICON_LIB = {
+  call: [['M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z']],
+  mail: [['M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z']],
+  pin: [['M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z']],
+  globe: [['M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z']],
+  clock: [['M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z']],
+  calendar: [['M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z']],
+  star: [['M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z']],
+  heart: [['M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z']],
+  check: [['M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z']],
+  play: [['M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z'], ['M9.5 7.5v9l7.5-4.5z', 'w']],
+  camera: [['M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z']],
+  music: [['M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z']],
+  gift: [['M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z']],
+  cart: [['M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z']],
+  bag: [['M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 4c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2zm2-6c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm4 6c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2z']],
+  tag: [['M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z']],
+  percent: [['M7.5 4C5.57 4 4 5.57 4 7.5S5.57 11 7.5 11 11 9.43 11 7.5 9.43 4 7.5 4zm0 5C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zM16.5 13c-1.93 0-3.5 1.57-3.5 3.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5zm0 5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM19.07 4.93L4.93 19.07l1.41 1.41L20.49 6.34z']],
+  crown: [['M3 18h18v2H3zM3 7l4.5 4L12 4l4.5 7L21 7l-2 10H5z']],
+  fire: [['M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z']],
+  bolt: [['M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z']],
+  megaphone: [['M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z']],
+  person: [['M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z']],
+  group: [['M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z']],
+  school: [['M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z']],
+  book: [['M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z']],
+  car: [['M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z']],
+  home: [['M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z']],
+  food: [['M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z']],
+  coffee: [['M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z']],
+  verified: [['M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z']],
+  like: [['M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z']],
+  bulb: [['M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z']],
+  trend: [['M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z']],
+  link: [['M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z']],
+  wifi: [['M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z']],
+  chat: [['M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z']],
+  send: [['M2.01 21L23 12 2.01 3 2 10l15 2-15 2z']],
+  arrow: [['M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z']],
+  spark: [['M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z']],
+  sun: [['M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z']],
+  cloud: [['M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z']],
+  card: [['M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z']],
+  dollar: [['M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z']],
+  code: [['M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z']],
+  laptop: [['M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z']],
+  phone: [['M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z']],
+  flag: [['M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z']],
+  bell: [['M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z']],
+  cake: [['M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 0l-1.71 2.97c-.19.3-.29.65-.29 1.03 0 1.1.9 2 2 2zm4.6 9.99l-1.07-1.07-1.08 1.07c-1.3 1.3-3.58 1.31-4.89 0l-1.07-1.07-1.09 1.07C6.75 16.64 5.88 17 4.96 17c-.73 0-1.4-.23-1.96-.61V21c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-4.61c-.56.38-1.23.61-1.96.61-.92 0-1.79-.36-2.44-1.01zM18 9h-5V7h-2v2H6c-1.66 0-3 1.34-3 3v1.54c0 1.08.88 1.96 1.96 1.96.52 0 1.02-.2 1.38-.57l2.14-2.13 2.13 2.13c.74.74 2.03.74 2.77 0l2.14-2.13 2.13 2.13c.37.37.86.57 1.38.57 1.08 0 1.96-.88 1.96-1.96V12C21 10.34 19.66 9 18 9z']],
+  gym: [['M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z']],
+  mic: [['M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z']],
+  trophy: [['M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z']],
+  medal: [['M12 2l-3 5h6zM8.5 8L5 14h4.2L12 9.3 14.8 14H19l-3.5-6z', 'b'], ['M12 13.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z']],
+  qrbox: [['M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3z']],
+  palette: [['M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.52-.2-.98-.52-1.33-.31-.35-.48-.79-.48-1.27 0-1.1.9-2 2-2h2.36A4.64 4.64 0 0 0 22 11.75C22 6.9 17.52 3 12 3zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z']],
+  pencil: [['M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z']],
+  scissors: [['M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3z']],
+  rocket: [['M12 2.5s4.5 2.04 4.5 10.5c0 2.49-1.04 5.57-1.6 7H9.1c-.56-1.43-1.6-4.51-1.6-7C7.5 4.54 12 2.5 12 2.5zm0 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'], ['M7.2 14.2L4 16l.9 3.4L7.8 18.8zM16.8 14.2L20 16l-.9 3.4-2.9-.6z', 'b']]
+};
+  var ICON_GROUPS = [['contact', ['call', 'phone', 'mail', 'pin', 'globe', 'link', 'chat', 'send', 'wifi', 'bell']], ['biz', ['cart', 'bag', 'tag', 'percent', 'card', 'dollar', 'crown', 'verified', 'trend', 'megaphone', 'bulb', 'rocket']], ['life', ['home', 'car', 'food', 'coffee', 'gift', 'cake', 'gym', 'sun', 'cloud', 'heart', 'star', 'flag']], ['media', ['camera', 'music', 'mic', 'play', 'palette', 'pencil', 'scissors', 'laptop', 'code', 'qrbox']], ['people', ['person', 'group', 'school', 'book', 'trophy', 'medal', 'like', 'check', 'fire', 'bolt', 'spark', 'arrow', 'calendar', 'clock']]];
+  var ICON_IDS = Object.keys(ICON_LIB);
+  var P2D = {};
+  function iconPaths(id) {
+    if (P2D[id]) return P2D[id]; var def = ICON_LIB[id]; if (!def) return []; var out = [];
+    def.forEach(function (it) { try { out.push([new Path2D(it[0]), it[1] || 'a']); } catch (e) { /* tracé ignoré */ } });
+    P2D[id] = out; return out;
+  }
+  function drawIconEl(c, W, el) {
+    var size = el.w * W, s = size / 24, base = hexOk(el.col, '#14263f'), paths = iconPaths(el.ic), i;
+    c.save(); c.scale(s, s); c.translate(-12, -12);
+    var main = el.col2 ? gradFor(c, el, 24, 24, 12, 12) : base, two = mix(base, '#ffffff', 0.58), dark = mix(base, '#000000', 0.45);
+    for (i = 0; i < paths.length; i++) { c.fillStyle = paths[i][1] === 'b' ? two : paths[i][1] === 'k' ? dark : paths[i][1] === 'w' ? '#ffffff' : main; c.fill(paths[i][0], 'evenodd'); }
+    c.restore();
+  }
+  /* ---- Dessin à main levée : traits enregistrés (ils restent modifiables, gommables par trait, annulables). */
+  function drawStrokes(c, W, H, el) {
+    var m = Math.min(W, H);
+    (el.strokes || []).forEach(function (s) {
+      var p = s.p; if (!p || !p.length) return;
+      c.save(); c.lineCap = s.k === 'marker' ? 'square' : 'round'; c.lineJoin = 'round'; c.strokeStyle = s.c; c.fillStyle = s.c; c.lineWidth = Math.max(1, s.w / 1000 * m); c.globalAlpha *= (s.o == null ? 100 : s.o) / 100 * (s.k === 'marker' ? 0.55 : 1);
+      if (p.length === 1) { c.beginPath(); c.arc(p[0][0] * W, p[0][1] * H, c.lineWidth / 2, 0, 6.2832); c.fill(); }
+      else {
+        c.beginPath(); c.moveTo(p[0][0] * W, p[0][1] * H);
+        for (var i = 1; i < p.length - 1; i++) { var mx = (p[i][0] + p[i + 1][0]) / 2 * W, my = (p[i][1] + p[i + 1][1]) / 2 * H; c.quadraticCurveTo(p[i][0] * W, p[i][1] * H, mx, my); }
+        c.lineTo(p[p.length - 1][0] * W, p[p.length - 1][1] * H); c.stroke();
+      }
+      c.restore();
+    });
+  }
+  var EDIT = false;
   function imgBox(el, W, img) {
     var iw = (img && (img.naturalWidth || img.width)) || 4, ih = (img && (img.naturalHeight || img.height)) || 3, cr = el.crop || { l: 0, t: 0, r: 0, b: 0 };
+    if (el.fr) {
+      var fw = el.w * W, fh = fw * el.fr, fa = fw / fh, ia = iw / ih, cw, chh, z = Math.max(1, (el.fz || 100) / 100);
+      if (ia > fa) { chh = ih; cw = ih * fa; } else { cw = iw; chh = iw / fa; }
+      cw /= z; chh /= z;
+      return { w: fw, h: fh, sx: (iw - cw) * (0.5 + (el.fx || 0) / 100), sy: (ih - chh) * (0.5 + (el.fy || 0) / 100), sw: cw, sh: chh };
+    }
     var sw = iw * (1 - (cr.l + cr.r) / 100), sh = ih * (1 - (cr.t + cr.b) / 100), w = el.w * W, h = w * sh / Math.max(1, sw);
     return { w: w, h: h, sx: iw * cr.l / 100, sy: ih * cr.t / 100, sw: sw, sh: sh };
   }
   /* Taille de l'élément dans son propre repère : sert au dessin, à la sélection et à l'alignement. */
   function elSize(c, W, H, el, imgs) {
-    if (el.t === 'text') { var r = drawText(c, W, H, el, true); return { w: Math.max(r.w, W * 0.04), h: Math.max(r.h, W * 0.03) }; }
+    if (el.t === 'text') { var r = drawText(c, W, H, el, true); return { w: Math.max(r.w, W * 0.04), h: Math.max(r.h, W * 0.03) * (el.sty && el.sty !== 100 ? el.sty / 100 : 1) }; }
     if (el.t === 'img') { var b = imgBox(el, W, imgs[el.iid]); return { w: b.w, h: b.h }; }
+    if (el.t === 'icon') return { w: el.w * W, h: el.w * W };
+    if (el.t === 'draw') return { w: W, h: H };
     return { w: el.w * W, h: el.h * H };
+  }
+  function drawPlaceholder(c, b, el) {
+    var m = Math.min(b.w, b.h);
+    var th = EDIT === 'thumb';
+    c.save(); shapePath(c, el.mk && el.mk !== 'none' ? (el.mk === 'squircle' ? 'rect' : el.mk) : 'rect', b.w, b.h, el.mk === 'squircle' ? 38 : (el.rad || 0));
+    c.fillStyle = th ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.86)'; c.fill(); c.lineWidth = Math.max(2, m * 0.012); c.setLineDash([m * 0.04, m * 0.03]); c.strokeStyle = 'rgba(29,79,145,0.85)'; c.stroke(); c.setLineDash([]);
+    c.strokeStyle = 'rgba(29,79,145,0.9)'; c.lineWidth = Math.max(2.5, m * 0.02); c.lineCap = 'round'; c.lineJoin = 'round';
+    var s = m * 0.16; c.strokeRect(-s, -s * 0.8, s * 2, s * 1.6); c.beginPath(); c.arc(-s * 0.45, -s * 0.28, s * 0.2, 0, 6.2832); c.moveTo(-s, s * 0.8); c.lineTo(-s * 0.2, s * 0.05); c.lineTo(s * 0.35, s * 0.55); c.lineTo(s * 0.6, s * 0.3); c.lineTo(s, s * 0.75); c.stroke();
+    if (!th) { c.fillStyle = 'rgba(29,79,145,0.95)'; c.font = '800 ' + Math.max(10, m * 0.065) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(tr('ph_photo'), 0, s * 1.55); } c.restore();
+  }
+  function maskKindPath(c, mk, w, h, rad) { shapePath(c, mk === 'squircle' ? 'rect' : mk === 'none' || !mk ? 'rect' : mk, w, h, mk === 'squircle' ? 38 : (mk && mk !== 'none' ? 0 : rad || 0)); }
+  function drawImgEl(c, W, H, el, imgs) {
+    var img = imgs[el.iid], b = imgBox(el, W, img);
+    if (!img) { if (EDIT && el.fr) drawPlaceholder(c, b, el); return; }
+    var hasMask = el.mk && el.mk !== 'none', fd = +el.fd || 0, need = Math.min(2400, Math.round(Math.max(b.w, b.h) * 1.05)), s = adjustedSrc(img, el, b, need), m = Math.min(b.w, b.h);
+    if (el.sh) { shadowOn(c, el, b.w, [4, 1.2]); }
+    if (hasMask || fd > 0) {
+      var oc = mkCanvas(Math.max(2, Math.round(b.w)), Math.max(2, Math.round(b.h))), o = oc.getContext('2d'), dir = el.fdd || 'b', f = Math.max(0.02, fd / 100);
+      o.imageSmoothingQuality = 'high'; o.drawImage(s.src, s.sx, s.sy, s.sw, s.sh, 0, 0, oc.width, oc.height);
+      if (hasMask) { o.globalCompositeOperation = 'destination-in'; o.save(); o.translate(oc.width / 2, oc.height / 2); maskKindPath(o, el.mk, oc.width, oc.height, el.rad); o.fillStyle = '#000'; o.fill(); o.restore(); }
+      if (fd > 0) {
+        o.globalCompositeOperation = 'destination-in';
+        var fade = function (x0, y0, x1, y1) { var g = o.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); o.fillStyle = g; o.fillRect(0, 0, oc.width, oc.height); };
+        var inv = function (x0, y0, x1, y1) { var g = o.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); o.fillStyle = g; o.fillRect(0, 0, oc.width, oc.height); };
+        var fw = oc.width * f, fh = oc.height * f, cw = oc.width, ch = oc.height;
+        if (dir === 'b' || dir === 'y' || dir === 'o') fade(0, ch - fh, 0, ch);
+        if (dir === 't' || dir === 'y' || dir === 'o') inv(0, 0, 0, fh);
+        if (dir === 'r' || dir === 'x' || dir === 'o') fade(cw - fw, 0, cw, 0);
+        if (dir === 'l' || dir === 'x' || dir === 'o') inv(0, 0, fw, 0);
+      }
+      c.drawImage(oc, -b.w / 2, -b.h / 2, b.w, b.h);
+      if (el.bw) { c.shadowColor = 'transparent'; c.lineWidth = el.bw * Math.min(W, H) / 400; c.strokeStyle = el.bc || '#ffffff'; maskKindPath(c, el.mk, b.w, b.h, el.rad); c.stroke(); }
+    } else {
+      c.save(); shapePath(c, 'rect', b.w, b.h, el.rad || 0); c.clip();
+      c.drawImage(s.src, s.sx, s.sy, s.sw, s.sh, -b.w / 2, -b.h / 2, b.w, b.h); c.restore();
+      if (el.bw) { c.shadowColor = 'transparent'; c.lineWidth = el.bw * Math.min(W, H) / 400; c.strokeStyle = el.bc || '#ffffff'; shapePath(c, 'rect', b.w, b.h, el.rad || 0); c.stroke(); }
+    }
+    void m;
   }
   function drawEl(c, W, H, el, imgs) {
     if (el.hide) return;
     c.save();
     c.translate(el.x * W, el.y * H); c.rotate((el.rot || 0) * Math.PI / 180);
+    if (el.skx || el.sky) c.transform(1, Math.tan((el.sky || 0) * Math.PI / 180), Math.tan((el.skx || 0) * Math.PI / 180), 1, 0, 0);
     if (el.flip === 'x') c.scale(-1, 1); else if (el.flip === 'y') c.scale(1, -1);
+    if (el.t === 'text' && el.sty && el.sty !== 100) c.scale(1, el.sty / 100);
     c.globalAlpha = clamp(el.op == null ? 100 : el.op, 0, 100) / 100;
     if (el.t === 'text') drawText(c, W, H, el, false);
-    else if (el.t === 'img') {
-      var img = imgs[el.iid]; if (img) {
-        var b = imgBox(el, W, img);
-        if (el.sh) { c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = b.w * 0.04; c.shadowOffsetY = b.w * 0.012; }
-        c.save(); shapePath(c, 'rect', b.w, b.h, el.rad || 0); c.clip();
-        var flt = (IMG_FLT[el.fl] || '') + (el.bl > 0 ? ' blur(' + (el.bl * Math.min(W, H) / 1000).toFixed(2) + 'px)' : '');
-        if (flt && 'filter' in c) c.filter = flt.trim();
-        c.drawImage(img, b.sx, b.sy, b.sw, b.sh, -b.w / 2, -b.h / 2, b.w, b.h); c.restore();
-        if (el.bw) { c.lineWidth = el.bw * Math.min(W, H) / 400; c.strokeStyle = el.bc || '#ffffff'; shapePath(c, 'rect', b.w, b.h, el.rad || 0); c.stroke(); }
-      }
-    } else if (el.t === 'shape') {
-      var w = el.w * W, h = el.h * H, g;
-      if (el.sh) { c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = Math.min(w, h) * 0.12; c.shadowOffsetY = Math.min(w, h) * 0.04; }
-      shapePath(c, el.kind, w, h, el.rad);
-      if (el.kind === 'ring') { c.lineWidth = Math.max(2, (el.bw || 6) * Math.min(W, H) / 400); c.strokeStyle = el.col; c.stroke(); }
+    else if (el.t === 'img') drawImgEl(c, W, H, el, imgs);
+    else if (el.t === 'icon') { if (el.sh) shadowOn(c, el, el.w * W, [12, 4]); drawIconEl(c, W, el); }
+    else if (el.t === 'draw') { c.translate(-W / 2, -H / 2); drawStrokes(c, W, H, el); }
+    else if (el.t === 'shape') {
+      var w = el.w * W, h = el.h * H;
+      if (el.sh) shadowOn(c, el, Math.min(w, h), [12, 4]);
+      shapePath(c, el.kind, w, h, el.rad, el.pts);
+      if (el.kind === 'ring' || el.kind === 'rframe') { c.lineWidth = Math.max(2, (el.bw || 6) * Math.min(W, H) / 400); c.strokeStyle = el.col2 ? gradFor(c, el, w, h) : el.col; c.lineJoin = 'round'; c.stroke(); }
       else {
-        if (el.col2) { var an = (el.ga || 0) * Math.PI / 180, dx = Math.sin(an), dy = -Math.cos(an), hw = Math.abs(dx * w) / 2 + Math.abs(dy * h) / 2; g = c.createLinearGradient(-dx * hw, -dy * hw, dx * hw, dy * hw); g.addColorStop(0, el.col); g.addColorStop(1, el.col2); c.fillStyle = g; } else c.fillStyle = el.col;
+        c.fillStyle = el.col2 ? gradFor(c, el, w, h) : el.col;
         c.fill();
-        if (el.bw) { c.shadowColor = 'transparent'; c.lineWidth = el.bw * Math.min(W, H) / 400; c.strokeStyle = el.bc || '#ffffff'; c.stroke(); }
+        if (el.bw) { c.shadowColor = 'transparent'; c.lineWidth = el.bw * Math.min(W, H) / 400; c.strokeStyle = el.bc || '#ffffff'; c.lineJoin = 'round'; c.stroke(); }
       }
     }
     c.restore();
@@ -837,7 +1285,7 @@
     ['tt_post', 'TikTok', 'fm_post', 1080, 1920, 96], ['tt_cover', 'TikTok', 'fm_cover', 1080, 1920, 96],
     ['yt_thumb', 'YouTube', 'fm_thumb', 1280, 720, 96], ['yt_banner', 'YouTube', 'fm_banner', 2560, 1440, 96],
     ['pin', 'Pinterest', 'fm_pin', 1000, 1500, 96], ['li_post', 'LinkedIn', 'fm_post', 1200, 627, 96], ['wa_status', 'WhatsApp', 'fm_status', 1080, 1920, 96],
-    ['a4', '', 'fm_poster', 1240, 1754, 150], ['a3', '', 'fm_poster_a3', 1748, 2480, 150], ['a5', '', 'fm_flyer', 874, 1240, 150], ['card', '', 'fm_card', 1050, 600, 300], ['postcard', '', 'fm_postcard', 1772, 1181, 300], ['rollup', '', 'fm_rollup', 1000, 2400, 150],
+    ['ad_poster', '', 'fm_adposter', 1200, 1800, 150], ['a4', '', 'fm_poster', 1240, 1754, 150], ['a3', '', 'fm_poster_a3', 1748, 2480, 150], ['a5', '', 'fm_flyer', 874, 1240, 150], ['card', '', 'fm_card', 1050, 600, 300], ['postcard', '', 'fm_postcard', 1772, 1181, 300], ['rollup', '', 'fm_rollup', 1000, 2400, 150],
     ['invite', '', 'fm_invite', 1500, 2100, 300], ['event', '', 'fm_event', 1240, 1754, 150], ['custom', '', 'fm_custom', 0, 0, 96]
   ];
   var FM = {}; FORMATS.forEach(function (f) { FM[f[0]] = f; });
@@ -851,6 +1299,14 @@
   }
   function newShape(o) {
     var e = { t: 'shape', id: uid(), kind: 'rect', x: 0.5, y: 0.5, w: 0.4, h: 0.2, rot: 0, op: 100, col: '#f2c94c', col2: '', ga: 90, rad: 0, bw: 0, bc: '#ffffff', sh: false, lock: false, hide: false };
+    Object.keys(o || {}).forEach(function (k) { e[k] = o[k]; }); return e;
+  }
+  function newIcon(o) {
+    var e = { t: 'icon', id: uid(), ic: 'star', x: 0.5, y: 0.5, w: 0.16, rot: 0, op: 100, col: '#f2c94c', col2: '', ga: 90, sh: false, flip: '', lock: false, hide: false };
+    Object.keys(o || {}).forEach(function (k) { e[k] = o[k]; }); return e;
+  }
+  function newDraw(o) {
+    var e = { t: 'draw', id: uid(), x: 0.5, y: 0.5, rot: 0, op: 100, strokes: [], lock: false, hide: false };
     Object.keys(o || {}).forEach(function (k) { e[k] = o[k]; }); return e;
   }
   function newImg(iid, o) {
@@ -878,9 +1334,9 @@
     gold: { col: '#fff1a8', col2: '#d4af37', ga: 180, ol: 2, oc: '#7a5c12', sh: true }
   };
   function applyTxtFx(el, id) { Object.keys(TXT_FX_RESET).forEach(function (k) { el[k] = TXT_FX_RESET[k]; }); var d = TXT_FX[id] || {}; Object.keys(d).forEach(function (k) { el[k] = d[k]; }); }
-  var TPLS = ['hi', 'hl_story', 'hl_pill', 'quote', 'motiv', 'verse', 'thanks', 'news', 'promo', 'sale', 'bfriday', 'product', 'salon', 'fitness', 'tech', 'opening', 'flyer_biz', 'menu', 'rental', 'job', 'min', 'event', 'concert', 'church', 'birthday', 'conference', 'wedding', 'invite', 'course', 'webinar', 'school', 'card', 'card_dark', 'card_gold', 'blank'];
-  var TPL_CATS = ['all', 'social', 'biz', 'event', 'edu', 'card'];
-  var TPL_META = { hi: 'social', hl_story: 'social', hl_pill: 'social', quote: 'social', motiv: 'social', verse: 'social', thanks: 'social', news: 'social', promo: 'biz', sale: 'social', bfriday: 'social', product: 'social', salon: 'social', fitness: 'social', tech: 'social', opening: 'biz', flyer_biz: 'biz', menu: 'biz', rental: 'biz', job: 'biz', min: 'biz', event: 'event', concert: 'event', church: 'event', birthday: 'event', conference: 'event', wedding: 'event', invite: 'event', course: 'edu', webinar: 'edu', school: 'edu', card: 'card', card_dark: 'card', card_gold: 'card' };
+  var TPLS = ['promo', 'opening', 'pub_bold', 'pub_split', 'product', 'prod_hero', 'prod_dark', 'min', 'corp_report', 'corp_welcome', 'tech', 'tech_cyber', 'tech_app', 'event', 'concert', 'church', 'evt_party', 'evt_fest', 'conference', 'conf_summit', 'conf_talk', 'course', 'webinar', 'form_course', 'form_online', 'school', 'edu_back', 'edu_kids', 'menu', 'resto_menu2', 'resto_promo', 'salon', 'mode_collection', 'mode_beauty', 'rental', 'immo_sale', 'immo_rent', 'mkt_growth', 'mkt_social', 'hi', 'hl_story', 'hl_pill', 'quote', 'motiv', 'verse', 'thanks', 'soc_tip', 'soc_ask', 'birthday', 'bday_gold', 'bday_kids', 'wedding', 'invite', 'inv_elegant', 'inv_party', 'news', 'job', 'ann_notice', 'ann_hiring', 'sale', 'bfriday', 'promo_flash', 'promo_week', 'flyer_biz', 'fitness', 'serv_list', 'serv_pro', 'card', 'card_dark', 'card_gold', 'ref_agence', 'ref_bday_blue', 'ref_design_prix', 'ref_formation', 'ref_concert', 'ref_bday_ribbons', 'ref_semaine', 'ref_car', 'ref_pourquoi', 'ref_business', 'ref_artiste', 'ref_domaine', 'ref_celebration', 'ref_weekend', 'q_besoin', 'q_booster', 'q_qualite', 'q_lipanda', 'q_caleb', 'q_lundi', 'q_dimanche', 'q_semaine_j', 'q_simplicite', 'q_debut', 'q_concevoir', 'q_onedaygo', 'q_formation_ia', 'q_lunettes', 'q_bday_rubans', 'q_bday_bleu', 'q_bday_or', 'q_bday_rouge', 'q_bday_violet', 'q_bday_fenetre', 'blank'];
+  var TPL_CATS = ['all', 'pub', 'prod', 'corp', 'tech', 'event', 'conf', 'form', 'edu', 'resto', 'mode', 'immo', 'mkt', 'social', 'bday', 'invite', 'ann', 'promo', 'serv', 'card'];
+  var TPL_META = { promo: 'pub', opening: 'pub', pub_bold: 'pub', pub_split: 'pub', product: 'prod', prod_hero: 'prod', prod_dark: 'prod', min: 'corp', corp_report: 'corp', corp_welcome: 'corp', tech: 'tech', tech_cyber: 'tech', tech_app: 'tech', event: 'event', concert: 'event', church: 'event', evt_party: 'event', evt_fest: 'event', conference: 'conf', conf_summit: 'conf', conf_talk: 'conf', course: 'form', webinar: 'form', form_course: 'form', form_online: 'form', school: 'edu', edu_back: 'edu', edu_kids: 'edu', menu: 'resto', resto_menu2: 'resto', resto_promo: 'resto', salon: 'mode', mode_collection: 'mode', mode_beauty: 'mode', rental: 'immo', immo_sale: 'immo', immo_rent: 'immo', mkt_growth: 'mkt', mkt_social: 'mkt', hi: 'social', hl_story: 'social', hl_pill: 'social', quote: 'social', motiv: 'social', verse: 'social', thanks: 'social', soc_tip: 'social', soc_ask: 'social', birthday: 'bday', bday_gold: 'bday', bday_kids: 'bday', wedding: 'invite', invite: 'invite', inv_elegant: 'invite', inv_party: 'invite', news: 'ann', job: 'ann', ann_notice: 'ann', ann_hiring: 'ann', sale: 'promo', bfriday: 'promo', promo_flash: 'promo', promo_week: 'promo', flyer_biz: 'serv', fitness: 'serv', serv_list: 'serv', serv_pro: 'serv', card: 'card', card_dark: 'card', card_gold: 'card', ref_agence: 'corp', ref_bday_blue: 'bday', ref_design_prix: 'form', ref_formation: 'form', ref_concert: 'event', ref_bday_ribbons: 'bday', ref_semaine: 'social', ref_car: 'serv', ref_pourquoi: 'pub', ref_business: 'pub', ref_artiste: 'social', ref_domaine: 'promo', ref_celebration: 'event', ref_weekend: 'prod', q_besoin: 'pub', q_booster: 'promo', q_qualite: 'pub', q_lipanda: 'event', q_caleb: 'bday', q_lundi: 'social', q_dimanche: 'social', q_semaine_j: 'social', q_simplicite: 'social', q_debut: 'social', q_concevoir: 'pub', q_onedaygo: 'event', q_formation_ia: 'form', q_lunettes: 'event', q_bday_rubans: 'bday', q_bday_bleu: 'bday', q_bday_or: 'bday', q_bday_rouge: 'bday', q_bday_violet: 'bday', q_bday_fenetre: 'bday' };
   /* Fond « scène » pour un modèle : couleurs par défaut de la scène, ou d'une palette. */
   function scBg(id, sd, pal, cols) {
     var c = SC_BY[id] || SC_BY.sunset;
@@ -889,8 +1345,1196 @@
     return { k: 'lin', c1: c[1], c2: c[2], c3: c[3], a: 0, sc: id, sd: sd | 0 };
   }
   var INK = '#ffffff', GOLD = '#f2c94c', NAVY = '#14263f';
+  /* ================================================================ MODÈLES PROFESSIONNELS (composants)
+     Mêmes briques que les affiches de référence : gros titre condensé + mot en écriture, barres d'infos arrondies avec icônes,
+     étiquettes inclinées, badges ronds, cartes de prix, QR, listes à cocher, cadres photo. Tout est modifiable ensuite. */
+  function K(fm) {
+    var f = FM[fm] || FM.ig_post, n = 0, k = { fm: fm, W: f[3], H: f[4], r: f[3] / f[4], u: f[3] / Math.min(f[3], f[4]) };
+    k.sq = function (w) { return w * k.r; };
+    k.fs = function (a) { return a * 100 * k.u; };
+    k.g = function () { return 'tg' + (++n); };
+    k.T = function (spec, o) { var e = newText(Object.assign({ txt: /^p[ht]_/.test(spec) ? tr(spec) : spec, f: 'mon', b: true, sz: 5, col: '#ffffff', w: 0.84 }, o)); if (e.al !== 'c') e.bx = true; return e; };
+    k.S = function (o) { return newShape(o); };
+    k.I = function (o) { return newIcon(o); };
+    k.P = function (o) { return newImg('', Object.assign({ w: 0.6, fr: 1, mk: 'none' }, o)); };
+    return k;
+  }
+  function cHead(k, y, a, b, o) {
+    o = o || {}; var g = k.g(), out = [];
+    out.push(k.T(a, { f: o.f1 || 'ant', b: !!o.b1, up: true, sz: o.sz1 || 40, y: y, x: o.x || 0.5, col: o.c1 || '#ffffff', w: o.w || 0.9, wm: 'fit', lh: 95, gid: g, sh: !!o.sh, al: o.al || 'c', ls: o.ls || 0 }));
+    if (b) out.push(k.T(b, { f: o.f2 || 'gv', b: false, sz: o.sz2 || 20, y: y + (o.dy == null ? 0.085 : o.dy), x: o.x2 == null ? (o.x || 0.5) : o.x2, col: o.c2 || '#f2c94c', w: o.w2 || 0.7, wm: 'fit', rot: o.rot2 == null ? -5 : o.rot2, gid: g, sh: true, al: o.al || 'c' }));
+    return out;
+  }
+  function cBar(k, Y, o) {
+    o = o || {}; var g = k.g(), w = o.w || 0.86, x = o.x == null ? 0.5 : o.x, bh = o.bh || 0.1, cd = bh * 0.76, c = o.c || '#1d4f91', lx = x - w / 2 + bh / 2, tw = w - bh - 0.04;
+    return [
+      k.S({ kind: 'rect', x: x, y: Y, w: w, h: k.sq(bh), rad: 100, col: c, sh: !o.flat, gid: g }),
+      k.S({ kind: 'circle', x: lx, y: Y, w: cd, h: k.sq(cd), col: o.cc || '#ffffff', gid: g }),
+      k.I({ ic: o.ic || 'call', x: lx, y: Y, w: cd * 0.56, col: o.icc || c, gid: g }),
+      k.T(o.txt || 'ph_phone', { x: x - w / 2 + bh + tw / 2, y: Y, w: tw, sz: k.fs(bh * 0.4), col: o.tc || '#ffffff', wm: 'fit', gid: g })
+    ];
+  }
+  function cGlass(k, Y, o) {
+    o = o || {}; var g = k.g(), w = o.w || 0.9, bh = o.bh || 0.11;
+    return [
+      k.S({ kind: 'rect', x: 0.5, y: Y, w: w, h: k.sq(bh), rad: 60, col: '#ffffff', op: 26, bw: 2, bc: '#ffffff', gid: g }),
+      k.I({ ic: 'call', x: 0.5 - w / 2 + bh * 0.7, y: Y, w: bh * 0.42, col: '#ffffff', gid: g }), k.T(o.t1 || 'ph_phone', { x: 0.36, y: Y, w: 0.34, sz: k.fs(bh * 0.33), gid: g, wm: 'fit' }),
+      k.I({ ic: 'globe', x: 0.62, y: Y, w: bh * 0.42, col: '#ffffff', gid: g }), k.T(o.t2 || 'www.exemple.com', { x: 0.8, y: Y, w: 0.25, sz: k.fs(bh * 0.28), gid: g, wm: 'fit' })
+    ];
+  }
+  function cTicket(k, x, Y, spec, o) {
+    o = o || {}; var g = k.g(), w = o.w || 0.4, rot = o.rot == null ? -8 : o.rot;
+    return [k.S({ kind: 'ticket', x: x, y: Y, w: w, h: k.sq(w * 0.34), rot: rot, col: o.c || '#f2c94c', sh: true, gid: g }),
+      k.T(spec, { x: x, y: Y, w: w * 0.8, rot: rot, sz: k.fs(w * 0.17), f: o.f || 'ant', b: false, up: true, col: o.tc || '#14263f', wm: 'fit', gid: g })];
+  }
+  function cBadge(k, x, Y, d, o) {
+    o = o || {}; var g = k.g();
+    return [k.S({ kind: 'circle', x: x, y: Y, w: d, h: k.sq(d), col: o.c || '#f2c94c', sh: true, gid: g }), k.S({ kind: 'ring', x: x, y: Y, w: d * 1.12, h: k.sq(d * 1.12), col: o.rc || '#ffffff', bw: 3, gid: g }),
+      k.T(o.num || '20', { x: x, y: Y - d * 0.07 * k.r, w: d * 0.8, sz: k.fs(d * 0.5), f: 'ant', b: false, col: o.tc || '#14263f', wm: 'fit', gid: g }),
+      k.T(o.mon || 'ph_mon', { x: x, y: Y + d * 0.27 * k.r, w: d * 0.7, sz: k.fs(d * 0.17), col: o.tc || '#14263f', wm: 'fit', gid: g })];
+  }
+  function cPrice(k, x, Y, w, o) {
+    o = o || {}; var g = k.g(), h = w * 0.62;
+    return [k.S({ kind: 'rect', x: x, y: Y, w: w, h: k.sq(h), rad: 14, col: o.c || '#ffffff', sh: true, gid: g }),
+      k.T(o.top || 'ph_from', { x: x, y: Y - h * 0.27 * k.r, w: w * 0.86, sz: k.fs(w * 0.085), col: o.tc || '#4a5b73', gid: g, wm: 'fit' }),
+      k.T(o.price || 'ph_price', { x: x, y: Y + h * 0.1 * k.r, w: w * 0.86, sz: k.fs(w * 0.3), f: 'ant', b: false, col: o.pc || '#e63946', gid: g, wm: 'fit' })];
+  }
+  function cQr(k, x, Y, w, o) {
+    o = o || {}; var g = k.g();
+    return [k.S({ kind: 'rect', x: x, y: Y, w: w, h: k.sq(w), rad: 10, col: '#ffffff', sh: true, gid: g }), k.I({ ic: 'qrbox', x: x, y: Y, w: w * 0.72, col: '#14263f', gid: g }),
+      k.T('ph_qr', { x: x, y: Y + k.sq(w) / 2 + 0.03, w: w * 1.4, sz: k.fs(w * 0.1), col: o.tc || '#ffffff', wm: 'fit', gid: g })];
+  }
+  function cCheck(k, x, Y, w, keys, o) {
+    o = o || {}; var g = k.g(), p = o.p || 0.07, n = keys.length, out = [k.S({ kind: 'rect', x: x, y: Y, w: w, h: n * p + p * 0.6, rad: 12, col: o.c || '#ffffff', op: o.op || 100, sh: true, gid: g })];
+    keys.forEach(function (s, i) {
+      var yy = Y + (i - (n - 1) / 2) * p;
+      out.push(k.I({ ic: 'check', x: x - w / 2 + 0.07, y: yy, w: 0.055, col: o.ic || '#2f9e44', gid: g }), k.T(s, { x: x + 0.03, y: yy, w: w - 0.18, sz: k.fs(w * 0.075), al: 'l', col: o.tc || '#14263f', wm: 'fit', gid: g }));
+    });
+    return out;
+  }
+  function cList(k, x, Y, w, keys, o) {
+    o = o || {}; var g = k.g(), p = o.p || 0.07, n = keys.length, out = [];
+    keys.forEach(function (s, i) {
+      var yy = Y + (i - (n - 1) / 2) * p;
+      out.push(k.I({ ic: o.icon || 'check', x: x - w / 2 + 0.03, y: yy, w: 0.05, col: o.ic || '#f2c94c', gid: g }), k.T(s, { x: x + 0.03, y: yy, w: w - 0.08, sz: k.fs(w * 0.07), al: 'l', b: o.b !== false, col: o.tc || '#ffffff', wm: 'fit', gid: g, f: o.f || 'mon' }));
+    });
+    return out;
+  }
+  function cWave(k, Y, c1, c2) { return [k.S({ kind: 'wave', x: 0.5, y: Y - 0.015, w: 1.02, h: k.sq(0.2), col: c1, op: 60 }), k.S({ kind: 'wave', x: 0.5, y: Y + 0.03, w: 1.02, h: k.sq(0.2), col: c2 })]; }
+  function cIcons(k, Y, list, o) {
+    o = o || {}; var out = [], n = list.length, w = o.w || 0.88, cd = o.cd || 0.15, gap = w / n, x0 = 0.5 - w / 2 + gap / 2;
+    list.forEach(function (it, i) {
+      var g = k.g(), x = x0 + i * gap;
+      out.push(k.S({ kind: 'circle', x: x, y: Y, w: cd, h: k.sq(cd), col: o.c || '#ffffff', sh: true, gid: g }), k.I({ ic: it[0], x: x, y: Y, w: cd * 0.52, col: o.icc || '#1d4f91', gid: g }),
+        k.T(it[1], { x: x, y: Y + k.sq(cd) / 2 + (o.ly || 0.04), w: gap * 0.96, sz: k.fs(Math.min(0.036, gap * 0.15)), col: o.tc || '#ffffff', wm: 'fit', gid: g }));
+    });
+    return out;
+  }
+  function tpl(fm, bg, els, o) { o = o || {}; return { fm: fm, bgi: 0, bg: bg, dc: o.dc || 'none', dcc: o.dcc || '', els: tflat(els) }; }
+  function tflat(a) { var o = []; (function f(x) { if (Array.isArray(x)) x.forEach(f); else if (x) o.push(x); })(a); return o; }
+  var NT = {};
+  /* ---- 1. Publicité commerciale */
+  NT.pub_bold = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', scBg('sunburst', 1), [
+      cHead(k, 0.15, 'ph_promo_t', 'pt_exclu', { sz1: 40, sz2: 18, dy: 0.1, sh: true }),
+      [k.P({ x: 0.5, y: 0.55, w: 0.56, fr: 1, mk: 'circle', bw: 6, bc: '#ffffff', sh: true })],
+      cTicket(k, 0.22, 0.4, 'ph_new', { w: 0.34 }), cPrice(k, 0.8, 0.74, 0.32), cBar(k, 0.93, { w: 0.84, c: NAVY, icc: NAVY })
+    ]);
+  };
+  NT.pub_split = function () {
+    var k = K('a4');
+    return tpl('a4', { k: 'solid', c1: '#f4f1ea' }, [
+      [k.P({ x: 0.5, y: 0.2, w: 1, fr: 0.56 })],
+      [k.S({ kind: 'rect', x: 0.5, y: 0.73, w: 1.02, h: 0.56, col: NAVY })], cWave(k, 0.46, '#1d4f91', NAVY),
+      cHead(k, 0.6, 'ph_promo_t', 'pt_best', { sz1: 40, sz2: 17, dy: 0.075, c2: GOLD }),
+      [k.T('ph_promo_s', { f: 'lora', b: false, sz: 4, y: 0.75, col: '#d6e4f5', w: 0.8 })],
+      cTicket(k, 0.8, 0.46, 'ph_new', { w: 0.3 }), cBar(k, 0.89, { w: 0.84, c: GOLD, tc: NAVY, icc: NAVY, cc: NAVY, ic: 'call' }).map(function (e) { if (e.t === 'icon') e.col = GOLD; return e; })
+    ]);
+  };
+  /* ---- 2. Promotion de produits */
+  NT.prod_hero = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'solid', c1: '#eef3fa', p: 'dots', pc: '#1d4f91', po: 6 }, [
+      [k.S({ kind: 'circle', x: 0.5, y: 0.55, w: 0.7, h: 0.7, col: '#1d4f91' })], [k.P({ x: 0.5, y: 0.55, w: 0.62, fr: 1, mk: 'circle', sh: true })],
+      [k.T('ph_title', { f: 'ant', b: false, up: true, sz: 15, y: 0.1, col: NAVY, w: 0.8, wm: 'fit' }), k.T('ph_new', { f: 'gv', b: false, sz: 16, x: 0.2, y: 0.24, col: '#e63946', w: 0.3, wm: 'fit', rot: -12 })],
+      cPrice(k, 0.8, 0.8, 0.28), cBar(k, 0.95, { w: 0.62, x: 0.36, bh: 0.075, c: NAVY, icc: NAVY })
+    ]);
+  };
+  NT.prod_dark = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'lin', c1: '#0b0b0b', c2: '#2a2112', a: 160, fx: 'glow', fxc: '#d4af37', fxo: 50 }, [
+      [k.T('ph_new', { f: 'ant', b: false, up: true, sz: 60, y: 0.3, col: '#d4af37', op: 18, w: 0.96, wm: 'fit' })],
+      [k.P({ x: 0.5, y: 0.3, w: 0.74, fr: 1.0, mk: 'none', fd: 'b', fdd: 40 })],
+      cHead(k, 0.6, 'ph_title', 'pt_best', { sz1: 16, sz2: 15, c1: '#ffffff', c2: '#d4af37', dy: 0.08, w: 0.82 }),
+      cPrice(k, 0.2, 0.85, 0.26, { c: '#d4af37', tc: NAVY, pc: NAVY }), cBar(k, 0.85, { w: 0.56, x: 0.68, bh: 0.09, c: '#d4af37', tc: NAVY, icc: NAVY, cc: '#ffffff', ic: 'cart', txt: 'ph_cta' }).map(function (e) { if (e.t === 'icon') e.col = NAVY; return e; })
+    ]);
+  };
+  /* ---- 3. Communication d'entreprise */
+  NT.corp_report = function () {
+    var k = K('li_post');
+    return tpl('li_post', { k: 'solid', c1: '#14263f', p: 'tri', pc: '#1d4f91', po: 14 }, [
+      [k.S({ kind: 'rect', x: 0.07, y: 0.42, w: 0.008, h: 0.5, col: GOLD }), k.T('ph_notice', { f: 'mon', sz: 3.4, al: 'l', x: 0.38, y: 0.2, w: 0.52, col: GOLD, up: true, ls: 18, wm: 'one' }),
+        k.T('pt_report', { f: 'ant', b: false, up: true, sz: 17, al: 'l', x: 0.38, y: 0.4, w: 0.52, col: '#ffffff', wm: 'fit' }), k.T('ph_sub', { f: 'lora', b: false, sz: 4.6, al: 'l', x: 0.38, y: 0.58, w: 0.52, col: '#cfd9e8' })],
+      [k.P({ x: 0.8, y: 0.45, w: 0.28, fr: 1, mk: 'circle', bw: 8, bc: '#ffffff', sh: true })], cBar(k, 0.89, { w: 0.5, x: 0.31, bh: 0.055, c: '#1d4f91', icc: '#1d4f91' })
+    ]);
+  };
+  NT.corp_welcome = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'solid', c1: '#ffffff', p: 'dots', pc: '#1d4f91', po: 6 }, [
+      [k.P({ x: 0.5, y: 0.22, w: 0.32, fr: 1, mk: 'circle', bw: 8, bc: '#1d4f91' }), k.T('pt_welcome', { f: 'gv', b: false, sz: 28, y: 0.46, col: NAVY, w: 0.84, wm: 'fit' }), k.T('ph_sub', { f: 'lora', b: false, sz: 4.6, y: 0.57, col: '#4a5b73', w: 0.74 })],
+      cList(k, 0.5, 0.71, 0.66, ['ph_chk1', 'ph_chk2', 'ph_chk3'], { tc: NAVY, ic: '#2f9e44', p: 0.06 }), cWave(k, 0.9, '#1d4f91', NAVY), [k.T('ph_phone', { f: 'pop', sz: 4.4, y: 0.95, col: '#ffffff', w: 0.7 })]
+    ]);
+  };
+  /* ---- 4. Technologie et informatique */
+  NT.tech_cyber = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', scBg('circuit', 1), [
+      cHead(k, 0.14, 'ph_digital', null, { sz1: 22, w: 0.86 }),
+      [k.S({ kind: 'ring', x: 0.5, y: 0.35, w: 0.26, h: k.sq(0.26), col: '#35e0ff', bw: 5 }), k.I({ ic: 'laptop', x: 0.5, y: 0.35, w: 0.14, col: '#35e0ff' }), k.T('ph_sub', { f: 'lora', b: false, sz: 4.4, y: 0.52, col: '#cfe8ff', w: 0.76 })],
+      cCheck(k, 0.5, 0.69, 0.8, ['ph_chk1', 'ph_chk2', 'ph_chk3'], { c: '#04101f', op: 78, tc: '#ffffff', ic: '#35e0ff', p: 0.066 }),
+      cBar(k, 0.92, { w: 0.84, c: '#35e0ff', tc: '#04101f', icc: '#04101f', cc: '#ffffff', ic: 'globe', txt: 'www.exemple.com' })
+    ]);
+  };
+  NT.tech_app = function () {
+    var k = K('ig_story');
+    return tpl('ig_story', scBg('datagrid', 1), [
+      cHead(k, 0.1, 'pt_newapp', null, { sz1: 22, w: 0.84, c1: '#ffffff' }),
+      [k.S({ kind: 'rect', x: 0.5, y: 0.46, w: 0.5, h: 0.52, rad: 10, col: '#07120f', bw: 8, bc: '#5dffb2', sh: true }), k.P({ x: 0.5, y: 0.46, w: 0.44, fr: 1.85, rad: 6 })], cTicket(k, 0.76, 0.22, 'ph_new', { w: 0.32, c: '#5dffb2' }),
+      cQr(k, 0.5, 0.8, 0.24), cBar(k, 0.94, { w: 0.76, c: '#5dffb2', tc: '#07120f', icc: '#07120f', cc: '#ffffff', ic: 'send', txt: 'pt_dl' })
+    ]);
+  };
+  /* ---- 5. Événements */
+  NT.evt_party = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', scBg('stage', 2), [
+      cHead(k, 0.17, 'pt_party', 'pt_free', { sz1: 38, sz2: 17, dy: 0.1, c2: '#ffd89a', sh: true }),
+      cBadge(k, 0.24, 0.52, 0.28, { num: '20' }), [k.T('ph_when', { f: 'ant', b: false, sz: 11, x: 0.68, y: 0.5, w: 0.5, col: GOLD, al: 'l', wm: 'fit' }), k.T('ph_event_t', { f: 'mon', sz: 4.6, x: 0.68, y: 0.6, w: 0.5, col: '#ffffff', al: 'l' })],
+      cTicket(k, 0.78, 0.35, 'ph_new', { w: 0.32 }), cBar(k, 0.9, { w: 0.86, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#e0245e', ic: 'pin', txt: 'ph_where' })
+    ]);
+  };
+  NT.evt_fest = function () {
+    var k = K('a4');
+    return tpl('a4', scBg('memphis', 1), [
+      [k.T('pt_fest', { f: 'gv', b: false, sz: 26, y: 0.14, col: '#ffffff', w: 0.84, wm: 'fit', ol: 5, oc: NAVY, sh: true })],
+      [k.S({ kind: 'rect', x: 0.5, y: 0.6, w: 0.86, h: 0.58, rad: 4, col: '#ffffff', sh: true })],
+      cHead(k, 0.38, 'ph_event_t', null, { sz1: 30, c1: NAVY, w: 0.74 }), cBadge(k, 0.26, 0.58, 0.24, { c: '#e63946', rc: NAVY, tc: '#ffffff' }),
+      [k.T('ph_when', { f: 'mon', sz: 5, x: 0.65, y: 0.55, w: 0.4, col: NAVY, al: 'l', wm: 'fit' }), k.T('ph_where', { f: 'lora', b: false, sz: 4.4, x: 0.65, y: 0.62, w: 0.4, col: '#4a5b73', al: 'l', wm: 'fit' })],
+      cQr(k, 0.5, 0.76, 0.19, { tc: NAVY }), cBar(k, 0.94, { w: 0.84, c: NAVY, icc: NAVY })
+    ]);
+  };
+  /* ---- 6. Conférences */
+  NT.conf_summit = function () {
+    var k = K('ig_post'), sp = [0.22, 0.5, 0.78];
+    return tpl('ig_post', scBg('lowpoly', 2, 'royal'), [
+      [k.S({ kind: 'rect', x: 0.5, y: 0.5, w: 1.05, h: 1.05, col: '#10092e', op: 52 })], cHead(k, 0.15, 'pt_summit', 'ph_conf', { sz1: 20, x: 0.42, w: 0.64, f2: 'mon', sz2: 5.4, dy: 0.09, c2: GOLD, rot2: 0, w2: 0.64 }),
+      [k.T('pt_speakers', { f: 'mon', sz: 3.6, y: 0.37, col: GOLD, up: true, ls: 14, wm: 'one' })],
+      [].concat.apply([], sp.map(function (x) { return [k.P({ x: x, y: 0.52, w: 0.22, fr: 1, mk: 'circle', bw: 5, bc: '#ffffff' }), k.T('ph_name', { x: x, y: 0.66, w: 0.26, sz: 3.4, wm: 'fit' }), k.T('ph_role', { x: x, y: 0.7, w: 0.26, sz: 2.8, b: false, col: '#cfd9e8', wm: 'fit' })]; })),
+      cBadge(k, 0.85, 0.15, 0.16, { num: '20' }), cBar(k, 0.9, { w: 0.84, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#1d4f91', ic: 'pin', txt: 'ph_where' })
+    ]);
+  };
+  NT.conf_talk = function () {
+    var k = K('fb_event');
+    return tpl('fb_event', { k: 'lin', c1: '#0b1f3a', c2: '#1d4f91', a: 120 }, [
+      [k.P({ x: 0.2, y: 0.5, w: 0.25, fr: 1, mk: 'circle', bw: 8, bc: GOLD, sh: true }), k.T('ph_conf', { f: 'ant', b: false, up: true, sz: 12, al: 'l', x: 0.64, y: 0.36, w: 0.56, col: '#ffffff', wm: 'fit' }), k.T('ph_speaker', { f: 'gv', b: false, sz: 10, al: 'l', x: 0.64, y: 0.55, w: 0.56, col: GOLD, wm: 'fit' })],
+      cTicket(k, 0.84, 0.15, 'ph_live', { w: 0.18, c: '#e63946', tc: '#ffffff' }), cBar(k, 0.82, { w: 0.5, x: 0.64, bh: 0.06, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#1d4f91', ic: 'calendar', txt: 'ph_when' })
+    ]);
+  };
+  /* ---- 7. Formations */
+  NT.form_course = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'solid', c1: '#14263f', p: 'dots', pc: '#ffffff', po: 7 }, [
+      cTicket(k, 0.3, 0.09, 'ph_enroll', { w: 0.4, c: GOLD }), cHead(k, 0.2, 'ph_course', 'pt_cert', { sz1: 24, sz2: 17, dy: 0.1, w: 0.86 }),
+      cCheck(k, 0.5, 0.52, 0.8, ['pt_mod1', 'pt_mod2', 'pt_mod3'], { p: 0.068 }), cBadge(k, 0.8, 0.74, 0.2, { num: '25', mon: 'ph_from' }),
+      cBar(k, 0.9, { w: 0.56, x: 0.34, bh: 0.09, c: '#1d4f91', icc: '#1d4f91', ic: 'arrow', txt: 'ph_register' })
+    ]);
+  };
+  NT.form_online = function () {
+    var k = K('ig_story');
+    return tpl('ig_story', scBg('clouds', 2), [
+      cHead(k, 0.12, 'pt_online', 'pt_cert', { sz1: 30, sz2: 15, c1: NAVY, c2: '#1d4f91', dy: 0.065, w: 0.84 }),
+      [k.S({ kind: 'circle', x: 0.5, y: 0.38, w: 0.5, h: k.sq(0.5), col: '#1d4f91', sh: true }), k.S({ kind: 'ring', x: 0.5, y: 0.38, w: 0.58, h: k.sq(0.58), col: '#ffffff', bw: 4 }), k.I({ ic: 'laptop', x: 0.5, y: 0.38, w: 0.28, col: '#ffffff' })],
+      cIcons(k, 0.62, [['play', 'pt_ic_video'], ['pencil', 'pt_ic_quiz'], ['medal', 'pt_ic_cert']], { w: 0.84, cd: 0.17, tc: NAVY, icc: '#1d4f91' }),
+      cBar(k, 0.9, { w: 0.84, c: NAVY, icc: NAVY, ic: 'arrow', txt: 'ph_register' })
+    ]);
+  };
+  /* ---- 8. Éducation */
+  NT.edu_back = function () {
+    var k = K('a4');
+    return tpl('a4', scBg('papercut', 1, 'ocean'), [
+      cHead(k, 0.14, 'pt_back', 'ph_enroll', { sz1: 40, sz2: 16, dy: 0.09, w: 0.86, c2: '#ffd89a' }),
+      [k.S({ kind: 'circle', x: 0.5, y: 0.37, w: 0.26, h: k.sq(0.26), col: '#ffffff', sh: true }), k.I({ ic: 'school', x: 0.5, y: 0.37, w: 0.15, col: '#1d4f91' })],
+      cCheck(k, 0.5, 0.6, 0.78, ['pt_edu1', 'pt_edu2', 'pt_edu3'], { p: 0.07 }), cBar(k, 0.86, { w: 0.84, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#1d4f91', ic: 'pin', txt: 'ph_where' }), cBar(k, 0.94, { w: 0.84, c: NAVY, icc: NAVY })
+    ]);
+  };
+  NT.edu_kids = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', scBg('confetti', 1, null, ['#ff7ab6', '#6a3de8', '#ffd24d']), [
+      [k.T('pt_kids', { f: 'lil', b: false, sz: 17, y: 0.2, col: '#ffffff', w: 0.88, wm: 'fit', ol: 6, oc: NAVY, sh: true, lh: 105 })],
+      cTicket(k, 0.78, 0.4, 'ph_enroll', { w: 0.38, c: GOLD, rot: 6 }),
+      cIcons(k, 0.6, [['book', 'pt_ic_read'], ['pencil', 'pt_ic_write'], ['bulb', 'pt_ic_play']], { w: 0.84, cd: 0.2, tc: '#ffffff', icc: '#6a3de8' }), cBar(k, 0.9, { w: 0.84, c: NAVY, icc: NAVY })
+    ]);
+  };
+  /* ---- 9. Restaurants */
+  NT.resto_menu2 = function () {
+    var k = K('a4'), d = ['ph_dish1', 'ph_dish2', 'ph_dish3', 'ph_dish4'];
+    return tpl('a4', { k: 'solid', c1: '#1a1410', tx: 'grain', ti: 50 }, [
+      [k.P({ x: 0.5, y: 0.17, w: 0.4, fr: 1, mk: 'circle', bw: 6, bc: '#d4af37' }), k.T('pt_menu_day', { f: 'gv', b: false, sz: 22, y: 0.35, col: '#d4af37', w: 0.8, wm: 'fit' })],
+      [].concat.apply([], d.map(function (s, i) { return [k.T(s, { f: 'lora', b: false, sz: 5, y: 0.47 + i * 0.09, col: '#f3ead8', w: 0.76 }), k.S({ kind: 'rect', x: 0.5, y: 0.505 + i * 0.09, w: 0.5, h: 0.0016, col: '#d4af37', op: 60 })]; })),
+      cBar(k, 0.91, { w: 0.84, c: '#d4af37', tc: '#1a1410', icc: '#1a1410', cc: '#ffffff', ic: 'pin', txt: 'ph_where' })
+    ]);
+  };
+  NT.resto_promo = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', scBg('sunburst', 3, null, ['#c0392b', '#e67e22', '#ffd24d']), [
+      [k.P({ x: 0.5, y: 0.46, w: 0.66, fr: 1, mk: 'circle', bw: 8, bc: '#ffffff', sh: true })],
+      cHead(k, 0.13, 'pt_today_dish', null, { sz1: 30, sh: true, w: 0.86 }), [k.T('ph_new', { f: 'gv', b: false, sz: 17, x: 0.2, y: 0.22, col: '#ffffff', w: 0.3, wm: 'fit', rot: -10, sh: true })],
+      cPrice(k, 0.8, 0.7, 0.28), cTicket(k, 0.24, 0.72, 'pt_deliv', { w: 0.42, c: NAVY, tc: '#ffffff' }), cBar(k, 0.92, { w: 0.84, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#c0392b' })
+    ]);
+  };
+  /* ---- 10. Mode et beauté */
+  NT.mode_collection = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', scBg('silk', 1, 'rose'), [
+      cHead(k, 0.1, 'pt_coll', 'ph_new', { f1: 'bod', b1: true, sz1: 15, sz2: 15, dy: 0.085, c2: '#ffe9c2', w: 0.86 }),
+      [k.P({ x: 0.3, y: 0.58, w: 0.46, fr: 1.45, mk: 'squircle', bw: 6, bc: '#ffffff', sh: true }), k.T('ph_sub', { f: 'cor', b: true, sz: 5.4, al: 'l', x: 0.76, y: 0.46, w: 0.38, col: '#fff4f6', wm: 'fit' })],
+      cTicket(k, 0.76, 0.62, 'ph_sale', { w: 0.3 }), cGlass(k, 0.93)
+    ]);
+  };
+  NT.mode_beauty = function () {
+    var k = K('ig_story');
+    return tpl('ig_story', { k: 'solid', c1: '#f7e9e3', tx: 'paper', ti: 60 }, [
+      [k.P({ x: 0.5, y: 0.34, w: 0.74, fr: 1.2, mk: 'squircle', sh: true })], [k.T('pt_care', { f: 'gv', b: false, sz: 22, y: 0.63, col: '#8d4b5b', w: 0.84, wm: 'fit' }), k.T('ph_sub', { f: 'cor', b: true, sz: 5.2, y: 0.71, col: '#5b4636', w: 0.74 })],
+      cTicket(k, 0.8, 0.09, 'ph_new', { w: 0.28, c: '#8d4b5b', tc: '#ffffff', rot: 8 }), cBar(k, 0.86, { w: 0.84, c: '#8d4b5b', icc: '#8d4b5b', ic: 'call' })
+    ]);
+  };
+  /* ---- 11. Immobilier */
+  NT.immo_sale = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', scBg('skyline', 1), [
+      cHead(k, 0.1, 'pt_sale_h', 'pt_best', { sz1: 15, sz2: 15, dy: 0.085, c2: '#ffd9a0', w: 0.7 }),
+      [k.P({ x: 0.5, y: 0.46, w: 0.86, fr: 0.6, rad: 18, sh: true })], cPrice(k, 0.76, 0.66, 0.3),
+      cIcons(k, 0.8, [['home', 'pt_beds'], ['person', 'pt_baths'], ['car', 'pt_park']], { w: 0.84, cd: 0.11, ly: 0.03, tc: '#ffffff', icc: '#14263f' }),
+      cBar(k, 0.94, { w: 0.84, bh: 0.08, c: NAVY, icc: NAVY })
+    ]);
+  };
+  NT.immo_rent = function () {
+    var k = K('a4');
+    return tpl('a4', scBg('facade', 1), [
+      [k.S({ kind: 'rect', x: 0.5, y: 0.5, w: 1.05, h: 1.05, col: '#0b1220', op: 55 })], cHead(k, 0.09, 'ph_rent', null, { sz1: 17, w: 0.7 }),
+      [k.P({ x: 0.5, y: 0.35, w: 0.84, fr: 0.62, rad: 14, sh: true })], cCheck(k, 0.5, 0.64, 0.8, ['pt_beds', 'pt_baths', 'pt_park'], { p: 0.07 }),
+      cPrice(k, 0.78, 0.5, 0.3, { top: 'ph_from' }), cBar(k, 0.89, { w: 0.84, c: GOLD, tc: NAVY, icc: NAVY, cc: NAVY }).map(function (e) { if (e.t === 'icon') e.col = GOLD; return e; })
+    ]);
+  };
+  /* ---- 12. Marketing digital */
+  NT.mkt_growth = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'mesh', c1: '#0b132b', c2: '#00c2a8', c3: '#3a86ff' }, [
+      [k.S({ kind: 'circle', x: 0.5, y: 0.17, w: 0.2, h: k.sq(0.2), col: '#ffffff', sh: true }), k.I({ ic: 'trend', x: 0.5, y: 0.17, w: 0.11, col: '#00a896' }), k.T('pt_grow', { f: 'ant', b: false, up: true, sz: 13, y: 0.38, col: '#ffffff', w: 0.84, lh: 100, sh: true })],
+      cList(k, 0.5, 0.6, 0.72, ['pt_mk1', 'pt_mk2', 'pt_mk3'], { p: 0.075, ic: '#ffd24d' }), cBar(k, 0.86, { w: 0.84, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#0b132b', ic: 'arrow', txt: 'ph_cta' })
+    ]);
+  };
+  NT.mkt_social = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'mesh', c1: '#2a1052', c2: '#ff5fa2', c3: '#6a3de8' }, [
+      cHead(k, 0.15, 'pt_social', 'ph_new', { sz1: 20, sz2: 15, dy: 0.115, w: 0.86, c2: '#ffe9c2' }),
+      cIcons(k, 0.54, [['camera', 'pt_ic_content'], ['megaphone', 'pt_ic_ads'], ['trend', 'pt_ic_res']], { w: 0.84, cd: 0.2, tc: '#ffffff', icc: '#6a3de8' }), cBar(k, 0.88, { w: 0.84, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#e0245e', ic: 'chat', txt: 'ph_contact' })
+    ]);
+  };
+  /* ---- 13. Réseaux sociaux */
+  NT.soc_tip = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'solid', c1: '#f6f1e7', tx: 'paper', ti: 60 }, [
+      cTicket(k, 0.28, 0.1, 'pt_tip', { w: 0.4, c: NAVY, tc: '#ffffff' }), [k.S({ kind: 'circle', x: 0.5, y: 0.27, w: 0.16, h: k.sq(0.16), col: GOLD, sh: true }), k.I({ ic: 'bulb', x: 0.5, y: 0.27, w: 0.09, col: NAVY })],
+      [k.T('ph_quote', { f: 'cri_i', b: false, sz: 8.2, y: 0.5, col: NAVY, w: 0.76, lh: 130 }), k.S({ kind: 'rect', x: 0.5, y: 0.68, w: 0.14, h: 0.004, col: '#1d4f91' }), k.T('ph_author', { f: 'mon', sz: 3.4, y: 0.74, col: '#1d4f91', up: true, ls: 12 })],
+      cBar(k, 0.91, { w: 0.5, bh: 0.075, c: NAVY, icc: NAVY, ic: 'heart', txt: 'ph_name' })
+    ]);
+  };
+  NT.soc_ask = function () {
+    var k = K('ig_story');
+    return tpl('ig_story', { k: 'lin', c1: '#1d4f91', c2: '#8338ec', a: 160 }, [
+      cHead(k, 0.2, 'pt_ask', null, { sz1: 22, w: 0.84, f1: 'ant' }),
+      [k.S({ kind: 'rect', x: 0.5, y: 0.4, w: 0.84, h: 0.12, rad: 30, col: '#ffffff', sh: true }), k.T('ph_text', { f: 'lora', b: false, sz: 4.4, y: 0.4, col: '#4a5b73', w: 0.7 }), k.T('pt_poll', { sz: 5, y: 0.55, col: '#ffffff', w: 0.8, wm: 'fit' }),
+        k.S({ kind: 'rect', x: 0.28, y: 0.67, w: 0.38, h: 0.07, rad: 100, col: '#ffffff', sh: true }), k.T('pt_yes', { x: 0.28, y: 0.67, w: 0.3, sz: 5, col: '#1d4f91', f: 'ant', b: false, up: true, wm: 'fit' }),
+        k.S({ kind: 'rect', x: 0.72, y: 0.67, w: 0.38, h: 0.07, rad: 100, col: '#14263f', sh: true }), k.T('pt_no', { x: 0.72, y: 0.67, w: 0.3, sz: 5, col: '#ffffff', f: 'ant', b: false, up: true, wm: 'fit' })],
+      cBar(k, 0.9, { w: 0.7, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#8338ec', ic: 'chat', txt: 'ph_name' })
+    ]);
+  };
+  /* ---- 14. Anniversaires */
+  NT.bday_gold = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'lin', c1: '#0b0b0b', c2: '#2a2112', a: 160, fx: 'glow', fxc: '#d4af37', fxo: 50 }, [
+      [k.T('ph_bday', { f: 'gv', b: false, sz: 20, y: 0.2, col: '#f2d98a', col2: '#d4af37', ga: 180, w: 0.88, wm: 'fit', sh: true })],
+      cBadge(k, 0.5, 0.5, 0.36, { c: '#d4af37', rc: '#f2d98a', tc: '#0b0b0b', num: '30', mon: 'pt_years' }),
+      [k.T('ph_name', { f: 'cin', b: true, sz: 6.4, y: 0.78, col: '#f2d98a', w: 0.8, up: true, ls: 10, wm: 'fit' }), k.I({ ic: 'star', x: 0.18, y: 0.34, w: 0.06, col: '#d4af37' }), k.I({ ic: 'star', x: 0.84, y: 0.64, w: 0.05, col: '#d4af37' }), k.I({ ic: 'cake', x: 0.82, y: 0.3, w: 0.08, col: '#f2d98a' })],
+      cBar(k, 0.92, { w: 0.6, bh: 0.075, c: '#d4af37', tc: '#0b0b0b', icc: '#0b0b0b', cc: '#ffffff', ic: 'calendar', txt: 'ph_when' })
+    ]);
+  };
+  NT.bday_kids = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', scBg('confetti', 3, null, ['#ff5fa2', '#6a3de8', '#ffd24d']), [
+      [k.T('ph_bday', { f: 'lob', b: false, sz: 14, y: 0.17, col: '#ffffff', w: 0.9, wm: 'fit', ol: 5, oc: NAVY, sh: true, lh: 108 })],
+      [k.S({ kind: 'circle', x: 0.5, y: 0.5, w: 0.36, h: 0.36, col: '#ffffff', sh: true }), k.I({ ic: 'cake', x: 0.5, y: 0.5, w: 0.22, col: '#ff5fa2' })], cBadge(k, 0.8, 0.42, 0.2, { num: '8', mon: 'pt_years', c: GOLD }),
+      [k.T('ph_name', { f: 'mon', b: true, sz: 8, y: 0.76, col: NAVY, hl: '#ffffff', hlr: 100, hlp: 55, wm: 'one' })], cBar(k, 0.91, { w: 0.62, bh: 0.075, c: NAVY, icc: NAVY, ic: 'calendar', txt: 'ph_when' })
+    ]);
+  };
+  /* ---- 15. Invitations */
+  NT.inv_elegant = function () {
+    var k = K('invite');
+    return tpl('invite', { k: 'solid', c1: '#f6efdf', tx: 'paper', ti: 70 }, [
+      [k.T('ph_inv_a', { f: 'cin', sz: 3.4, y: 0.14, col: '#5b4636', up: true, ls: 18, wm: 'one' }), k.T('ph_name', { f: 'gv', b: false, sz: 17, y: 0.3, col: '#3e2723', w: 0.84, wm: 'fit' }), k.S({ kind: 'rect', x: 0.5, y: 0.43, w: 0.16, h: 0.003, col: '#b08d3c' })],
+      cBadge(k, 0.5, 0.56, 0.26, { c: '#b08d3c', rc: '#f6efdf', tc: '#ffffff' }), [k.T('ph_when', { f: 'cor', b: true, sz: 6, y: 0.7, col: '#3e2723', w: 0.8 }), k.T('ph_where', { f: 'lora', b: false, sz: 4.2, y: 0.77, col: '#5b4636', w: 0.7 }), k.T('pt_rsvp', { f: 'cin', sz: 3.2, y: 0.9, col: '#b08d3c', up: true, ls: 14, wm: 'fit', w: 0.7 })]
+    ], { dc: 'double', dcc: '#b08d3c' });
+  };
+  NT.inv_party = function () {
+    var k = K('invite');
+    return tpl('invite', scBg('neon', 1), [
+      [k.T('ph_inv_a', { f: 'mon', sz: 4, y: 0.12, col: '#ff9ad0', up: true, ls: 16, wm: 'one' })], cHead(k, 0.26, 'pt_party', 'pt_free', { sz1: 24, sz2: 18, dy: 0.1, c2: '#ffffff', sh: true }),
+      cBadge(k, 0.5, 0.55, 0.3, { c: '#ff2d95', tc: '#ffffff', rc: '#ffffff' }), [k.T('ph_when', { f: 'ant', b: false, sz: 8, y: 0.72, col: '#ffffff', w: 0.8 })],
+      cBar(k, 0.81, { w: 0.84, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#ff2d95', ic: 'pin', txt: 'ph_where' }), cTicket(k, 0.5, 0.92, 'pt_rsvp', { w: 0.5, c: '#ff2d95', tc: '#ffffff' })
+    ]);
+  };
+  /* ---- 16. Annonces professionnelles */
+  NT.ann_notice = function () {
+    var k = K('a4');
+    return tpl('a4', { k: 'solid', c1: '#ffffff' }, [
+      [k.S({ kind: 'rect', x: 0.5, y: 0.11, w: 1.02, h: 0.22, col: '#c0392b' }), k.I({ ic: 'bell', x: 0.5, y: 0.055, w: 0.07, col: '#ffffff' })],
+      [k.T('pt_notice_h', { f: 'ant', b: false, up: true, sz: 10, y: 0.13, col: '#ffffff', w: 0.8, wm: 'fit' }), k.T('pt_notice_t', { f: 'lora', b: false, sz: 4.8, y: 0.42, col: NAVY, w: 0.76, lh: 150 }), k.S({ kind: 'rect', x: 0.5, y: 0.62, w: 0.2, h: 0.003, col: '#c0392b' }),
+        k.T('ph_date', { f: 'mon', sz: 4.6, y: 0.68, col: '#c0392b', w: 0.8 }), k.T('ph_name', { f: 'cor', b: true, sz: 6, y: 0.78, col: NAVY, w: 0.7 })],
+      cBar(k, 0.93, { w: 0.84, c: NAVY, icc: NAVY })
+    ]);
+  };
+  NT.ann_hiring = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'solid', c1: '#1d4f91', p: 'rings', pc: '#ffffff', po: 10 }, [
+      cHead(k, 0.15, 'ph_hire', 'ph_role', { sz1: 38, f2: 'mon', sz2: 7, dy: 0.1, c2: GOLD, rot2: 0 }),
+      cCheck(k, 0.5, 0.52, 0.8, ['pt_job1', 'pt_job2', 'pt_job3'], { p: 0.07 }), cTicket(k, 0.78, 0.74, 'ph_new', { w: 0.3, rot: 6 }), cBar(k, 0.91, { w: 0.84, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#1d4f91', ic: 'mail', txt: 'pt_apply' })
+    ]);
+  };
+  /* ---- 17. Promotions et soldes */
+  NT.promo_flash = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'solid', c1: '#d62828', p: 'diag', pc: '#ffffff', po: 10 }, [
+      [k.T('pt_flash', { f: 'ant', b: false, up: true, sz: 40, y: 0.17, col: '#ffffff', w: 0.9, wm: 'fit', ol: 0, sh: true })],
+      [k.S({ kind: 'burst', x: 0.5, y: 0.5, w: 0.62, h: k.sq(0.62), col: GOLD, sh: true }), k.T('ph_sale', { f: 'ant', b: false, sz: 26, y: 0.5, col: '#d62828', w: 0.44, wm: 'fit' })],
+      cTicket(k, 0.74, 0.76, 'pt_today', { w: 0.46, c: NAVY, tc: '#ffffff', rot: 6 }), cBar(k, 0.92, { w: 0.84, c: '#ffffff', tc: NAVY, icc: '#ffffff', cc: '#d62828' })
+    ]);
+  };
+  NT.promo_week = function () {
+    var k = K('a4');
+    return tpl('a4', { k: 'solid', c1: '#f2c94c', p: 'diag', pc: '#14263f', po: 7 }, [
+      [k.S({ kind: 'rect', x: 0.5, y: 0.2, w: 0.92, h: 0.26, rad: 6, col: NAVY, sh: true })], cHead(k, 0.19, 'pt_soldes', null, { sz1: 60, w: 0.8, c1: GOLD }),
+      [k.T('pt_up', { f: 'mon', sz: 5.4, y: 0.4, col: NAVY, up: true, ls: 12, wm: 'one' }), k.T('ph_sale', { f: 'ant', b: false, sz: 34, y: 0.535, col: '#c0392b', w: 0.8, wm: 'fit' })],
+      cPrice(k, 0.3, 0.74, 0.34, { top: 'pt_up' }), cPrice(k, 0.7, 0.74, 0.34, { top: 'ph_from', pc: '#1d4f91' }), cBar(k, 0.92, { w: 0.84, c: NAVY, icc: NAVY })
+    ]);
+  };
+  /* ---- 18. Présentation de services */
+  NT.serv_list = function () {
+    var k = K('a4'), rows = [['ph_svc1', 'briefcase'], ['ph_svc2', 'chat'], ['ph_svc3', 'verified']];
+    return tpl('a4', { k: 'solid', c1: '#f4f6fa' }, [
+      [k.S({ kind: 'rect', x: 0.5, y: 0.1, w: 1.02, h: 0.2, col: NAVY })], cHead(k, 0.075, 'ph_svc_h', 'pt_best', { sz1: 22, sz2: 15, dy: 0.075, w: 0.8, c2: GOLD }),
+      [].concat.apply([], rows.map(function (r, i) {
+        var y = 0.37 + i * 0.17, g = k.g();
+        return [k.S({ kind: 'rect', x: 0.5, y: y, w: 0.84, h: 0.14, rad: 8, col: '#ffffff', sh: true, gid: g }), k.S({ kind: 'circle', x: 0.2, y: y, w: 0.14, h: k.sq(0.14), col: '#1d4f91', gid: g }), k.I({ ic: r[1] === 'briefcase' ? 'bag' : r[1], x: 0.2, y: y, w: 0.075, col: '#ffffff', gid: g }),
+          k.T(r[0], { f: 'mon', sz: 4.8, al: 'l', x: 0.6, y: y, w: 0.5, col: NAVY, gid: g, wm: 'fit' })];
+      })), cBar(k, 0.9, { w: 0.84, c: '#1d4f91' })
+    ]);
+  };
+  NT.serv_pro = function () {
+    var k = K('ig_post'), tiles = [['bulb', 'pt_svc_a'], ['rocket', 'pt_svc_b'], ['trend', 'pt_svc_c'], ['chat', 'pt_svc_d']];
+    return tpl('ig_post', { k: 'solid', c1: '#14263f', p: 'diag', pc: '#ffffff', po: 5 }, [
+      cHead(k, 0.1, 'ph_svc_h', 'pt_best', { sz1: 16, sz2: 14, dy: 0.085, w: 0.7 }),
+      [].concat.apply([], tiles.map(function (t, i) {
+        var x = i % 2 ? 0.74 : 0.26, y = i < 2 ? 0.38 : 0.66, g = k.g();
+        return [k.S({ kind: 'rect', x: x, y: y, w: 0.42, h: k.sq(0.42) * 0.8, rad: 10, col: '#1d4f91', sh: true, gid: g }), k.I({ ic: t[0], x: x, y: y - 0.03, w: 0.12, col: '#ffffff', gid: g }), k.T(t[1], { x: x, y: y + 0.07, w: 0.36, sz: 4.4, col: '#ffffff', wm: 'fit', gid: g })];
+      })), cBar(k, 0.9, { w: 0.84, c: GOLD, tc: NAVY, icc: NAVY, cc: NAVY }).map(function (e) { if (e.t === 'icon') e.col = GOLD; return e; })
+    ]);
+  };
+  /* ================================================================ MODÈLES « AFFICHES DE RÉFÉRENCE »
+     Reproduction fidèle des 36 affiches envoyées par l'administrateur (16 + 20) : mêmes mises en page, mêmes couleurs, mêmes dégradés et mêmes styles de texte.
+     Les photos des personnes ne sont PAS incluses : chaque modèle a un cadre photo à remplir (toucher le cadre pour ajouter sa photo).
+     Les numéros de téléphone sont des exemples à remplacer ; tous les textes, formes et couleurs restent modifiables. */
+  function cPh(k, x, y, w, fr, o) { return k.P(Object.assign({ x: x, y: y, w: w, fr: fr, fd: 28, fdd: 'b' }, o || {})); }
+  function tl(k, spec, x0, y, w, o) { return k.T(spec, Object.assign({ al: 'l', x: x0 + w / 2, y: y, w: w }, o || {})); }
+
+  /* QBLOCK START */
+  /* ================================================================ MODÈLES « q » : reproduction fidèle des affiches de référence (formes, couleurs, polices, dégradés).
+     Tout est modifiable : textes, couleurs, dégradés, ombres, formes, cadres photo. Les photos sont des cadres à remplir. */
+  function qScal(n, dep) {
+    var p = [], i, j, a, cx, rx = 1 / (2 * n);
+    for (i = 0; i < n; i++) { p.push([-0.5 + i / n, -0.5]); cx = -0.5 + (i + 0.5) / n; for (j = 1; j < 8; j++) { a = Math.PI * j / 8; p.push([cx - rx * Math.cos(a), -0.5 + dep * Math.sin(a)]); } }
+    p.push([0.5, -0.5]);
+    for (i = n - 1; i >= 0; i--) { p.push([-0.5 + (i + 1) / n, 0.5]); cx = -0.5 + (i + 0.5) / n; for (j = 1; j < 8; j++) { a = Math.PI * j / 8; p.push([cx + rx * Math.cos(a), 0.5 - dep * Math.sin(a)]); } }
+    p.push([-0.5, 0.5]);
+    return p;
+  }
+  function qBlob(r, rot) {
+    var n = r.length, out = [], pts = r.map(function (v, i) { var a = 2 * Math.PI * i / n + (rot || 0); return [Math.cos(a) * v * 0.5, Math.sin(a) * v * 0.5]; }), i, j, t, t2, t3, p0, p1, p2, p3;
+    for (i = 0; i < n; i++) {
+      p0 = pts[(i + n - 1) % n]; p1 = pts[i]; p2 = pts[(i + 1) % n]; p3 = pts[(i + 2) % n];
+      for (j = 0; j < 6; j++) { t = j / 6; t2 = t * t; t3 = t2 * t; out.push([0, 1].map(function (d) { return 0.5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3); })); }
+    }
+    return out;
+  }
+  function qR(k, x, y, w, h, o) { return k.S(Object.assign({ kind: 'rect', x: x, y: y, w: w, h: h }, o || {})); }
+  function qO(k, x, y, d, o) { return k.S(Object.assign({ kind: 'circle', x: x, y: y, w: d, h: k.sq(d) }, o || {})); }
+  function qP(k, x, y, w, h, pts, o) { return k.S(Object.assign({ kind: 'poly', x: x, y: y, w: w, h: h, pts: pts }, o || {})); }
+  function qX(k, s, x, y, w, sz, o) { return k.T(s, Object.assign({ x: x, y: y, w: w, sz: sz }, o || {})); }
+  function qL(k, s, x0, y, w, sz, o) { return tl(k, s, x0, y, w, Object.assign({ sz: sz }, o || {})); }
+  function qSoc(k, x, y, d, ch, c, bg) {
+    var g = k.g(), out = [qO(k, x, y, d, { col: bg || '#ffffff', gid: g })];
+    if (ch === 'ig') out.push(k.I({ ic: 'camera', x: x, y: y, w: d * 0.56, col: c, gid: g }));
+    else if (ch === 'tt') out.push(k.I({ ic: 'music', x: x, y: y, w: d * 0.56, col: c, gid: g }));
+    else if (ch === 'yt') out.push(k.I({ ic: 'play', x: x, y: y, w: d * 0.62, col: c, gid: g }));
+    else if (ch === 'wa') out.push(k.I({ ic: 'call', x: x, y: y, w: d * 0.56, col: c, gid: g }));
+    else out.push(k.T(ch, { f: 'pop', sz: k.fs(d * 0.52), x: x, y: y, w: d, col: c, wm: 'fit', gid: g }));
+    return out;
+  }
+  var Q_CHEV = [[-0.4, -0.5], [-0.05, -0.5], [0.45, 0], [-0.05, 0.5], [-0.4, 0.5], [0.1, 0]];
+
+  /* q01 — « Besoin d’identité visuel ? » */
+  NT.q_besoin = function () {
+    var k = K('ig_post'), tiles = [[0.07, 0.1, 0.17, 0.15, '#c7a6ff', 22], [0.3, 0.1, 0.2, 0.2, '#2a0b5e', 24], [0.55, 0.07, 0.2, 0.2, '#b9a0ff', 18], [0.83, 0.09, 0.2, 0.22, '#3a0f78', 26], [0.1, 0.34, 0.2, 0.2, '#ff5f7e', 20], [0.55, 0.32, 0.18, 0.25, '#2a0b5e', 22],
+      [0.84, 0.34, 0.2, 0.22, '#d6c1ff', 18], [0.09, 0.62, 0.2, 0.2, '#3a0f78', 24], [0.4, 0.62, 0.18, 0.2, '#ff8aa0', 18], [0.1, 0.88, 0.2, 0.2, '#ffd0a6', 18], [0.42, 0.9, 0.2, 0.18, '#3a0f78', 26], [0.82, 0.9, 0.2, 0.2, '#ff8aa0', 20]];
+    return tpl('ig_post', { k: 'lin', c1: '#7b3be6', c2: '#ee2b45', a: 165 }, [
+      tiles.map(function (t) { return qR(k, t[0], t[1], t[2], t[3], { rad: 12, col: t[4], op: t[5] }); }),
+      [cPh(k, 0.715, 0.48, 0.57, 1.23, { fd: 0 })],
+      [qX(k, 'Coeurnoh', 0.5, 0.066, 0.24, 4.2, { f: 'pop', b: true, i: true, col: '#ffffff', wm: 'fit' }), qX(k, 'Graphique', 0.525, 0.098, 0.2, 3.4, { f: 'pop', b: true, i: true, col: '#fff200', wm: 'fit' }),
+       qX(k, '?', 0.06, 0.225, 0.12, 11, { f: 'ant', b: false, col: '#ffffff', rot: -20 }), qX(k, '?', 0.535, 0.455, 0.12, 10.5, { f: 'ant', b: false, col: '#ffffff', rot: 14 }),
+       qX(k, 'Besoin', 0.283, 0.24, 0.4, 13.8, { f: 'ant', b: false, sty: 155, col: '#fff200', wm: 'fit' }), qX(k, 'Visuel', 0.289, 0.402, 0.4, 14.7, { f: 'ant', b: false, sty: 135, col: '#fff200', wm: 'fit' }),
+       qX(k, 'D’identité', 0.332, 0.327, 0.22, 5.1, { f: 'ant', b: false, sty: 115, col: '#ffe94a', wm: 'fit' })],
+      [qR(k, 0.267, 0.541, 0.303, 0.068, { col: '#ffb21e', col2: '#f26a10', ga: 90 }), qX(k, 'Contactez-Nous', 0.264, 0.539, 0.26, 3.9, { f: 'ant', b: false, col: '#ffffff', wm: 'fit' })],
+      [qO(k, 0.26, 0.594, 0.045, { col: '#0a0a0a', bw: 3, bc: '#ffe600' }), qR(k, 0.26, 0.673, 0.181, 0.169, { rad: 12, col: '#0a0a0a', bw: 4, bc: '#ffe600' }), qR(k, 0.26, 0.673, 0.15, 0.14, { col: '#ffffff' }), k.I({ ic: 'qrbox', x: 0.26, y: 0.673, w: 0.135, col: '#0a0a0a' })],
+      [qP(k, 0.516, 0.835, 0.9, 0.164, qScal(38, 0.03), { col: '#ffae1c', col2: '#ff7f0a', ga: 90, sh: true })],
+      [qL(k, 'Profitez de nos\nservices fiable..', 0.114, 0.838, 0.4, 4.6, { f: 'pop', b: true, i: true, col: '#ffffff', lh: 114 }),
+       qO(k, 0.562, 0.81, 0.056, { col: '#25d366' }), k.I({ ic: 'call', x: 0.562, y: 0.81, w: 0.035, col: '#ffffff' }), qL(k, '+243 000 000 000\n+243 000 000 000', 0.617, 0.81, 0.36, 3.6, { f: 'pop', b: true, col: '#ffffff', lh: 112, wm: 'fit' }),
+       k.I({ ic: 'mail', x: 0.562, y: 0.872, w: 0.05, col: '#ea4335' }), qL(k, 'contact@exemple.com', 0.608, 0.872, 0.36, 2.8, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' })],
+      [qSoc(k, 0.362, 0.948, 0.043, 'P', '#e60023'), qSoc(k, 0.411, 0.948, 0.043, 'f', '#1877f2'), qSoc(k, 0.455, 0.948, 0.043, 'ig', '#d6249f'), qSoc(k, 0.5, 0.948, 0.043, 'tt', '#111111'), qSoc(k, 0.548, 0.948, 0.043, 'yt', '#e62117'), qSoc(k, 0.595, 0.948, 0.043, 'in', '#0a66c2')],
+      [qX(k, 'Coeurnoh Graphique\n+243 000 000 000', 0.975, 0.87, 0.25, 1.2, { f: 'pop', b: true, col: '#ffffff', rot: -90, lh: 100, wm: 'fit' })]
+    ]);
+  };
+
+  /* q02 — « Booster vos produits et services » */
+  NT.q_booster = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'lin', c1: '#555860', c2: '#0a2f9e', a: 100 }, [
+      [cPh(k, 0.3, 0.5, 0.6, 1.67, { fd: 0 })],
+      [qR(k, 0.72, 0.434, 0.56, 0.77, { rad: 8.5, col: '#0b3bbf', col2: '#050f3a', ga: 190, bw: 2, bc: '#2a5dff' })],
+      [qX(k, 'BOOSTER', 0.719, 0.218, 0.42, 12.65, { f: 'ant', b: false, sty: 215, col: '#ffffff', wm: 'fit' }),
+       qL(k, 'VOS PRODUITS ET\nSERVICES', 0.524, 0.392, 0.45, 4, { f: 'mon', b: true, col: '#ffd51a', lh: 120, wm: 'fit' })],
+      [qR(k, 0.719, 0.502, 0.404, 0.077, { rad: 100, col: '#d3121a', col2: '#7e0508', ga: 180, bw: 2, bc: '#ff6b6b' }), qX(k, 'APPRENEZ À BOOSTÉ', 0.719, 0.501, 0.34, 2.82, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [qR(k, 0.72, 0.635, 0.4, 0.179, { rad: 25, col: '#0f3aa8', col2: '#0a2370', ga: 180, bw: 2, bc: '#2d6bff' }), qX(k, 'FORMATION DISPONIBLE', 0.72, 0.596, 0.33, 2.49, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.72, 0.623, 0.09, 0.002, { col: '#5aa0ff' }), qX(k, 'INTÉRESSÉ CONTACTEZ\nAVEC LE NUMÉRO INDIQUÉ !', 0.72, 0.668, 0.33, 2.15, { f: 'mon', b: false, col: '#ffffff', lh: 165, wm: 'fit' })],
+      [qP(k, 0.614, 0.771, 0.02, 0.03, Q_CHEV, { col: '#ffd51a' }), qL(k, 'Touchez jusqu’à 1500\npersonnes par jour.', 0.638, 0.77, 0.34, 2.2, { f: 'mon', b: false, col: '#ffd51a', lh: 125 })],
+      [qR(k, 0.505, 0.897, 0.793, 0.162, { rad: 49, col: '#ffffff', sh: true }),
+       qO(k, 0.158, 0.889, 0.04, { col: '#0b3aa8' }), k.I({ ic: 'call', x: 0.158, y: 0.889, w: 0.022, col: '#ffffff' }), qL(k, '+243 000 000 000\n+243 000 000 000', 0.186, 0.889, 0.17, 1.3, { f: 'mon', b: true, col: '#14110a', lh: 210, wm: 'fit' }),
+       qO(k, 0.354, 0.877, 0.03, { col: '#0b3aa8' }), k.I({ ic: 'mail', x: 0.354, y: 0.877, w: 0.017, col: '#ffffff' }), qL(k, 'contact@exemple.com', 0.375, 0.877, 0.2, 1.34, { f: 'mon', b: false, col: '#14110a', wm: 'fit' }),
+       qO(k, 0.354, 0.909, 0.03, { col: '#0b3aa8' }), k.I({ ic: 'globe', x: 0.354, y: 0.909, w: 0.017, col: '#ffffff' }), qL(k, 'www.exemple.com', 0.375, 0.909, 0.2, 1.3, { f: 'mon', b: false, col: '#14110a', wm: 'fit' }),
+       cPh(k, 0.628, 0.897, 0.066, 1, { mk: 'circle', fd: 0 }), qL(k, 'COEURNOH CONCEPT', 0.671, 0.881, 0.19, 1.7, { f: 'mon', b: true, col: '#14110a', wm: 'fit' }), qL(k, 'Graphiste - Designer - Réalisateur', 0.671, 0.9, 0.19, 1.05, { f: 'mon', b: false, col: '#555555', wm: 'fit' })],
+      [qO(k, 0.463, 0.8, 0.067, { col: '#4aa3ff', col2: '#0a5fe0', gt: 'r', sh: true }), k.I({ ic: 'like', x: 0.463, y: 0.8, w: 0.04, col: '#ffffff' })],
+      [qO(k, 0.052, 0.073, 0.097, { col: '#ff6a8d', col2: '#d8123f', gt: 'r', sh: true }), k.I({ ic: 'heart', x: 0.052, y: 0.073, w: 0.06, col: '#ffffff' }), qO(k, 0.896, 0.935, 0.065, { col: '#ff6a8d', col2: '#d8123f', gt: 'r', sh: true }), k.I({ ic: 'heart', x: 0.896, y: 0.935, w: 0.04, col: '#ffffff' })]
+    ]);
+  };
+
+  /* q03 — « La qualité dans les visuels de communication » */
+  NT.q_qualite = function () {
+    var k = K('ig_sq'), ph = '+243 000 000 000';
+    return tpl('ig_sq', { k: 'lin', c1: '#1c0306', c2: '#6e0a14', a: 135 }, [
+      [qO(k, 0.3, 0.55, 1.1, { col: '#b3121f', col2: '#b3121f00', gt: 'r', op: 70 })],
+      [qO(k, 0.723, 0.467, 0.463, { col: '#fb9a12', col2: '#f58a0b', ga: 180 })],
+      [cPh(k, 0.695, 0.64, 0.61, 1.2, { fd: 0 })],
+      [qR(k, 0.226, 0.092, 0.317, 0.052, { rad: 100, col: '#f7931e' }), qX(k, '#VOUS TROUVEZ', 0.226, 0.092, 0.27, 2.98, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       qX(k, 'LA', 0.113, 0.235, 0.14, 7.6, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, 'QUALITÉ', 0.36, 0.235, 0.36, 7.6, { f: 'mon', b: true, col: '#f7931e', wm: 'fit' }),
+       qL(k, 'DANS LES VISUELS DE\nCOMMUNICATION', 0.066, 0.317, 0.5, 3.32, { f: 'mon', b: true, col: '#ffffff', lh: 120, wm: 'fit' })],
+      [qX(k, '“', 0.078, 0.452, 0.05, 4.5, { f: 'mon', b: true, col: '#f7931e' }),
+       qL(k, 'JÉSUS-CHRIST', 0.1, 0.461, 0.2, 2.2, { f: 'mon', b: true, col: '#f7931e', wm: 'one' }), qL(k, 'est venu pour', 0.285, 0.461, 0.2, 2.2, { f: 'mon', b: true, col: '#ffffff', wm: 'one' }),
+       qL(k, 'nous sauver mais', 0.1, 0.498, 0.22, 2.2, { f: 'mon', b: true, col: '#ffffff', wm: 'one' }), qL(k, 'COEURNOH', 0.306, 0.498, 0.17, 2.2, { f: 'mon', b: true, col: '#f7931e', wm: 'one' }),
+       qL(k, 'est venue sauvé vos designs', 0.1, 0.534, 0.34, 2.2, { f: 'mon', b: true, col: '#ffffff', wm: 'one' }), qL(k, 'graphique', 0.1, 0.571, 0.13, 2.2, { f: 'mon', b: true, col: '#ffffff', wm: 'one' }), qX(k, '”', 0.235, 0.565, 0.04, 4.5, { f: 'mon', b: true, col: '#f7931e' })],
+      [qR(k, 0.235, 0.758, 0.346, 0.054, { rad: 100, col: '#1c0306', op: 40, bw: 2, bc: '#f7931e' }), qO(k, 0.092, 0.758, 0.041, { col: '#f7931e' }), k.I({ ic: 'call', x: 0.092, y: 0.758, w: 0.022, col: '#14110a' }), qL(k, ph, 0.131, 0.758, 0.25, 2.57, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.235, 0.824, 0.346, 0.054, { rad: 100, col: '#1c0306', op: 40, bw: 2, bc: '#f7931e' }), qO(k, 0.092, 0.824, 0.041, { col: '#f7931e' }), k.I({ ic: 'call', x: 0.092, y: 0.824, w: 0.022, col: '#14110a' }), qL(k, ph, 0.131, 0.824, 0.25, 2.57, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.235, 0.89, 0.346, 0.054, { rad: 100, col: '#1c0306', op: 40, bw: 2, bc: '#f7931e' }), qO(k, 0.092, 0.89, 0.041, { col: '#f7931e' }), k.I({ ic: 'mail', x: 0.092, y: 0.89, w: 0.022, col: '#14110a' }), qL(k, 'contact@exemple.com', 0.128, 0.89, 0.25, 2.3, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* q04 — « Viva Lipanda 66 ans » */
+  NT.q_lipanda = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'lin', c1: '#1546c4', c2: '#040a45', a: 180 }, [
+      [qR(k, 0.84, 0.25, 0.15, 0.45, { col: '#07154f', op: 70 }), qR(k, 0.17, 0.3, 0.06, 0.25, { col: '#07154f', op: 60 }), qR(k, 0.95, 0.42, 0.1, 0.3, { col: '#07154f', op: 55 }), qR(k, 0.8, 0.52, 0.1, 0.2, { col: '#0a1a66', op: 55 })],
+      [qR(k, 0.1, 0.33, 0.22, 0.66, { col: '#1d5fe4' }), k.S({ kind: 'star', x: 0.06, y: 0.4, w: 0.3, h: k.sq(0.3), col: '#ffd21a', rot: -8 }),
+       qP(k, 0.17, 0.82, 0.34, 0.34, [[-0.5, -0.5], [0.38, -0.34], [0.5, 0.5], [-0.5, 0.5]], { col: '#d01030', col2: '#5a1a8a', ga: 180 }), qP(k, 0.14, 0.655, 0.3, 0.06, [[-0.5, -0.4], [0.5, 0.0], [0.5, 0.5], [-0.5, 0.1]], { col: '#ffd21a' })],
+      [cPh(k, 0.337, 0.39, 0.3, 2.35, { fd: 25 })],
+      [qX(k, 'Viva Lipanda', 0.66, 0.275, 0.33, 6.1, { f: 'kau', b: false, col: '#ffffff', rot: -3, wm: 'fit' })],
+      [qX(k, '66', 0.625, 0.502, 0.46, 33.9, { f: 'pop', b: true, sty: 105, col: '#ffe033', col2: '#ffb300', ga: 180, ol: 1.2, oc: '#3b6dff', wm: 'fit' }),
+       k.S({ kind: 'rframe', x: 0.857, y: 0.395, w: 0.09, h: 0.035, col: '#2f6bff', bw: 2, rad: 8 }), qX(k, 'ans', 0.855, 0.395, 0.07, 3.4, { f: 'pop', b: true, i: true, col: '#ffd21a', wm: 'fit' })],
+      [qX(k, 'Bonne fête', 0.627, 0.656, 0.2, 3.08, { f: 'mon', b: true, i: true, col: '#ffffff', wm: 'fit' }), qL(k, 'de l’', 0.49, 0.69, 0.05, 1.5, { f: 'mon', b: true, i: true, col: '#ffffff', wm: 'one' }), qL(k, 'Indépendance', 0.53, 0.69, 0.25, 3.05, { f: 'mon', b: true, i: true, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.56, 0.727, 0.065, 0.011, { col: '#1b57e8' }), qR(k, 0.622, 0.727, 0.06, 0.011, { col: '#ffd21a' }), qR(k, 0.686, 0.727, 0.07, 0.011, { col: '#e01d27' }),
+       qX(k, '30 Juin 1960 - 30 Juin 2026', 0.626, 0.772, 0.34, 2.2, { f: 'mon', b: true, i: true, col: '#ffffff', wm: 'fit' })],
+      [qSoc(k, 0.569, 0.857, 0.024, 'f', '#14263f', '#a9d8ff'), qSoc(k, 0.596, 0.857, 0.024, 'wa', '#14263f', '#a9d8ff'), qSoc(k, 0.622, 0.857, 0.024, 'ig', '#14263f', '#a9d8ff'), qSoc(k, 0.648, 0.857, 0.024, 'in', '#14263f', '#a9d8ff'), qSoc(k, 0.672, 0.857, 0.024, 'P', '#14263f', '#a9d8ff'),
+       qL(k, 'Coeurnoh Graphic', 0.418, 0.899, 0.2, 1.9, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qL(k, '/ +243 000 000 000', 0.6, 0.899, 0.22, 1.9, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }),
+       qL(k, '+243 000 000 000', 0.618, 0.923, 0.2, 1.9, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }),
+       qO(k, 0.55, 0.956, 0.034, { col: '#f7a21a' }), k.I({ ic: 'pin', x: 0.55, y: 0.956, w: 0.02, col: '#14263f' }), qL(k, 'Coeurnoh', 0.58, 0.953, 0.14, 2.4, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qL(k, 'concept', 0.61, 0.972, 0.1, 1.2, { f: 'mon', b: false, col: '#f7a21a', wm: 'fit' })]
+    ]);
+  };
+
+  /* q05 — « Happy Birthday » doré (Caleb Jilo) */
+  NT.q_caleb = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'lin', c1: '#a56a1c', c2: '#050403', a: 180 }, [
+      [qO(k, 0.5, 0.12, 0.9, { col: '#ffe9a0', col2: '#a56a1c00', gt: 'r', op: 85 }), qR(k, 0.46, 0.3, 0.16, 0.6, { col: '#fff1c4', col2: '#f0b84d', ga: 180, op: 22 }), qR(k, 0.66, 0.3, 0.13, 0.6, { col: '#fff1c4', col2: '#f0b84d', ga: 180, op: 16 }),
+       qR(k, 0.15, 0.42, 0.14, 0.5, { col: '#2a1a08', op: 55 }), qR(k, 0.86, 0.4, 0.12, 0.5, { col: '#2a1a08', op: 55 })],
+      [cPh(k, 0.545, 0.47, 0.647, 1.63, { fd: 30 })],
+      [qO(k, 0.2, 0.96, 0.32, { col: '#d9731a', col2: '#d9731a00', gt: 'r', op: 70 }), qO(k, 0.92, 0.96, 0.32, { col: '#d9731a', col2: '#d9731a00', gt: 'r', op: 60 })],
+      [qO(k, 0.227, 0.464, 0.267, { col: '#14110a', op: 60 }), k.S({ kind: 'ring', x: 0.227, y: 0.464, w: 0.245, h: k.sq(0.245), col: '#ffffff', bw: 1 }), qO(k, 0.165 + 0.0, 0.464, 0.0, { op: 0 }),
+       qO(k, 0.23, 0.464, 0.18, { col: '#f7a21a' }), qX(k, 'TITRE', 0.23, 0.396, 0.12, 1.1, { f: 'mon', b: true, col: '#ffffff', ls: 40, curve: 45, wm: 'fit' }),
+       k.S({ kind: 'diamond', x: 0.23, y: 0.43, w: 0.022, h: k.sq(0.022), col: '#14110a' }), qX(k, 'NOM\nPRÉNOM', 0.23, 0.464, 0.16, 3.4, { f: 'mon', b: true, col: '#14110a', lh: 98, wm: 'fit' }), k.S({ kind: 'diamond', x: 0.23, y: 0.505, w: 0.022, h: k.sq(0.022), col: '#14110a' })],
+      [qP(k, 0.598, 0.572, 0.184, 0.077, [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.2], [0.36, 0.5], [-0.5, 0.5]], { col: '#ff8a00', col2: '#ff5200', ga: 90, sh: true }), qL(k, 'PLUS ONE\nTODAY', 0.562, 0.572, 0.12, 1.8, { f: 'pop', b: true, col: '#ffffff', lh: 105, wm: 'fit' })],
+      [qL(k, 'HAPPY\nBIRTH\nDAY', 0.343, 0.736, 0.36, 8.8, { f: 'mon', b: true, sty: 120, col: '#ffffff', lh: 100, wm: 'fit' })],
+      [k.S({ kind: 'ring', x: 0.72, y: 0.81, w: 0.15, h: k.sq(0.15), col: '#f7a21a', bw: 1 }), qX(k, 'HAPPY BIRTHDAY · HAPPY BIRTHDAY', 0.72, 0.745, 0.17, 1.15, { f: 'mon', b: false, col: '#f7a21a', curve: 70, wm: 'fit' }), qX(k, 'HAPPY BIRTHDAY · HAPPY BIRTHDAY', 0.72, 0.875, 0.17, 1.15, { f: 'mon', b: false, col: '#f7a21a', curve: -70, wm: 'fit' }),
+       qX(k, '04', 0.72, 0.797, 0.1, 5.7, { f: 'mon', b: true, col: '#f7a21a', wm: 'fit' }), qX(k, 'JUILLET', 0.72, 0.832, 0.11, 2.05, { f: 'mon', b: true, col: '#f7a21a', wm: 'fit' })],
+      [qX(k, 'COEURNOH GRAPHIC   |   +243 000 000 000', 0.5, 0.951, 0.52, 1.75, { f: 'mon', b: true, col: '#ffffff', ls: 22, wm: 'fit' })]
+    ]);
+  };
+
+  function qDots(k, x, y, nc, nr, gap, d, col) { var out = [], i, j; for (i = 0; i < nc; i++) for (j = 0; j < nr; j++) out.push(qO(k, x + i * gap, y + j * gap * k.r, d, { col: col })); return out; }
+
+  /* q06 — « Bon Lundi » */
+  NT.q_lundi = function () {
+    var k = K('ig_post'), blob = [1, 0.9, 0.78, 0.9, 1, 0.94, 0.84, 0.95];
+    return tpl('ig_post', { k: 'solid', c1: '#e9e9ea', tx: 'crumple', ti: 35 }, [
+      [qBlob(blob) && qP(k, 0.018, 0.012, 0.56, 0.3, qBlob(blob), { col: '#000000' }), qP(k, 0.008, 0.0, 0.56, 0.3, qBlob(blob), { col: '#f39a14' }), qO(k, 0.247, 0.016, 0.05, { col: '#000000' }), qO(k, 0.243, 0.008, 0.05, { col: '#f39a14' }),
+       qO(k, 0.056, 0.157, 0.024, { col: '#000000' }), qO(k, 0.05, 0.15, 0.024, { col: '#f39a14' })],
+      [qO(k, 0.022, 0.912, 0.026, { col: '#000000' }), qP(k, 0.04, 1.0, 0.46, 0.2, qBlob([1, 0.95, 0.9, 0.95, 1, 0.95, 0.9, 0.95]), { col: '#000000' }), qO(k, 0.13, 1.0, 0.14, { col: '#000000' }),
+       qP(k, 0.96, 1.03, 0.26, 0.18, qBlob([1, 0.9, 0.85, 0.9, 1, 0.9, 0.85, 0.9]), { col: '#f39a14' }), qO(k, 0.971, 0.934, 0.03, { col: '#000000' }), qO(k, 0.964, 0.926, 0.03, { col: '#f39a14' })],
+      [qR(k, 0.545, 0.05, 0.09, 0.046, { rad: 15, col: '#14110a', rot: -8, sh: true }), qP(k, 0.52, 0.098, 0.105, 0.065, qBlob([1, 0.85, 0.95, 0.8, 1, 0.9, 0.82, 0.92]), { col: '#f3c43a', col2: '#b97b0c', ga: 160, sh: true }),
+       qX(k, 'COEURNOH', 0.52, 0.156, 0.22, 3.33, { f: 'mon', b: true, i: true, col: '#f0b32a', col2: '#c07b0c', ga: 90, ol: 1.2, oc: '#2b1d05', wm: 'fit' }), qX(k, 'GRAPHIC', 0.518, 0.189, 0.16, 1.9, { f: 'mon', b: false, col: '#555555', ls: 80, wm: 'fit' }),
+       qR(k, 0.16, 0.309, 0.32, 0.0015, { col: '#e8a62a' })],
+      [cPh(k, 0.7, 0.458, 0.6, 1.375, { fd: 18 })],
+      [qX(k, 'Bon', 0.25, 0.37, 0.4, 21, { f: 'sac', b: false, col: '#14110a', wm: 'fit' }), qX(k, 'LUNDI', 0.277, 0.508, 0.45, 12.9, { f: 'mon', b: true, sty: 112, col: '#f39a14', wm: 'fit' }),
+       qX(k, 'Commander vos affiches\nproffessionel chez nous\nfasil et rapide.', 0.27, 0.627, 0.42, 2.77, { f: 'pop', b: true, col: '#14110a', lh: 134, wm: 'fit' }),
+       qO(k, 0.06, 0.585, 0.014, { col: '#f39a14', rot: 30 }), qO(k, 0.07, 0.6, 0.012, { col: '#f39a14' }), qO(k, 0.462, 0.633, 0.014, { col: '#f39a14' }), qO(k, 0.472, 0.649, 0.012, { col: '#f39a14' })],
+      [qR(k, 0.515, 0.853, 0.785, 0.0916, { rad: 100, col: '#d9861a', col2: '#14110a', col3: '#14110a', ga: 90 }),
+       k.I({ ic: 'camera', x: 0.165, y: 0.853, w: 0.03, col: '#ffffff' }), qSoc(k, 0.204, 0.853, 0.0001, 'f', '#ffffff'), qX(k, 'f', 0.247, 0.853, 0.03, 3.2, { f: 'pop', b: true, col: '#ffffff' }),
+       qX(k, 'COEURNOH GRAPHIC', 0.4, 0.853, 0.26, 2.22, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qR(k, 0.551, 0.853, 0.0015, 0.058, { col: '#ffffff' }),
+       qO(k, 0.6, 0.853, 0.057, { col: '#ffffff' }), k.I({ ic: 'call', x: 0.6, y: 0.853, w: 0.033, col: '#14110a' }), qL(k, '+243 000 000 000', 0.655, 0.853, 0.24, 2.32, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [qX(k, 'Votre projet mérite le meilleur design. Parlons-en !\nContactez-nous pour en savoir plus.', 0.518, 0.935, 0.58, 2.16, { f: 'pop', b: false, i: true, col: '#14110a', lh: 129, wm: 'fit' })]
+    ]);
+  };
+
+  /* q07 — « Demain c’est Dimanche ? » */
+  NT.q_dimanche = function () {
+    var k = K('ig_sq'), ck = [], i, ys = [0.533, 0.574, 0.618, 0.66, 0.704, 0.746];
+    for (i = 0; i < 6; i++) ck.push(qO(k, 0.15, ys[i], 0.041, { col: '#ffffff' }), k.I({ ic: 'check', x: 0.15, y: ys[i], w: 0.037, col: '#1db21d' }));
+    return tpl('ig_sq', { k: 'lin', c1: '#14030a', c2: '#f4a3b0', a: 45 }, [
+      [qO(k, 0.4, 0.4, 1.0, { col: '#e11d2e', col2: '#e11d2e00', gt: 'r', op: 90 }), qO(k, 0.6, 0.06, 0.6, { col: '#ffffff', col2: '#ffffff00', gt: 'r', op: 70 }), qO(k, 0.0, 0.1, 0.5, { col: '#6b0a14', col2: '#6b0a1400', gt: 'r', op: 60 })],
+      [cPh(k, 0.675, 0.6, 0.65, 1.23, { fd: 0 })],
+      [qR(k, 0.503, 0.088, 0.51, 0.035, { rad: 100, col: '#ffffff' }), qX(k, 'Évangile Éternelle', 0.503, 0.088, 0.44, 2.15, { f: 'mon', b: true, col: '#14110a', ls: 55, wm: 'fit' }),
+       qX(k, 'Sais-tu que', 0.2, 0.195, 0.3, 6.5, { f: 'sac', b: false, col: '#ffffff', rot: -4, wm: 'fit' }), qL(k, 'Demain c’est', 0.08, 0.259, 0.42, 5.86, { f: 'mon', b: true, sty: 115, col: '#ffffff', wm: 'fit' }), qL(k, 'Dimanche', 0.08, 0.323, 0.55, 9.64, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       qX(k, '?', 0.69, 0.28, 0.2, 22, { f: 'pop', b: true, col: '#ffffff', op: 55 })],
+      [qR(k, 0.2, 0.476, 0.186, 0.045, { rad: 40, col: '#ffffff' }), qX(k, 'N’oublie pas:', 0.2, 0.476, 0.16, 2.28, { f: 'mon', b: true, col: '#14110a', wm: 'fit' }), ck,
+       qL(k, 'Ta Bible,\nTon bloc note,\nTon offrande,\nRepasse tes habits,\nNe soit pas en retard.\nNe vient pas seul', 0.179, 0.64, 0.4, 3.22, { f: 'mon', b: true, col: '#ffffff', lh: 132 })],
+      [qL(k, '« Je suis dans la joie quand on me dit :\nAllons à la maison de l’Éternel ! »\n(Psaume 122:1)', 0.106, 0.826, 0.38, 1.64, { f: 'mon', b: false, col: '#ffffff', lh: 137 }),
+       qL(k, 'Retrouver nous sur:', 0.11, 0.894, 0.3, 1.15, { f: 'mon', b: false, col: '#ffffff', ls: 90, wm: 'fit' }),
+       qR(k, 0.286, 0.929, 0.36, 0.039, { rad: 100, col: '#ffffff', op: 0, bw: 2, bc: '#ffffff' }),
+       qR(k, 0.13, 0.929, 0.03, 0.03 * k.r, { rad: 20, col: '#ffffff' }), k.I({ ic: 'play', x: 0.13, y: 0.929, w: 0.02, col: '#c4141c' }), qR(k, 0.17, 0.929, 0.03, 0.03 * k.r, { rad: 20, col: '#ffffff' }), qX(k, 'f', 0.17, 0.929, 0.03, 2.6, { f: 'pop', b: true, col: '#1877f2' }), qR(k, 0.21, 0.929, 0.03, 0.03 * k.r, { rad: 20, col: '#ffffff' }), k.I({ ic: 'music', x: 0.21, y: 0.929, w: 0.02, col: '#14110a' }),
+       qL(k, 'coeurnoh graphic', 0.245, 0.929, 0.19, 2.04, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }),
+       qO(k, 0.6, 0.934, 0.036, { col: '#25d366' }), k.I({ ic: 'call', x: 0.6, y: 0.934, w: 0.022, col: '#ffffff' }), qL(k, 'WhatsApp : +243 000 000 000', 0.635, 0.934, 0.3, 1.82, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* q08 — « Bon début de la semaine » (jaune) */
+  NT.q_semaine_j = function () {
+    var k = K('ig_post'), soc = [0.53, 0.572, 0.614, 0.654], si = ['f', 'yt', 'ig', 'tt'], out = [], i;
+    for (i = 0; i < 4; i++) out.push(qO(k, soc[i], 0.937, 0.037, { col: '#ffffff', op: 0, bw: 2, bc: '#ffffff' }), si[i] === 'f' ? qX(k, 'f', soc[i], 0.937, 0.03, 2.6, { f: 'pop', b: true, col: '#ffffff' }) : k.I({ ic: si[i] === 'yt' ? 'play' : (si[i] === 'ig' ? 'camera' : 'music'), x: soc[i], y: 0.937, w: 0.022, col: '#ffffff' }));
+    return tpl('ig_post', { k: 'lin', c1: '#ffc83a', c2: '#f7a21b', a: 180 }, [
+      [cPh(k, 0.5, 0.508, 0.95, 0.78, { fd: 0 })],
+      [qR(k, 0.5, 0.88, 1.02, 0.3, { col: '#00000000', col2: '#000000', ga: 180 })],
+      [qX(k, 'Bon Début de la', 0.54, 0.12, 0.55, 5.93, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }), qX(k, 'Semaine', 0.485, 0.225, 0.62, 17.6, { f: 'ant', b: false, sty: 145, col: '#ffffff', gl: '#fff0c0', gs: 25, wm: 'fit' })],
+      [qR(k, 0.497, 0.815, 0.704, 0.144, { col: '#ff9a00', col2: '#ff5e00', ga: 90 }), qL(k, 'Nous concluons\ndes accords, nous\nne laissons pas\ntomber nos clients.', 0.173, 0.815, 0.33, 3.1, { f: 'mon', b: false, col: '#ffffff', lh: 112 }),
+       qR(k, 0.503, 0.815, 0.0015, 0.1, { col: '#ffffff' }), qL(k, '* Branding\n* Marketing Dig\n* Edition\n* Motion design', 0.54, 0.815, 0.3, 3.1, { f: 'mon', b: false, col: '#ffffff', lh: 112 })],
+      [qO(k, 0.164, 0.937, 0.04, { col: '#25d366' }), k.I({ ic: 'call', x: 0.164, y: 0.937, w: 0.025, col: '#ffffff' }), qL(k, '+243 000 000 000', 0.19, 0.937, 0.27, 2.72, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }), out, qL(k, '| coeurnoh', 0.68, 0.937, 0.16, 2.72, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  function qFing(k, x, y, d, col) { var out = [], i, ws = [1, 0.78, 0.58, 0.38, 0.2]; for (i = 0; i < ws.length; i++) out.push(k.S({ kind: 'ring', x: x, y: y, w: d * ws[i], h: k.sq(d * ws[i]) * 1.2, col: col, bw: 2.5 })); return out; }
+  function qQuotePts() {
+    var p = [], t, d2r = Math.PI / 180, X0 = 105, Y0 = 255, WW = 450, HH = 807;
+    function n(x, y) { return [(x - X0) / WW - 0.5, (y - Y0) / HH - 0.5]; }
+    for (t = 180; t <= 270; t += 10) p.push(n(555 + 450 * Math.cos(t * d2r), 600 + 345 * Math.sin(t * d2r)));
+    for (t = 270; t >= 180; t -= 10) p.push(n(555 + 275 * Math.cos(t * d2r), 605 + 165 * Math.sin(t * d2r)));
+    p.push(n(515, 605), n(515, 1062), n(105, 1062));
+    return p;
+  }
+
+  /* q09 — « La simplicité » */
+  NT.q_simplicite = function () {
+    var k = K('ig_sq'), W = '#ffffff', O = '#f7931e', f = 'nos', z = 2.6, ys = [0.5646, 0.598, 0.631, 0.6635, 0.696, 0.727];
+    return tpl('ig_sq', { k: 'lin', c1: '#ff5a0a', c2: '#ffa51a', a: 135 }, [
+      [qO(k, 0.2, 0.15, 0.85, { col: '#ff8a00', op: 55 }), qO(k, 0.85, 0.12, 0.6, { col: '#ffb21a', op: 55 }), qO(k, 0.0, 0.8, 0.5, { col: '#ff8a00', op: 50 })],
+      [cPh(k, 0.71, 0.48, 0.585, 1.4, { fd: 0 })],
+      [qP(k, 0.263, 0.525, 0.359, 0.644, qQuotePts(), { col: '#000000' })],
+      [qFing(k, 0.124, 0.09, 0.075, '#ffffff'), qX(k, 'COEURNOH', 0.152, 0.157, 0.2, 2.92, { f: 'mon', b: true, col: W, wm: 'fit' }), qX(k, 'GRAPHIC', 0.119, 0.185, 0.12, 1.8, { f: 'mon', b: false, col: W, ls: 60, wm: 'fit' })],
+      [qL(k, 'En terme de', 0.129, ys[0], 0.15, z, { f: f, b: false, col: W, wm: 'one' }), qL(k, 'graphisme,', 0.261, ys[0], 0.13, z, { f: f, b: false, col: O, wm: 'one' }),
+       qL(k, 'il y a selon moi deux\nchoses essentielles, la', 0.129, (ys[1] + ys[2]) / 2, 0.24, z, { f: f, b: false, col: W, lh: 126, wm: 'one' }),
+       qL(k, 'simplicité', 0.129, ys[3], 0.11, z, { f: f, b: false, col: O, wm: 'one' }), qL(k, 'et la', 0.236, ys[3], 0.05, z, { f: f, b: false, col: W, wm: 'one' }), qL(k, 'clarté.', 0.285, ys[3], 0.07, z, { f: f, b: false, col: O, wm: 'one' }),
+       qL(k, 'Un bon design nait de\nces deux éléments.', 0.129, (ys[4] + ys[5]) / 2, 0.25, z, { f: f, b: false, col: W, lh: 126, wm: 'one' }), qR(k, 0.155, 0.782, 0.05, 0.0035, { col: O })],
+      [qL(k, '#', 0.45, 0.746, 0.06, 8.2, { f: 'mon', b: true, i: true, sty: 108, col: W, wm: 'one' }), qL(k, 'LA', 0.507, 0.746, 0.1, 8.2, { f: 'mon', b: true, i: true, sty: 108, col: O, wm: 'fit' }),
+       qL(k, 'SIM', 0.448, 0.821, 0.17, 8.2, { f: 'mon', b: true, i: true, sty: 108, col: O, wm: 'one' }), qL(k, 'P', 0.608, 0.821, 0.07, 8.2, { f: 'mon', b: true, i: true, sty: 108, col: W, wm: 'one' }), qL(k, 'LICITÉ', 0.668, 0.821, 0.28, 8.2, { f: 'mon', b: true, i: true, sty: 108, col: O, wm: 'one' })],
+      [qR(k, 0.5, 0.945, 1.0, 0.111, { col: W }), qO(k, 0.078, 0.941, 0.046, { col: W, bw: 2, bc: O }), k.I({ ic: 'music', x: 0.078, y: 0.941, w: 0.026, col: '#14110a' }), qO(k, 0.141, 0.941, 0.046, { col: W, bw: 2, bc: O }), k.I({ ic: 'camera', x: 0.141, y: 0.941, w: 0.026, col: '#14110a' }), qO(k, 0.204, 0.941, 0.046, { col: W, bw: 2, bc: O }), qX(k, 'f', 0.204, 0.941, 0.03, 2.8, { f: 'pop', b: true, col: '#14110a' }),
+       qR(k, 0.249, 0.941, 0.0015, 0.04, { col: '#14110a' }), qL(k, 'COEURNOH', 0.27, 0.941, 0.2, 2.95, { f: 'mon', b: true, col: '#14110a', wm: 'fit' }),
+       qO(k, 0.674, 0.941, 0.046, { col: W, bw: 2, bc: O }), k.I({ ic: 'call', x: 0.674, y: 0.941, w: 0.026, col: O }), qL(k, '+243 000 000 000\n+256 000 000 000', 0.714, 0.942, 0.25, 2.2, { f: 'mon', b: true, col: '#14110a', lh: 139, wm: 'fit' })]
+    ]);
+  };
+
+  /* q10 — « Bon début de semaine » (blanc et rouge) */
+  NT.q_debut = function () {
+    var k = K('ig_sq'), R = '#b30b0b';
+    return tpl('ig_sq', { k: 'solid', c1: '#ffffff' }, [
+      [qFing(k, 0.43, 0.073, 0.055, R), qL(k, 'cœurnoh', 0.476, 0.06, 0.16, 2.8, { f: 'pop', b: false, col: R, wm: 'fit' }), qL(k, 'Design', 0.476, 0.09, 0.13, 3.2, { f: 'pop', b: true, col: '#8c0a0a', wm: 'fit' })],
+      [qX(k, 'Bon début de', 0.518, 0.191, 0.55, 7.12, { f: 'arc', b: false, sty: 125, col: R, wm: 'fit' }), qX(k, 'Semaine', 0.494, 0.277, 0.74, 15.2, { f: 'arc', b: false, sty: 135, col: '#a90000', wm: 'fit' })],
+      [qDots(k, 0.044, 0.496, 3, 3, 0.0255, 0.009, R), qDots(k, 0.907, 0.496, 3, 3, 0.0255, 0.009, R)],
+      [cPh(k, 0.56, 0.635, 0.526, 1.27, { fd: 0 })],
+      [qP(k, 0.482, 0.915, 0.646, 0.171, [[-0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], { col: '#ffffff', sh: true })],
+      [qO(k, 0.071, 0.955, 0.0335, { col: R }), k.I({ ic: 'call', x: 0.071, y: 0.955, w: 0.02, col: '#ffffff' }), qL(k, '+243 000 000 000', 0.105, 0.955, 0.22, 2.27, { f: 'pop', b: true, col: R, wm: 'fit' }),
+       qO(k, 0.692, 0.955, 0.037, { col: '#111111', bw: 2, bc: '#ffffff', sh: true }), k.I({ ic: 'music', x: 0.692, y: 0.955, w: 0.02, col: '#ffffff' }), qO(k, 0.739, 0.955, 0.037, { col: '#1877f2', bw: 2, bc: '#ffffff', sh: true }), qX(k, 'f', 0.739, 0.955, 0.03, 2.8, { f: 'pop', b: true, col: '#ffffff' }),
+       qO(k, 0.787, 0.955, 0.037, { col: '#ffffff', sh: true }), k.I({ ic: 'play', x: 0.787, y: 0.955, w: 0.022, col: '#ff0000' }), qO(k, 0.837, 0.955, 0.036, { col: '#feda75', col2: '#d62976', ga: 135 }), k.I({ ic: 'camera', x: 0.837, y: 0.955, w: 0.02, col: '#ffffff' }), qL(k, 'cœurnoh', 0.867, 0.955, 0.1, 2.0, { f: 'pop', b: false, col: R, wm: 'fit' })]
+    ]);
+  };
+
+  /* q11 — « Concevoir · Créer · Imprimer · Promouvoir » */
+  NT.q_concevoir = function () {
+    var k = K('ig_sq'), R = '#c4141c', D = '#14110a';
+    return tpl('ig_sq', { k: 'lin', c1: '#f6f6f6', c2: '#d4d4d4', a: 180 }, [
+      [qR(k, 0.87, 0.4, 0.25, 0.8, { col: '#cfcfcf', op: 50 }), qR(k, 0.67, 0.48, 0.1, 0.5, { col: '#d9d9d9', op: 40 }), qR(k, 0.5, 0.95, 1.0, 0.2, { col: '#c9c9c9', op: 40 }), qO(k, 0.08, 0.85, 0.55, { col: '#ffb347', col2: '#ffb34700', gt: 'r', op: 75 })],
+      [cPh(k, 0.285, 0.6, 0.57, 1.41, { fd: 0 })],
+      [k.S({ kind: 'ring', x: 0.3, y: 0.87, w: 0.62, h: k.sq(0.14), col: '#ffb347', bw: 5, rot: -8, sh: true }), k.S({ kind: 'ring', x: 0.3, y: 0.87, w: 0.56, h: k.sq(0.11), col: '#ffd89a', bw: 2, rot: -8 })],
+      [qFing(k, 0.077, 0.09, 0.075, R), qL(k, 'cœurnoh', 0.143, 0.08, 0.16, 3.1, { f: 'pop', b: false, col: R, wm: 'fit' }), qL(k, 'Design', 0.143, 0.116, 0.13, 3.4, { f: 'pop', b: true, col: '#8c0a0a', wm: 'fit' })],
+      [qO(k, 0.53, 0.114, 0.08, { col: '#000000' }), qP(k, 0.5415, 0.327, 0.062, 0.327, [[-0.5, -0.5], [0.22, -0.5], [0.5, 0.5]], { col: '#e8a62a', col2: '#c97a0c', ga: 180 })],
+      [qL(k, 'CONCEVOIR\nCRÉER\nIMPRIMER\nPROMOUVOIR', 0.575, 0.29, 0.38, 6.9, { f: 'ant', b: false, col: '#111111', col2: '#9a3a12', ga: 100, lh: 122, rot: -8, skx: -12, wm: 'one' })],
+      [qL(k, 'La', 0.59, 0.546, 0.05, 4.5, { f: 'mon', b: false, col: D, wm: 'one' }), qL(k, 'créativité', 0.655, 0.546, 0.25, 4.5, { f: 'mon', b: false, col: R, wm: 'one' }), qL(k, 'parle', 0.59, 0.598, 0.2, 4.5, { f: 'mon', b: false, col: D, wm: 'one' }),
+       qL(k, 'le plus', 0.59, 0.654, 0.2, 4.5, { f: 'mon', b: false, col: D, wm: 'one' }), qL(k, 'fort.', 0.59, 0.706, 0.12, 4.5, { f: 'mon', b: false, col: R, wm: 'one' }), qR(k, 0.718, 0.71, 0.057, 0.007, { rad: 100, col: '#e8a62a', col2: '#c97a0c', ga: 90 })],
+      [qO(k, 0.739, 0.79, 0.036, { col: D }), k.I({ ic: 'call', x: 0.739, y: 0.79, w: 0.02, col: '#ffffff' }), qO(k, 0.781, 0.79, 0.036, { col: '#25d366' }), k.I({ ic: 'call', x: 0.781, y: 0.79, w: 0.02, col: '#ffffff' }),
+       qL(k, '+243 000 000 000\n+256 000 000 000', 0.684, 0.85, 0.22, 2.2, { f: 'mon', b: true, col: D, lh: 139, wm: 'fit' })],
+      [qR(k, 0.834, 0.94, 0.303, 0.1, { rad: 30, col: '#ffffff', sh: true }), qL(k, 'AXÉ SUR LE', 0.712, 0.911, 0.25, 2.35, { f: 'mon', b: true, col: D, wm: 'fit' }), qL(k, 'DÉVELOPPEMENT', 0.712, 0.935, 0.25, 2.35, { f: 'mon', b: true, col: R, wm: 'fit' }), qL(k, 'DES ENTREPRISES', 0.712, 0.96, 0.22, 2.35, { f: 'mon', b: true, col: D, wm: 'fit' }), qL(k, '.', 0.9, 0.96, 0.02, 2.35, { f: 'mon', b: true, col: R, wm: 'one' })]
+    ]);
+  };
+
+  /* q12 — « One Day to Go » (bus) */
+  NT.q_onedaygo = function () {
+    var k = K('ig_post'), D = '#1a2236', ph = [[0.566, 0.2, '#1f5fb8'], [0.68, 0.2, '#c4202c'], [0.789, 0.2, '#4cb54a']], pp = [], i;
+    for (i = 0; i < 3; i++) pp.push(qR(k, ph[i][0], 0.43, 0.11, 0.168, { col: ph[i][2] }), cPh(k, ph[i][0], 0.43, 0.11, 1.45, { fd: 18 }), qX(k, 'Pst. Nom Prénom', ph[i][0], 0.532, 0.11, 0.9, { f: 'mon', b: false, col: '#14110a', wm: 'fit' }));
+    return tpl('ig_post', { k: 'lin', c1: '#1f8be6', c2: '#bfe3f7', a: 180 }, [
+      [qO(k, 0.05, 0.43, 0.28, { col: '#ffffff', op: 70 }), qO(k, 0.92, 0.3, 0.22, { col: '#ffffff', op: 60 }), qO(k, 0.08, 0.5, 0.2, { col: '#ffffff', op: 55 }), qO(k, 1.0, 0.6, 0.32, { col: '#ffffff', col2: '#ffffff00', gt: 'r', op: 70 })],
+      [qR(k, 0.5, 0.93, 1.02, 0.16, { col: '#6b6e78', col2: '#2b2d33', ga: 180 }), qR(k, 0.25, 0.965, 0.12, 0.008, { col: '#ffffff', op: 60, rot: -4 }), qR(k, 0.6, 0.975, 0.14, 0.008, { col: '#ffffff', op: 60, rot: -2 })],
+      [qR(k, 0.683, 0.56, 0.6, 0.56, { rad: 9, col: '#e8283a', col2: '#b5121e', ga: 180, sh: true }), qR(k, 0.683, 0.285, 0.52, 0.012, { rad: 100, col: '#ffffff', op: 70 }), qR(k, 0.683, 0.563, 0.55, 0.49, { rad: 3, col: '#ffffff', col2: '#ececec', ga: 180 }),
+       qR(k, 0.415, 0.58, 0.05, 0.4, { rad: 30, col: '#ffb52e', col2: '#ffffff', ga: 90 }), qR(k, 0.95, 0.58, 0.05, 0.4, { rad: 30, col: '#ffffff', col2: '#ffb52e', ga: 90 }),
+       qR(k, 0.415, 0.67, 0.05, 0.2, { rad: 20, col: '#f58220' }), qR(k, 0.415, 0.655, 0.035, 0.03, { col: '#ffffff' }), qR(k, 0.95, 0.67, 0.05, 0.2, { rad: 20, col: '#f58220' }), qR(k, 0.95, 0.655, 0.035, 0.03, { col: '#ffffff' }),
+       qR(k, 0.683, 0.81, 0.6, 0.085, { rad: 8, col: '#2a2c33' })],
+      [cPh(k, 0.19, 0.68, 0.39, 1.84, { fd: 0 }), cPh(k, 0.36, 0.41, 0.085, 1.15, { mk: 'circle', fd: 0 })],
+      [qO(k, 0.575, 0.31, 0.035, { col: '#d9d9d9', bw: 1, bc: '#999999' }), qL(k, 'NOM DE VOTRE ORGANISATION\nNOM DE L’ÉVÉNEMENT', 0.61, 0.31, 0.25, 0.95, { f: 'mon', b: true, col: '#14110a', lh: 120, wm: 'fit' }), qR(k, 0.683, 0.43, 0.46, 0.2, { col: '#ffffff', op: 0 }), pp,
+       qR(k, 0.786, 0.6, 0.113, 0.1, { col: '#ffd21a' }), cPh(k, 0.786, 0.6, 0.113, 1.0, { fd: 18 }), qX(k, 'Pst. Nom Prénom', 0.786, 0.664, 0.11, 0.9, { f: 'mon', b: false, col: '#14110a', wm: 'fit' }),
+       k.I({ ic: 'fire', x: 0.5, y: 0.6, w: 0.055, col: '#f58220' }), qL(k, 'NOM DE\nL’ÉVÉNEMENT', 0.53, 0.605, 0.15, 2.6, { f: 'ant', b: false, col: '#14110a', lh: 100, wm: 'fit' }),
+       qR(k, 0.5, 0.682, 0.06, 0.013, { col: '#d0141c' }), qX(k, 'DATE', 0.5, 0.682, 0.05, 0.8, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, '4TH-6TH\nDEC 2026', 0.5, 0.712, 0.09, 1.6, { f: 'mon', b: true, col: '#d0141c', lh: 100, wm: 'fit' }),
+       qR(k, 0.6, 0.682, 0.06, 0.013, { col: '#d0141c' }), qX(k, 'THEME', 0.6, 0.682, 0.05, 0.8, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, 'HIGHER\nCALLING', 0.655, 0.712, 0.12, 2.0, { f: 'mon', b: true, i: true, col: '#d0141c', lh: 100, wm: 'fit' }),
+       qR(k, 0.62, 0.75, 0.28, 0.022, { rad: 100, col: '#14110a' }), qL(k, 'VENUE: Lieu de l’événement', 0.5, 0.75, 0.25, 0.95, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qL(k, 'Call: +243 000 000 000', 0.78, 0.752, 0.17, 0.9, { f: 'mon', b: true, col: '#14110a', wm: 'fit' })],
+      [qL(k, 'One', 0.12, 0.2, 0.3, 14, { f: 'mon', b: true, col: D, wm: 'fit' }), qL(k, 'Day', 0.12, 0.275, 0.3, 14, { f: 'mon', b: true, col: D, wm: 'fit' }), qO(k, 0.2, 0.355, 0.0001, { op: 0 }),
+       k.S({ kind: 'circle', x: 0.19, y: 0.348, w: 0.15, h: 0.055, col: '#ffffff', op: 80, bw: 2, bc: '#3b86e8' }), qX(k, 'to Go', 0.19, 0.348, 0.1, 2.9, { f: 'mon', b: true, col: '#1f5fb8', wm: 'fit' }),
+       qR(k, 0.673, 0.241, 0.435, 0.074, { rad: 30, col: '#ffffff', op: 40, bw: 1, bc: '#ffffff' }), qX(k, 'Don’t be left behind!', 0.673, 0.241, 0.36, 2.9, { f: 'mon', b: false, col: '#3a3f4c', wm: 'fit' }),
+       qO(k, 0.09, 0.085, 0.08, { col: '#d9d9d9', bw: 1, bc: '#999999' }), qL(k, 'NOM DE VOTRE ORGANISATION\n(SIGLE) NOM DU MINISTÈRE', 0.14, 0.085, 0.4, 1.35, { f: 'mon', b: false, col: '#1a2236', lh: 125, wm: 'fit' }),
+       k.I({ ic: 'fire', x: 0.8, y: 0.087, w: 0.075, col: '#f58220' }), qL(k, 'NOM DE\nL’ÉVÉNEMENT', 0.83, 0.087, 0.16, 2.4, { f: 'ant', b: false, col: '#ffffff', lh: 100, wm: 'fit' })]
+    ]);
+  };
+
+  /* q13 — « Formation IA » (vert) */
+  NT.q_formation_ia = function () {
+    var k = K('ig_post'), G = '#0e5a38', lg = [], i;
+    for (i = 0; i < 9; i++) lg.push(cPh(k, 0.06 + i * 0.109, 0.912, 0.07, 0.8, { fd: 0, rad: 8 }));
+    return tpl('ig_post', { k: 'lin', c1: '#ffffff', c2: '#eaf1f4', a: 180 }, [
+      [k.S({ kind: 'ring', x: 0.1, y: 0.3, w: 0.34, h: k.sq(0.34), col: '#bcdce6', bw: 1 }), k.S({ kind: 'ring', x: 0.06, y: 0.42, w: 0.22, h: k.sq(0.22), col: '#bcdce6', bw: 1 }), k.S({ kind: 'ring', x: 0.2, y: 0.18, w: 0.12, h: k.sq(0.12), col: '#bcdce6', bw: 1 }), qDots(k, 0.04, 0.32, 5, 3, 0.04, 0.008, '#9fd0df'),
+       qR(k, 0.89, 0.37, 0.05, 0.62, { col: '#9aa5a8', op: 75 }), qR(k, 0.89, 0.43, 0.14, 0.03, { rad: 100, col: '#9aa5a8', op: 75 }), qR(k, 0.89, 0.5, 0.17, 0.035, { rad: 100, col: '#9aa5a8', op: 75 }), qR(k, 0.89, 0.57, 0.12, 0.03, { rad: 100, col: '#9aa5a8', op: 75 }), qO(k, 0.86, 0.05, 0.2, { col: '#0e5a38', op: 85 }), qO(k, 0.77, 0.24, 0.16, { col: '#bcdce6', op: 50, bw: 1, bc: '#7fb8cc' })],
+      [qO(k, 0.45, 0.65, 0.78, { col: '#dcebe5' })],
+      [cPh(k, 0.5, 0.575, 0.72, 0.51, { fd: 0 })],
+      [qR(k, 0.5, 0.804, 1.03, 0.163, { col: '#0e5a38', col2: '#093d26', ga: 180 }), qR(k, 0.5, 0.955, 1.03, 0.11, { col: '#ffffff' })],
+      [qR(k, 0.43, 0.0625 + 0.03, 0.34, 0.025, { col: '#d0141c', rot: -3, rad: 20 }), qR(k, 0.54, 0.093, 0.46, 0.06, { rad: 25, col: G }), qX(k, 'NOM DE VOTRE ORGANISATION IA HACKATHON', 0.54, 0.093, 0.42, 1.9, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.1, 0.075, 0.1, 0.075 * k.r, { rad: 20, col: '#ffffff', op: 80, bw: 2, bc: '#b8c4c8' }), qX(k, 'AI', 0.1, 0.075, 0.07, 4.6, { f: 'mon', b: true, col: '#b8c4c8', wm: 'fit' }), qO(k, 0.253, 0.092, 0.058, { col: '#ffffff', bw: 2, bc: '#d0141c' }),
+       qX(k, 'FORMATION IA', 0.52, 0.196, 0.55, 13, { f: 'ant', b: false, sty: 105, col: G, wm: 'fit' }),
+       k.S({ kind: 'bubble', x: 0.545, y: 0.307, w: 0.435, h: 0.065, col: G, rad: 25 }), qX(k, 'COMPETITION EN EQUIPE', 0.545, 0.305, 0.38, 2.9, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qO(k, 0.5, 0.262, 0.045, { col: '#ffffff', bw: 2, bc: '#d0141c' }), qX(k, '&', 0.5, 0.262, 0.04, 2.8, { f: 'mon', b: true, col: '#d0141c' }),
+       k.I({ ic: 'pin', x: 0.38, y: 0.359, w: 0.028, col: '#d0141c' }), qL(k, 'Silikin-Village', 0.405, 0.359, 0.3, 4.2, { f: 'mon', b: true, col: '#d0141c', wm: 'fit' })],
+      [qR(k, 0.265, 0.725, 0.355, 0.082, { col: '#ffffff' }), qX(k, 'DU 28 AU 29\nAOÛT 2026', 0.265, 0.725, 0.3, 2.9, { f: 'mon', b: true, col: G, lh: 115, wm: 'fit' }), qR(k, 0.265, 0.788, 0.355, 0.044, { col: '#d9c58b', col2: '#bba76a', ga: 90 }), qX(k, '8H00-17H00', 0.265, 0.788, 0.3, 2.6, { f: 'mon', b: true, col: G, wm: 'fit' }),
+       qR(k, 0.265, 0.852, 0.36, 0.038, { rad: 100, col: '#ffffff' }), qL(k, 'PARTICIPATION', 0.098, 0.852, 0.14, 1.6, { f: 'mon', b: false, col: G, wm: 'fit' }), qR(k, 0.28, 0.852, 0.1, 0.0015, { col: G }), qL(k, '100$', 0.34, 0.852, 0.08, 3, { f: 'mon', b: true, col: G, wm: 'fit' }),
+       k.I({ ic: 'call', x: 0.5, y: 0.8, w: 0.018, col: '#ffffff' }), qL(k, '+243 000 000 000', 0.54, 0.8, 0.2, 1.7, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }), k.I({ ic: 'call', x: 0.5, y: 0.822, w: 0.018, col: '#ffffff' }), qL(k, '+243 000 000 000', 0.54, 0.823, 0.2, 1.7, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }),
+       k.I({ ic: 'mail', x: 0.5, y: 0.846, w: 0.018, col: '#ffffff' }), qL(k, 'contact@exemple.com', 0.54, 0.847, 0.2, 1.7, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }), k.I({ ic: 'globe', x: 0.5, y: 0.868, w: 0.018, col: '#ffffff' }), qL(k, 'www.exemple.com', 0.54, 0.87, 0.2, 1.7, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.815, 0.789, 0.139, 0.105, { rad: 12, col: '#ffffff' }), k.I({ ic: 'qrbox', x: 0.815, y: 0.789, w: 0.1, col: '#14110a' }), qX(k, 'Scanner le QR code\npour s’inscrire', 0.815, 0.865, 0.18, 1.2, { f: 'mon', b: false, i: true, col: '#ffffff', lh: 105, wm: 'fit' })],
+      [lg]
+    ]);
+  };
+
+  /* q14 — retraite d’hommes dans les lunettes */
+  NT.q_lunettes = function () {
+    var k = K('ig_sq'), pf = [0.21, 0.28, 0.354, 0.456, 0.565, 0.64, 0.735], pp = [], i, dr = [];
+    for (i = 0; i < 7; i++) pp.push(cPh(k, pf[i], i === 3 ? 0.4 : 0.42, i === 3 ? 0.1 : 0.08, i === 3 ? 1.3 : 1.35, { fd: 20 }));
+    [[0.2, 0.2], [0.3, 0.16], [0.7, 0.18], [0.82, 0.3], [0.12, 0.6], [0.88, 0.62], [0.5, 0.12], [0.62, 0.75], [0.35, 0.8], [0.78, 0.85]].forEach(function (d) { dr.push(qO(k, d[0], d[1], 0.018, { col: '#ffffff', op: 35 })); });
+    return tpl('ig_sq', { k: 'lin', c1: '#7a4a2e', c2: '#a8683f', a: 135 }, [
+      [cPh(k, 0.5, 0.5, 1.0, 1.0, { fd: 0 })],
+      [qR(k, 0.5, 0.52, 0.76, 0.77, { rad: 6, col: '#0a0a0a', sh: true }), qO(k, 0.07, 0.17, 0.035, { col: '#cfd3d6', col2: '#7e848a', gt: 'r' })],
+      [qR(k, 0.482, 0.515, 0.68, 0.7, { rad: 3, col: '#c2410c', col2: '#3a0d05', gt: 'r' }), qO(k, 0.5, 0.42, 0.55, { col: '#ffcf4d', col2: '#ffcf4d00', gt: 'r', op: 90 })],
+      [qO(k, 0.285, 0.26, 0.06, { col: '#2a5db0', bw: 1, bc: '#ffffff' }), qL(k, 'NOM DE VOTRE ORGANISATION [SIGLE]', 0.33, 0.26, 0.3, 1.5, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, 'PRESENTS', 0.5, 0.31, 0.1, 1.0, { f: 'mon', b: false, col: '#ffffff', ls: 60, wm: 'fit' }),
+       k.S({ kind: 'ribbon', x: 0.5, y: 0.345, w: 0.3, h: 0.035, col: '#d0141c', col2: '#8a0a10', ga: 180 }), qX(k, '-2026 NOM DE L’ÉVÉNEMENT-', 0.5, 0.345, 0.25, 1.35, { f: 'mon', b: true, i: true, col: '#ffffff', wm: 'fit' }), qX(k, 'Ministering', 0.5, 0.385, 0.12, 2.0, { f: 'sac', b: false, col: '#ffffff', wm: 'fit' })],
+      [pp, qL(k, 'Pst. Nom', 0.2, 0.545, 0.1, 0.8, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [qR(k, 0.255, 0.615, 0.1, 0.03, { col: '#ffd21a' }), qL(k, 'ARRIVAL TIME', 0.205, 0.615, 0.1, 1.2, { f: 'mon', b: true, col: '#14110a', wm: 'fit' }), qX(k, '4PM', 0.24, 0.66, 0.1, 3.0, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.25, 0.71, 0.16, 0.03, { col: '#d0141c' }), qX(k, 'MORNING SESSION', 0.25, 0.71, 0.14, 1.2, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, '8AM', 0.265, 0.755, 0.08, 3.0, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.715, 0.6, 0.15, 0.032, { col: '#d0141c' }), qX(k, 'EVENING SESSION', 0.715, 0.6, 0.14, 1.2, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, '6PM', 0.73, 0.65, 0.1, 3.0, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [qX(k, 'Theme:', 0.5, 0.605, 0.1, 1.9, { f: 'cin', b: true, i: true, col: '#ffffff', wm: 'fit' }), qX(k, 'THE GLORY OF', 0.5, 0.628, 0.3, 2.9, { f: 'cin', b: true, col: '#ffffff', wm: 'fit' }),
+       qX(k, 'THE LORD,\nREVEALED', 0.5, 0.71, 0.4, 7.8, { f: 'cin', b: true, col: '#fff3b0', col2: '#c8921a', ga: 180, ol: 1.5, oc: '#4a2c05', sh: true, lh: 100, wm: 'fit' }),
+       qX(k, 'Lieu de l’événement, ville.\nRoute ou adresse précise', 0.5, 0.818, 0.4, 1.6, { f: 'mon', b: false, col: '#ffffff', lh: 120, wm: 'fit' }), qL(k, '+243 000 000 000\n+243 000 000 000', 0.64, 0.775, 0.17, 0.9, { f: 'mon', b: false, i: true, col: '#ffffff', lh: 120, wm: 'fit' })],
+      [dr, qL(k, 'VotreMarque', 0.04, 0.9, 0.12, 1.3, { f: 'mon', b: true, i: true, col: '#ffffff', wm: 'fit' }), qL(k, '+243 000 000 000', 0.175, 0.9, 0.16, 1.1, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  function qRib(k, x, y, w, h, rot, c1, c2, txt) { return [qR(k, x, y, w, h, { col: c1, col2: c2, ga: 90, rot: rot }), qX(k, txt, x, y, w * 0.95, 1.9, { f: 'mon', b: true, col: '#ffffff', rot: rot, ls: 12, wm: 'fit' })]; }
+
+  /* q15 — « Birthday » rétro (rubans orange, rouge, vert) */
+  NT.q_bday_rubans = function () {
+    var k = K('ig_post'), cf = [[0.23, 0.31, '#f7931e'], [0.67, 0.18, '#4cb54a'], [0.88, 0.45, '#e11d1d'], [0.15, 0.58, '#f7931e'], [0.58, 0.62, '#4cb54a'], [0.55, 0.93, '#f7931e'], [0.9, 0.62, '#4cb54a']];
+    return tpl('ig_post', { k: 'solid', c1: '#ebebea', tx: 'crumple', ti: 30 }, [
+      [cf.map(function (c) { return k.S({ kind: 'diamond', x: c[0], y: c[1], w: 0.025, h: k.sq(0.025), col: c[2], rot: 20 }); }), k.S({ kind: 'ring', x: 0.93, y: 0.36, w: 0.3, h: k.sq(0.3), col: '#7bc043', bw: 2 }), k.S({ kind: 'ring', x: 0.82, y: 0.47, w: 0.14, h: k.sq(0.14), col: '#f7931e', bw: 2 })],
+      [cPh(k, 0.15, 0.2, 0.33, 1.22, { fd: 15 }), cPh(k, 0.38, 0.6, 0.45, 1.5, { fd: 10 })],
+      [qRib(k, 0.28, 0.22, 0.62, 0.055, -62, '#ff7a00', '#e11d1d', 'HAPPY BIRTHDAY   HAPPY BIRTHDAY'), qRib(k, 0.1, 0.77, 0.5, 0.05, 22, '#ff7a00', '#f7931e', 'RTHDAY   HAPPY BIRTHDAY'), qRib(k, 0.92, 0.86, 0.5, 0.05, -62, '#3aa03a', '#7bc043', 'PPY BIRTHDAY   HAPPY')],
+      [qX(k, 'BIRTH OF A KING   ·   NOM   ·   MMXXIII', 0.5, 0.036, 0.6, 1.1, { f: 'mon', b: false, col: '#9a9a9a', ls: 50, wm: 'fit' }),
+       qR(k, 0.64, 0.075, 0.09, 0.025, { col: '#e0301e' }), qX(k, 'TM.', 0.64, 0.075, 0.06, 1.5, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       k.S({ kind: 'bubble', x: 0.64, y: 0.165, w: 0.17, h: 0.13, col: '#4cb54a', col2: '#2e9e2e', ga: 180 }), qX(k, 'NOM\nPRÉNOM', 0.64, 0.157, 0.13, 2.5, { f: 'mon', b: true, col: '#ffffff', lh: 105, wm: 'fit' }),
+       qX(k, 'Birth\nday', 0.6, 0.4, 0.4, 19, { f: 'shr', b: false, col: '#f7931e', col2: '#e11d1d', ga: 170, lh: 78, wm: 'fit' }), qX(k, '+1 TODAY', 0.78, 0.365, 0.14, 2.3, { f: 'mon', b: true, col: '#e11d1d', wm: 'fit' })],
+      [qL(k, 'Joyeux anniversaire à une personne extraordinaire.\nEn ce jour spécial, je te souhaite toute la joie,\nle rire et le succès du monde. Que ton année\nsoit remplie d’aventures passionnantes et de\nmoments précieux. Merci d’être non seulement\nun proche mais aussi un ami incroyable. Profite\nde chaque instant, tu le mérites !', 0.6, 0.71, 0.27, 0.95, { f: 'mon', b: false, col: '#666666', lh: 135, wm: 'fit' }),
+       qL(k, '9TH\nDEC.', 0.6, 0.835, 0.12, 3.6, { f: 'mon', b: true, col: '#3aa03a', lh: 100, wm: 'fit' }), qR(k, 0.825, 0.9, 0.09, 0.07, { rad: 30, col: '#f7931e', col2: '#ff6a00', ga: 135 }), qX(k, '+1', 0.825, 0.9, 0.06, 3.2, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* q16 — « Happy Birth Day » bleu (points et courbes orange) */
+  NT.q_bday_bleu = function () {
+    var k = K('ig_post'), B = '#0a4a9a';
+    return tpl('ig_post', { k: 'solid', c1: '#ffffff', p: 'dots', pc: '#9aa0a6', po: 16 }, [
+      [k.S({ kind: 'ring', x: 0.0, y: 0.0, w: 0.95, h: k.sq(0.95) * 1.1, col: '#f7931e', bw: 55 }), k.S({ kind: 'ring', x: 1.12, y: 0.52, w: 0.7, h: k.sq(0.7) * 1.2, col: '#f7931e', bw: 38 }), qO(k, 0.0, 0.95, 0.1, { col: '#e8171f' }), qO(k, 0.9, 0.96, 0.018, { col: '#f7931e' }), qO(k, 0.93, 0.96, 0.018, { col: '#0a6fc2' }), qO(k, 0.965, 0.96, 0.018, { col: '#e8171f' })],
+      [qX(k, 'Birth', 0.5, 0.2, 0.82, 33, { f: 'tit', b: false, col: '#0aa0e0', col2: '#0a4a9a', ga: 180, ol: 9, oc: '#ffffff', sh: true, wm: 'fit' }), qX(k, 'Day', 0.5, 0.4, 0.82, 33, { f: 'tit', b: false, col: '#0aa0e0', col2: '#0a4a9a', ga: 180, ol: 9, oc: '#ffffff', sh: true, wm: 'fit' }),
+       k.S({ kind: 'bubble', x: 0.725, y: 0.07, w: 0.17, h: 0.04, col: '#0a6fc2', rad: 25 }), qX(k, 'HAPPY', 0.725, 0.067, 0.13, 2.2, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, '+1', 0.87, 0.133, 0.06, 2.6, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [cPh(k, 0.49, 0.55, 0.65, 1.5, { fd: 22 })],
+      [qO(k, 0.177, 0.53, 0.163, { col: '#0a6fc2', col2: B, ga: 160, bw: 8, bc: '#ffffff', sh: true }), qX(k, 'VOTRE\nNOM', 0.177, 0.53, 0.12, 2.5, { f: 'mon', b: true, col: '#ffffff', lh: 100, wm: 'fit' }),
+       qR(k, 0.5, 0.934, 0.64, 0.0025, { col: '#14110a' }), qR(k, 0.5, 0.982, 0.64, 0.0025, { col: '#14110a' }),
+       qR(k, 0.271, 0.958, 0.197, 0.037, { col: '#d0141c' }), qX(k, 'BLESSINGS', 0.271, 0.958, 0.15, 2.0, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qR(k, 0.5, 0.958, 0.197, 0.037, { col: B }), qX(k, 'GRACE', 0.5, 0.958, 0.15, 2.0, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qR(k, 0.714, 0.958, 0.197, 0.037, { col: '#f7931e' }), qX(k, 'JOY', 0.714, 0.958, 0.15, 2.0, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* q17 — « Glorious Birthday » crème et or */
+  NT.q_bday_or = function () {
+    var k = K('ig_post'), G = '#b88a1a';
+    return tpl('ig_post', { k: 'lin', c1: '#fbf8f1', c2: '#f3ede0', a: 180 }, [
+      [qO(k, 0.88, 0.5, 0.3, { col: '#ece4d2', op: 60 }), qO(k, 0.12, 0.6, 0.3, { col: '#ece4d2', op: 50 })],
+      [cPh(k, 0.7, 0.32, 0.36, 1.3, { fd: 45 }), cPh(k, 0.4, 0.45, 0.78, 1.15, { fd: 30 })],
+      [qX(k, 'GLORIOUS BIRTHDAY', 0.5, 0.088, 0.55, 1.35, { f: 'mon', b: false, col: '#5a4a1a', ls: 120, wm: 'fit' }),
+       qO(k, 0.27, 0.22, 0.083, { col: '#ffb02e', col2: '#f77f00', gt: 'r' }), qX(k, '+1', 0.27, 0.22, 0.06, 3.0, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, 'PLUS ONE · PLUS ONE · ', 0.27, 0.22, 0.14, 1.0, { f: 'mon', b: false, col: '#5a4a1a', curve: 100, wm: 'fit' }),
+       qX(k, '14TH\nMAY', 0.255, 0.325, 0.1, 2.9, { f: 'mon', b: true, col: '#14110a', lh: 100, wm: 'fit' })],
+      [qX(k, 'nom', 0.49, 0.74, 0.56, 22, { f: 'mon', b: true, col: G, col2: '#d9a82a', ga: 120, wm: 'fit' }), qX(k, 'M U S I C', 0.255, 0.8, 0.12, 1.4, { f: 'mon', b: false, col: '#c4141c', ls: 100, wm: 'fit' }),
+       qX(k, 'Joyeux anniversaire ! Que Dieu te bénisse d’une joie continue,\nde santé et de succès en répandant sa parole à travers ta musique.\nQue ta journée soit remplie de paix et de joie !', 0.5, 0.86, 0.6, 1.25, { f: 'mon', b: false, col: '#5a4a1a', lh: 128, wm: 'fit' }), qX(k, 'Chanteur . Auteur-compositeur . Pasteur', 0.5, 0.9, 0.4, 1.1, { f: 'mon', b: false, col: G, ls: 40, wm: 'fit' })],
+      [qP(k, 0.02, 0.96, 0.16, 0.12, qBlob([1, 0.8, 0.95, 0.75, 1, 0.85, 0.9, 0.8]), { col: '#ffc01e' }), qO(k, 0.09, 0.93, 0.03, { col: '#ffc01e' }), qP(k, 0.93, 0.9, 0.14, 0.24, qBlob([1, 0.55, 0.9, 0.5, 1, 0.55, 0.9, 0.5]), { col: '#f77f00', col2: '#ff5a00', ga: 120, rot: 10 }), qO(k, 0.835, 0.92, 0.03, { col: '#f77f00' })]
+    ]);
+  };
+
+  /* q18 — « Birth » rouge (Eugenie) */
+  NT.q_bday_rouge = function () {
+    var k = K('ig_post'), R = '#d0141c';
+    return tpl('ig_post', { k: 'lin', c1: '#ffffff', c2: '#a9d4f0', a: 180, p: 'rays', pc: '#ffffff', po: 20 }, [
+      [qO(k, 0.15, 0.78, 0.06, { col: '#e8b823', op: 55 }), qO(k, 0.82, 0.55, 0.07, { col: '#e8b823', op: 55 }), qO(k, 0.9, 0.9, 0.05, { col: '#e8b823', op: 45 }), qO(k, 0.1, 0.3, 0.04, { col: '#e8b823', op: 45 }), qO(k, 0.8, 0.12, 0.04, { col: '#e8b823', op: 45 }), qO(k, 0.35, 0.65, 0.04, { col: '#e8b823', op: 40 })],
+      [qX(k, 'Birth', 0.5, 0.2, 0.6, 30, { f: 'bod', b: true, sty: 130, col: R, wm: 'fit' }), qX(k, 'Birth', 0.5, 0.5, 0.6, 30, { f: 'bod', b: true, sty: 130, col: R, wm: 'fit' }), qX(k, 'HAPPY\nBIRTH\nDAY', 0.5, 0.083, 0.12, 3.4, { f: 'bod', b: true, col: '#14110a', lh: 98, wm: 'fit' })],
+      [qO(k, 0.24, 0.38, 0.17, { col: '#f4f9fd' }), qO(k, 0.78, 0.37, 0.17, { col: '#f4f9fd' })],
+      [cPh(k, 0.47, 0.52, 0.52, 1.5, { fd: 12 })],
+      [qO(k, 0.24, 0.38, 0.14, { col: '#f5a318' }), qX(k, 'VOTRE\nPRÉNOM\nNOM', 0.24, 0.38, 0.1, 1.9, { f: 'mon', b: true, col: '#ffffff', lh: 105, wm: 'fit' }), qO(k, 0.78, 0.37, 0.14, { col: '#7a1d9a' }), qX(k, '+1', 0.78, 0.37, 0.08, 2.4, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.5, 0.845, 0.62, 0.002, { col: '#14110a' }), qR(k, 0.5, 0.887, 0.62, 0.002, { col: '#14110a' }),
+       qR(k, 0.31, 0.866, 0.19, 0.03, { col: '#7a1d9a' }), qX(k, 'GRÂCE', 0.31, 0.866, 0.14, 1.9, { f: 'mon', b: false, col: '#ffffff', ls: 100, wm: 'fit' }), qR(k, 0.52, 0.866, 0.19, 0.03, { col: '#f5a318' }), qX(k, 'FAVEUR', 0.52, 0.866, 0.14, 1.9, { f: 'mon', b: false, col: '#ffffff', ls: 100, wm: 'fit' }), qR(k, 0.73, 0.866, 0.19, 0.03, { col: R }), qX(k, 'AMOUR', 0.73, 0.866, 0.14, 1.9, { f: 'mon', b: false, col: '#ffffff', ls: 100, wm: 'fit' })]
+    ]);
+  };
+
+  /* q19 — « Happy Birthday » violet et rose */
+  NT.q_bday_violet = function () {
+    var k = K('ig_post'), V = '#7a1fa2';
+    return tpl('ig_post', { k: 'solid', c1: '#ffffff' }, [
+      [qP(k, 0.3, 0.55, 0.7, 0.9, [[-0.5, -0.5], [-0.2, -0.5], [0.5, 0.0], [-0.2, 0.5], [-0.5, 0.5], [0.2, 0.0]], { col: '#efefef' }), qP(k, 0.85, 0.35, 0.5, 0.7, [[-0.5, -0.5], [-0.2, -0.5], [0.5, 0.0], [-0.2, 0.5], [-0.5, 0.5], [0.2, 0.0]], { col: '#f2f2f2' })],
+      [k.S({ kind: 'ring', x: 0.56, y: 0.17, w: 0.26, h: k.sq(0.26) * 1.5, col: V, bw: 30 }), qO(k, 0.11, 0.57, 0.075, { col: V }), k.S({ kind: 'ring', x: 0.21, y: 0.56, w: 0.18, h: k.sq(0.18) * 1.2, col: V, bw: 22 })],
+      [cPh(k, 0.52, 0.55, 0.62, 1.6, { fd: 0 })],
+      [qL(k, 'HAPPY\nBIRTHDAY', 0.047, 0.115, 0.3, 6.2, { f: 'mon', b: true, col: '#e6197a', col2: V, ga: 120, lh: 96, wm: 'fit' }),
+       qX(k, 'HAPPY BIRTHDAY · HAPPY BIRTHDAY', 0.81, 0.255, 0.2, 1.0, { f: 'mon', b: false, col: V, curve: 100, wm: 'fit' }), qX(k, 'HAPPY BIRTHDAY · HAPPY BIRTHDAY', 0.81, 0.34, 0.2, 1.0, { f: 'mon', b: false, col: V, curve: -100, wm: 'fit' }), qX(k, 'PLUS ONE\nTODAY', 0.81, 0.297, 0.14, 2.2, { f: 'mon', b: true, col: V, lh: 105, wm: 'fit' })],
+      [qR(k, 0.5, 0.711, 0.62, 0.0015, { col: '#14110a' }), qR(k, 0.5, 0.78, 0.62, 0.0015, { col: '#14110a' }), qL(k, 'QUE LE BON SEIGNEUR BÉNISSE VOTRE\nNOUVEL ÂGE. VIVEZ LONGTEMPS', 0.184, 0.743, 0.32, 1.45, { f: 'mon', b: true, col: '#14110a', lh: 125, wm: 'fit' }), qP(k, 0.505, 0.743, 0.025, 0.025, [[0.5, -0.5], [0.5, 0.5], [-0.5, 0.0]], { col: V }),
+       qR(k, 0.67, 0.74, 0.255, 0.07, { rad: 100, col: '#e6197a', col2: '#f7931e', ga: 90 }), qX(k, '00.00.00', 0.67, 0.74, 0.18, 3.6, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [qR(k, 0.5, 0.851, 0.62, 0.06, { col: V }), qR(k, 0.3, 0.851, 0.31, 0.06, { col: '#c1124f', col2: '#8a0a3c', ga: 120 }), qL(k, 'TITRE · VOTRE ENTREPRISE\n(NOM DE L’ENTREPRISE)', 0.5, 0.851, 0.3, 1.4, { f: 'mon', b: false, col: '#ffffff', lh: 130, wm: 'fit' })]
+    ]);
+  };
+
+  /* q20 — « Happy Birthday » doré et fenêtre */
+  NT.q_bday_fenetre = function () {
+    var k = K('ig_post'), O = '#c8741a';
+    return tpl('ig_post', { k: 'lin', c1: '#f4f3f1', c2: '#e8e4df', a: 180 }, [
+      [qR(k, 0.25, 0.4, 0.12, 0.9, { col: '#ffffff', op: 40, rot: 8 }), qR(k, 0.9, 0.45, 0.1, 0.8, { col: '#ffffff', op: 40, rot: 8 })],
+      [cPh(k, 0.54, 0.4, 0.66, 1.4, { fd: 28 })],
+      [qR(k, 0.6, 0.3, 0.32, 0.1, { rad: 100, col: O, op: 65, rot: -40 }), qR(k, 0.3, 0.46, 0.35, 0.07, { rad: 100, col: O, op: 60, rot: -25 }), qR(k, 0.8, 0.43, 0.2, 0.06, { rad: 100, col: O, op: 60, rot: -25 })],
+      [qO(k, 0.495, 0.405, 0.13, { col: '#f6a21a', col2: '#ffd89a', gt: 'r', op: 90 }), cPh(k, 0.5, 0.7, 0.2, 2.9, { fd: 25 })],
+      [qL(k, 'HAPPY\nBIRTH\nDAY', 0.085, 0.3, 0.3, 7.1, { f: 'mon', b: true, sty: 125, col: '#b8630a', col2: '#e8a02a', ga: 180, lh: 90, wm: 'fit' })],
+      [qL(k, 'Joyeux anniversaire à une femme\nextraordinaire ! Que Dieu te bénisse\nabondamment aujourd’hui et toujours.\nQue ton cœur soit rempli de joie, ta vie\nde sens et ton esprit de paix. Tu mérites\ntout l’amour et toute la célébration\ndu monde.', 0.088, 0.827, 0.4, 1.45, { f: 'mon', b: true, col: '#6b3a0c', col2: '#e8a02a', ga: 180, lh: 135, wm: 'fit' }),
+       qX(k, 'Prénom N.\nNom', 0.79, 0.84, 0.28, 5.2, { f: 'sac', b: false, col: '#6b3a0c', lh: 95, wm: 'fit' })]
+    ]);
+  };
+
+  /* ---- Lot 1 (affiches de la 1re série) : outils communs ---- */
+  /* polygone à partir de points ABSOLUS (fractions de la largeur / hauteur) : la boîte englobante est calculée toute seule */
+  function qPA(k, pts, o) {
+    var x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    pts.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    var w = Math.max(x1 - x0, 0.001), h = Math.max(y1 - y0, 0.001);
+    return qP(k, (x0 + x1) / 2, (y0 + y1) / 2, w, h, pts.map(function (p) { return [(p[0] - (x0 + x1) / 2) / w, (p[1] - (y0 + y1) / 2) / h]; }), o);
+  }
+  /* trait courbe (Bézier) d'épaisseur variable + pointe de flèche optionnelle */
+  function qCurve(k, p0, p1, p2, w0, w1, o, head) {
+    var L = [], R = [], i, t, x, y, dx, dy, n, w, N = 18, out = [];
+    for (i = 0; i <= N; i++) {
+      t = i / N; x = (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0]; y = (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1];
+      dx = 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]); dy = 2 * (1 - t) * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]); n = Math.sqrt(dx * dx + dy * dy) || 1;
+      w = (w0 + (w1 - w0) * t) / 2; L.push([x - dy / n * w, y + dx / n * w]); R.push([x + dy / n * w, y - dx / n * w]);
+    }
+    out.push(qPA(k, L.concat(R.reverse()), o));
+    if (head) {
+      dx = p2[0] - p1[0]; dy = p2[1] - p1[1]; n = Math.sqrt(dx * dx + dy * dy) || 1; dx /= n; dy /= n;
+      out.push(qPA(k, [[p2[0] + dx * head * 1.1, p2[1] + dy * head * 1.1], [p2[0] - dy * head * 0.62, p2[1] + dx * head * 0.62], [p2[0] + dy * head * 0.62, p2[1] - dx * head * 0.62]], o));
+    }
+    return out;
+  }
+  /* arc d'ellipse (trait) : angles en degrés, y vers le bas */
+  function qArc(k, cx, cy, rx, ry, a0, a1, w, o) {
+    var P = [], Q = [], i, a, N = 40;
+    for (i = 0; i <= N; i++) { a = (a0 + (a1 - a0) * i / N) * Math.PI / 180; P.push([cx + (rx + w / 2) * Math.cos(a), cy + (ry + w / 2) * Math.sin(a)]); Q.push([cx + (rx - w / 2) * Math.cos(a), cy + (ry - w / 2) * Math.sin(a)]); }
+    return qPA(k, P.concat(Q.reverse()), o);
+  }
+  /* petite barre d'outils Photoshop : cases d'icônes empilées */
+  function qTool(k, x, y, d, ic, c) { return k.I({ ic: ic, x: x, y: y, w: d, col: c }); }
+
+  /* ================================================================ 1re série (16 affiches) : reproduction fidèle */
+
+  /* r01 — Agence de communication visuelle */
+  NT.ref_agence = function () {
+    var k = K('ig_sq'), pal = ['#e8a020', '#7a1f6a', '#d9552a', '#3b2a8a', '#c0397a', '#e8801a', '#6a2a8a', '#d03a4a', '#9a2a6a', '#2a3a8a'], tiles = [], ti, tj;
+    for (ti = 0; ti < 4; ti++) for (tj = 0; tj < 5; tj++) tiles.push([0.64 + ti * 0.13 + (tj % 2) * 0.03, 0.06 + tj * 0.17, 0.12, 0.155, pal[(ti * 3 + tj * 2) % pal.length], 26 + ((ti + tj) % 3) * 6]);
+    return tpl('ig_sq', { k: 'lin', c1: '#4a1d63', c2: '#8f3a4e', a: 100 }, [
+      [qO(k, 0.24, 0.1, 0.22, { col: '#2f8c9a', col2: '#2f8c9a00', gt: 'r', op: 85 }), qO(k, 0.42, 0.55, 0.95, { col: '#f08a1a', col2: '#f08a1a00', gt: 'r', op: 95 }), qO(k, 0.05, 0.4, 0.3, { col: '#8a2a8a', col2: '#8a2a8a00', gt: 'r', op: 70 })],
+      tiles.map(function (t) { return qR(k, t[0], t[1], t[2], t[3], { rad: 6, col: t[4], op: t[5] }); }),
+      [cPh(k, 0.255, 0.54, 0.52, 1.82, { fd: 22, fdd: 'r' })],
+      [qArc(k, 0.7, 0.33, 0.35, 0.4, 97, 234, 0.0045, { col: '#ffffff' }), qArc(k, 0.7, 0.33, 0.35, 0.4, -56, -30, 0.0045, { col: '#ffffff' }),
+       qCurve(k, [0.995, 0.375], [0.965, 0.375], [0.958, 0.395], 0.005, 0.005, { col: '#ffffff' }), qCurve(k, [0.958, 0.395], [0.965, 0.415], [0.99, 0.41], 0.005, 0.005, { col: '#ffffff' }),
+       qCurve(k, [0.935, 0.5], [0.9, 0.58], [0.87, 0.65], 0.007, 0.007, { col: '#ffffff' }), qCurve(k, [0.87, 0.65], [0.93, 0.69], [0.99, 0.7], 0.007, 0.007, { col: '#ffffff' })],
+      [qL(k, 'nous sommes une agence\nde communication visuelle\nnous vous accompagnons\ndans vos projet viseulle', 0.519, 0.264, 0.4, 2.55, { f: 'int', b: false, col: '#ffffff', lh: 120, wm: 'fit' }),
+       qL(k, 'la', 0.527, 0.41, 0.04, 4, { f: 'nun', b: true, col: '#ffffff', wm: 'one' }), qL(k, 'logique', 0.584, 0.41, 0.17, 4, { f: 'nun', b: true, col: '#ffe000', wm: 'one' }), qL(k, 'vous', 0.767, 0.41, 0.1, 4, { f: 'nun', b: true, col: '#ffffff', wm: 'one' }),
+       qL(k, 'menera de A a B', 0.527, 0.46, 0.38, 4, { f: 'nun', b: true, col: '#ffffff', wm: 'fit' }),
+       qL(k, 'mais', 0.527, 0.506, 0.06, 2.4, { f: 'int', b: false, col: '#ffffff', wm: 'one' }), qL(k, 'limagination', 0.596, 0.506, 0.14, 2.4, { f: 'int', b: false, col: '#ffe000', wm: 'one' }), qL(k, 'vous', 0.752, 0.506, 0.07, 2.4, { f: 'int', b: false, col: '#ffffff', wm: 'one' }),
+       qL(k, 'menera partout', 0.527, 0.54, 0.22, 2.4, { f: 'int', b: false, col: '#ffffff', wm: 'fit' }), qR(k, 0.623, 0.572, 0.193, 0.004, { col: '#ffffff' })],
+      [qR(k, 0.49, 0.905, 0.76, 0.15, { rad: 22, col: '#5b2c58', col2: '#7a3d3a', ga: 0, op: 92 }), qO(k, 0.34, 0.905, 0.4, { col: '#1f6d88', col2: '#1f6d8800', gt: 'r', op: 85 }),
+       qR(k, 0.49, 0.905, 0.76, 0.15, { rad: 22, col: '#ffffff00', bw: 1, bc: '#ffffff33' }),
+       qO(k, 0.16, 0.912, 0.037, { col: '#ffffff' }), k.I({ ic: 'call', x: 0.16, y: 0.912, w: 0.022, col: '#4a1d63' }), qL(k, '+243 000 000 000', 0.195, 0.912, 0.18, 2.4, { f: 'int', b: false, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.382, 0.912, 0.0025, 0.07, { col: '#ffffff' }),
+       qSoc(k, 0.42, 0.885, 0.022, 'f', '#14263f'), qSoc(k, 0.445, 0.885, 0.022, 'P', '#14263f'), qSoc(k, 0.47, 0.885, 0.022, 'in', '#14263f'), qSoc(k, 0.494, 0.885, 0.022, 'ig', '#14263f'),
+       qX(k, 'coeurnoh', 0.455, 0.931, 0.14, 2.7, { f: 'nun', b: false, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.545, 0.912, 0.003, 0.11, { col: '#ffffff' }),
+       qL(k, 'WED DESIGN\nDESIGN GRAPHIQUE\nPROFIL D’ENTREPRISE\nPORTEFOLIO', 0.553, 0.912, 0.17, 1.4, { f: 'int', b: false, col: '#ffffff', lh: 128, wm: 'fit' }),
+       qL(k, 'MOTION DESIGN\nCONCEPTION LOGO\nSPOT PUB\nECT...', 0.729, 0.912, 0.15, 1.4, { f: 'int', b: false, col: '#ffffff', lh: 128, wm: 'fit' })]
+    ]);
+  };
+
+  /* r02 — Joyeux anniversaire (fond bleu, drapeau, nom en grandes lettres) */
+  NT.ref_bday_blue = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'lin', c1: '#1c5cb8', c2: '#0b3a8f', a: 90 }, [
+      [qO(k, 0.52, 0.36, 0.95, { col: '#2f7be0', col2: '#2f7be000', gt: 'r', op: 85 }), qO(k, 0.18, 0.12, 0.42, { col: '#5b9cf0', col2: '#5b9cf000', gt: 'r', op: 45 })],
+      [cPh(k, 0.2, 0.15, 0.36, 1.1, { fd: 80, fdd: 'b', op: 30 })],
+      [qPA(k, [[0.6, 0.16], [0.82, 0.2], [1.0, 0.3], [1.0, 0.58], [0.84, 0.5], [0.66, 0.34]], { col: '#2f6fd0', op: 55 }), qPA(k, [[0.8, 0.42], [1.0, 0.36], [1.0, 0.5], [0.84, 0.5]], { col: '#c0223a', op: 38 }),
+       qPA(k, [[0.58, 0.17], [0.62, 0.15], [0.98, 0.4], [0.96, 0.43]], { col: '#ffd21a', op: 30 })],
+      [cPh(k, 0.54, 0.42, 0.55, 1.34, { fd: 24, fdd: 'b' })],
+      [qX(k, 'JOYEUX', 0.505, 0.7, 0.34, 10.5, { f: 'ant', b: false, col: '#ffffff', sh: true, wm: 'fit' }),
+       qX(k, 'Anniversaire', 0.475, 0.77, 0.6, 9.5, { f: 'yel', b: false, col: '#f5e08a', rot: -7, wm: 'fit' }),
+       qX(k, '18 JUILLET', 0.47, 0.825, 0.24, 3.3, { f: 'mon', b: false, col: '#ffffff', ls: 18, wm: 'fit' }),
+       qX(k, 'NOM PRÉNOM', 0.51, 0.895, 0.45, 7, { f: 'ant', b: false, col: '#ffffff', wm: 'fit' }),
+       qX(k, 'Bonheur , paix, prospérité t’accompagnera\npour toujours, coeurnoh te souhaite le meilleur.', 0.5, 0.95, 0.52, 1.75, { f: 'pop', b: false, col: '#ffffff', lh: 130, wm: 'fit' }),
+       qX(k, 'coeurnoh graphic  +243 000 000 000', 0.977, 0.8, 0.36, 1.1, { f: 'mon', b: false, col: '#ffffff', ls: 30, rot: 90, wm: 'fit' })]
+    ]);
+  };
+
+  /* r03 — Cours de design graphique à petit prix */
+  NT.ref_design_prix = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'lin', c1: '#fdfaf0', c2: '#fbf4dc', a: 180 }, [
+      [qO(k, 0.98, 0.66, 0.5, { col: '#ffe94a', col2: '#ffe94a00', gt: 'r', op: 75 }), qO(k, 0.12, 0.95, 0.5, { col: '#f26b1d', col2: '#f26b1d00', gt: 'r', op: 90 }),
+       qPA(k, [[0.74, 0.95], [1.0, 0.8], [1.0, 1.0], [0.7, 1.0]], { col: '#2fa13b', op: 85 }), qPA(k, [[0.82, 0.9], [1.0, 0.76], [1.0, 0.85], [0.86, 0.96]], { col: '#ffd21a', op: 80 }),
+       qPA(k, [[0.66, 0.97], [0.9, 0.9], [0.95, 1.0], [0.7, 1.0]], { col: '#e8501a', op: 80 })],
+      [cPh(k, 0.11, 0.17, 0.26, 1.08, { rot: 14, fd: 0 }), cPh(k, 0.17, 0.46, 0.32, 0.72, { rot: 10, fd: 0 }), cPh(k, 0.24, 0.71, 0.56, 1.05, { rot: -9, fd: 0 })],
+      [qL(k, 'Tu veux apprendre le', 0.36, 0.147, 0.37, 3.3, { f: 'pop', b: true, col: '#1a1a1a', wm: 'fit' }),
+       qL(k, 'Design', 0.352, 0.226, 0.39, 10.7, { f: 'pop', b: true, col: '#ff3d14', col2: '#ffb800', ga: 0, wm: 'fit' }),
+       qL(k, 'Graphique', 0.362, 0.337, 0.565, 10.1, { f: 'pop', b: true, col: '#ff3d14', col2: '#ffb800', ga: 0, wm: 'fit' }),
+       qL(k, 'à petit prix ?', 0.584, 0.405, 0.24, 3.6, { f: 'pop', b: true, col: '#1a1a1a', wm: 'fit' })],
+      [qCurve(k, [0.45, 0.4], [0.5, 0.5], [0.655, 0.482], 0.004, 0.015, { col: '#1a1a1a' }, 0.035)],
+      [qR(k, 0.665, 0.59, 0.4, 0.17, { rad: 12, col: '#202020' }),
+       qL(k, '- Identité visuelle & logos\n- Flyers, affiches & visuels\n- Réseaux sociaux\n- Mise en page & composition\n- Projets pratiques & accompagnement', 0.49, 0.593, 0.37, 2.45, { f: 'pop', b: false, col: '#ffffff', lh: 122, wm: 'fit' })],
+      [qR(k, 0.66, 0.732, 0.45, 0.085, { rad: 14, col: '#fbe6b8' }), qR(k, 0.655, 0.732, 0.002, 0.07, { col: '#202020' }),
+       qX(k, 'PRIX OFFICIEL', 0.53, 0.707, 0.15, 1.5, { f: 'pop', b: true, col: '#202020', wm: 'fit' }), qX(k, '75$', 0.54, 0.742, 0.13, 5.6, { f: 'pop', b: true, col: '#202020', wm: 'fit' }), qR(k, 0.54, 0.745, 0.13, 0.006, { col: '#e8140c', rot: -8 }),
+       qX(k, 'PRIX PROMO', 0.77, 0.707, 0.13, 1.5, { f: 'pop', b: true, col: '#202020', wm: 'fit' }), qX(k, '45$', 0.775, 0.742, 0.13, 5.8, { f: 'pop', b: true, col: '#e8140c', wm: 'fit' })],
+      [qR(k, 0.66, 0.836, 0.41, 0.108, { rad: 28, col: '#ec1c1c', col2: '#c40d0d', ga: 180 }),
+       qX(k, 'Inscris-toi maintenant', 0.695, 0.806, 0.32, 2.5, { f: 'pop', b: false, col: '#ffffff', wm: 'fit' }),
+       qO(k, 0.505, 0.843, 0.048, { col: '#ffffff00', bw: 2, bc: '#ffffff' }), k.I({ ic: 'call', x: 0.505, y: 0.843, w: 0.03, col: '#ffffff' }),
+       qL(k, '+243 000 000 000', 0.545, 0.846, 0.31, 3.8, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* r04 — Spéciale formation en graphisme (jaune / noir, interface Photoshop) */
+  NT.ref_formation = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'lin', c1: '#15110a', c2: '#ffd21f', a: 180, p: 'grid', pc: '#ffffff', po: 5 }, [
+      [qR(k, 0.5, 0.36, 1.0, 0.72, { col: '#15110a', col2: '#15110a00', ga: 180 }), qO(k, 0.5, 0.92, 1.4, { col: '#ffe14a', col2: '#ffe14a00', gt: 'r', op: 85 })],
+      [qR(k, 0.5, 0.02, 1.0, 0.04, { col: '#8c8672', op: 85 }), qL(k, 'Fichier   Édition   Image   Calque   Texte   Sélection   Filtre   3D   Affichage   Fenêtre   Aide', 0.04, 0.02, 0.6, 0.85, { f: 'int', b: false, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.03, 0.375, 0.065, 0.6, { col: '#a89a70', col2: '#a89a7000', ga: 180, op: 85, rad: 4 }),
+       qTool(k, 0.03, 0.115, 0.032, 'arrow', '#ffffff'), qTool(k, 0.03, 0.155, 0.032, 'scissors', '#ffffff'), qTool(k, 0.03, 0.197, 0.032, 'pencil', '#ffffff'), qTool(k, 0.03, 0.238, 0.032, 'palette', '#ffffff'), qTool(k, 0.03, 0.28, 0.032, 'camera', '#ffffff'),
+       qX(k, 'T', 0.03, 0.41, 0.03, 3.4, { f: 'int', b: true, col: '#ffffff' }), qTool(k, 0.03, 0.45, 0.026, 'dollar', '#ffffff'), qTool(k, 0.03, 0.495, 0.026, 'cart', '#ffffff'),
+       qR(k, 0.935, 0.2, 0.15, 0.25, { col: '#8c8672', op: 75, rot: 4, rad: 2 }), qR(k, 0.93, 0.115, 0.1, 0.02, { col: '#ffffff', op: 30, rot: 4 }), qR(k, 0.935, 0.17, 0.12, 0.012, { col: '#ff4a4a', op: 70, rot: 4 }), qR(k, 0.935, 0.19, 0.12, 0.012, { col: '#4adf5a', op: 70, rot: 4 }), qR(k, 0.935, 0.21, 0.12, 0.012, { col: '#4a7aff', op: 70, rot: 4 })],
+      [qR(k, 0.07, 0.285, 0.12, k.sq(0.12) * 0.74, { rad: 14, col: '#1b4f9c', col2: '#0a2a66', ga: 135, rot: 18 }), qX(k, 'Ps', 0.07, 0.292, 0.08, 6.5, { f: 'pop', b: true, col: '#31a8ff', rot: 18, wm: 'fit' }),
+       qR(k, 0.93, 0.565, 0.1, k.sq(0.1) * 0.74, { rad: 14, col: '#4a1410', col2: '#26080a', ga: 135, rot: -14 }), qX(k, 'Ai', 0.93, 0.57, 0.06, 5.6, { f: 'pop', b: true, col: '#ff9a00', rot: -14, wm: 'fit' })],
+      [qX(k, 'Spéciale', 0.5, 0.112, 0.42, 9, { f: 'mrd', b: false, col: '#ffffff', rot: -3, wm: 'fit' }),
+       qX(k, 'FORMATION', 0.5, 0.213, 0.62, 14.6, { f: 'ant', b: false, sty: 118, col: '#ffe21f', col2: '#f3b500', ga: 180, wm: 'fit' }),
+       qX(k, 'GRAPHISME', 0.508, 0.322, 0.6, 14, { f: 'ant', b: false, sty: 116, col: '#ffe21f', col2: '#f3b500', ga: 180, wm: 'fit' }), qX(k, 'EN', 0.205, 0.31, 0.04, 2.2, { f: 'ant', b: false, col: '#ffffff' })],
+      [qR(k, 0.5, 0.439, 0.62, 0.072, { rad: 32, col: '#ffd21f', col2: '#f3b500', ga: 180, sh: true }), qO(k, 0.235, 0.439, 0.036, { col: '#15110a' }), k.I({ ic: 'bolt', x: 0.235, y: 0.439, w: 0.018, col: '#ffd21f' }),
+       qL(k, 'DISPONIBLE À\nTOUS MOMENT', 0.272, 0.439, 0.23, 3.3, { f: 'mon', b: true, col: '#15110a', lh: 100, wm: 'fit' }), qR(k, 0.52, 0.439, 0.003, 0.05, { col: '#15110a' }),
+       qO(k, 0.55, 0.439, 0.036, { col: '#ffd21f00', bw: 1 }), k.I({ ic: 'pin', x: 0.55, y: 0.439, w: 0.026, col: '#15110a' }), qL(k, 'COEURNOH\nCONCEPT', 0.58, 0.439, 0.2, 3.3, { f: 'mon', b: true, col: '#15110a', lh: 100, wm: 'fit' })],
+      [qR(k, 0.5, 0.52, 0.62, 0.071, { rad: 14, col: '#0a0804', op: 60 }), k.I({ ic: 'spark', x: 0.235, y: 0.52, w: 0.04, col: '#ffffff' }),
+       qL(k, 'INSCRIPTION :\nFORMATION   :', 0.28, 0.52, 0.28, 3.7, { f: 'mon', b: false, col: '#ffffff', lh: 104, wm: 'fit' }), qL(k, '0$\n45$', 0.583, 0.52, 0.12, 3.7, { f: 'mon', b: true, col: '#ffffff', lh: 104, wm: 'fit' })],
+      [qL(k, 'INFOLINE :', 0.22, 0.575, 0.1, 1.5, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }), qO(k, 0.327, 0.575, 0.03, { col: '#ffd21f' }), k.I({ ic: 'call', x: 0.327, y: 0.575, w: 0.017, col: '#15110a' }), qO(k, 0.362, 0.575, 0.03, { col: '#ffd21f' }), k.I({ ic: 'chat', x: 0.362, y: 0.575, w: 0.017, col: '#15110a' }),
+       qL(k, '+243 000 000 000 / +243 000 000 000', 0.385, 0.575, 0.39, 2.1, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [qR(k, 0.5, 0.735, 0.8, 0.225, { rad: 3, col: '#262626', bw: 2, bc: '#4a4a4a' }), cPh(k, 0.23, 0.735, 0.21, 1.25, { fd: 0 }), cPh(k, 0.44, 0.735, 0.2, 1.25, { fd: 0 }), cPh(k, 0.64, 0.735, 0.24, 1.25, { fd: 0 }),
+       qR(k, 0.5, 0.93, 1.0, 0.1, { col: '#8a5a1a', col2: '#5a3a10', ga: 180 })],
+      [cPh(k, 0.5, 0.84, 0.42, 1.0, { fd: 0 })],
+      [qR(k, 0.5, 0.977, 0.36, 0.046, { rad: 30, col: '#1a1a1a', op: 80 }), k.I({ ic: 'globe', x: 0.4, y: 0.977, w: 0.026, col: '#ffffff' }), qL(k, 'coeurnohuniverse.com', 0.43, 0.977, 0.21, 1.9, { f: 'int', b: true, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* texte aligné à droite (bord droit = x1) */
+  function qRt(k, s, x1, y, w, sz, o) { return k.T(s, Object.assign({ al: 'r', x: x1 - w / 2, y: y, w: w, sz: sz }, o || {})); }
+
+  /* r05 — Méga célébration (concert) */
+  NT.ref_concert = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'lin', c1: '#8a6420', c2: '#0b0705', a: 180, p: 'diag', pc: '#000000', po: 12 }, [
+      [qO(k, 0.5, 0.3, 1.1, { col: '#e0b050', col2: '#e0b05000', gt: 'r', op: 60 }), qR(k, 0.5, 0.78, 1.0, 0.44, { col: '#0b0705', col2: '#0b070500', ga: 0, op: 0 }), qR(k, 0.5, 0.86, 1.0, 0.28, { col: '#0b0705' })],
+      [qR(k, 0.05, 0.4, 0.12, 0.8, { col: '#c61a1a', col2: '#3a0606', ga: 0, op: 92 }), qR(k, 0.015, 0.4, 0.04, 0.8, { col: '#e83a2a', op: 55 }), qR(k, 0.95, 0.38, 0.12, 0.76, { col: '#3a0606', col2: '#c61a1a', ga: 0, op: 92 }), qR(k, 0.985, 0.38, 0.04, 0.76, { col: '#e83a2a', op: 55 })],
+      [cPh(k, 0.2, 0.14, 0.42, 1.05, { fd: 70, fdd: 'b', op: 32 }), cPh(k, 0.86, 0.12, 0.3, 1.15, { fd: 70, fdd: 'b', op: 28 })],
+      [cPh(k, 0.42, 0.45, 0.52, 1.28, { fd: 30, fdd: 'b' }), cPh(k, 0.755, 0.42, 0.42, 1.48, { fd: 30, fdd: 'b' })],
+      [qL(k, 'coeurnoh graphic\n+243 000 000 000', 0.08, 0.325, 0.2, 1.5, { f: 'pop', b: false, col: '#ffffff', lh: 125, wm: 'fit' }),
+       qL(k, 'CONCERT\nHISTORIQUE', 0.075, 0.405, 0.26, 3.2, { f: 'mon', b: true, col: '#c29a48', op: 75, lh: 100, rot: -6, wm: 'fit' })],
+      [qX(k, 'MÉGA', 0.412, 0.082, 0.24, 5.6, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, 'CELEBRA', 0.385, 0.12, 0.2, 5.3, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, 'ION', 0.655, 0.12, 0.11, 5.3, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       qCurve(k, [0.535, 0.07], [0.555, 0.11], [0.578, 0.138], 0.006, 0.006, { col: '#ffffff' }), qCurve(k, [0.578, 0.138], [0.6, 0.1], [0.625, 0.062], 0.006, 0.006, { col: '#ffffff' }), qO(k, 0.585, 0.04, 0.03, { col: '#ffffff00', bw: 1.5, bc: '#ffffff' }),
+       qCurve(k, [0.53, 0.02], [0.585, 0.075], [0.64, 0.02], 0.004, 0.004, { col: '#ffffff' })],
+      [qL(k, 'FRÈRE', 0.685, 0.531, 0.06, 1.2, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qL(k, 'NOM PRÉNOM', 0.58, 0.557, 0.3, 2.9, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.728, 0.592, 0.135, 0.026, { col: '#c4161c' }), qX(k, '1ST PART', 0.728, 0.592, 0.11, 2.1, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [qX(k, 'YESU', 0.485, 0.7, 0.52, 18.3, { f: 'mon', b: true, i: true, sty: 72, col: '#fff0a0', col2: '#e6a812', ga: 180, sh: true, wm: 'fit' }),
+       qX(k, 'KITA OSALA', 0.49, 0.775, 0.51, 7.7, { f: 'mon', b: true, i: true, sty: 93, col: '#fff0a0', col2: '#e6a812', ga: 180, sh: true, wm: 'fit' })],
+      [qR(k, 0.483, 0.852, 0.515, 0.075, { col: '#b3161c', col2: '#8a0e14', ga: 180, bw: 1, bc: '#ffffff' }),
+       qX(k, '23', 0.318, 0.852, 0.155, 11, { f: 'mon', b: true, i: true, col: '#ffffff', wm: 'fit' }), qL(k, 'AOÛT\n2026', 0.405, 0.852, 0.12, 4, { f: 'mon', b: true, i: true, col: '#ffffff', lh: 90, wm: 'fit' }),
+       qR(k, 0.535, 0.852, 0.0025, 0.05, { col: '#ffffff' }), qX(k, '14H00', 0.648, 0.852, 0.165, 5.2, { f: 'mon', b: true, i: true, col: '#ffffff', wm: 'fit' })],
+      [k.I({ ic: 'pin', x: 0.304, y: 0.905, w: 0.03, col: '#ffffff' }), qR(k, 0.305, 0.945, 0.3, 0.033, { col: '#ffffff00', bw: 1, bc: '#ffffff' }), qX(k, 'NOM DE LA SALLE', 0.305, 0.945, 0.26, 2.7, { f: 'mon', b: true, col: '#ffffff', ls: 8, wm: 'fit' }),
+       qX(k, 'Adresse, quartier,\nrepère connu', 0.305, 0.983, 0.28, 1.45, { f: 'pop', b: false, col: '#ffffff', lh: 115, wm: 'fit' }),
+       qR(k, 0.68, 0.92, 0.155, 0.028, { col: '#ffffff' }), qX(k, 'Entrée libre', 0.68, 0.92, 0.13, 2.4, { f: 'pop', b: false, i: true, col: '#14110a', wm: 'fit' }),
+       qR(k, 0.678, 0.965, 0.395, 0.05, { col: '#ffffff' }), qX(k, 'VOTRE LOGO', 0.55, 0.965, 0.1, 1.3, { f: 'mon', b: true, col: '#14110a', wm: 'fit' }), qX(k, 'VOTRE LOGO', 0.68, 0.965, 0.1, 1.3, { f: 'mon', b: true, col: '#14110a', wm: 'fit' }), qX(k, 'VOTRE LOGO', 0.81, 0.965, 0.1, 1.3, { f: 'mon', b: true, col: '#14110a', wm: 'fit' })]
+    ]);
+  };
+
+  /* r06 — Joyeux anniversaire (fond bleu ciel, « Joyeux » rouge géant, 3 étiquettes) */
+  NT.ref_bday_ribbons = function () {
+    var k = K('ig_post'), dots = [], i, j;
+    for (i = 0; i < 5; i++) for (j = 0; j < 4; j++) dots.push(qO(k, 0.69 + i * 0.065 + (j % 2) * 0.03, 0.82 + j * 0.05, 0.024 * (1 - (i + j) * 0.07), { col: '#8fc3e8', op: 55 }));
+    return tpl('ig_post', { k: 'lin', c1: '#1e9ef2', c2: '#ffffff', a: 180, p: 'diag', pc: '#ffffff', po: 14 }, [
+      [qO(k, 0.88, 0.07, 0.5, { col: '#8dd0f8', op: 60 }), qO(k, 0.76, 0.27, 0.36, { col: '#7fc8f6', op: 45 }), qR(k, 0.5, 0.72, 1.0, 0.3, { col: '#ffffff00', col2: '#ffffff', ga: 180 }), qR(k, 0.5, 0.88, 1.0, 0.26, { col: '#ffffff' }),
+       qPA(k, [[0.0, 0.57], [0.07, 0.57], [0.3, 1.0], [0.0, 1.0]], { col: '#c9ccd6', op: 70 }), qPA(k, [[0.1, 0.57], [0.14, 0.57], [0.3, 0.86], [0.3, 1.0]], { col: '#ffffff', op: 80 })],
+      dots,
+      [cPh(k, 0.2, 0.26, 0.4, 1.12, { fd: 55, fdd: 'b', op: 42 })],
+      [cPh(k, 0.5, 0.4, 0.66, 1.34, { fd: 42, fdd: 'b' })],
+      [qX(k, 'HARMO CŒUR', 0.5, 0.027, 0.4, 2.8, { f: 'mon', b: true, col: '#ffffff', ls: 50, wm: 'fit' }),
+       qRt(k, 'En ce jour\naussi merveilleux\nque   celui-ci,\nune mélodie\nretentit sans\nexprimer les paroles,\nla nature dégage\nune sensation\nqui ne nuit pas la\npeau! , dans leurs\nlangage ils\nportent le\nsage de ta\net de ta\njoie.', 0.923, 0.232, 0.31, 1.95, { f: 'rob', b: true, col: '#0e3a6e', lh: 132, wm: 'fit' })],
+      [k.S({ kind: 'ticket', x: 0.13, y: 0.462, w: 0.28, h: 0.065, col: '#7a1fc8', col2: '#12061c', ga: 180, rot: -40, sh: true }), qX(k, 'ELEGANCE', 0.125, 0.46, 0.2, 2.6, { f: 'rob', b: false, col: '#ffffff', rot: -40, wm: 'fit' }),
+       k.S({ kind: 'ticket', x: 0.853, y: 0.405, w: 0.27, h: 0.065, col: '#ff2a1a', col2: '#ffd400', ga: 90, rot: 50, sh: true }), qX(k, 'ELEVATION', 0.853, 0.405, 0.2, 2.6, { f: 'rob', b: false, col: '#ffffff', rot: 50, wm: 'fit' }),
+       k.S({ kind: 'ticket', x: 0.478, y: 0.9, w: 0.26, h: 0.065, col: '#0f8a2e', col2: '#0a4a18', ga: 180, rot: 8, sh: true }), qX(k, 'EXCELLENCE', 0.478, 0.9, 0.2, 2.6, { f: 'rob', b: false, col: '#ffffff', rot: 8, wm: 'fit' })],
+      [qX(k, 'Joyeux', 0.505, 0.67, 0.5, 20.2, { f: 'ant', b: false, sty: 205, col: '#f01820', col2: '#9a0614', ga: 180, ol: 0.5, oc: '#ffffff', sh: true, wm: 'fit' }),
+       qX(k, 'Anniversaire', 0.625, 0.843, 0.22, 3.3, { f: 'rob', b: false, col: '#6a0f30', wm: 'fit' })],
+      [qO(k, 0.835, 0.655, 0.135, { col: '#ffffff', bw: 3, bc: '#5b1a8a' }), qX(k, '03', 0.835, 0.634, 0.09, 6.2, { f: 'ant', b: false, col: '#5b1a8a', wm: 'fit' }), qX(k, 'Dec', 0.835, 0.675, 0.06, 2.8, { f: 'rob', b: true, col: '#5b1a8a', wm: 'fit' }),
+       qX(k, '+243 000 000 000', 0.957, 0.64, 0.22, 2.2, { f: 'rob', b: true, col: '#14110a', rot: 90, wm: 'fit' }), cPh(k, 0.948, 0.757, 0.055, 1, { mk: 'circle', fd: 0 })]
+    ]);
+  };
+
+  /* r07 — Passez une bonne semaine */
+  NT.ref_semaine = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'solid', c1: '#15110e', p: 'dots', pc: '#ffffff', po: 4 }, [
+      [qPA(k, [[0, 0], [1, 0], [1, 0.47], [0.9, 0.5], [0.7, 0.515], [0.5, 0.505], [0.3, 0.49], [0.1, 0.465], [0, 0.48]], { col: '#ee6c1a', col2: '#2a0e04', gt: 'r' }),
+       qO(k, 0.3, 0.32, 0.8, { col: '#f27a20', col2: '#f27a2000', gt: 'r', op: 55 })],
+      [cPh(k, 0.3, 0.46, 0.62, 1.24, { fd: 0 })],
+      [qO(k, 0.0, 0.98, 0.5, { col: '#f46a14' })],
+      [qL(k, 'coeurnoh graphic', 0.795, 0.047, 0.17, 1.9, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }),
+       qX(k, 'Passez', 0.72, 0.245, 0.42, 14, { f: 'yel', b: false, col: '#ffffff', rot: -5, wm: 'fit' }),
+       qL(k, 'Bonne', 0.6, 0.373, 0.26, 8.3, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' }), qL(k, 'semaine', 0.585, 0.445, 0.35, 8.3, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.548, 0.405, 0.075, 0.037, { rad: 25, col: '#0a0a0a', rot: -8 }), qX(k, 'une', 0.548, 0.405, 0.05, 2.6, { f: 'yel', b: false, col: '#ffffff', rot: -8, wm: 'fit' })],
+      [qX(k, '“', 0.65, 0.6, 0.05, 11, { f: 'pop', b: true, col: '#ffffff' }),
+       qL(k, 'La nouvelle semaine signifie qu’un tas de\nnouvelles opportunités s’offrent à vous.\nGardez confiance en vous et prenez\nla bonne.', 0.638, 0.647, 0.31, 1.7, { f: 'pop', b: false, col: '#ffffff', lh: 145, wm: 'fit' })],
+      [qR(k, 0.524, 0.837, 0.742, 0.135, { rad: 38, col: '#ffffff', sh: true }), qO(k, 0.2, 0.836, 0.1, { col: '#f46a14' }), k.I({ ic: 'call', x: 0.2, y: 0.836, w: 0.055, col: '#ffffff' }),
+       qL(k, 'Contactez dès maintenant', 0.25, 0.807, 0.22, 1.45, { f: 'pop', b: true, col: '#14110a', wm: 'fit' }), qL(k, '+243 000 000 000\n+243 000 000 000', 0.25, 0.853, 0.2, 2.1, { f: 'pop', b: true, col: '#14110a', lh: 120, wm: 'fit' }),
+       qR(k, 0.487, 0.836, 0.002, 0.1, { col: '#f46a14' }), qL(k, 'coeurnoh', 0.52, 0.808, 0.24, 5.1, { f: 'pop', b: true, col: '#f46a14', wm: 'fit' }), qL(k, 'Consult', 0.52, 0.849, 0.2, 3.1, { f: 'pop', b: true, col: '#14110a', ls: 22, wm: 'fit' }),
+       qL(k, 'Votre communication au top', 0.523, 0.876, 0.27, 1.45, { f: 'pop', b: false, col: '#14110a', wm: 'fit' }),
+       k.I({ ic: 'chat', x: 0.8, y: 0.813, w: 0.06, col: '#f46a14' }), k.I({ ic: 'chat', x: 0.848, y: 0.855, w: 0.058, col: '#f46a14' })],
+      [qO(k, 0.41, 0.94, 0.035, { col: '#ffffff' }), k.I({ ic: 'globe', x: 0.41, y: 0.94, w: 0.02, col: '#f46a14' }), qL(k, 'coeurnoh graphic', 0.442, 0.94, 0.2, 1.9, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* r09 — Alex Business Car */
+  NT.ref_car = function () {
+    var k = K('ig_sq'), T = '#0b4a50', items = [['Vente des véhicules', 0.215, 0.07], ['Achats des Véhicules', 0.302, 0.07], ['Export et importation', 0.389, 0.07], ['Déclaration rapide\nde marchandises', 0.475, 0.075]];
+    return tpl('ig_sq', { k: 'lin', c1: '#eef3f6', c2: '#cdd8de', a: 180, p: 'diag', pc: '#ffffff', po: 12 }, [
+      [qPA(k, [[0.0, 0.62], [0.22, 0.58], [0.3, 0.7], [0.0, 0.8]], { col: '#ffffff', op: 40 }), qPA(k, [[0.4, 0.44], [0.62, 0.4], [0.7, 0.62], [0.48, 0.7]], { col: '#ffffff', op: 35 })],
+      [cPh(k, 0.285, 0.625, 0.53, 0.68, { fd: 0 }), cPh(k, 0.675, 0.7, 0.57, 0.6, { fd: 0 })],
+      [qR(k, 0.5, 0.93, 1.0, 0.14, { col: T })],
+      [cPh(k, 0.113, 0.11, 0.14, 1, { mk: 'circle', fd: 0, bw: 4, bc: '#ffffff' }), qR(k, 0.3, 0.066, 0.23, 0.004, { col: T }), qR(k, 0.3, 0.121, 0.23, 0.004, { col: T }), qX(k, 'VOTRE ENTREPRISE', 0.3, 0.093, 0.215, 3.1, { f: 'ant', b: false, col: T, wm: 'fit' })],
+      [qL(k, 'Et si la', 0.07, 0.255, 0.16, 4.1, { f: 'pop', b: true, col: T, wm: 'fit' }), qL(k, 'route', 0.065, 0.332, 0.22, 7.7, { f: 'pop', b: true, col: T, wm: 'fit' }), qL(k, 'vous', 0.288, 0.318, 0.1, 3.7, { f: 'pop', b: true, col: T, wm: 'fit' }),
+       qL(k, 'souriait', 0.066, 0.386, 0.32, 7.7, { f: 'pop', b: true, col: T, wm: 'fit' }), qL(k, 'enfin', 0.07, 0.445, 0.15, 5, { f: 'pop', b: true, col: T, wm: 'fit' }), qX(k, '?', 0.405, 0.325, 0.2, 29, { f: 'pop', b: true, col: T, wm: 'one' })],
+      [qR(k, 0.738, 0.43, 0.475, 0.6, { rad: 6, col: '#ffffff00', bw: 2, bc: T })],
+      items.map(function (it) {
+        var g = k.g();
+        return [qR(k, 0.74, it[1], 0.39, it[2], { col: T, gid: g }), qO(k, 0.583, it[1], 0.03, { col: '#ffffff', gid: g }), k.I({ ic: 'check', x: 0.583, y: it[1], w: 0.018, col: T, gid: g }),
+          qL(k, it[0], 0.62, it[1], 0.31, 2.6, { f: 'pop', b: false, col: '#ffffff', lh: 100, wm: 'fit', gid: g })];
+      }),
+      [qR(k, 0.441, 0.887, 0.215, 0.034, { rad: 30, col: '#ffffff' }), qX(k, 'Contactez-nous', 0.441, 0.887, 0.18, 2.2, { f: 'pop', b: true, col: T, wm: 'fit' }),
+       qO(k, 0.098, 0.946, 0.05, { col: '#ffffff' }), k.I({ ic: 'call', x: 0.098, y: 0.946, w: 0.03, col: T }), qL(k, '+243 000 000 000\n+243 000 000 000\n+243 000 000 000', 0.13, 0.957, 0.19, 2.2, { f: 'pop', b: true, col: '#ffffff', lh: 112, wm: 'fit' }),
+       qO(k, 0.385, 0.957, 0.03, { col: '#ffffff' }), k.I({ ic: 'call', x: 0.385, y: 0.957, w: 0.018, col: T }), qL(k, '+243 000 000 000', 0.41, 0.957, 0.19, 2.2, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' }),
+       qO(k, 0.645, 0.945, 0.045, { col: '#ffffff' }), k.I({ ic: 'pin', x: 0.645, y: 0.945, w: 0.027, col: T }), qL(k, 'Votre adresse, quartier,\nrepère connu', 0.675, 0.945, 0.3, 2.2, { f: 'pop', b: false, col: '#ffffff', lh: 118, wm: 'fit' })]
+    ]);
+  };
+
+  /* r10 — Pourquoi tu ne l’affiche pas ? */
+  NT.ref_pourquoi = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'lin', c1: '#e61e1e', c2: '#7a0a0c', a: 180 }, [
+      [qO(k, 0.02, 0.26, 0.34, { col: '#ffb445', col2: '#ffb44500', gt: 'r', op: 85 }), qO(k, 0.5, 0.3, 1.1, { col: '#ff3030', col2: '#ff303000', gt: 'r', op: 55 })],
+      [cPh(k, 0.5, 0.43, 0.72, 1.11, { fd: 35, fdd: 'b' })],
+      [qR(k, 0.1, 0.34, 0.22, 0.21, { rad: 42, col: '#ff4040', col2: '#b00d14', ga: 135, rot: -12, sh: true }), k.S({ kind: 'heart', x: 0.1, y: 0.345, w: 0.1, h: 0.09, col: '#ffffff', col2: '#d8dde4', ga: 180, rot: -12, sh: true }),
+       qR(k, 0.86, 0.12, 0.3, 0.28, { rad: 42, col: '#ff4040', col2: '#b00d14', ga: 135, rot: 8, sh: true }), k.S({ kind: 'heart', x: 0.835, y: 0.12, w: 0.11, h: 0.1, col: '#ffffff', col2: '#d8dde4', ga: 180, rot: 8, sh: true })],
+      [qR(k, 0.5, 0.65, 1.0, 0.4, { col: '#7a0a0c00', col2: '#7a0a0c', ga: 180, op: 85 })],
+      [qX(k, 'Pourquoi tu ne', 0.5, 0.59, 0.68, 9.1, { f: 'pop', b: true, i: true, col: '#ffffff', sh: true, wm: 'fit' }), qX(k, 'l’affiche pas ?', 0.5225, 0.672, 0.64, 9.1, { f: 'pop', b: true, i: true, col: '#ffffff', sh: true, wm: 'fit' }),
+       qX(k, 'pourtant elle fait\nbeaucoup pour toi', 0.52, 0.757, 0.37, 4.4, { f: 'pop', b: true, i: true, col: '#ffffff', lh: 98, wm: 'fit' }),
+       qX(k, 'Ton regard me rappelle que l’univers entier se résume parfois à une seule âme.\nDans le silence de nos cœurs, l’amour écrit les plus belles vérités.', 0.5, 0.822, 0.8, 1.5, { f: 'pop', b: false, i: true, col: '#ffffff', lh: 125, wm: 'fit' })],
+      [qR(k, 0.14, 0.985, 0.288, 0.26, { rad: 14, col: '#ffffff' }), qR(k, 0.65, 0.985, 0.71, 0.26, { rad: 8, col: '#ffffff' }),
+       qL(k, 'Pour vos conceptions\nde visuels de bonne qualité\net à prix raisonnable,\nveuillez contacter Cœurnoh.', 0.03, 0.917, 0.24, 1.55, { f: 'pop', b: true, i: true, col: '#14110a', lh: 118, wm: 'fit' }),
+       qO(k, 0.375, 0.915, 0.058, { col: '#111111' }), k.I({ ic: 'music', x: 0.375, y: 0.915, w: 0.032, col: '#ffffff' }), qO(k, 0.43, 0.915, 0.058, { col: '#111111' }), qX(k, 'f', 0.43, 0.915, 0.05, 4.4, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' }),
+       qL(k, 'Réseaux sociaux', 0.482, 0.903, 0.22, 2.2, { f: 'pop', b: true, col: '#14110a', wm: 'fit' }), qL(k, 'Cœurnoh', 0.482, 0.93, 0.2, 2.4, { f: 'pop', b: false, col: '#14110a', wm: 'fit' }),
+       qO(k, 0.76, 0.915, 0.048, { col: '#ffffff', bw: 2, bc: '#d0121a' }), k.I({ ic: 'call', x: 0.76, y: 0.915, w: 0.026, col: '#d0121a' }), qL(k, '+243 000 000 000\n+243 000 000 000\n+243 000 000 000', 0.782, 0.91, 0.19, 1.9, { f: 'pop', b: true, col: '#14110a', lh: 122, wm: 'fit' })]
+    ]);
+  };
+
+  /* r11 — Mettez en avant votre business */
+  NT.ref_business = function () {
+    var k = K('ig_sq'), W = '#ffffff', Y = '#ffd91a';
+    return tpl('ig_sq', { k: 'lin', c1: '#e9ae1c', c2: '#bd7c10', a: 180 }, [
+      [qO(k, 0.6, 0.2, 1.0, { col: '#f6c63a', col2: '#f6c63a00', gt: 'r', op: 85 }), qR(k, 0.5, 0.88, 1.0, 0.24, { col: '#a86c0c', col2: '#a86c0c00', ga: 0, op: 0 }), qR(k, 0.5, 0.86, 1.0, 0.28, { col: '#b27410', col2: '#d99a14', ga: 180, op: 55 })],
+      [cPh(k, 0.25, 0.61, 0.5, 1.56, { fd: 0 })],
+      [qCurve(k, [0.575, 0.62], [0.55, 0.7], [0.52, 0.8], 0.008, 0.008, { col: '#7a5410' }), qCurve(k, [0.6, 0.62], [0.625, 0.7], [0.655, 0.8], 0.008, 0.008, { col: '#7a5410' })],
+      [cPh(k, 0.585, 0.465, 0.27, 1.12, { rot: 2, fd: 0, bw: 4, bc: '#ffffff' }), cPh(k, 0.82, 0.575, 0.28, 1.28, { rot: -8, fd: 0, bw: 4, bc: '#ffffff' })],
+      [qL(k, 'Mettez', 0.385, 0.082, 0.31, 8.8, { f: 'pop', b: true, i: true, col: Y, sh: true, wm: 'fit' }), qL(k, 'en avant', 0.7, 0.104, 0.19, 4.1, { f: 'pop', b: true, i: true, col: W, wm: 'fit' }),
+       qL(k, 'votre', 0.385, 0.166, 0.13, 4.6, { f: 'pop', b: true, i: true, col: W, wm: 'fit' }), qL(k, 'business', 0.522, 0.162, 0.265, 5.9, { f: 'pop', b: true, i: true, col: Y, sh: true, wm: 'fit' }), qL(k, 'avec', 0.792, 0.17, 0.085, 3.8, { f: 'pop', b: true, i: true, col: W, wm: 'fit' }),
+       qL(k, 'des', 0.385, 0.232, 0.07, 4.4, { f: 'pop', b: true, i: true, col: W, wm: 'fit' }), qL(k, 'visuels attrayants', 0.46, 0.226, 0.42, 4.5, { f: 'pop', b: true, i: true, col: Y, sh: true, wm: 'fit' })],
+      [qO(k, 0.035, 0.19, 0.1, { col: '#f0414f', col2: '#8a0e1e', gt: 'r', sh: true }), k.S({ kind: 'heart', x: 0.032, y: 0.185, w: 0.05, h: 0.045, col: '#ffffff' }), qO(k, 0.905, 0.155, 0.055, { col: '#f0414f', col2: '#8a0e1e', gt: 'r', sh: true }),
+       qCurve(k, [0.99, 0.09], [0.95, 0.12], [0.915, 0.15], 0.002, 0.03, { col: '#f08a3a', op: 70 }),
+       qO(k, 0.51, 0.9, 0.07, { col: '#ffc821', col2: '#e89a10', gt: 'r', sh: true }), k.S({ kind: 'heart', x: 0.492, y: 0.893, w: 0.02, h: 0.018, col: '#e0243a' }), k.S({ kind: 'heart', x: 0.53, y: 0.893, w: 0.02, h: 0.018, col: '#e0243a' }), qArc(k, 0.511, 0.905, 0.018, 0.012, 10, 170, 0.006, { col: '#7a3a10' })],
+      [qX(k, 'Nous sublimons\nvotre communication', 0.752, 0.828, 0.4, 3.6, { f: 'pop', b: true, i: true, col: W, lh: 100, sh: true, wm: 'fit' }), qCurve(k, [0.56, 0.877], [0.75, 0.866], [0.925, 0.871], 0.002, 0.009, { col: '#ffffff' })],
+      [qR(k, 0.74, 0.945, 0.32, 0.09, { rad: 4, col: '#1a63b8', col2: '#0b3a82', ga: 180, sh: true }), qX(k, 'CONTACTEZ-NOUS', 0.74, 0.916, 0.2, 1.7, { f: 'lora', b: false, col: '#ffffff', wm: 'fit' }),
+       qO(k, 0.618, 0.945, 0.028, { col: '#ffffff00', bw: 1.5, bc: '#ffffff' }), k.I({ ic: 'call', x: 0.618, y: 0.945, w: 0.016, col: '#ffffff' }), qO(k, 0.652, 0.945, 0.028, { col: '#ffffff00', bw: 1.5, bc: '#ffffff' }), k.I({ ic: 'chat', x: 0.652, y: 0.945, w: 0.016, col: '#ffffff' }),
+       qL(k, '+243 000 000 000', 0.685, 0.945, 0.2, 2.6, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' }), k.I({ ic: 'mail', x: 0.618, y: 0.975, w: 0.026, col: '#ffffff' }), qL(k, 'contact@exemple.com', 0.652, 0.975, 0.22, 1.9, { f: 'lora', b: false, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* r12 — Bon retour (artiste musicien, fond gris clair, écriture dorée) */
+  NT.ref_artiste = function () {
+    var k = K('ig_sq'), b = [[0.02, 0.5, 0.05, 0.4], [0.07, 0.46, 0.06, 0.5], [0.13, 0.42, 0.05, 0.58], [0.19, 0.48, 0.07, 0.44], [0.26, 0.44, 0.05, 0.52], [0.8, 0.44, 0.06, 0.52], [0.86, 0.48, 0.05, 0.46], [0.91, 0.42, 0.07, 0.58], [0.97, 0.46, 0.05, 0.5]];
+    return tpl('ig_sq', { k: 'lin', c1: '#f6f6f6', c2: '#cfcfcf', a: 180 }, [
+      [qO(k, 0.5, 0.35, 0.95, { col: '#ffffff', col2: '#ffffff00', gt: 'r', op: 90 })],
+      b.map(function (r) { return qR(k, r[0], 0.55, r[2], r[3], { col: '#9a9a9a', op: 26 }); }),
+      [qR(k, 0.5, 0.55, 1.0, 0.1, { col: '#e8e8e8', col2: '#e8e8e800', ga: 180, op: 60 })],
+      [cPh(k, 0.5, 0.47, 0.62, 1.16, { fd: 38, fdd: 'b' }), qO(k, 0.665, 0.415, 0.12, { col: '#ffb347', col2: '#ffb34700', gt: 'r', op: 80 })],
+      [qX(k, 'ARTISTE MUSICIEN', 0.497, 0.05, 0.69, 2.3, { f: 'mon', b: false, col: '#8a6a30', ls: 70, wm: 'fit' }),
+       qX(k, 'Bon', 0.5, 0.745, 0.58, 24, { f: 'gv', b: false, col: '#6b3f0a', col2: '#e0a838', ga: 20, rot: -4, wm: 'fit' }), qX(k, 'RETOUR', 0.64, 0.835, 0.25, 6, { f: 'lora', b: true, col: '#6a4414', col2: '#9a6a1e', ga: 180, wm: 'fit' }),
+       qL(k, 'FR.', 0.37, 0.942, 0.05, 2.4, { f: 'mon', b: false, col: '#8a6a30', ls: 10, wm: 'one' }), qL(k, 'NOM PRÉNOM', 0.425, 0.942, 0.31, 3.2, { f: 'mon', b: true, col: '#6a4414', wm: 'fit' }),
+       qX(k, 'COEURNOH GRAPHIC\n+243 000 000 000', 0.96, 0.5, 0.25, 1.7, { f: 'mon', b: false, col: '#3a3a3a', ls: 15, rot: 90, lh: 125, wm: 'fit' })]
+    ]);
+  };
+
+  /* r13 — Achat domaine 1 an / 15 $ */
+  NT.ref_domaine = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'solid', c1: '#1cd4c8' }, [
+      [qO(k, 0.5, 0.2, 1.0, { col: '#7ff2e8', col2: '#7ff2e800', gt: 'r', op: 70 }), qPA(k, [[0.0, 0.64], [1.0, 0.6], [1.0, 1.0], [0.0, 1.0]], { col: '#ee1aa6', col2: '#b80c80', ga: 180 })],
+      [cPh(k, 0.3, 0.55, 0.62, 1.81, { fd: 0 })],
+      [qR(k, 0.595, 0.13, 0.5, 0.14, { rad: 32, col: '#ff4ed0', col2: '#c4129a', ga: 180, bw: 3, bc: '#ff9ae8', rot: -3, sh: true }), qX(k, 'ACHAT\nDOMAINE', 0.595, 0.131, 0.4, 7.4, { f: 'arc', b: false, col: '#ffffff', lh: 92, rot: -3, sh: true, wm: 'fit' })],
+      [qX(k, '1an', 0.725, 0.34, 0.5, 39, { f: 'arc', b: false, sty: 151, col: '#ff3bd9', col2: '#e01bc0', ga: 180, ol: 1.2, oc: '#a00a86', sh: true, wm: 'fit' })],
+      [qR(k, 0.73, 0.55, 0.545, 0.17, { rad: 34, col: '#34b8f2', col2: '#1590d8', ga: 180, bw: 4, bc: '#a8e4ff', rot: -2, sh: true }), qR(k, 0.73, 0.55, 0.49, 0.135, { rad: 30, col: '#1c9ae6', col2: '#1486d4', ga: 180, bw: 1, bc: '#6fcdf8', rot: -2 }),
+       qX(k, '15$', 0.735, 0.55, 0.4, 19.5, { f: 'arc', b: false, sty: 139, col: '#ffffff', col2: '#dfeefa', ga: 180, rot: -2, sh: true, wm: 'fit' })],
+      [qX(k, 'Tout est configuré,\ntu vas juste connecter\nen un seul clic !', 0.78, 0.745, 0.4, 3.2, { f: 'pop', b: true, i: true, col: '#ffffff', lh: 118, rot: -8, sh: true, wm: 'fit' })],
+      [qR(k, 0.185, 0.72, 0.23, 0.175, { rad: 12, col: '#ffffff', bw: 3, bc: '#d1128a' }), k.I({ ic: 'qrbox', x: 0.185, y: 0.72, w: 0.19, col: '#14110a' }),
+       qR(k, 0.188, 0.846, 0.345, 0.043, { rad: 100, col: '#c8107e', bw: 2, bc: '#ff8ee0' }), qX(k, 'www.exemple.com', 0.19, 0.846, 0.3, 2, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' })],
+      [k.I({ ic: 'wifi', x: 0.94, y: 0.822, w: 0.05, col: '#ff9a1a' }), qL(k, 'coeurnoh', 0.665, 0.866, 0.31, 6.2, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' }), qL(k, 'universe', 0.735, 0.907, 0.22, 3.4, { f: 'pop', b: false, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* r14 — Spéciale célébration (église, jaune doré, lanterne) */
+  NT.ref_celebration = function () {
+    var k = K('ig_post');
+    return tpl('ig_post', { k: 'lin', c1: '#fbb82a', c2: '#e08a14', a: 180, p: 'bokeh', pc: '#ffe9a0', po: 18 }, [
+      [qO(k, 0.5, 0.12, 0.9, { col: '#ffd45a', col2: '#ffd45a00', gt: 'r', op: 85 }), qO(k, 0.88, 0.32, 0.5, { col: '#ffe38a', col2: '#ffe38a00', gt: 'r', op: 70 })],
+      [cPh(k, 0.88, 0.27, 0.27, 2.3, { fd: 0 })],
+      [cPh(k, 0.46, 0.575, 0.79, 0.84, { fd: 0 })],
+      [cPh(k, 0.5, 0.07, 0.19, 1, { mk: 'circle', fd: 0, bw: 5, bc: '#e8c060' }), qR(k, 0.5, 0.128, 0.22, 0.02, { col: '#2a64b8', rot: 0 }), qX(k, 'VOTRE LOGO', 0.5, 0.128, 0.12, 1.3, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [qX(k, 'Spéciale', 0.5, 0.172, 0.3, 6.4, { f: 'mrd', b: false, col: '#14110a', rot: -2, wm: 'fit' }),
+       qX(k, 'Célébration', 0.482, 0.282, 0.75, 15.7, { f: 'ant', b: false, i: true, sty: 109, col: '#14110a', ol: 0.5, oc: '#14110a', wm: 'fit' })],
+      [k.S({ kind: 'tri', x: 0.115, y: 0.415, w: 0.022, h: 0.016, col: '#e8141c', rot: 180 }), qL(k, 'Sœur', 0.105, 0.445, 0.1, 4.1, { f: 'mon', b: false, col: '#14110a', wm: 'fit' }), qL(k, 'Prénom', 0.105, 0.478, 0.19, 4.6, { f: 'mon', b: true, col: '#14110a', wm: 'fit' }), qL(k, 'NOM', 0.105, 0.511, 0.13, 4.4, { f: 'mon', b: true, col: '#14110a', wm: 'fit' })],
+      [qPA(k, [[0.43, 0.715], [0.835, 0.71], [0.835, 0.87], [0.45, 0.885]], { col: '#0e0e0e', sh: true }), qPA(k, [[0.145, 0.745], [0.44, 0.715], [0.455, 0.885], [0.13, 0.86]], { col: '#e01a1a', col2: '#a40a0a', ga: 90, sh: true }),
+       qX(k, 'Dénommé :', 0.29, 0.745, 0.16, 2, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }), qX(k, 'Jésus nyoso\nyanga', 0.29, 0.812, 0.26, 4.9, { f: 'ant', b: false, sty: 118, col: '#ffffff', lh: 100, wm: 'fit' }),
+       qL(k, 'Dimanche 30', 0.482, 0.78, 0.235, 4.3, { f: 'ant', b: false, col: '#ffe27a', wm: 'fit' }), qL(k, 'Août 2026', 0.484, 0.82, 0.18, 4.4, { f: 'ant', b: false, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.793, 0.795, 0.115, 0.085, { rad: 28, col: '#ffd21f' }), qX(k, '14h00\nà\n17h00', 0.793, 0.795, 0.09, 2.6, { f: 'mon', b: true, col: '#14110a', lh: 100, wm: 'fit' })],
+      [qR(k, 0.5, 0.926, 0.74, 0.094, { rad: 5, col: '#ffffff', sh: true }), k.I({ ic: 'pin', x: 0.19, y: 0.925, w: 0.04, col: '#e01a1a' }), qL(k, 'Lieu de l’événement,\nquartier, repère\nconnu .', 0.235, 0.925, 0.27, 1.75, { f: 'mon', b: true, col: '#14110a', lh: 120, wm: 'fit' }),
+       qR(k, 0.535, 0.925, 0.002, 0.05, { col: '#14110a' }), qX(k, 'Venons tous célébré Jésus\nqui est tout pour nous !', 0.7, 0.925, 0.3, 1.75, { f: 'mon', b: true, col: '#14110a', lh: 120, wm: 'fit' })],
+      [qX(k, 'coeurnoh graphic  +243 000 000 000', 0.963, 0.745, 0.38, 2.2, { f: 'mon', b: true, col: '#14110a', rot: 90, wm: 'fit' }), qO(k, 0.955, 0.925, 0.05, { col: '#14110a' }), k.S({ kind: 'ring', x: 0.955, y: 0.925, w: 0.03, h: k.sq(0.03), col: '#f39c1f', bw: 3 })]
+    ]);
+  };
+
+  /* r16 — C’est le week-end (blanc / vert, horloge) */
+  NT.ref_weekend = function () {
+    var k = K('ig_sq'), nums = [], i, a, G = '#1b7a33', cx = 0.52, cy = 0.7;
+    for (i = 1; i <= 12; i++) { a = (i * 30 - 90) * Math.PI / 180; nums.push(qX(k, String(i), cx + Math.cos(a) * 0.105, cy + Math.sin(a) * 0.105, 0.04, 2, { f: 'pop', b: false, col: '#2a2a2a', wm: 'fit' })); }
+    return tpl('ig_sq', { k: 'solid', c1: '#fbfdf8', p: 'tri', pc: '#8fcf6a', po: 7 }, [
+      [qO(k, 0.088, 0.058, 0.14, { col: '#1d8a2a', bw: 2, bc: '#ffd21a' }), qX(k, 'coeurnoh', 0.088, 0.055, 0.115, 2.9, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' }), qO(k, 0.093, 0.1, 0.03, { col: '#ffd21a' })],
+      [cPh(k, 0.75, 0.43, 0.5, 1.64, { fd: 0 })],
+      [qR(k, 0.255, 0.17, 0.33, 0.06, { col: G, sh: true }), qR(k, 0.265, 0.207, 0.32, 0.008, { col: '#f2c230' }), qX(k, 'C’est le', 0.235, 0.168, 0.23, 5.5, { f: 'lora', b: false, col: '#ffffff', wm: 'fit' }),
+       qX(k, 'WEEK-END', 0.27, 0.267, 0.42, 11, { f: 'lil', b: false, sty: 118, col: '#1ea02e', col2: '#e8e020', ga: 0, ol: 0.5, oc: '#ffffff', sh: true, wm: 'fit' }),
+       k.S({ kind: 'line', x: 0.54, y: 0.232, w: 0.07, h: 0.014, col: '#ffd21a', rot: -10 }), k.S({ kind: 'line', x: 0.525, y: 0.19, w: 0.055, h: 0.012, col: '#ffd21a', rot: -28 }), k.S({ kind: 'line', x: 0.503, y: 0.2, w: 0.05, h: 0.014, col: '#f28a1a', rot: 72 })],
+      [k.S({ kind: 'ring', x: 0.25, y: 0.52, w: 0.42, h: 0.17, col: G, bw: 4, rot: -12 }), k.S({ kind: 'ring', x: 0.3, y: 0.465, w: 0.2, h: 0.03, col: G, bw: 2, rot: -12, op: 0 }),
+       qX(k, 'Une occasion parfaite\npour se détendre et\nrecharger les batteries.', 0.255, 0.508, 0.3, 2.7, { f: 'int', b: false, col: '#14110a', lh: 125, rot: -8, wm: 'fit' })],
+      [cPh(k, 0.06, 0.8, 0.24, 0.8, { rot: -10, fd: 0 }), cPh(k, 0.42, 0.865, 0.24, 0.8, { rot: 6, fd: 0 })],
+      [qPA(k, [[0.0, 0.855], [0.1, 0.868], [0.2, 0.872], [0.3, 0.866], [0.4, 0.848], [0.5, 0.82], [0.6, 0.78], [0.7, 0.735], [0.8, 0.69], [0.9, 0.655], [1.0, 0.625], [1.0, 1.0], [0.0, 1.0]], { col: '#86cc1e', col2: '#0a7a24', ga: 180 }),
+       qCurve(k, [0.0, 0.858], [0.4, 0.88], [1.0, 0.623], 0.006, 0.006, { col: '#ffffff' })],
+      [qO(k, cx, cy, 0.285, { col: '#ffffff', bw: 6, bc: '#6a6a6a', sh: true }), nums,
+       qCurve(k, [cx, cy], [cx + 0.03, cy - 0.01], [cx + 0.082, cy - 0.027], 0.012, 0.007, { col: '#2a2a2a' }), qCurve(k, [cx, cy], [cx, cy - 0.04], [cx, cy - 0.09], 0.008, 0.005, { col: '#2a2a2a' }), qCurve(k, [cx, cy + 0.02], [cx + 0.003, cy - 0.04], [cx + 0.01, cy - 0.09], 0.003, 0.003, { col: '#2a2a2a' }), qO(k, cx, cy, 0.012, { col: '#2a2a2a' })],
+      [qR(k, 0.96, 0.4, 0.022, 0.095, { col: '#e01a1a' }), qX(k, 'design bay', 0.96, 0.4, 0.09, 1.1, { f: 'int', b: false, col: '#ffffff', rot: -90, wm: 'fit' }), qX(k, 'coeurnoh', 0.975, 0.28, 0.07, 1.2, { f: 'int', b: true, col: '#14110a', rot: -90, wm: 'fit' })],
+      [qR(k, 0.14, 0.945, 0.17, 0.04, { rad: 40, col: '#1f8a30', op: 90 }), qO(k, 0.105, 0.945, 0.028, { col: '#ffffff' }), qX(k, 'f', 0.105, 0.945, 0.028, 2.2, { f: 'pop', b: true, col: '#1877f2', wm: 'fit' }), qL(k, 'coeurnoh', 0.135, 0.945, 0.1, 1.9, { f: 'pop', b: false, col: '#ffffff', wm: 'fit' }),
+       qR(k, 0.52, 0.945, 0.35, 0.056, { rad: 100, col: '#ffffff', op: 22 }), qR(k, 0.52, 0.945, 0.325, 0.045, { rad: 100, col: '#1f9a30', col2: '#0e7a22', ga: 180, bw: 1.5, bc: '#ffffff' }), k.I({ ic: 'call', x: 0.385, y: 0.945, w: 0.02, col: '#ffffff' }), qL(k, '+243 000 000 000', 0.415, 0.945, 0.24, 3.0, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' }),
+       qL(k, '#coeurnoh', 0.81, 0.945, 0.15, 2.5, { f: 'pop', b: true, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+
+  /* QBLOCK END */
   /* Chaque modèle règle le format (si besoin), le fond, le décor et les éléments. */
   function buildTpl(id) {
+    if (NT[id]) return NT[id]();
     var T = function (key, o) { return newText(Object.assign({ txt: tr(key) }, o)); };
     var r = { fm: null, bgi: 0, bg: null, dc: 'none', dcc: '', els: [] };
     if (id === 'hi') { r.bgi = 0; r.els = [T('ph_hi', { f: 'ant', b: false, sz: 15, y: 0.45, col: INK, up: true }), T('ph_sub', { f: 'lora', b: false, sz: 5, y: 0.7, col: GOLD })]; }
@@ -1020,16 +2664,18 @@
   /* Instantané enregistrable (sans pixels : les images sont gardées à part). */
   function snapOf(S) {
     var bg = {}; Object.keys(S.bg).forEach(function (k) { if (k !== 'img') bg[k] = S.bg[k]; });
-    return JSON.stringify({ fm: S.fm, cw: S.cw, ch: S.ch, bg: bg, bgi: S.bgi, bgHas: !!S.bg.img, dc: S.dc, dcc: S.dcc, els: S.els, grid: S.grid });
+    return JSON.stringify({ fm: S.fm, cw: S.cw, ch: S.ch, bg: bg, bgi: S.bgi, bgHas: !!S.bg.img, dc: S.dc, dcc: S.dcc, els: S.els, grid: S.grid, gl: S.gl || [] });
   }
   function fromSnap(json) {
     var o = JSON.parse(json), S = { fm: FM[o.fm] ? o.fm : 'ig_post', cw: clamp(o.cw, 200, 4000), ch: clamp(o.ch, 200, 4000), bg: bgClean(o.bg), bgi: o.bgi | 0, dc: DECS.indexOf(o.dc) >= 0 ? o.dc : 'none', dcc: hexOk(o.dcc, ''), els: [], grid: /^(none|thirds|grid|center)$/.test(o.grid) ? o.grid : 'none' };
-    S.bgHas = !!o.bgHas;
+    S.bgHas = !!o.bgHas; S.gl = Array.isArray(o.gl) ? o.gl.slice(0, 12).filter(function (g) { return g && (g.t === 'v' || g.t === 'h'); }).map(function (g) { return { t: g.t, p: clamp(g.p, 0, 1) }; }) : [];
     (o.els || []).forEach(function (e) {
       if (!e || !e.t) return;
       if (e.t === 'text') S.els.push(newText(cleanEl(e)));
       else if (e.t === 'shape') S.els.push(newShape(cleanEl(e)));
       else if (e.t === 'img') S.els.push(newImg(e.iid, cleanEl(e)));
+      else if (e.t === 'icon' && ICON_LIB[e.ic]) S.els.push(newIcon(cleanEl(e)));
+      else if (e.t === 'draw') S.els.push(newDraw(cleanEl(e)));
     });
     return S;
   }
@@ -1068,7 +2714,7 @@
       '.ds-ib{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--white);color:#28374f;border-radius:10px;padding:0 11px;min-height:38px;font:inherit;font-size:.76rem;font-weight:800;cursor:pointer}' +
       '.ds-ib:disabled{opacity:.4;cursor:default}.ds-ib.on{background:#14263f;border-color:#14263f;color:#fff}.ds-ib svg{width:16px;height:16px;flex:none}' +
       '.ds-stage{position:sticky;top:0;z-index:4;box-shadow:0 6px 10px -8px rgba(20,38,63,.35);background:var(--white);border:1px solid var(--line);border-radius:14px;padding:8px;margin:0 0 10px;display:flex;justify-content:center}' +
-      '.ds-stage canvas{max-width:100%;max-height:36vh;width:auto;height:auto;border-radius:6px;touch-action:none;background:#e8edf4;display:block}' +
+      '.ds-stage canvas{max-width:none;width:auto;height:auto;border-radius:6px;touch-action:none;background:#e8edf4;display:block}' +
       '.ds-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;-webkit-overflow-scrolling:touch}' +
       '.ds-tabs button{flex:none;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;min-height:38px}' +
       '.ds-tabs button.on{background:#14263f;border-color:#14263f;color:#fff}' +
@@ -1078,6 +2724,10 @@
       '.ds-bgs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 10px}' +
       '.ds-bgs button{border:2px solid var(--line);border-radius:10px;padding:0;overflow:hidden;cursor:pointer;aspect-ratio:1;background:#fff}' +
       '.ds-bgs button.on{border-color:#14263f}.ds-bgs canvas{width:100%;height:100%;display:block}' +
+      '.ds-bgs.c4{grid-template-columns:repeat(4,1fr)}.ds-bgs.c4 button{aspect-ratio:4/5}' +
+      '.ds-chips{position:relative;display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 0 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}' +
+      '.ds-chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;min-height:36px;white-space:nowrap}' +
+      '.ds-chips button.on{background:#14263f;border-color:#14263f;color:#fff}' +
       '.ds-tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}' +
       '.ds-tpls button{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:12px;padding:8px 6px;font:inherit;font-size:.74rem;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}' +
       '.ds-tpls canvas,.ds-tpls img{width:100%;height:auto;border-radius:6px;background:#e8edf4;display:block}.ds-offh{margin:4px 0 8px;font-size:.82rem;font-weight:800;color:#14263f}.ds-adm .mp-actions{margin-top:8px}.ds-adm .ds-prj{flex-wrap:wrap}.ds-adm .ds-prj span{flex:1 1 130px;min-width:0}' +
@@ -1098,10 +2748,40 @@
       '.ds-lbl{display:block;font-size:.78rem;font-weight:800;color:#28374f;margin:2px 0 6px}' +
       '.ds-pals{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0 0 10px}.ds-pals button{border:2px solid var(--line);border-radius:10px;aspect-ratio:1;cursor:pointer;padding:0;display:flex;overflow:hidden}.ds-pals i{flex:1;display:block}' +
       '.ds-phg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}.ds-phg button{border:2px solid var(--line);border-radius:10px;padding:0;overflow:hidden;aspect-ratio:1;background:#e8edf4;cursor:pointer}.ds-phg img{width:100%;height:100%;object-fit:cover;display:block}' +
+      '.ds-top{position:sticky;top:0;z-index:4;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:6px;margin:0 0 10px;box-shadow:0 6px 10px -8px rgba(20,38,63,.35)}' +
+      '.ds-top .ds-bar{flex-wrap:nowrap;overflow-x:auto;margin:0 0 6px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ds-top .ds-bar::-webkit-scrollbar{display:none}' +
+      '.ds-ib.ic{padding:0;width:38px;justify-content:center;flex:none}.ds-ib.ic svg{width:18px;height:18px}.ds-bar .ds-ib{flex:none}' +
+      '.ds-sep{width:1px;background:var(--line);margin:4px 3px;flex:none}.ds-zl{font-size:.72rem;font-weight:800;min-width:42px;text-align:center;align-self:center;color:#28374f;flex:none;font-variant-numeric:tabular-nums}' +
+      '.ds-top .ds-stage{position:static;box-shadow:none;border:0;border-radius:0;padding:0;margin:0;background:none;display:block}' +
+      '.ds-vp{overflow:auto;max-height:34vh;display:flex;border-radius:8px;background:#e8edf4;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}' +
+      '.ds-vp canvas{margin:0 auto;flex:none}.ds-stage canvas{max-height:none}.ds-vp.fit canvas{max-width:100%;max-height:34vh}' +
+      '.ds-qt{display:flex;align-items:center;gap:6px;margin-top:6px}.ds-qt[hidden]{display:none}' +
+      '.ds-qt textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:.9rem;line-height:1.3;resize:none;height:38px;max-height:84px;background:var(--white);color:var(--ink)}' +
+      '.ds-qt .ds-ib{padding:0;width:38px;justify-content:center;flex:none}.ds-qt input[type=color]{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--white);flex:none}' +
+      '.ds-hint{display:flex;align-items:center;gap:8px;margin-top:6px;background:#14263f;color:#fff;border-radius:10px;padding:7px 10px;font-size:.76rem;font-weight:700}.ds-hint[hidden]{display:none}.ds-hint span{flex:1}.ds-hint button{border:1px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:.74rem;font-weight:800;cursor:pointer}' +
+      '.ds-tabs button.tb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px;padding:7px 8px;border-radius:12px;font-size:.66rem;line-height:1.1}.ds-tabs button.tb svg{width:20px;height:20px}' +
+      '.ds-tabs{gap:4px}.ds-tabs button.tb.on{background:#14263f;color:#fff;border-color:#14263f}' +
+      '.ds-shp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 10px}.ds-shp button{border:1px solid var(--line);background:var(--white);border-radius:10px;aspect-ratio:1;padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center}.ds-shp canvas{width:100%;height:100%;display:block}.ds-shp button.on{border-color:#14263f;box-shadow:0 0 0 2px #14263f inset}' +
+      '.ds-icg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 10px}.ds-icg button{border:1px solid var(--line);background:var(--white);color:#28374f;border-radius:10px;aspect-ratio:1;padding:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}.ds-icg svg{width:100%;height:100%;display:block}' +
+      '.ds-stk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}.ds-stk button{border:1px solid var(--line);background:#e8edf4;border-radius:10px;padding:0;cursor:pointer;overflow:hidden}.ds-stk canvas{width:100%;height:auto;display:block}' +
+      '.ds-lay{position:relative}.ds-lay .hd{border:none;background:none;color:#8794a8;width:26px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;padding:0;flex:none}.ds-lay .hd svg{width:16px;height:16px}' +
+      '.ds-lay input.ck{width:20px;height:20px;flex:none;accent-color:#14263f}.ds-lay.dt{box-shadow:0 -3px 0 #1d4f91}.ds-lay.db{box-shadow:0 3px 0 #1d4f91}.ds-lay.dragging{opacity:.55}' +
+      '.ds-lay .gt{font-size:.62rem;font-weight:800;color:#fff;background:#4a5b73;border-radius:6px;padding:1px 5px;flex:none}.ds-lay input.rn{flex:1;min-width:0;border:1px solid #1d4f91;border-radius:8px;padding:6px 8px;font:inherit;font-size:.84rem}' +
+      '.ds-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}.ds-mini button{border:1px solid var(--line);background:var(--white);color:#28374f;border-radius:10px;min-height:40px;display:flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:.7rem;font-weight:800;cursor:pointer;padding:4px}.ds-mini button svg{width:17px;height:17px;flex:none}.ds-mini button:disabled{opacity:.4;cursor:default}' +
+      '.ds-mini.c3{grid-template-columns:repeat(3,1fr)}.ds-mini.c6{grid-template-columns:repeat(6,1fr)}' +
+      '.ds-badge{display:inline-block;font-size:.62rem;font-weight:800;border-radius:999px;padding:2px 7px;background:#14263f;color:#fff;margin-left:6px;vertical-align:middle}.ds-badge.pr{background:#14263f;color:#fff}' +
+      '.ds-tpls button{position:relative}.ds-tpls .pm{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:3px;font-size:.62rem;font-weight:800;border-radius:999px;padding:2px 7px;background:#14263f;color:#fff}.ds-tpls .pm svg{width:11px;height:11px}.ds-tpls .pm.ok{background:#e8edf4;color:#14263f}' +
+      '.ds-prevrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.ds-prevrow img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#e8edf4}.ds-dlg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:10001;background:rgba(20,38,63,.55);display:flex;align-items:center;justify-content:center;padding:16px}.ds-dlgc{background:#fff;color:#14263f;border-radius:16px;max-width:380px;width:100%;max-height:92vh;overflow:auto;padding:14px;box-shadow:0 12px 40px rgba(20,38,63,.35)}.ds-dlgc img{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:10px;background:#e8edf4;margin:0 0 10px}.ds-dlgc h4{margin:0 0 6px;font-size:1rem}' +
+      '.ds-wrap{display:block}@media (min-width:1000px){.ds-wrap{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;align-items:start}.ds-wrap .ds-vp{max-height:68vh}.ds-vp.fit canvas{max-height:68vh}.ds-wrap .ds-tabs{flex-wrap:wrap;overflow:visible}.ds-wrap .ds-top{top:0}}' +
+      '.ds-grid button svg{width:17px;height:17px;vertical-align:-4px;margin-right:4px}.ds-grid button{display:flex;align-items:center;justify-content:center;gap:2px}' +
+      '.ds-mini button.on{background:#14263f;border-color:#14263f;color:#fff}.ds-mini.c8{grid-template-columns:repeat(8,1fr)}.ds-mini.c8 button{min-height:38px;padding:2px}.ds-mini label.tb-file{display:flex;align-items:center;justify-content:center;margin:0;min-height:40px;border-radius:10px;font-size:.7rem;text-align:center;padding:4px}' +
+      '.ds-icg button.on{border-color:#14263f;box-shadow:0 0 0 2px #14263f inset}#ds-cv:focus{outline:none}#ds-cv:focus-visible{outline:2px solid #1d4f91;outline-offset:2px}' +
+      '.ds-lay .nm{min-width:0}.ds-lay .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-lay .sm{width:30px}' +
       '.ds-note{font-size:.76rem;color:#4a5b73;margin:0 0 10px;line-height:1.35}';
     document.head.appendChild(s);
   }
   var ICONS = {
+    pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>',
     undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>', redo: '<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/>',
     up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     eyeoff: '<path d="M3 3l18 18"/><path d="M10.6 6.1A9.6 9.6 0 0112 6c6 0 10 6 10 6a17 17 0 01-3.2 3.9M6.5 7.5A16 16 0 002 12s4 7 10 7c1.6 0 3-.4 4.3-1"/>',
@@ -1110,6 +2790,16 @@
     plus: '<path d="M12 5v14M5 12h14"/>', text: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
     shape: '<rect x="4" y="4" width="10" height="10" rx="1"/><circle cx="15" cy="15" r="5"/>', folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
     save: '<path d="M5 3h11l4 4v13a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>', grid: '<path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>',
+    zoomin: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/>', zoomout: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8 11h6"/>', fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    hand: '<path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10.5V4.5a1.5 1.5 0 013 0V11M14 11V6.5a1.5 1.5 0 013 0v7c0 4-2.5 6.5-6 6.5-2.6 0-4-1.2-5.3-3.2L4 13.5a1.5 1.5 0 012.5-1.5L8 14"/>', magnet: '<path d="M5 3v8a7 7 0 0014 0V3h-4v8a3 3 0 01-6 0V3z"/><path d="M5 7h4M15 7h4"/>',
+    ruler: '<rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>', layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>', wand: '<path d="M5 19L16 8M14 4l1 2.5 2.5 1-2.5 1L14 11l-1-2.5-2.5-1 2.5-1zM19 13l.6 1.4L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6z"/>',
+    brush: '<path d="M4 20c2.5 0 4-1 4-3a2.5 2.5 0 00-2.5-2.5C3.5 14.5 3 17 4 20zM8.5 15.5L19 5l1.5 1.5L10 17z"/>', eraser: '<path d="M4 16l8-8 6 6-5 5H8zM11 19h9"/>', pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+    sliders: '<path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>', tpl: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>',
+    resize: '<path d="M4 9V4h5M20 15v5h-5M4 4l7 7M20 20l-7-7"/>', sticker: '<path d="M12 3l2.5 5.5L20 9.3l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.8z"/>', cursor: '<path d="M5 3l14 7-6 2-2 6z"/>', check: '<path d="M5 12l5 5L20 7"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    group: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/><path d="M11 7h2a2 2 0 012 2v2M13 17h-2a2 2 0 01-2-2v-2"/>', ungroup: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+    alL: '<path d="M4 3v18M8 7h12M8 14h8"/>', alC: '<path d="M12 3v18M6 7h12M8 14h8"/>', alR: '<path d="M20 3v18M4 7h12M8 14h8"/>', alT: '<path d="M3 4h18M7 8v12M14 8v8"/>', alM: '<path d="M3 12h18M7 6v12M14 8v8"/>', alB: '<path d="M3 20h18M7 4v12M14 8v8"/>',
+    dH: '<path d="M4 4v16M20 4v16M10 8h4v8h-4z"/>', dV: '<path d="M4 4h16M4 20h16M8 10v4h8v-4z"/>', drag: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>', crop: '<path d="M6 2v14a2 2 0 002 2h14M2 6h14a2 2 0 012 2v14"/>', undo2: '<path d="M3 10h11a5 5 0 010 10H9M3 10l4-4M3 10l4 4"/>',
+    framei: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 17l-5-5-9 8"/>', grid2: '<path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>',
     dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>'
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; }
@@ -1133,98 +2823,207 @@
         return '<button type="button" role="option" data-font="' + f.id + '" class="' + (f.id === el.f ? 'on' : '') + '" aria-selected="' + (f.id === el.f) + '" style="font-family:\'' + f.fam + '\',' + f.fb + ';font-weight:' + fontWeight(f, true) + '">' + esc(f.n) + '</button>';
       }).join('') + '</div><p class="ds-note" data-fnote hidden>' + esc(tr('s_online')) + '</p>';
   }
-  function bgPanelHtml(S, ph) {
-    var b = S.bg, kinds = ['solid', 'lin', 'rad', 'mesh'];
+  function bgSame(b, item) {
+    var a = bgClean(item), k; if (b.img) return false;
+    for (k in a) if (k !== 'img' && a[k] !== b[k]) return false;
+    return true;
+  }
+  function bgPanelHtml(S, ph, bgCat) {
+    var b = S.bg, kinds = ['solid', 'lin', 'rad', 'mesh'], cat = BGLIB[bgCat] ? bgCat : 'gr', list = BGLIB[cat];
     ph = ph || { mode: 'bg' };
-    return '<div class="mp-field"><label>' + esc(tr('s_bg_gal')) + '</label><div class="ds-bgs">' + PRESETS.map(function (p, i) { return '<button type="button" data-bgp="' + i + '" class="' + (i === S.bgi ? 'on' : '') + '" aria-label="' + (i + 1) + '"><canvas width="72" height="72" data-bgt="' + i + '"></canvas></button>'; }).join('') + '</div></div>' +
-      '<div class="tb-card"><h4>' + esc(tr('s_scenes')) + '</h4><div class="ds-bgs">' + SCENES.map(function (sc) { var nm = tr('sc_' + sc[0]); return '<button type="button" data-bgsc="' + sc[0] + '" class="' + (b.sc === sc[0] ? 'on' : '') + '" aria-label="' + esc(nm) + '" title="' + esc(nm) + '"><canvas width="72" height="90" data-bgst="' + sc[0] + '"></canvas></button>'; }).join('') + '</div>' +
+    var head = '<label class="tb-file"><input type="file" data-bgph accept="image/*">' + esc(tr('s_photo_pick')) + '</label>' +
+      (b.img ? '<div class="tb-card"><h4>' + esc(tr('s_photo')) + '</h4>' + slider('bg.ov', 's_dark', 0, 85, 1, b.ov) + slider('bg.z', 's_zoom', 100, 250, 1, b.z) + '<button type="button" class="tb-mini alt" data-bgrm="1">' + esc(tr('s_photo_rm')) + '</button></div>' : '');
+    var chips = '<div class="ds-chips" role="tablist" aria-label="' + esc(tr('s_bgcats')) + '">' + BGCATS.map(function (c) {
+      return '<button type="button" role="tab" data-bgcat="' + c + '" class="' + (c === cat ? 'on' : '') + '" aria-selected="' + (c === cat) + '">' + esc(tr('bc_' + c)) + '</button>';
+    }).join('') + '</div>';
+    var gal = '<p class="ds-note">' + esc(tr('bg_cnt', list.length)) + '</p><div class="ds-bgs c4">' + list.map(function (it, i) {
+      return '<button type="button" data-bgl="' + cat + ':' + i + '" class="' + (bgSame(b, it) ? 'on' : '') + '" aria-label="' + esc(tr('bc_' + cat) + ' ' + (i + 1)) + '"><canvas width="96" height="120" data-bglt="' + cat + ':' + i + '"></canvas></button>';
+    }).join('') + '</div>';
+    var photos = cat !== 'ph' ? '' :
+      '<div class="tb-card"><h4>' + esc(tr('s_photos')) + '</h4><p class="ds-note">' + esc(tr('bg_ph_note')) + '</p><div class="tb-add"><input id="ds-phq" class="text-input" type="search" maxlength="60" autocomplete="off" placeholder="' + esc(tr('s_ph_ph')) + '"><button type="button" class="tb-mini" data-ph="go">' + esc(tr('s_ph_go')) + '</button></div>' +
+      '<div class="ds-tags">' + PH_CHIPS.map(function (c) { return '<button type="button" data-ph="chip" data-q="' + esc(c[1]) + '">' + esc(tr(c[0])) + '</button>'; }).join('') + '</div>' +
+      seg(['bg', 'img'], ph.mode, 'data-ph="mode" data-v', function (v) { return tr(v === 'bg' ? 's_ph_asbg' : 's_ph_asimg'); }) +
+      '<p class="ds-note" id="ds-phmsg" aria-live="polite"></p><div class="ds-phg" id="ds-phres"></div><p class="ds-note">' + esc(tr('s_ph_note')) + '</p></div>';
+    var custom = '<div class="tb-card"><h4>' + esc(tr('s_custom_bg')) + '</h4>' +
       (b.sc !== 'none' ? '<p class="ds-note"><b>' + esc(tr('sc_' + b.sc)) + '</b> · ' + esc(tr('s_scene_hint')) + '</p><label class="ds-lbl">' + esc(tr('s_pal')) + '</label><div class="ds-pals">' + PALS.map(function (pl, i) { return '<button type="button" data-bgpal="' + i + '" aria-label="' + esc(tr('pal_' + pl[0])) + '" title="' + esc(tr('pal_' + pl[0])) + '"><i style="background:' + pl[1] + '"></i><i style="background:' + pl[2] + '"></i><i style="background:' + pl[3] + '"></i></button>'; }).join('') + '</div>' +
-        '<div class="ds-tags"><button type="button" data-bgvar="1">' + esc(tr('s_variant')) + '</button><button type="button" data-bgsc="none">' + esc(tr('s_scene_off')) + '</button></div>' : '') + '</div>' +
-      '<div class="tb-card"><h4>' + esc(tr('s_bg_col')) + '</h4>' + seg(kinds, b.k, 'data-bgk', function (v) { return tr('k_' + v); }) +
+        '<div class="ds-tags"><button type="button" data-bgvar="1">' + esc(tr('s_variant')) + '</button><button type="button" data-bgsc="none">' + esc(tr('s_scene_off')) + '</button></div>' : '') +
+      seg(kinds, b.k, 'data-bgk', function (v) { return tr('k_' + v); }) +
       '<div class="ds-two">' + colorInput('bg.c1', 's_col1', b.c1) + (b.k !== 'solid' ? colorInput('bg.c2', 's_col2', b.c2) : '') + '</div>' +
-      (b.k === 'mesh' ? colorInput('bg.c3', 's_col3', b.c3) : '') + (b.k === 'lin' ? slider('bg.a', 's_angle', 0, 360, 5, b.a) : '') + '</div>' +
+      (b.k === 'mesh' || b.sc !== 'none' ? colorInput('bg.c3', 's_col3', b.c3) : '') + (b.k === 'lin' ? slider('bg.a', 's_angle', 0, 360, 5, b.a) : '') + '</div>' +
       '<div class="tb-card"><h4>' + esc(tr('s_tex')) + '</h4>' + seg(TEXS, b.tx, 'data-bgtx', function (v) { return tr('x_' + v); }) + (b.tx !== 'none' ? slider('bg.ti', 's_int', 0, 100, 1, b.ti) : '') + '</div>' +
       '<div class="tb-card"><h4>' + esc(tr('s_pat')) + '</h4>' + seg(PATS, b.p, 'data-bgpat', function (v) { return tr('p_' + v); }) +
       (b.p !== 'none' ? '<div class="ds-two">' + colorInput('bg.pc', 's_pat_col', b.pc) + '</div>' + slider('bg.po', 's_int', 1, 30, 1, b.po) : '') + '</div>' +
       '<div class="tb-card"><h4>' + esc(tr('s_fx')) + '</h4>' + seg(FXS, b.fx, 'data-bgfx', function (v) { return tr('f_' + v); }) + (b.fx !== 'none' ? colorInput('bg.fxc', 's_fx_col', b.fxc) + slider('bg.fxo', 's_int', 1, 100, 1, b.fxo) : '') + '</div>' +
-      '<div class="tb-card"><h4>' + esc(tr('s_photo')) + '</h4><label class="tb-file"><input type="file" data-bgph accept="image/*">' + esc(tr('s_photo_pick')) + '</label>' +
-      (b.img ? slider('bg.ov', 's_dark', 0, 85, 1, b.ov) + slider('bg.z', 's_zoom', 100, 250, 1, b.z) + '<button type="button" class="tb-mini alt" data-bgrm="1">' + esc(tr('s_photo_rm')) + '</button>' : '') + '</div>' +
-      '<div class="tb-card"><h4>' + esc(tr('s_photos')) + '</h4><div class="tb-add"><input id="ds-phq" class="text-input" type="search" maxlength="60" autocomplete="off" placeholder="' + esc(tr('s_ph_ph')) + '"><button type="button" class="tb-mini" data-ph="go">' + esc(tr('s_ph_go')) + '</button></div>' +
-      '<div class="ds-tags">' + PH_CHIPS.map(function (c) { return '<button type="button" data-ph="chip" data-q="' + esc(c[1]) + '">' + esc(tr(c[0])) + '</button>'; }).join('') + '</div>' +
-      seg(['bg', 'img'], ph.mode, 'data-ph="mode" data-v', function (v) { return tr(v === 'bg' ? 's_ph_asbg' : 's_ph_asimg'); }) +
-      '<p class="ds-note" id="ds-phmsg" aria-live="polite"></p><div class="ds-phg" id="ds-phres"></div><p class="ds-note">' + esc(tr('s_ph_note')) + '</p></div>' +
       '<div class="tb-card"><h4>' + esc(tr('s_decor')) + '</h4>' + seg(DECS, S.dc, 'data-dc', function (v) { return tr('d_' + v); }) + (S.dc !== 'none' ? colorInput('dcc', 's_decor_col', S.dcc || '#ffffff') : '') + '</div>';
+    return head + chips + gal + photos + custom;
   }
   function fmtPanelHtml(S, qual) {
     var groups = {}, order = [];
     FORMATS.forEach(function (f) { var g = f[1] || tr('g_print'); if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(f); });
     var sel = '<select class="text-input" data-fm aria-label="' + esc(tr('s_format')) + '">' + order.map(function (g) {
-      return '<optgroup label="' + esc(g) + '">' + groups[g].map(function (f) { return '<option value="' + f[0] + '"' + (f[0] === S.fm ? ' selected' : '') + '>' + esc((f[1] ? '' : '') + tr(f[2]) + (f[3] ? ' · ' + f[3] + '×' + f[4] : '')) + '</option>'; }).join('') + '</optgroup>';
+      return '<optgroup label="' + esc(g) + '">' + groups[g].map(function (f) { return '<option value="' + f[0] + '"' + (f[0] === S.fm ? ' selected' : '') + '>' + esc(tr(f[2]) + (f[3] ? ' · ' + f[3] + '×' + f[4] : '')) + '</option>'; }).join('') + '</optgroup>';
     }).join('') + '</select>';
-    var d = dims(S);
+    var d = dims(S), orient = d[0] === d[1] ? 'sq' : d[0] < d[1] ? 'port' : 'land', gl = S.gl || [];
     return '<div class="mp-field"><label>' + esc(tr('s_format')) + '</label>' + sel + '<p class="ds-note">' + esc(tr('s_dims', d[0], d[1])) + '</p></div>' +
-      (S.fm === 'custom' ? '<div class="ds-two"><div class="mp-field"><label>' + esc(tr('s_w')) + '</label><input class="text-input" type="number" inputmode="numeric" min="200" max="4000" data-cw value="' + S.cw + '"></div><div class="mp-field"><label>' + esc(tr('s_h')) + '</label><input class="text-input" type="number" inputmode="numeric" min="200" max="4000" data-ch value="' + S.ch + '"></div></div>' : '') +
+      '<div class="mp-field"><label>' + esc(tr('s_orient')) + '</label>' + seg(['port', 'land', 'sq'], orient, 'data-orient', function (v) { return tr('o_' + v); }) + '</div>' +
+      '<div class="mp-field"><label>' + esc(tr('s_custom_dim')) + '</label><div class="ds-two"><input class="text-input" type="number" inputmode="numeric" min="200" max="4000" data-cw aria-label="' + esc(tr('s_w')) + '" value="' + d[0] + '"><input class="text-input" type="number" inputmode="numeric" min="200" max="4000" data-ch aria-label="' + esc(tr('s_h')) + '" value="' + d[1] + '"></div></div>' +
       '<div class="mp-field"><label>' + esc(tr('s_guides')) + '</label>' + seg(['none', 'thirds', 'grid', 'center'], S.grid, 'data-grid', function (v) { return tr('gd_' + v); }) + '</div>' +
+      '<div class="tb-card"><h4>' + esc(tr('g_guides')) + '</h4><div class="ds-mini c3"><button type="button" data-gl="v">' + ic('plus') + esc(tr('g_add_v')) + '</button><button type="button" data-gl="h">' + ic('plus') + esc(tr('g_add_h')) + '</button><button type="button" data-gl="clear"' + (gl.length ? '' : ' disabled') + '>' + ic('close') + esc(tr('g_clear')) + '</button></div>' +
+      gl.map(function (g, i) { return '<div class="ds-two"><label class="ds-lbl">' + (g.t === 'v' ? esc(tr('g_add_v')) : esc(tr('g_add_h'))) + ' (%)</label><div class="tb-add"><input class="text-input" type="number" inputmode="decimal" min="0" max="100" step="0.5" data-glp="' + i + '" value="' + Math.round(g.p * 1000) / 10 + '"><button type="button" class="tb-mini alt" data-gl="rm" data-i="' + i + '" aria-label="' + esc(tr('l_del')) + '">' + ic('trash') + '</button></div></div>'; }).join('') +
+      '<p class="ds-note">' + esc(tr('g_note')) + '</p></div>' +
       '<div class="mp-field"><label>' + esc(tr('s_quality')) + '</label>' + seg(['1', '2'], String(qual || 2), 'data-qual', function (v) { return tr(v === '2' ? 'q_hi' : 'q_std'); }) + '<p class="ds-note">' + esc(tr('q_note')) + '</p></div>';
   }
   var IDEA_CATS = ['mot', 'quo', 'ad', 'slo', 'evt', 'cta'];
-  function layerLabel(el) { return el.t === 'text' ? (String(el.txt).replace(/\s+/g, ' ').trim().slice(0, 28) || tr('l_text')) : el.t === 'img' ? tr('l_image') : tr('sh_' + el.kind); }
+  var STICKERS = ['bar', 'badge', 'ticket', 'price', 'qr', 'check', 'glass', 'wave'];
+  /* taille à l'ajout : [largeur en fraction de la page, hauteur / largeur] */
+  var SHAPE_ADD = { line: [0.5, 0.025], rect: [0.42, 0.55], wave: [1, 0.2], arc: [1, 0.24], ribbon: [0.5, 0.2], tag: [0.44, 0.22], ticket: [0.48, 0.26], bubble: [0.44, 0.6], arrow: [0.4, 0.4], larrow: [0.46, 0.24], para: [0.44, 0.3], trap: [0.44, 0.36], rframe: [0.5, 1] };
+  /* cadres photo : [hauteur/largeur, masque, étiquette] */
+  var FRAME_PRE = [[1, 'none', '1:1'], [1.25, 'none', '4:5'], [0.5625, 'none', '16:9'], [1.7778, 'none', '9:16'], [1, 'circle', ''], [1, 'heart', ''], [1, 'hex', ''], [1, 'star', ''], [1.25, 'squircle', '']];
+  var FRAME_RATIOS = [[1, '1:1'], [1.25, '4:5'], [0.6667, '3:2'], [0.5625, '16:9'], [1.7778, '9:16']];
+  var CROP_PRE = [[1, '1:1'], [0.8, '4:5'], [1.5, '3:2'], [1.7778, '16:9'], [0.5625, '9:16']];
+  var ADJ_SLIDERS = [['ab', 'ad_b', -100, 100], ['ac', 'ad_c', -100, 100], ['as', 'ad_s', -100, 100], ['ah', 'ad_h', -180, 180], ['at', 'ad_t', -100, 100], ['ash', 'ad_sh', -100, 100], ['ahl', 'ad_hl', -100, 100], ['vg', 'ad_vg', 0, 100]];
+  function layerLabel(el) {
+    if (el.nm) return el.nm;
+    if (el.t === 'text') return String(el.txt).replace(/\s+/g, ' ').trim().slice(0, 28) || tr('l_text');
+    if (el.t === 'img') return tr(el.fr && !el.iid ? 'a_frame' : 'l_image');
+    if (el.t === 'icon') return tr('l_icon');
+    if (el.t === 'draw') return tr('l_draw');
+    return tr('sh_' + el.kind);
+  }
+  function layerIc(el) { return el.t === 'text' ? 'text' : el.t === 'img' ? 'image' : el.t === 'icon' ? 'sticker' : el.t === 'draw' ? 'brush' : 'shape'; }
+  function iconSvg(id) {
+    var def = ICON_LIB[id] || [];
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + def.map(function (it) { return '<path d="' + it[0] + '" fill="' + (it[1] === 'w' ? '#ffffff' : it[1] === 'k' ? '#14263f' : 'currentColor') + '"' + (it[1] === 'b' ? ' opacity=".45"' : '') + '/>'; }).join('') + '</svg>';
+  }
+  function mbtn(attr, icn, lab, extra) { return '<button type="button" ' + attr + (extra || '') + ' title="' + esc(tr(lab)) + '" aria-label="' + esc(tr(lab)) + '">' + ic(icn) + '</button>'; }
+
+  /* ---- panneau « Éléments » : ajouter du texte, une photo, un cadre photo, une forme */
   function elsPanelHtml(S, selId, ideaCat) {
-    var addRow = '<div class="ds-grid"><button type="button" data-add="text">' + esc(tr('a_text')) + '</button><button type="button" data-add="img">' + esc(tr('a_image')) + '</button><button type="button" data-add="shape">' + esc(tr('a_shape')) + '</button></div>' +
-      '<input type="file" accept="image/*" data-addimg hidden>';
-    var presets = '<div class="ds-tags">' + Object.keys(TXT_PRESETS).map(function (k) { return '<button type="button" data-preset="' + k + '">' + esc(tr('t_' + k)) + '</button>'; }).join('') + '</div>';
-    var shapes = '<div class="ds-tags" data-shapes hidden>' + SHAPE_KINDS.map(function (k) { return '<button type="button" data-shape="' + k + '">' + esc(tr('sh_' + k)) + '</button>'; }).join('') + '</div>';
+    var add = '<div class="ds-grid">' + [['text', 'text', 't_text'], ['img', 'image', 'l_image'], ['frame', 'framei', 'a_frame']].map(function (a) { return '<button type="button" data-add="' + a[0] + '">' + ic(a[1]) + '<span>' + esc(tr(a[2])) + '</span></button>'; }).join('') + '</div><input type="file" accept="image/*" data-addimg hidden>' +
+      '<p class="ds-note">' + esc(tr('e_hint')) + '</p>';
+    var presets = '<div class="tb-card"><h4>' + esc(tr('s_quick')) + '</h4><div class="ds-tags">' + Object.keys(TXT_PRESETS).map(function (k) { return '<button type="button" data-preset="' + k + '">' + esc(tr('t_' + k)) + '</button>'; }).join('') + '</div></div>';
+    var frames = '<div class="tb-card"><h4>' + esc(tr('s_frames')) + '</h4><div class="ds-tags">' + FRAME_PRE.map(function (f) { return '<button type="button" data-frame="' + f[0] + '|' + f[1] + '">' + esc(f[1] === 'none' ? f[2] : tr('mk_' + f[1])) + (f[1] !== 'none' && f[0] !== 1 ? ' ' + (f[0] === 1.25 ? '4:5' : '') : '') + '</button>'; }).join('') + '</div></div>';
+    var shapes = '<div class="tb-card"><h4>' + esc(tr('s_shapes')) + '</h4><div class="ds-shp">' + SHAPE_KINDS.map(function (k) { return '<button type="button" data-shape="' + k + '" aria-label="' + esc(tr('sh_' + k)) + '" title="' + esc(tr('sh_' + k)) + '"><canvas width="64" height="64" data-shpt="' + k + '"></canvas></button>'; }).join('') + '</div></div>';
     var ideas = '<div class="tb-card"><h4>' + esc(tr('s_ideas')) + '</h4><div class="ds-tags">' + IDEA_CATS.map(function (c) { return '<button type="button" data-idc="' + c + '" class="' + (c === ideaCat ? 'on' : '') + '">' + esc(tr('i_' + c)) + '</button>'; }).join('') + '</div>' +
       [1, 2, 3, 4].map(function (n) { return '<button type="button" class="ds-idea" data-idea="' + ideaCat + n + '">' + esc(tr('id_' + ideaCat + n)) + '</button>'; }).join('') + '</div>';
-    var rows = S.els.slice().reverse().map(function (el, ri) {
-      var i = S.els.length - 1 - ri;
-      return '<div class="ds-lay' + (el.id === selId ? ' on' : '') + (el.hide ? ' off' : '') + '"><button type="button" class="nm" data-lay="select" data-id="' + el.id + '">' + ic(el.t === 'text' ? 'text' : el.t === 'img' ? 'image' : 'shape') + '<span>' + esc(layerLabel(el)) + '</span></button>' +
-        '<button type="button" class="sm" data-lay="up" data-id="' + el.id + '" aria-label="' + esc(tr('l_up')) + '"' + (i === S.els.length - 1 ? ' disabled' : '') + '>' + ic('up') + '</button>' +
-        '<button type="button" class="sm" data-lay="down" data-id="' + el.id + '" aria-label="' + esc(tr('l_down')) + '"' + (i === 0 ? ' disabled' : '') + '>' + ic('down') + '</button>' +
-        '<button type="button" class="sm' + (el.hide ? ' on' : '') + '" data-lay="hide" data-id="' + el.id + '" aria-label="' + esc(tr('l_hide')) + '">' + ic(el.hide ? 'eyeoff' : 'eye') + '</button>' +
-        '<button type="button" class="sm' + (el.lock ? ' on' : '') + '" data-lay="lock" data-id="' + el.id + '" aria-label="' + esc(tr('l_lock')) + '">' + ic(el.lock ? 'lock' : 'unlock') + '</button>' +
-        '<button type="button" class="sm" data-lay="dup" data-id="' + el.id + '" aria-label="' + esc(tr('l_dup')) + '">' + ic('copy') + '</button>' +
-        '<button type="button" class="sm" data-lay="del" data-id="' + el.id + '" aria-label="' + esc(tr('l_del')) + '">' + ic('trash') + '</button></div>';
+    return add + presets + frames + shapes + ideas;
+  }
+  /* ---- panneau « Icônes » : composants prêts + bibliothèque d'icônes vectorielles */
+  function icoPanelHtml(group) {
+    var g = ICON_GROUPS.filter(function (x) { return x[0] === group; })[0] || ICON_GROUPS[0];
+    return '<div class="tb-card"><h4>' + esc(tr('s_comp')) + '</h4><div class="ds-stk">' + STICKERS.map(function (k) { return '<button type="button" data-stk="' + k + '" aria-label="' + esc(tr('st_' + k)) + '" title="' + esc(tr('st_' + k)) + '"><canvas width="420" height="252" data-stkt="' + k + '"></canvas></button>'; }).join('') + '</div></div>' +
+      '<div class="tb-card"><h4>' + esc(tr('s_icons')) + '</h4>' + seg(ICON_GROUPS.map(function (x) { return x[0]; }), g[0], 'data-icg', function (v) { return tr('ig_' + v); }) +
+      '<div class="ds-icg">' + g[1].map(function (id) { return '<button type="button" data-ico="' + id + '" aria-label="' + esc(tr('ig_' + g[0]) + ' · ' + id) + '">' + iconSvg(id) + '</button>'; }).join('') + '</div></div>';
+  }
+  /* ---- panneau « Dessin » */
+  function drwPanelHtml(st) {
+    var tools = [['brush', 'brush', 'd_brush'], ['marker', 'brush', 'd_marker'], ['erase', 'eraser', 'd_erase'], ['pen', 'pen', 'd_pen'], ['wand', 'wand', 'd_wand']];
+    var h = '<p class="ds-note">' + esc(tr('d_tip')) + '</p><div class="tb-card"><h4>' + esc(tr('d_tools')) + '</h4><div class="ds-mini c3">' + tools.map(function (t) { return '<button type="button" data-tool="' + t[0] + '" class="' + (st.tool === t[0] ? 'on' : '') + '" aria-pressed="' + (st.tool === t[0]) + '">' + ic(t[1]) + esc(tr(t[2])) + '</button>'; }).join('') + '</div>';
+    if (st.tool === 'brush' || st.tool === 'marker' || st.tool === 'pen' || st.tool === 'erase') {
+      h += slider('brush.w', 'd_size', 2, 120, 1, st.brush.w);
+      if (st.tool !== 'erase') h += slider('brush.o', 's_opacity', 5, 100, 1, st.brush.o) + swatches('data-bcol', st.brush.c) + colorInput('brush.c', 's_color', hexOk(st.brush.c, '#e63946'));
+    }
+    if (st.tool === 'pen') {
+      h += '<div class="ds-mini c3"><button type="button" data-pen="finish"' + (st.pts < 3 ? ' disabled' : '') + '>' + ic('check') + esc(tr('d_finish')) + '</button><button type="button" data-pen="undo"' + (st.pts < 1 ? ' disabled' : '') + '>' + ic('undo2') + esc(tr('d_undo_pt')) + '</button><button type="button" data-pen="cancel"' + (st.pts < 1 ? ' disabled' : '') + '>' + ic('close') + esc(tr('d_cancel')) + '</button></div>';
+    }
+    if (st.tool === 'wand') h += '<p class="ds-note">' + esc(tr('d_wand_hint')) + '</p>' + slider('wandTol', 'd_wand_tol', 5, 80, 1, st.wandTol);
+    h += '</div><div class="ds-mini c3" style="grid-template-columns:repeat(2,1fr)"><button type="button" data-dr="new">' + ic('plus') + esc(tr('d_new')) + '</button><button type="button" data-dr="clear">' + ic('trash') + esc(tr('d_clear')) + '</button></div>';
+    return h;
+  }
+  /* ---- panneau « Calques » */
+  function layPanelHtml(S, selId, msel, renId) {
+    var gids = [], rows;
+    S.els.forEach(function (e) { if (e.gid && gids.indexOf(e.gid) < 0) gids.push(e.gid); });
+    var set = msel.length ? msel : (selId ? [selId] : []), nSel = set.length, anyG = set.some(function (id) { var e = S.els.filter(function (x) { return x.id === id; })[0]; return e && e.gid; });
+    rows = S.els.slice().reverse().map(function (el) {
+      var gi = el.gid ? gids.indexOf(el.gid) + 1 : 0, ck = msel.indexOf(el.id) >= 0;
+      return '<div class="ds-lay' + (el.id === selId ? ' on' : '') + (el.hide ? ' off' : '') + '" data-lid="' + el.id + '">' +
+        '<button type="button" class="hd" data-lhd="' + el.id + '" aria-label="' + esc(tr('l_drag')) + '" title="' + esc(tr('l_drag')) + '">' + ic('drag') + '</button>' +
+        '<input type="checkbox" class="ck" data-lck="' + el.id + '"' + (ck ? ' checked' : '') + ' aria-label="' + esc(tr('l_pick')) + '">' +
+        (gi ? '<span class="gt" title="' + esc(tr('l_grp')) + '">G' + gi + '</span>' : '') +
+        (renId === el.id ? '<input class="rn" data-rn="' + el.id + '" maxlength="40" value="' + esc(layerLabel(el)) + '" aria-label="' + esc(tr('l_rename')) + '">'
+          : '<button type="button" class="nm" data-lay="select" data-id="' + el.id + '">' + ic(layerIc(el)) + '<span>' + esc(layerLabel(el)) + '</span></button>') +
+        mbtn('class="sm' + (el.hide ? ' on' : '') + '" data-lay="hide" data-id="' + el.id + '"', el.hide ? 'eyeoff' : 'eye', 'l_hide') +
+        mbtn('class="sm' + (el.lock ? ' on' : '') + '" data-lay="lock" data-id="' + el.id + '"', el.lock ? 'lock' : 'unlock', 'l_lock') +
+        mbtn('class="sm" data-lay="ren" data-id="' + el.id + '"', 'pencil', 'l_rename') +
+        mbtn('class="sm" data-lay="dup" data-id="' + el.id + '"', 'copy', 'l_dup') +
+        mbtn('class="sm" data-lay="del" data-id="' + el.id + '"', 'trash', 'l_del') + '</div>';
     }).join('');
-    return addRow + shapes + '<div class="mp-field"><label>' + esc(tr('s_quick')) + '</label>' + presets + '</div>' + '<div class="mp-field"><label>' + esc(tr('s_layers')) + '</label>' + (rows || '<p class="ds-note">' + esc(tr('l_none')) + '</p>') + '</div>' + ideas;
+    var top = '<div class="ds-mini"><button type="button" data-grp="group"' + (nSel < 2 ? ' disabled' : '') + '>' + ic('group') + esc(tr('l_group')) + '</button><button type="button" data-grp="ungroup"' + (!anyG ? ' disabled' : '') + '>' + ic('ungroup') + esc(tr('l_ungroup')) + '</button>' +
+      '<button type="button" data-grp="dup"' + (!nSel ? ' disabled' : '') + '>' + ic('copy') + esc(tr('l_dup')) + '</button><button type="button" data-grp="del"' + (!nSel ? ' disabled' : '') + '>' + ic('trash') + esc(tr('l_del')) + '</button></div>' +
+      '<div class="ds-mini c8" role="group" aria-label="' + esc(tr('l_align')) + '">' + [['l', 'alL', 'al_left'], ['c', 'alC', 'al_center'], ['r', 'alR', 'al_right'], ['t', 'alT', 'al_top'], ['m', 'alM', 'al_middle'], ['b', 'alB', 'al_bottom']].map(function (a) { return mbtn('data-lal="' + a[0] + '"' + (nSel < 2 ? ' disabled' : ''), a[1], a[2]); }).join('') +
+      mbtn('data-ldist="h"' + (nSel < 3 ? ' disabled' : ''), 'dH', 'l_distH') + mbtn('data-ldist="v"' + (nSel < 3 ? ' disabled' : ''), 'dV', 'l_distV') + '</div>';
+    return '<p class="ds-note">' + esc(tr('l_hint')) + '</p>' + top + '<div class="mp-field"><label>' + esc(tr('s_layers')) + ' · ' + esc(tr('l_n', S.els.length)) + '</label><div id="ds-laylist">' + (rows || '<p class="ds-note">' + esc(tr('l_none')) + '</p>') + '</div></div>';
+  }
+  /* ---- blocs de réglages réutilisables */
+  function shadowCard(el) {
+    return '<div class="tb-card"><h4>' + esc(tr('s_shc')) + '</h4>' + check('sh', 's_shadow', el.sh) +
+      (el.sh ? colorInput('shc', 's_sh_col', hexOk(el.shc, '#000000')) + slider('sha', 's_sh_op', 5, 100, 1, el.sha == null ? 45 : el.sha) + slider('shb', 's_sh_blur', 0, 100, 1, el.shb == null ? (el.t === 'text' ? 22 : 4) : el.shb) + slider('shx', 's_sh_x', -50, 50, 1, el.shx || 0) + slider('shy', 's_sh_y', -50, 50, 1, el.shy == null ? (el.t === 'text' ? 7 : 1.2) : el.shy) : '') + '</div>';
+  }
+  function gradBlock(el) {
+    return check('grad', 's_grad', !!el.col2) + (el.col2 ? colorInput('col2', 's_col2', el.col2) + check('col3on', 's_col3_on', !!el.col3) + (el.col3 ? colorInput('col3', 's_col3', el.col3) : '') +
+      '<div class="mp-field"><label>' + esc(tr('s_gtype')) + '</label>' + seg(['l', 'r'], el.gt === 'r' ? 'r' : 'l', 'data-ks="gt" data-v', function (v) { return tr('gt_' + v); }) + '</div>' + (el.gt === 'r' ? '' : slider('ga', 's_angle', 0, 360, 5, el.ga)) : '');
+  }
+  function shapeGrid(cur) {
+    return '<div class="ds-shp">' + SHAPE_KINDS.map(function (k) { return '<button type="button" data-ks="kind" data-v="' + k + '" class="' + (k === cur ? 'on' : '') + '" aria-label="' + esc(tr('sh_' + k)) + '" title="' + esc(tr('sh_' + k)) + '"><canvas width="64" height="64" data-shpt="' + k + '"></canvas></button>'; }).join('') + '</div>';
   }
   /* Réglages de l'élément choisi. */
-  function setPanelHtml(S, el, cat, simple) {
+  function setPanelHtml(S, el, cat, simple, uiSt) {
     if (!el) return '<p class="ds-note">' + esc(tr('s_none')) + '</p>';
+    uiSt = uiSt || {};
     var out = '', pos = '<div class="mp-field"><label>' + esc(tr('s_place')) + '</label><div class="ds-grid">' +
       ['top', 'middle', 'bottom', 'left', 'center', 'right'].map(function (k) { return '<button type="button" data-al="' + k + '">' + esc(tr('al_' + k)) + '</button>'; }).join('') + '</div></div>' +
       slider('x', 's_posx', 0, 100, 1, el.x, { sc: 100 }) + slider('y', 's_posy', 0, 100, 1, el.y, { sc: 100 });
     var common = slider('op', 's_opacity', 5, 100, 1, el.op) + slider('rot', 's_rot', -180, 180, 1, el.rot, { unit: '°' }) +
       '<div class="ds-grid">' + [0, 90, 180, 270, -30, 30].map(function (d) { return '<button type="button" data-rot="' + d + '">' + (d === 0 ? esc(tr('s_straight')) : (d > 0 ? '+' : '') + d + '°') + '</button>'; }).join('') + '</div>' +
       '<div class="tb-seg sm"><button type="button" data-flip="x" class="' + (el.flip === 'x' ? 'on' : '') + '">' + esc(tr('s_flipx')) + '</button><button type="button" data-flip="y" class="' + (el.flip === 'y' ? 'on' : '') + '">' + esc(tr('s_flipy')) + '</button></div>';
-    var acts = '<div class="ds-bar">' + [['front', 'up'], ['back', 'down'], ['dup', 'copy'], ['lock', el.lock ? 'lock' : 'unlock'], ['del', 'trash']].map(function (a) { return '<button type="button" class="ds-ib' + (a[0] === 'lock' && el.lock ? ' on' : '') + '" data-act="' + a[0] + '">' + ic(a[1]) + esc(tr('l_' + (a[0] === 'front' ? 'front' : a[0] === 'back' ? 'back' : a[0]))) + '</button>'; }).join('') + '</div>';
+    var acts = '<div class="ds-bar">' + [['front', 'up'], ['back', 'down'], ['dup', 'copy'], ['lock', el.lock ? 'lock' : 'unlock'], ['del', 'trash']].map(function (a) { return '<button type="button" class="ds-ib' + (a[0] === 'lock' && el.lock ? ' on' : '') + '" data-act="' + a[0] + '">' + ic(a[1]) + esc(tr('l_' + a[0])) + '</button>'; }).join('') + '</div>';
+    var posCard = '<div class="tb-card"><h4>' + esc(tr('s_pos')) + '</h4>' + pos + common + '</div>';
     if (el.t === 'text') {
       out += '<div class="mp-field"><label for="ds-txt">' + esc(tr('s_text')) + '</label><textarea id="ds-txt" class="text-input" rows="3" maxlength="600" data-ktxt>' + esc(el.txt) + '</textarea></div>' +
         '<div class="tb-card"><h4>' + esc(tr('s_font')) + '</h4>' + fontPickerHtml(el, cat) +
-        '<div class="tb-seg sm"><button type="button" data-tg="b" class="' + (el.b ? 'on' : '') + '" aria-pressed="' + !!el.b + '">' + esc(tr('s_bold')) + '</button><button type="button" data-tg="i" class="' + (el.i ? 'on' : '') + '" aria-pressed="' + !!el.i + '">' + esc(tr('s_italic')) + '</button><button type="button" data-tg="up" class="' + (el.up ? 'on' : '') + '" aria-pressed="' + !!el.up + '">' + esc(tr('s_upper')) + '</button><button type="button" data-tg="vert" class="' + (el.vert ? 'on' : '') + '" aria-pressed="' + !!el.vert + '">' + esc(tr('s_vert')) + '</button></div>' +
+        '<div class="tb-seg sm">' + [['b', 's_bold'], ['i', 's_italic'], ['ul', 's_under'], ['up', 's_upper'], ['vert', 's_vert']].map(function (t) { return '<button type="button" data-tg="' + t[0] + '" class="' + (el[t[0]] ? 'on' : '') + '" aria-pressed="' + !!el[t[0]] + '">' + esc(tr(t[1])) + '</button>'; }).join('') + '</div>' +
         slider('sz', 's_size', 1, 60, 0.5, el.sz) + '<div class="mp-field"><label>' + esc(tr('s_align')) + '</label>' + seg(['l', 'c', 'r'], el.al, 'data-ks="al" data-v', function (v) { return tr('a_' + v); }) + '</div>' +
-        slider('ls', 's_space', -5, 60, 1, el.ls) + slider('lh', 's_line', 80, 220, 1, el.lh) + slider('w', 's_width', 10, 150, 1, el.w, { sc: 100 }) + '<div class="mp-field"><label>' + esc(tr('s_wrap')) + '</label>' + seg(['auto', 'one', 'fit'], el.wm || 'auto', 'data-ks="wm" data-v', function (v) { return tr('wm_' + v); }) + '<p class="ds-note">' + esc(tr('s_wrap_hint')) + '</p></div>' + slider('curve', 's_curve', -100, 100, 1, el.curve) + '</div>' +
-        '<div class="tb-card"><h4>' + esc(tr('s_color')) + '</h4>' + swatches('data-sw="col" data-v', el.col) + colorInput('col', 's_color', el.col) + check('grad', 's_grad', !!el.col2) + (el.col2 ? colorInput('col2', 's_col2', el.col2) + slider('ga', 's_angle', 0, 360, 5, el.ga) : '') +
-        check('sh', 's_shadow', el.sh) + slider('ol', 's_outline', 0, 12, 0.5, el.ol) + (el.ol ? colorInput('oc', 's_outline_col', el.oc) : '') + '</div>' +
-        '<div class="tb-card"><h4>' + esc(tr('s_fxt')) + '</h4><div class="ds-tags">' + Object.keys(TXT_FX).map(function (k) { return '<button type="button" data-tfx="' + k + '">' + esc(tr('fx_' + k === 'fx_d3' ? 'fx_3d' : 'fx_' + k)) + '</button>'; }).join('') + '</div>' +
+        slider('ls', 's_space', -5, 60, 1, el.ls) + slider('lh', 's_line', 80, 220, 1, el.lh) + slider('w', 's_width', 10, 150, 1, el.w, { sc: 100 }) + (el.al !== 'c' ? check('bx', 's_boxal', el.bx) : '') + '<div class="mp-field"><label>' + esc(tr('s_wrap')) + '</label>' + seg(['auto', 'one', 'fit'], el.wm || 'auto', 'data-ks="wm" data-v', function (v) { return tr('wm_' + v); }) + '<p class="ds-note">' + esc(tr('s_wrap_hint')) + '</p></div>' +
+        slider('curve', 's_curve', -100, 100, 1, el.curve) + slider('skx', 's_skx', -45, 45, 1, el.skx || 0, { unit: '°' }) + slider('sky', 's_sky', -45, 45, 1, el.sky || 0, { unit: '°' }) + slider('sty', 's_sty', 50, 300, 5, el.sty || 100, { unit: '%' }) + '</div>' +
+        '<div class="tb-card"><h4>' + esc(tr('s_color')) + '</h4>' + swatches('data-sw="col" data-v', el.col) + colorInput('col', 's_color', el.col) + gradBlock(el) +
+        slider('ol', 's_outline', 0, 12, 0.5, el.ol) + (el.ol ? colorInput('oc', 's_outline_col', el.oc) : '') + '</div>' + shadowCard(el) +
+        '<div class="tb-card"><h4>' + esc(tr('s_fxt')) + '</h4><div class="ds-tags">' + Object.keys(TXT_FX).map(function (k) { return '<button type="button" data-tfx="' + k + '">' + esc(tr('fx_' + (k === 'd3' ? '3d' : k))) + '</button>'; }).join('') + '</div>' +
         check('hlon', 's_hl', !!el.hl) + (el.hl ? swatches('data-sw="hl" data-v', el.hl) + colorInput('hl', 's_hl_col', el.hl) + slider('hlr', 's_hl_round', 0, 100, 1, el.hlr == null ? 30 : el.hlr) + slider('hlp', 's_hl_pad', 0, 100, 1, el.hlp == null ? 30 : el.hlp) : '') +
         check('glon', 's_glow', !!el.gl) + (el.gl ? colorInput('gl', 's_glow_col', el.gl) + slider('gs', 's_glow_size', 5, 100, 1, el.gs || 30) : '') +
         check('lshon', 's_lsh', !!el.lsh) + (el.lsh ? colorInput('lsh', 's_lsh_col', el.lsh) + slider('lsl', 's_lsh_len', 5, 100, 1, el.lsl || 40) : '') +
-        check('ho', 's_hollow', !!el.ho) + check('gx', 's_glitch', !!el.gx) + '</div>' +
-        '<div class="tb-card"><h4>' + esc(tr('s_pos')) + '</h4>' + pos + common + '</div>' + acts;
+        check('ho', 's_hollow', !!el.ho) + check('gx', 's_glitch', !!el.gx) + '</div>' + posCard + acts;
     } else if (el.t === 'img') {
-      var cr = el.crop || {};
-      out += '<div class="tb-card"><h4>' + esc(tr('l_image')) + '</h4>' + slider('w', 's_width', 5, 150, 1, el.w, { sc: 100 }) + slider('rad', 's_round', 0, 100, 1, el.rad) +
-        slider('crop.l', 's_crop_l', 0, 45, 1, cr.l || 0) + slider('crop.r', 's_crop_r', 0, 45, 1, cr.r || 0) + slider('crop.t', 's_crop_t', 0, 45, 1, cr.t || 0) + slider('crop.b', 's_crop_b', 0, 45, 1, cr.b || 0) +
-        slider('bw', 's_border', 0, 20, 1, el.bw) + (el.bw ? colorInput('bc', 's_border_col', el.bc) : '') + check('sh', 's_shadow', el.sh) + '</div>' +
-        '<div class="tb-card"><h4>' + esc(tr('s_filter')) + '</h4>' + seg(IMG_FLT_IDS, el.fl || 'none', 'data-ks="fl" data-v', function (v) { return tr('fl_' + v); }) + slider('bl', 's_blur', 0, 20, 1, el.bl || 0) + '</div>' +
-        '<div class="tb-card"><h4>' + esc(tr('s_pos')) + '</h4>' + pos + common + '</div>' + acts;
+      var cr = el.crop || {}, hasMask = el.mk && el.mk !== 'none', frame = !!el.fr;
+      out += '<div class="tb-card"><h4>' + esc(tr(frame && !el.iid ? 'a_frame' : 'l_image')) + '</h4>' +
+        '<div class="ds-mini" style="grid-template-columns:repeat(2,1fr)"><label class="tb-file"><input type="file" accept="image/*" data-repimg>' + esc(tr(el.iid ? 's_replace' : 'a_image')) + '</label>' + (frame && el.iid ? '<button type="button" data-clrframe="1">' + ic('close') + esc(tr('s_rm_photo')) + '</button>' : '') + '</div>' +
+        slider('w', 's_width', 5, 150, 1, el.w, { sc: 100 }) + (hasMask ? '' : slider('rad', 's_round', 0, 100, 1, el.rad)) +
+        (frame ? '<div class="mp-field"><label>' + esc(tr('s_fr_ratio')) + '</label>' + seg(FRAME_RATIOS.map(function (r) { return String(r[0]); }), String(Math.round(el.fr * 10000) / 10000), 'data-ratio', function (v) { var f = FRAME_RATIOS.filter(function (r) { return String(r[0]) === v; })[0]; return f ? f[1] : v; }) + '</div>' +
+          (el.iid ? slider('fz', 's_fr_zoom', 100, 300, 1, el.fz || 100) + slider('fx', 's_fr_x', -50, 50, 1, el.fx || 0) + slider('fy', 's_fr_y', -50, 50, 1, el.fy || 0) : '')
+          : '<div class="mp-field"><label>' + esc(tr('s_crop_pre')) + '</label><div class="ds-tags"><button type="button" data-crp="0">' + esc(tr('cr_free')) + '</button>' + CROP_PRE.map(function (r) { return '<button type="button" data-crp="' + r[0] + '">' + r[1] + '</button>'; }).join('') + '</div></div>' +
+          slider('crop.l', 's_crop_l', 0, 45, 1, cr.l || 0) + slider('crop.r', 's_crop_r', 0, 45, 1, cr.r || 0) + slider('crop.t', 's_crop_t', 0, 45, 1, cr.t || 0) + slider('crop.b', 's_crop_b', 0, 45, 1, cr.b || 0)) +
+        slider('bw', 's_border', 0, 20, 1, el.bw) + (el.bw ? colorInput('bc', 's_border_col', el.bc) : '') + '</div>' +
+        '<div class="tb-card"><h4>' + esc(tr('s_mask')) + '</h4><div class="tb-seg sm" role="group">' + MASK_KINDS.map(function (m) { return '<button type="button" data-ks="mk" data-v="' + m + '" class="' + ((el.mk || 'none') === m ? 'on' : '') + '" aria-pressed="' + ((el.mk || 'none') === m) + '">' + esc(tr('mk_' + m)) + '</button>'; }).join('') + '</div>' +
+        '<label class="ds-lbl">' + esc(tr('s_fade')) + '</label><div class="tb-seg sm" role="group"><button type="button" data-fade="none" class="' + (!el.fd ? 'on' : '') + '">' + esc(tr('fd_none')) + '</button>' + FADE_DIRS.map(function (d) { return '<button type="button" data-fade="' + d + '" class="' + (el.fd && (el.fdd || 'b') === d ? 'on' : '') + '">' + esc(tr('fd_' + d)) + '</button>'; }).join('') + '</div>' +
+        (el.fd ? slider('fd', 's_fade_len', 5, 100, 1, el.fd) : '') + '</div>' +
+        '<div class="tb-card"><h4>' + esc(tr('s_filter')) + '</h4>' + seg(IMG_FLT_IDS, el.fl || 'none', 'data-ks="fl" data-v', function (v) { return tr('fl_' + v); }) + '</div>' +
+        '<div class="tb-card"><h4>' + esc(tr('s_adjust')) + '</h4>' + ADJ_SLIDERS.map(function (a) { return slider(a[0], a[1], a[2], a[3], 1, el[a[0]] || 0); }).join('') +
+        slider('sp', 'ad_sp', 0, 100, 1, el.sp || 0, { sc: 100 }) + slider('bl', 's_blur', 0, 20, 1, el.bl || 0) + '<button type="button" class="tb-mini alt" data-adreset="1">' + esc(tr('ad_reset')) + '</button></div>' +
+        (el.iid ? '<div class="tb-card"><h4>' + esc(tr('s_autobg')) + '</h4><div class="ds-mini" style="grid-template-columns:repeat(2,1fr)"><button type="button" data-bgauto="1">' + ic('wand') + esc(tr('s_autobg')) + '</button><button type="button" data-tool="wand">' + ic('wand') + esc(tr('d_wand')) + '</button></div>' + slider('wandTol', 'd_wand_tol', 5, 80, 1, uiSt.wandTol || 30) + '<p class="ds-note">' + esc(tr('s_autobg_note')) + '</p></div>' : '') +
+        shadowCard(el) + posCard + acts;
+    } else if (el.t === 'icon') {
+      var gg = ICON_GROUPS.filter(function (x) { return x[0] === (uiSt.icoGroup || 'contact'); })[0] || ICON_GROUPS[0];
+      out += '<div class="tb-card"><h4>' + esc(tr('l_icon')) + '</h4>' + slider('w', 's_width', 2, 150, 1, el.w, { sc: 100 }) + swatches('data-sw="col" data-v', el.col) + colorInput('col', 's_color', el.col) + gradBlock(el) + '</div>' +
+        '<div class="tb-card"><h4>' + esc(tr('s_icon_pick')) + '</h4>' + seg(ICON_GROUPS.map(function (x) { return x[0]; }), gg[0], 'data-icg', function (v) { return tr('ig_' + v); }) +
+        '<div class="ds-icg">' + gg[1].map(function (id) { return '<button type="button" data-icset="' + id + '" class="' + (id === el.ic ? 'on' : '') + '" aria-label="' + esc(id) + '">' + iconSvg(id) + '</button>'; }).join('') + '</div></div>' + shadowCard(el) + posCard + acts;
+    } else if (el.t === 'draw') {
+      out += '<p class="ds-note">' + esc(tr('s_draw_edit')) + '</p><div class="tb-card"><h4>' + esc(tr('l_draw')) + '</h4>' + slider('op', 's_opacity', 5, 100, 1, el.op) + '</div>' + acts;
     } else {
-      out += '<div class="tb-card"><h4>' + esc(tr('sh_' + el.kind)) + '</h4>' + seg(SHAPE_KINDS, el.kind, 'data-ks="kind" data-v', function (v) { return tr('sh_' + v); }) +
-        slider('w', 's_width', 2, 150, 1, el.w, { sc: 100 }) + slider('h', 's_height', 1, 150, 1, el.h, { sc: 100 }) + (el.kind === 'rect' ? slider('rad', 's_round', 0, 100, 1, el.rad) : '') +
-        swatches('data-sw="col" data-v', el.col) + colorInput('col', 's_color', el.col) + check('grad', 's_grad', !!el.col2) + (el.col2 ? colorInput('col2', 's_col2', el.col2) + slider('ga', 's_angle', 0, 360, 5, el.ga) : '') +
-        (el.kind === 'ring' ? slider('bw', 's_border', 1, 40, 1, el.bw || 6) : slider('bw', 's_border', 0, 20, 1, el.bw)) + (el.bw && el.kind !== 'ring' ? colorInput('bc', 's_border_col', el.bc) : '') + check('sh', 's_shadow', el.sh) + '</div>' +
-        '<div class="tb-card"><h4>' + esc(tr('s_pos')) + '</h4>' + pos + common + '</div>' + acts;
+      var wavy = el.kind === 'wave' || el.kind === 'arc';
+      out += '<div class="tb-card"><h4>' + esc(tr('sh_' + el.kind)) + '</h4>' + (el.kind === 'poly' ? '' : shapeGrid(el.kind)) +
+        slider('w', 's_width', 2, 200, 1, el.w, { sc: 100 }) + slider('h', 's_height', 1, 200, 1, el.h, { sc: 100 }) + (el.kind === 'rect' ? slider('rad', 's_round', 0, 100, 1, el.rad) : '') + (wavy ? slider('rad', 's_wave_h', 5, 100, 1, el.rad || (el.kind === 'wave' ? 40 : 35)) : '') +
+        swatches('data-sw="col" data-v', el.col) + colorInput('col', 's_color', el.col) + gradBlock(el) +
+        (el.kind === 'ring' || el.kind === 'rframe' ? slider('bw', 's_border', 1, 40, 1, el.bw || 6) : slider('bw', 's_border', 0, 20, 1, el.bw)) + (el.bw && el.kind !== 'ring' ? colorInput('bc', 's_border_col', el.bc) : '') + '</div>' + shadowCard(el) + posCard + acts;
     }
     return out;
   }
@@ -1292,10 +3091,11 @@
     if (o.h) Object.keys(o.h).forEach(function (k) { H[k] = o.h[k]; });
     injectCss();
     var simple = o.mode === 'bio', KEY = simple ? 'bio' : 'poster';
-    var S, imgs = {}, srcs = {}, bgImgVer = 0, sel = null, tab = simple ? 'set' : 'tpl', cat = 'se', ideaCat = 'mot', hist = [], hpos = -1, guides = [], bgCv = null, bgKey = '', raf = 0, saveT = 0, drag = null, touched = false, curPrj = '', projName = '';
+    var S, imgs = {}, srcs = {}, bgImgVer = 0, sel = null, tab = simple ? 'set' : 'tpl', cat = 'se', ideaCat = 'mot', bgCat = 'gr', hist = [], hpos = -1, guides = [], bgCv = null, bgKey = '', raf = 0, saveT = 0, drag = null, touched = false, curPrj = '', projName = '';
     var mc = mkCanvas(2, 2).getContext('2d'), cv, panel, bar, panelDirty = false, W0 = 1080, H0 = 1080;
     var ph = { mode: 'bg', q: '', list: [], msg: '', busy: false };
-    var tplCat = 'all', off = { st: 'idle', list: [], admin: false }, curTpl = '', qual = 2, tplTitle = '', tplCatSel = 'social', admBusy = false, admList = null;
+    var zoom = 1, handMode = false, snapOn = true, rulOn = false, tool = 'sel', brush = { c: '#e63946', w: 14, o: 100, k: 'brush' }, penPts = [], msel = [], ptrs = {}, pinch = null, wandTol = 30, renId = '', elsSub = 'add', icoGroup = 'contact', penClose = true, vp = null;
+    var tplCat = 'all', off = { st: 'idle', list: [], admin: false }, curTpl = '', qual = 2, tplTitle = '', tplCatSel = 'pub', admBusy = false, admList = null, admCats = [], admPrem = false, admPrice = '', admDesc = '', admCatNew = '', admPrev = null, admMode = 'draw', admSyncCat = false, dlg = null;
     function newScene() {
       var t = simple ? { fm: 'ig_sq', bgi: 12, dc: 'none', dcc: '', els: [newText({ txt: tr('ph_bio'), f: 'lora', b: true, sz: 7.5, col: '#ffffff', y: 0.5, w: 0.82 })] } : buildTpl('hi');
       var s = { fm: t.fm || 'ig_post', cw: 1080, ch: 1080, bg: bgClean(PRESETS[t.bgi]), bgi: t.bgi, bgHas: false, dc: t.dc, dcc: t.dcc, els: t.els, grid: 'none' };
@@ -1323,7 +3123,7 @@
       var pd = previewDims(), w = pd[0], h = pd[1];
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       var c = cv.getContext('2d'); c.clearRect(0, 0, w, h);
-      drawScene(c, w, h, S, imgs, ensureBg(w, h));
+      EDIT = true; try { drawScene(c, w, h, S, imgs, ensureBg(w, h)); } finally { EDIT = false; }
       var k = kk(), i;
       if (S.grid !== 'none') {
         c.save(); c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 1 * k; c.setLineDash([6 * k, 5 * k]); c.beginPath();
@@ -1335,13 +3135,14 @@
       }
       guides.forEach(function (g) { c.save(); c.strokeStyle = '#ff2d95'; c.lineWidth = 1.5 * k; c.beginPath(); if (g.t === 'v') { c.moveTo(g.p * w, 0); c.lineTo(g.p * w, h); } else { c.moveTo(0, g.p * h); c.lineTo(w, g.p * h); } c.stroke(); c.restore(); });
       var el = selEl();
-      if (el && !drag) { drawSel(c, el, k); } else if (el && drag) { drawSel(c, el, k); }
+      drawAids(c, w, h, k);
+      if (el && tool === 'sel') drawSel(c, el, k);
     }
     function drawSel(c, el, k) {
       var hd = handles(el), g = hd.g;
       c.save(); c.translate(g.cx, g.cy); c.rotate(g.rot * PI / 180);
       c.strokeStyle = '#1d4f91'; c.lineWidth = 2 * k; c.setLineDash(el.lock ? [4 * k, 4 * k] : []); c.strokeRect(-g.w / 2, -g.h / 2, g.w, g.h); c.restore();
-      if (el.lock) return;
+      if (el.lock || el.t === 'draw') return;
       c.save(); c.fillStyle = '#ffffff'; c.strokeStyle = '#1d4f91'; c.lineWidth = 2 * k;
       c.beginPath(); c.arc(hd.scale.x, hd.scale.y, 9 * k, 0, 6.2832); c.fill(); c.stroke();
       c.beginPath(); c.moveTo(g.cx + rotPt(0, -g.h / 2, g.rot).x, g.cy + rotPt(0, -g.h / 2, g.rot).y); c.lineTo(hd.rot.x, hd.rot.y); c.stroke();
@@ -1380,21 +3181,113 @@
       addEl(newText({ txt: tr(p.key), f: p.f, b: p.b, sz: p.sz, col: inkNow(), y: clamp(0.3 + (n % 5) * 0.1, 0.1, 0.9), w: key === 'price' ? 0.5 : 0.84, up: key === 'cta' }));
     }
     function addIdea(id) { addEl(newText({ txt: tr('id_' + id), f: 'lora', b: false, sz: 5.2, col: inkNow(), y: 0.5, w: 0.8, lh: 135 })); }
-    function addShape(kind) { var d = dims(S), r = d[0] / d[1]; addEl(newShape({ kind: kind, w: 0.3, h: 0.3 * r, col: '#f2c94c', x: 0.5, y: 0.5 })); }
     function addImage(file) {
       fileToImage(file, function (img, data) {
         if (!img) { ctx.toast(ctx.t('unavailable')); return; }
         var iid = uid(); imgs[iid] = img; srcs[iid] = data; addEl(newImg(iid, { w: 0.6 }));
       });
     }
-    function dupEl(el) { var cp = JSON.parse(JSON.stringify(el)); cp.id = uid(); cp.x = clamp(cp.x + 0.03, 0, 1); cp.y = clamp(cp.y + 0.03, 0, 1); cp.lock = false; var i = S.els.indexOf(el); S.els.splice(i + 1, 0, cp); sel = cp.id; push(); renderPanel(); redraw(); }
-    function delEl(el) { var i = S.els.indexOf(el); if (i < 0) return; S.els.splice(i, 1); if (sel === el.id) sel = null; push(); renderPanel(); redraw(); }
+    function dupEl(el) { var cp = JSON.parse(JSON.stringify(el)); cp.id = uid(); delete cp.gid; cp.x = clamp(cp.x + 0.03, 0, 1); cp.y = clamp(cp.y + 0.03, 0, 1); cp.lock = false; var i = S.els.indexOf(el); S.els.splice(i + 1, 0, cp); sel = cp.id; push(); renderPanel(); redraw(); }
+    function delEl(el) { var i = S.els.indexOf(el); if (i < 0) return; S.els.splice(i, 1); if (sel === el.id) sel = null; msel = msel.filter(function (id) { return id !== el.id; }); loneGroups(); push(); renderPanel(); redraw(); }
     function moveZ(el, dir) { var i = S.els.indexOf(el), j = dir === 'front' ? S.els.length - 1 : dir === 'back' ? 0 : i + dir; if (j < 0 || j >= S.els.length || j === i) return; S.els.splice(i, 1); S.els.splice(j, 0, el); push(); renderPanel(); redraw(); }
     function alignEl(el, where) {
       var g = geo(el), m = Math.min(g.W, g.H) * 0.05;
       if (where === 'top') el.y = (g.h / 2 + m) / g.H; else if (where === 'bottom') el.y = 1 - (g.h / 2 + m) / g.H; else if (where === 'middle') el.y = 0.5;
       else if (where === 'left') el.x = (g.w / 2 + m) / g.W; else if (where === 'right') el.x = 1 - (g.w / 2 + m) / g.W; else el.x = 0.5;
       push(); renderPanel(); redraw();
+    }
+    /* ---- ajouter des éléments : formes, icônes, cadres photo, composants prêts */
+    function accent() { return lum(inkNow()) > 0.5 ? '#f2c94c' : '#1d4f91'; }
+    function addShape(kind) {
+      var d = dims(S), r = d[0] / d[1], sa = SHAPE_ADD[kind] || [0.3, 1], w = sa[0], h = w * sa[1] * r, y = (kind === 'wave' || kind === 'arc') ? 1 - h / 2 : 0.5;
+      addEl(newShape({ kind: kind, w: w, h: h, col: accent(), x: 0.5, y: y, bw: kind === 'ring' ? 8 : kind === 'rframe' ? 6 : 0 }));
+    }
+    function addIcon(id) { addEl(newIcon({ ic: id, w: 0.16, col: accent(), x: 0.5, y: 0.5 })); }
+    function addFrame(fr, mk) { var d = dims(S), w = Math.min(0.72, 0.62 * d[1] / (d[0] * fr)); addEl(newImg('', { fr: fr, mk: mk || 'none', w: w, y: 0.5 })); }
+    /* Composants inspirés des affiches professionnelles : plusieurs éléments liés (groupe), tous modifiables. d = [largeur, hauteur] ; Y = hauteur du centre. */
+    function buildSticker(id, d, Y) {
+      d = d || dims(S); var r = d[0] / d[1], g = 'g' + uid().slice(1, 7), out = [], A = accent();
+      function sq(w) { return w * r; }
+      function T(txt, o) { return newText(Object.assign({ txt: txt, f: 'mon', b: true, sz: 3.6, col: '#ffffff', w: 0.5, gid: g }, o)); }
+      function Sh(o) { return newShape(Object.assign({ gid: g }, o)); }
+      function Ic(o) { return newIcon(Object.assign({ gid: g }, o)); }
+      if (id === 'bar') {
+        Y = Y == null ? 0.88 : Y;
+        out.push(Sh({ kind: 'rect', x: 0.5, y: Y, w: 0.86, h: sq(0.1), rad: 100, col: '#1d4f91', sh: true, nm: tr('st_bar') }), Sh({ kind: 'circle', x: 0.14, y: Y, w: 0.075, h: sq(0.075), col: '#ffffff' }), Ic({ ic: 'call', x: 0.14, y: Y, w: 0.045, col: '#1d4f91' }), T(tr('ph_phone'), { x: 0.58, y: Y, w: 0.62, sz: 4.2 }));
+      } else if (id === 'badge') {
+        Y = Y == null ? 0.2 : Y;
+        out.push(Sh({ kind: 'circle', x: 0.5, y: Y, w: 0.24, h: sq(0.24), col: '#f2c94c', sh: true }), Sh({ kind: 'ring', x: 0.5, y: Y, w: 0.28, h: sq(0.28), col: '#ffffff', bw: 4 }), T('20', { x: 0.5, y: Y - 0.015, w: 0.3, sz: 13, f: 'ant', b: false, col: '#14263f' }), T(tr('ph_mon'), { x: 0.5, y: Y + 0.055, w: 0.3, sz: 4.2, col: '#14263f' }));
+      } else if (id === 'ticket') {
+        Y = Y == null ? 0.3 : Y;
+        out.push(Sh({ kind: 'ticket', x: 0.5, y: Y, w: 0.52, h: sq(0.15), rot: -8, col: '#f2c94c', sh: true }), T(tr('ph_new'), { x: 0.5, y: Y, w: 0.46, rot: -8, sz: 7, f: 'ant', b: false, col: '#14263f' }));
+      } else if (id === 'price') {
+        Y = Y == null ? 0.7 : Y;
+        out.push(Sh({ kind: 'rect', x: 0.5, y: Y, w: 0.5, h: sq(0.3), rad: 14, col: '#ffffff', sh: true }), T(tr('ph_from'), { x: 0.5, y: Y - 0.07, w: 0.44, sz: 3.4, col: '#4a5b73' }), T(tr('ph_price'), { x: 0.5, y: Y + 0.02, w: 0.46, sz: 15, f: 'ant', b: false, col: '#e63946' }));
+      } else if (id === 'qr') {
+        Y = Y == null ? 0.75 : Y;
+        out.push(Sh({ kind: 'rect', x: 0.5, y: Y, w: 0.3, h: sq(0.3), rad: 8, col: '#ffffff', sh: true }), Ic({ ic: 'qrbox', x: 0.5, y: Y - 0.015, w: 0.22, col: '#14263f' }), T(tr('ph_qr'), { x: 0.5, y: Y + sq(0.3) / 2 + 0.03, w: 0.4, sz: 3, col: inkNow() }));
+      } else if (id === 'check') {
+        Y = Y == null ? 0.6 : Y;
+        ['ph_chk1', 'ph_chk2', 'ph_chk3'].forEach(function (k, i) { var yy = Y + (i - 1) * 0.075; out.push(Ic({ ic: 'check', x: 0.16, y: yy, w: 0.06, col: '#2f9e44' }), T(tr(k), { x: 0.56, y: yy, w: 0.66, sz: 4.2, al: 'l', col: inkNow() })); });
+      } else if (id === 'glass') {
+        Y = Y == null ? 0.9 : Y;
+        out.push(Sh({ kind: 'rect', x: 0.5, y: Y, w: 0.9, h: sq(0.11), rad: 60, col: '#ffffff', op: 26, bw: 2, bc: '#ffffff' }), Ic({ ic: 'call', x: 0.12, y: Y, w: 0.05, col: '#ffffff' }), T(tr('ph_phone'), { x: 0.36, y: Y, w: 0.4, sz: 3.6 }), Ic({ ic: 'globe', x: 0.62, y: Y, w: 0.05, col: '#ffffff' }), T('www.exemple.com', { x: 0.82, y: Y, w: 0.3, sz: 3 }));
+      } else if (id === 'wave') {
+        Y = Y == null ? 0.88 : Y;
+        out.push(Sh({ kind: 'wave', x: 0.5, y: Y - 0.015, w: 1.02, h: sq(0.2), col: '#1d4f91', op: 55 }), Sh({ kind: 'wave', x: 0.5, y: Y + 0.03, w: 1.02, h: sq(0.2), col: '#14263f' }));
+      }
+      return out;
+    }
+    function addSticker(id) {
+      var out = buildSticker(id); if (!out.length) return;
+      S.els = S.els.concat(out); sel = out[out.length - 1].id; msel = []; if (tab === 'tpl' || tab === 'bg' || tab === 'fmt' || tab === 'prj') tab = 'set';
+      fontsThen(); push(); renderPanel(); redraw();
+    }
+    /* ---- sélection multiple, groupes, alignement, répartition */
+    function selSet() { msel = msel.filter(function (id) { return !!getEl(id); }); return msel.length ? msel.slice() : (sel && getEl(sel) ? [sel] : []); }
+    function groupSel() { var ids = selSet(); if (ids.length < 2) return; var g = 'g' + uid().slice(1, 7); ids.forEach(function (id) { getEl(id).gid = g; }); push(); renderPanel(); redraw(); }
+    function ungroupSel() { var gs = {}; selSet().forEach(function (id) { var e = getEl(id); if (e && e.gid) gs[e.gid] = 1; }); S.els.forEach(function (e) { if (e.gid && gs[e.gid]) delete e.gid; }); push(); renderPanel(); redraw(); }
+    function dupSel() {
+      var ids = selSet(), map = {}, added = [];
+      S.els.filter(function (e) { return ids.indexOf(e.id) >= 0; }).forEach(function (e) {
+        var cp = JSON.parse(JSON.stringify(e)); cp.id = uid(); cp.x = clamp(cp.x + 0.03, -0.3, 1.3); cp.y = clamp(cp.y + 0.03, -0.3, 1.3); cp.lock = false;
+        if (cp.gid) { map[cp.gid] = map[cp.gid] || 'g' + uid().slice(1, 7); cp.gid = map[cp.gid]; }
+        added.push(cp);
+      });
+      if (!added.length) return; S.els = S.els.concat(added); sel = added[added.length - 1].id; msel = added.map(function (e) { return e.id; }); push(); renderPanel(); redraw();
+    }
+    function delSel() { var ids = selSet(); if (!ids.length) return; S.els = S.els.filter(function (e) { return ids.indexOf(e.id) < 0; }); loneGroups(); if (ids.indexOf(sel) >= 0) sel = null; msel = []; push(); renderPanel(); redraw(); }
+    function loneGroups() { var n = {}; S.els.forEach(function (e) { if (e.gid) n[e.gid] = (n[e.gid] || 0) + 1; }); S.els.forEach(function (e) { if (e.gid && n[e.gid] < 2) delete e.gid; }); }
+    function boxN(el) { var b = aabb(el); return { l: el.x - b.w / 2 / b.W, r: el.x + b.w / 2 / b.W, t: el.y - b.h / 2 / b.H, b: el.y + b.h / 2 / b.H }; }
+    function alignSel(where) {
+      var els = selSet().map(getEl).filter(function (e) { return e && !e.lock; }); if (els.length < 2) return;
+      var bx = els.map(boxN), L = Math.min.apply(null, bx.map(function (b) { return b.l; })), R = Math.max.apply(null, bx.map(function (b) { return b.r; })), T = Math.min.apply(null, bx.map(function (b) { return b.t; })), B = Math.max.apply(null, bx.map(function (b) { return b.b; }));
+      els.forEach(function (e, i) {
+        var b = bx[i];
+        if (where === 'l') e.x += L - b.l; else if (where === 'r') e.x += R - b.r; else if (where === 'c') e.x += (L + R) / 2 - (b.l + b.r) / 2;
+        else if (where === 't') e.y += T - b.t; else if (where === 'b') e.y += B - b.b; else if (where === 'm') e.y += (T + B) / 2 - (b.t + b.b) / 2;
+      });
+      push(); renderPanel(); redraw();
+    }
+    function distSel(dir) {
+      var els = selSet().map(getEl).filter(function (e) { return e && !e.lock; }); if (els.length < 3) return;
+      var hz = dir === 'h', items = els.map(function (e) { var b = boxN(e); return { e: e, a: hz ? b.l : b.t, z: hz ? b.r : b.b }; }).sort(function (p, q2) { return (p.a + p.z) - (q2.a + q2.z); });
+      var span = items[items.length - 1].z - items[0].a, sum = items.reduce(function (s, it) { return s + (it.z - it.a); }, 0), gap = (span - sum) / (items.length - 1), cur = items[0].z;
+      items.forEach(function (it, i) { if (i === 0 || i === items.length - 1) return; var len = it.z - it.a, na = cur + gap, dlt = na - it.a; if (hz) it.e.x += dlt; else it.e.y += dlt; cur = na + len; });
+      push(); renderPanel(); redraw();
+    }
+    function cropTo(el, r) {
+      if (!r) { el.crop = { l: 0, t: 0, r: 0, b: 0 }; } else {
+        var img = imgs[el.iid]; if (!img) return;
+        var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, ir = iw / ih, cl = 0, ct = 0;
+        if (ir > r) cl = Math.min(45, (1 - r / ir) / 2 * 100); else ct = Math.min(45, (1 - ir / r) / 2 * 100);
+        el.crop = { l: +cl.toFixed(1), r: +cl.toFixed(1), t: +ct.toFixed(1), b: +ct.toFixed(1) };
+      }
+      push(); renderPanel(); redraw();
+    }
+    function replaceImgFile(el, file) {
+      if (el.fr) { fillTarget = el.id; fillFrame(file); return; }
+      fileToImage(file, function (img, data) { if (!img) { ctx.toast(ctx.t('unavailable')); return; } var iid = uid(); imgs[iid] = img; srcs[iid] = data; el.iid = iid; push(); renderPanel(); redraw(); });
     }
     /* ---- Modèles officiels (publiés par l'administrateur) */
     function offOk() { try { return !!(ctx.call && ctx.getUser && ctx.getUser()); } catch (e) { return false; } }
@@ -1404,32 +3297,93 @@
       off.st = 'load';
       var pr; try { pr = ctx.call('tpl_lib', { op: 'list' }); } catch (e) { pr = Promise.reject(e); }
       pr.then(function (j) {
-        off.list = (j && j.templates) || []; off.admin = !!(j && j.admin); off.st = 'ok';
+        off.list = (j && j.templates) || []; off.cats = (j && j.cats) || []; off.admin = !!(j && j.admin); off.st = 'ok';
       }, function () { off.st = 'err'; }).then(function () { if (host.isConnected && (tab === 'tpl' || tab === 'prj')) renderPanel(); });
     }
+    /* Nom d'une catégorie : catégories de la liste (traduites) ou catégories créées par l'administrateur (nom libre). */
+    function catLabel(c) {
+      if (/^x:/.test(c)) { var all = (off.cats || []).concat(admCats || []); for (var i = 0; i < all.length; i++) if (all[i].id === c) return all[i].name; return c.slice(2); }
+      return tr('tpc_' + c);
+    }
+    function offCat(t) { return t.cat === 'biz' ? 'corp' : t.cat; }
+    function money(n) { return '$' + (Math.round((Number(n) || 0) * 100) / 100).toFixed(2); }
+    function errMsg(e) {
+      var m = String((e && e.message) || '');
+      if (/Solde insuffisant/.test(m)) return tr('tp_nofunds');
+      if (!m || /^(login|fail|slow)$/.test(m)) return tr('tp_off_fail');
+      return m;
+    }
     function offHtml() {
-      var h = '';
       if (off.st === 'none') return '';
-      var rows = off.list.filter(function (t) { return tplCat === 'all' || t.cat === tplCat; });
+      var rows = off.list.filter(function (t) { return tplCat === 'all' || offCat(t) === tplCat; });
       if (off.st === 'ok' && !rows.length) return '';
-      h += '<h4 class="ds-offh">' + esc(tr('tp_off')) + '</h4>';
+      var h = '<h4 class="ds-offh">' + esc(tr('tp_off')) + '</h4>';
       if (off.st === 'load' || off.st === 'idle') return h + '<p class="ds-note">' + esc(tr('tp_off_load')) + '</p>';
       if (off.st === 'err') return h + '<p class="ds-note">' + esc(tr('tp_off_err')) + '</p>';
-      return h + '<div class="ds-tpls">' + rows.map(function (t) { return '<button type="button" data-otpl="' + esc(t.id) + '"><img alt="" loading="lazy" src="' + esc(t.thumb) + '">' + esc(t.title) + '</button>'; }).join('') + '</div>';
+      return h + '<div class="ds-tpls">' + rows.map(function (t) {
+        var tag = t.premium ? '<span class="pm' + (t.owned ? ' ok' : '') + '">' + ic(t.owned ? 'unlock' : 'lock') + esc(t.owned ? tr('tp_owned') : money(t.price)) + '</span>' : '';
+        return '<button type="button" data-otpl="' + esc(t.id) + '"' + (t.desc ? ' title="' + esc(t.desc) + '"' : '') + '><img alt="" loading="lazy" src="' + esc(t.thumb) + '">' + tag + esc(t.title) + '</button>';
+      }).join('') + '</div>';
     }
     function tplPanelHtml() {
       var list = TPLS.filter(function (id) { return id === 'blank' || tplCat === 'all' || TPL_META[id] === tplCat; });
-      return '<div class="ds-tags">' + TPL_CATS.map(function (c) { return '<button type="button" data-tcat="' + c + '" class="' + (c === tplCat ? 'on' : '') + '" aria-pressed="' + (c === tplCat) + '">' + esc(tr('tpc_' + c)) + '</button>'; }).join('') + '</div>' +
+      var cats = TPL_CATS.concat((off.cats || []).map(function (c) { return c.id; }));
+      return '<div class="ds-chips" role="group" aria-label="' + esc(tr('s_tplcats')) + '">' + cats.map(function (c) { return '<button type="button" data-tcat="' + esc(c) + '" class="' + (c === tplCat ? 'on' : '') + '" aria-pressed="' + (c === tplCat) + '">' + esc(catLabel(c)) + '</button>'; }).join('') + '</div>' +
         offHtml() +
         '<div class="ds-tpls">' + list.map(function (id) { return '<button type="button" data-tpl="' + id + '"><canvas width="150" height="150" data-tpt="' + (id === 'blank' ? 'hi' : id) + '"' + (id === 'blank' ? ' style="opacity:.25"' : '') + '></canvas>' + esc(tr('tp_' + id)) + '</button>'; }).join('') + '</div>' +
         '<p class="ds-note">' + esc(tr('s_tpl_note')) + '</p>';
+    }
+    function admRow(id) {
+      var lists = [admList || [], off.list || []];
+      for (var k = 0; k < lists.length; k++) for (var i = 0; i < lists[k].length; i++) if (lists[k][i].id === id) return lists[k][i];
+      return null;
+    }
+    function admFill(r) {
+      admDesc = r ? (r.desc || '') : ''; admPrem = !!(r && r.premium); admPrice = r && r.premium && r.price ? String(r.price) : ''; admCatNew = ''; admPrev = null;
+      if (r) { tplTitle = r.title || tplTitle; tplCatSel = offCat(r) || 'other'; }
     }
     function openOfficial(id, forAdmin) {
       ctx.call('tpl_lib', { op: 'get', id: id }).then(function (j) {
         var t = j && j.template; if (!t) throw new Error('x');
         openProject({ id: 'tpl:' + t.id, name: t.title, json: t.json, imgs: t.imgs || {}, edit: true });
-        if (forAdmin) { curTpl = t.id; tplTitle = t.title; tplCatSel = t.cat || 'other'; } else { curTpl = ''; }
-      }).catch(function () { ctx.toast(tr('tp_off_fail')); });
+        if (forAdmin) { curTpl = t.id; tplTitle = t.title; admMode = 'draw'; admFill(admRow(t.id)); tplCatSel = t.cat || tplCatSel || 'other'; } else { curTpl = ''; }
+      }).catch(function (e) { ctx.toast(errMsg(e)); });
+    }
+    /* Modèle premium non débloqué : fenêtre d'aperçu + paiement avec le portefeuille (le serveur débite, crédite l'administrateur et note la transaction). */
+    function closeDlg() { if (dlg && dlg.parentNode) dlg.parentNode.removeChild(dlg); dlg = null; }
+    function dlgMsg(t, bad) { var m = dlg && dlg.querySelector('[data-dlgmsg]'); if (m) { m.textContent = t || ''; m.style.color = bad ? '#b3303f' : ''; } }
+    function buyTpl(row, btn) {
+      btn.disabled = true; dlgMsg(tr('tp_buying'));
+      ctx.call('tpl_lib', { op: 'buy', id: row.id }).then(function (j) {
+        off.list.forEach(function (t) { if (t.id === row.id) t.owned = true; });
+        closeDlg();
+        if (j && j.paid > 0) ctx.toast(tr('tp_unlocked').replace('{n}', money(j.newBalance)), 'success');
+        if (host.isConnected) { renderPanel(); openOfficial(row.id, false); }
+      }, function (e) { btn.disabled = false; dlgMsg(errMsg(e), true); });
+    }
+    function openUnlock(row) {
+      closeDlg();
+      var doc = host.ownerDocument, d = doc.createElement('div');
+      d.className = 'ds-dlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', row.title);
+      d.innerHTML = '<div class="ds-dlgc"><img alt="" data-dlgimg src="' + esc(row.thumb) + '"><h4>' + esc(row.title) + '<span class="ds-badge">' + esc(tr('tp_premium')) + '</span></h4>' +
+        '<p class="ds-note" data-dlgdesc>' + esc(row.desc || '') + '</p><p class="ds-note">' + esc(tr('tp_unlock_hint')) + '</p><p class="ds-note" data-dlgmsg aria-live="polite"></p>' +
+        '<div class="mp-actions"><button type="button" class="btn btn-primary" data-dlg="buy">' + esc(tr('tp_unlock_btn').replace('{n}', money(row.price))) + '</button><button type="button" class="btn btn-outline" data-dlg="close">' + esc(tr('tp_cancel')) + '</button></div></div>';
+      d.addEventListener('click', function (e) {
+        if (e.target === d) { closeDlg(); return; }
+        var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+        var a = b.getAttribute('data-dlg'); if (a === 'close') closeDlg(); else if (a === 'buy') buyTpl(row, b);
+      });
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDlg(); });
+      doc.body.appendChild(d); dlg = d;
+      var first = d.querySelector('[data-dlg="buy"]'); if (first && first.focus) first.focus();
+      try {
+        ctx.call('tpl_lib', { op: 'preview', id: row.id }).then(function (j) {
+          var t = j && j.template; if (!t || dlg !== d) return;
+          var im = d.querySelector('[data-dlgimg]'); if (im && t.prev) im.src = t.prev;
+          var ds = d.querySelector('[data-dlgdesc]'); if (ds) ds.textContent = t.desc || '';
+          if (t.owned) { off.list.forEach(function (x) { if (x.id === row.id) x.owned = true; }); closeDlg(); renderPanel(); openOfficial(row.id, false); }
+        }, function () { /* l'aperçu de la liste suffit */ });
+      } catch (e) { /* ignoré */ }
     }
     /* ---- espace administrateur : publier le travail en cours comme modèle */
     function fitImg(src, cb, maxPx) {
@@ -1448,36 +3402,99 @@
       im.src = src;
     }
     function admMsg(t, bad) { var m = q(host, '#ds-amsg'); if (m) { m.textContent = t || ''; m.style.color = bad ? '#b3303f' : ''; } }
+    /* Les champs du formulaire sont relus avant chaque nouvel affichage du panneau, pour ne rien perdre de ce qui est tapé. */
+    function admSync() {
+      var a = q(host, '#ds-at'); if (a) tplTitle = a.value;
+      a = q(host, '#ds-ad'); if (a) admDesc = a.value;
+      a = q(host, '#ds-ap'); if (a) admPrice = a.value;
+      a = q(host, '#ds-acn'); if (a) admCatNew = a.value;
+    }
+    function admReset() { curTpl = ''; tplTitle = ''; admDesc = ''; admPrem = false; admPrice = ''; admCatNew = ''; admPrev = null; admMode = 'draw'; renderPanel(); }
+    function admCatPayload() {
+      var nn = String(admCatNew || '').trim();
+      if (nn.length >= 2) return { cat: 'x', catName: nn };
+      if (/^x:/.test(tplCatSel)) return { cat: tplCatSel, catName: catLabel(tplCatSel) };
+      return { cat: tplCatSel, catName: '' };
+    }
+    function admCheck() {
+      admSync();
+      var title = String(tplTitle || '').trim(), inp = q(host, '#ds-at');
+      if (title.length < 2) { admMsg(tr('ad_name'), true); if (inp) inp.focus(); return null; }
+      if (admPrem && !(Number(admPrice) > 0)) { admMsg(tr('ad_price_need'), true); var pi = q(host, '#ds-ap'); if (pi) pi.focus(); return null; }
+      return title;
+    }
+    /* Réduit une image en JPEG léger (le serveur limite l'aperçu) : on baisse la qualité puis la taille jusqu'à entrer dans la limite. */
+    function shrinkJpeg(src, maxPx, maxLen, cb) {
+      var im = new Image();
+      im.onload = function () {
+        var w0 = im.naturalWidth || im.width, h0 = im.naturalHeight || im.height, kk = Math.min(1, maxPx / Math.max(w0, h0)), qs = [0.78, 0.66, 0.54, 0.42];
+        for (var pass = 0; pass < 4; pass++) {
+          var c = mkCanvas(Math.max(1, Math.round(w0 * kk)), Math.max(1, Math.round(h0 * kk))), g = c.getContext('2d');
+          g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+          for (var i = 0; i < qs.length; i++) { var out = c.toDataURL('image/jpeg', qs[i]); if (out.length <= maxLen) { cb(out); return; } }
+          kk *= 0.75;
+        }
+        cb(null);
+      };
+      im.onerror = function () { cb(null); };
+      im.src = src;
+    }
+    function admPrevFile(file) {
+      fileToImage(file, function (img, data) {
+        if (!img) { admMsg(tr('s_ph_fail'), true); return; }
+        shrinkJpeg(data, 260, 55000, function (th) {
+          shrinkJpeg(data, 640, 100000, function (pv) {
+            if (!th || !pv) { admMsg(tr('s_ph_fail'), true); return; }
+            admSync(); admPrev = { thumb: th, prev: pv }; renderPanel();
+          });
+        });
+      });
+    }
     function loadAdminList() {
       if (!off.admin) return;
-      ctx.call('tpl_admin', { op: 'list' }).then(function (j) { admList = (j && j.templates) || []; paintAdminList(); }, function (e) { admMsg(String((e && e.message) || ''), true); });
+      ctx.call('tpl_admin', { op: 'list' }).then(function (j) {
+        var before = JSON.stringify(admCats), redraw2 = admSyncCat;
+        admList = (j && j.templates) || []; admCats = (j && j.cats) || [];
+        if (admSyncCat) { admSyncCat = false; var r = curTpl && admRow(curTpl); if (r) tplCatSel = offCat(r) || tplCatSel; }
+        if (tab === 'prj' && (redraw2 || before !== JSON.stringify(admCats))) { admSync(); renderPanel(); } else paintAdminList();
+      }, function (e) { admMsg(errMsg(e), true); });
     }
     function paintAdminList() {
       var box = q(host, '#ds-alist'); if (!box) return;
       var list = admList;
       box.innerHTML = !list ? '<p class="ds-note">…</p>' : list.length ? list.map(function (r) {
         var pub = r.status === 'published';
-        return '<div class="ds-prj"><img alt="" src="' + esc(r.thumb || '') + '"><span>' + esc(r.title) + '<small>' + esc(tr('tpc_' + r.cat)) + ' · ' + esc(tr(pub ? 'ad_pub_s' : 'ad_draft_s')) + '</small></span>' +
+        return '<div class="ds-prj"><img alt="" src="' + esc(r.thumb || '') + '"><span>' + esc(r.title) + '<small>' + esc(catLabel(r.cat)) + ' · ' + esc(tr(pub ? 'ad_pub_s' : 'ad_draft_s')) + ' · ' + esc(r.premium ? tr('tp_premium') + ' ' + money(r.price) : tr('ad_free')) + '</small></span>' +
           '<button type="button" class="tb-mini" data-adm="open" data-id="' + esc(r.id) + '">' + esc(tr('pj_open')) + '</button>' +
+          '<button type="button" class="tb-mini alt" data-adm="info" data-id="' + esc(r.id) + '">' + esc(tr('ad_info')) + '</button>' +
           '<button type="button" class="tb-mini alt" data-adm="toggle" data-id="' + esc(r.id) + '" data-st="' + (pub ? 'draft' : 'published') + '">' + esc(tr(pub ? 'ad_unpub' : 'ad_publish')) + '</button>' +
           '<button type="button" class="tb-mini alt" data-adm="del" data-id="' + esc(r.id) + '">' + esc(tr('ad_del')) + '</button></div>';
       }).join('') : '<p class="ds-note">' + esc(tr('ad_none')) + '</p>';
     }
     function adminPanelHtml() {
       if (!off.admin) return '';
+      var info = !!curTpl && admMode === 'info';
+      var cats = TPL_CATS.filter(function (c) { return c !== 'all'; }).concat(['other']).concat((admCats.length ? admCats : off.cats || []).map(function (c) { return c.id; }));
+      var typed = String(admCatNew || '').trim().length >= 2;
       return '<div class="tb-card ds-adm"><h4>' + esc(tr('ad_title')) + '</h4><p class="ds-note">' + esc(tr('ad_hint')) + '</p>' +
-        (curTpl ? '<p class="ds-note"><b>' + esc(tr('ad_editing')) + '</b></p>' : '') +
+        (curTpl ? '<p class="ds-note"><b>' + esc(tr(info ? 'ad_editing_info' : 'ad_editing')) + '</b></p>' : '') +
         '<div class="mp-field"><label for="ds-at">' + esc(tr('ad_name')) + '</label><input id="ds-at" class="text-input" type="text" maxlength="60" value="' + esc(tplTitle) + '"></div>' +
-        '<label class="ds-lbl">' + esc(tr('ad_cat')) + '</label><div class="ds-tags">' + ['social', 'biz', 'event', 'edu', 'card', 'other'].map(function (c) { return '<button type="button" data-acat="' + c + '" class="' + (c === tplCatSel ? 'on' : '') + '">' + esc(tr('tpc_' + c)) + '</button>'; }).join('') + '</div>' +
-        '<div class="mp-actions"><button type="button" class="btn btn-primary" data-adm="pub">' + esc(tr(curTpl ? 'ad_update' : 'ad_publish')) + '</button><button type="button" class="btn btn-outline" data-adm="draft">' + esc(tr('ad_draft')) + '</button>' + (curTpl ? '<button type="button" class="btn btn-outline" data-adm="new">' + esc(tr('ad_new')) + '</button>' : '') + '</div>' +
-        '<p class="ds-note" id="ds-amsg" aria-live="polite"></p>' +
+        '<label class="ds-lbl">' + esc(tr('ad_cat')) + '</label><div class="ds-tags">' + cats.map(function (c) { return '<button type="button" data-acat="' + esc(c) + '" class="' + (c === tplCatSel && !typed ? 'on' : '') + '">' + esc(catLabel(c)) + '</button>'; }).join('') + '</div>' +
+        '<div class="mp-field"><label for="ds-acn">' + esc(tr('ad_newcat')) + '</label><input id="ds-acn" class="text-input" type="text" maxlength="30" value="' + esc(admCatNew) + '" placeholder="' + esc(tr('ad_newcat_ph')) + '"></div>' +
+        '<div class="mp-field"><label for="ds-ad">' + esc(tr('ad_desc')) + '</label><textarea id="ds-ad" class="text-input" rows="2" maxlength="160">' + esc(admDesc) + '</textarea></div>' +
+        '<label class="ds-lbl">' + esc(tr('ad_access')) + '</label>' + seg(['0', '1'], admPrem ? '1' : '0', 'data-apm', function (v) { return tr(v === '1' ? 'ad_premium' : 'ad_free'); }) +
+        (admPrem ? '<div class="mp-field"><label for="ds-ap">' + esc(tr('ad_price')) + '</label><input id="ds-ap" class="text-input" type="number" inputmode="decimal" min="0.5" max="500" step="0.5" value="' + esc(admPrice) + '"></div>' : '') +
+        '<label class="ds-lbl">' + esc(tr('ad_prev')) + '</label><p class="ds-note">' + esc(tr('ad_prev_hint')) + '</p>' +
+        '<div class="ds-prevrow">' + (admPrev ? '<img alt="" src="' + esc(admPrev.thumb) + '">' : '') + '<label class="tb-file"><input type="file" accept="image/*" data-aprev>' + esc(tr('ad_prev_pick')) + '</label>' + (admPrev ? '<button type="button" class="tb-mini alt" data-adm="prevrm">' + esc(tr('ad_prev_rm')) + '</button>' : '') + '</div>' +
+        '<div class="mp-actions">' +
+        (info ? '<button type="button" class="btn btn-primary" data-adm="meta">' + esc(tr('ad_meta')) + '</button><button type="button" class="btn btn-outline" data-adm="new">' + esc(tr('tp_cancel')) + '</button>'
+          : '<button type="button" class="btn btn-primary" data-adm="pub">' + esc(tr(curTpl ? 'ad_update' : 'ad_publish')) + '</button><button type="button" class="btn btn-outline" data-adm="draft">' + esc(tr('ad_draft')) + '</button>' + (curTpl ? '<button type="button" class="btn btn-outline" data-adm="meta">' + esc(tr('ad_meta')) + '</button><button type="button" class="btn btn-outline" data-adm="new">' + esc(tr('ad_new')) + '</button>' : '')) +
+        '</div><p class="ds-note" id="ds-amsg" aria-live="polite"></p>' +
         '<h4>' + esc(tr('ad_list')) + '</h4><div id="ds-alist"></div></div>';
     }
     function adminPublish(status) {
       if (admBusy) return;
-      var inp = q(host, '#ds-at'); if (inp) tplTitle = inp.value;
-      var title = String(tplTitle || '').trim();
-      if (title.length < 2) { admMsg(tr('ad_name'), true); if (inp) inp.focus(); return; }
+      var title = admCheck(); if (!title) return;
       if (!S.els.length) { admMsg(tr('pj_none'), true); return; }
       admBusy = true; admMsg(tr('ad_wait'));
       var need = []; S.els.forEach(function (e) { if (e.t === 'img' && srcs[e.iid] && need.indexOf(e.iid) < 0) need.push(e.iid); }); if (S.bg.img && srcs.bg) need.push('bg');
@@ -1488,24 +3505,50 @@
         loadFonts(usedFonts(), function () {
           var d = dims(S), tw = 260, th = Math.round(tw * d[1] / d[0]), tc = mkCanvas(tw, th);
           drawScene(tc.getContext('2d'), tw, th, S, imgs, null);
-          var thumb = tc.toDataURL('image/jpeg', 0.72);
-          ctx.call('tpl_admin', { op: 'save', id: curTpl || undefined, title: title, cat: tplCatSel, status: status, json: snapOf(S), imgs: out, thumb: thumb }).then(function (j) {
-            admBusy = false; curTpl = (j && j.id) || curTpl; off.st = 'idle'; admList = null;
+          var thumb = tc.toDataURL('image/jpeg', 0.72), prev;
+          if (admPrev) { thumb = admPrev.thumb; prev = admPrev.prev; }
+          else if (admPrem) {
+            var pw = 520, ph2 = Math.round(pw * d[1] / d[0]), pc = mkCanvas(pw, ph2);
+            drawScene(pc.getContext('2d'), pw, ph2, S, imgs, null);
+            prev = pc.toDataURL('image/jpeg', 0.7); if (prev.length > 100000) prev = pc.toDataURL('image/jpeg', 0.5); if (prev.length > 100000) prev = undefined;
+          }
+          var cc = admCatPayload();
+          ctx.call('tpl_admin', { op: 'save', id: curTpl || undefined, title: title, cat: cc.cat, catName: cc.catName, desc: admDesc, premium: admPrem, price: admPrem ? Number(admPrice) : 0, status: status, json: snapOf(S), imgs: out, thumb: thumb, prev: prev }).then(function (j) {
+            admBusy = false; curTpl = (j && j.id) || curTpl; off.st = 'idle'; admList = null; admCatNew = ''; admPrev = null; admSyncCat = true; admMode = 'draw';
             if (tab === 'prj') { renderPanel(); } startOfficial(true);
             ctx.toast(tr(status === 'published' ? 'ad_saved' : 'ad_saved_d'), 'success');
-          }, function (e) { admBusy = false; admMsg(String((e && e.message) || ''), true); });
+          }, function (e) { admBusy = false; admMsg(errMsg(e), true); });
         });
       }
       if (!left) { finish(); return; }
       need.forEach(function (k) { fitImg(srcs[k], function (r) { if (r) out[k] = r; else bad = true; if (--left === 0) finish(); }, 900); });
     }
+    /* Modifier seulement les informations d'un modèle (titre, catégorie, description, prix, aperçu) sans toucher au dessin. */
+    function admMeta() {
+      if (admBusy || !curTpl) return;
+      var title = admCheck(); if (!title) return;
+      var cc = admCatPayload(), body = { op: 'meta', id: curTpl, title: title, cat: cc.cat, catName: cc.catName, desc: admDesc, premium: admPrem, price: admPrem ? Number(admPrice) : 0 };
+      if (admPrev) { body.thumb = admPrev.thumb; body.prev = admPrev.prev; }
+      admBusy = true; admMsg(tr('ad_wait'));
+      ctx.call('tpl_admin', body).then(function () {
+        admBusy = false; admCatNew = ''; admPrev = null; admSyncCat = true; admList = null; off.st = 'idle';
+        if (tab === 'prj') renderPanel(); startOfficial(true);
+        ctx.toast(tr('ad_saved_i'), 'success');
+      }, function (e) { admBusy = false; admMsg(errMsg(e), true); });
+    }
     function adminAct(act, id, st) {
       if (act === 'open') { openOfficial(id, true); return; }
-      if (act === 'toggle') { ctx.call('tpl_admin', { op: 'status', id: id, status: st }).then(function () { admList = null; off.st = 'idle'; renderPanel(); startOfficial(true); }, function (e) { admMsg(String((e && e.message) || ''), true); }); return; }
+      if (act === 'info') {
+        var r = admRow(id); if (!r) return;
+        curTpl = id; tplTitle = r.title; admFill(r); admMode = 'info'; renderPanel();
+        var f = q(host, '.ds-adm'); if (f && f.scrollIntoView) { try { f.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { f.scrollIntoView(); } }
+        return;
+      }
+      if (act === 'toggle') { ctx.call('tpl_admin', { op: 'status', id: id, status: st }).then(function () { admList = null; off.st = 'idle'; renderPanel(); startOfficial(true); }, function (e) { admMsg(errMsg(e), true); }); return; }
       if (act === 'del') {
         var go = true; try { go = window.confirm(tr('ad_confirm')); } catch (e) { go = true; }
         if (!go) return;
-        ctx.call('tpl_admin', { op: 'delete', id: id }).then(function () { if (curTpl === id) { curTpl = ''; } admList = null; off.st = 'idle'; renderPanel(); startOfficial(true); ctx.toast(tr('ad_deleted'), 'success'); }, function (e) { admMsg(String((e && e.message) || ''), true); });
+        ctx.call('tpl_admin', { op: 'delete', id: id }).then(function () { if (curTpl === id) { curTpl = ''; admMode = 'draw'; } admList = null; off.st = 'idle'; renderPanel(); startOfficial(true); ctx.toast(tr('ad_deleted'), 'success'); }, function (e) { admMsg(errMsg(e), true); });
       }
     }
     function applyTpl(id) {
@@ -1519,6 +3562,11 @@
       S.els.forEach(function (e) { if (e.t === 'text' && Math.abs(lum(e.col) - lum(base)) < 0.32) e.col = inkFor(base); });
     }
     function setBgPreset(i) { var keep = S.bg.img, ov = S.bg.ov, z = S.bg.z; S.bg = bgClean(PRESETS[i]); S.bgi = i; if (keep) { S.bg.img = keep; S.bg.ov = ov; S.bg.z = z; } fixContrast(); bgKey = ''; push(); renderPanel(); redraw(); }
+    function setBgItem(key) {
+      var pr = String(key).split(':'), it = BGLIB[pr[0]] && BGLIB[pr[0]][+pr[1]]; if (!it) return;
+      if (S.bg.img) { S.bg.img = null; delete imgs.bg; delete srcs.bg; }
+      S.bg = bgClean(it); S.bgi = PRESETS.indexOf(it); fixContrast(); bgKey = ''; push(); renderPanel(); redraw();
+    }
     /* ---- panneaux */
     function paintPhotos() {
       var box = panel && q(panel, '#ds-phres'); if (!box) return;
@@ -1556,31 +3604,62 @@
     }
     function paintThumbs() {
       qa(panel, 'canvas[data-bgst]').forEach(function (c) { try { var d = SC_BY[c.getAttribute('data-bgst')]; drawBg(c.getContext('2d'), c.width, c.height, bgClean({ k: 'lin', c1: d[1], c2: d[2], c3: d[3], sc: d[0], sd: 0 })); } catch (e) { /* ignore */ } });
+      qa(panel, 'canvas[data-shpt]').forEach(function (c) {
+        try {
+          var k = c.getAttribute('data-shpt'), g = c.getContext('2d'), sa = SHAPE_ADD[k] || [0.3, 1], asp = clamp(sa[1], k === 'line' ? 0.16 : 0.38, 1);
+          g.clearRect(0, 0, c.width, c.height);
+          drawEl(g, c.width, c.height, newShape({ kind: k, x: 0.5, y: 0.5, w: 0.8, h: 0.8 * asp, col: '#28374f', rad: k === 'rect' ? 16 : 0, bw: k === 'ring' ? 44 : k === 'rframe' ? 30 : 0 }), {});
+        } catch (e) { /* ignore */ }
+      });
+      qa(panel, 'canvas[data-stkt]').forEach(function (c) {
+        try {
+          var out = buildSticker(c.getAttribute('data-stkt'), [c.width, c.height], 0.5);
+          drawScene(c.getContext('2d'), c.width, c.height, { bg: bgClean({ k: 'solid', c1: '#2f4261', c2: '#2f4261' }), dc: 'none', dcc: '', els: out }, {}, null);
+        } catch (e) { /* ignore */ }
+      });
+      qa(panel, 'canvas[data-bglt]').forEach(function (c) { try { var pr = c.getAttribute('data-bglt').split(':'); drawBg(c.getContext('2d'), c.width, c.height, bgClean(BGLIB[pr[0]][+pr[1]])); } catch (e) { /* ignore */ } });
       qa(panel, 'canvas[data-bgt]').forEach(function (c) { try { drawBg(c.getContext('2d'), 72, 72, bgClean(PRESETS[+c.getAttribute('data-bgt')])); } catch (e) { /* ignore */ } });
+      paintTplThumbs();
+    }
+    function paintTplThumbs(again) {
+      var used = {};
       qa(panel, 'canvas[data-tpt]').forEach(function (c) {
         try {
           var t = buildTpl(c.getAttribute('data-tpt')), f = FM[t.fm || S.fm] || FM.ig_post, w = c.width, h = Math.round(w * f[4] / f[3]); c.height = h;
-          drawScene(c.getContext('2d'), w, h, { bg: bgClean(t.bg || PRESETS[t.bgi]), dc: t.dc, dcc: t.dcc, els: t.els }, imgs, null);
+          t.els.forEach(function (e) { if (e.t === 'text') used[e.f] = 1; });
+          EDIT = 'thumb'; try { drawScene(c.getContext('2d'), w, h, { bg: bgClean(t.bg || PRESETS[t.bgi]), dc: t.dc, dcc: t.dcc, els: t.els }, imgs, null); } finally { EDIT = false; }
         } catch (e) { /* ignore */ }
       });
+      if (again) return;
+      /* Les polices des aperçus : celles de l'application tout de suite, les polices en ligne seulement pour la catégorie affichée (pour économiser les données). */
+      var ids = Object.keys(used).filter(function (id) { var f = font(id); return tplCat !== 'all' || !f.g; });
+      if (ids.length) loadFonts(ids, function () { if (host.isConnected && tab === 'tpl' && panel) paintTplThumbs(true); });
     }
-    function tabsList() { return simple ? ['set', 'bg', 'fmt'] : ['tpl', 'fmt', 'bg', 'els', 'set', 'prj']; }
+    function tabsList() { return simple ? ['set', 'bg', 'fmt'] : ['tpl', 'els', 'ico', 'drw', 'bg', 'set', 'lay', 'fmt', 'prj']; }
+    var TAB_IC = { tpl: 'tpl', els: 'plus', ico: 'sticker', drw: 'brush', bg: 'image', set: 'sliders', lay: 'layers', fmt: 'resize', prj: 'folder' };
     function renderTabs() {
       var t = q(host, '.ds-tabs'); if (!t) return;
-      t.innerHTML = tabsList().map(function (k) { return '<button type="button" data-tab="' + k + '" class="' + (k === tab ? 'on' : '') + '" aria-pressed="' + (k === tab) + '">' + esc(tr('t_' + k)) + '</button>'; }).join('');
+      t.innerHTML = tabsList().map(function (k) { return '<button type="button" data-tab="' + k + '" class="tb ' + (k === tab ? 'on' : '') + '" aria-pressed="' + (k === tab) + '">' + ic(TAB_IC[k] || 'plus') + '<span>' + esc(tr('t_' + k)) + '</span></button>'; }).join('');
     }
     function renderPanel() {
       if (!panel) return; panelDirty = false; renderTabs();
       var html = '';
       if (tab === 'tpl') { if (off.st === 'idle') startOfficial(false); html = tplPanelHtml(); }
       else if (tab === 'fmt') html = fmtPanelHtml(S, qual);
-      else if (tab === 'bg') html = bgPanelHtml(S, ph);
+      else if (tab === 'bg') html = bgPanelHtml(S, ph, bgCat);
       else if (tab === 'els') html = elsPanelHtml(S, sel, ideaCat);
-      else if (tab === 'set') html = setPanelHtml(S, selEl(), cat, simple);
+      else if (tab === 'ico') html = icoPanelHtml(icoGroup);
+      else if (tab === 'drw') html = drwPanelHtml({ tool: tool, brush: brush, pts: penPts.length, wandTol: wandTol });
+      else if (tab === 'lay') { msel = msel.filter(function (id) { return !!getEl(id); }); html = layPanelHtml(S, sel, msel, renId); }
+      else if (tab === 'set') html = setPanelHtml(S, selEl(), cat, simple, { icoGroup: icoGroup, wandTol: wandTol });
       else if (tab === 'prj') html = '<div class="mp-field"><label for="ds-pn">' + esc(tr('pj_name')) + '</label><div class="tb-add"><input id="ds-pn" class="text-input" type="text" maxlength="40" value="' + esc(projName) + '"><button type="button" class="tb-mini" data-prj="save">' + esc(tr('pj_save')) + '</button></div></div><div id="ds-plist"><p class="ds-note">…</p></div>' + adminPanelHtml();
       panel.innerHTML = html;
-      if (tab === 'bg' || tab === 'tpl') paintThumbs();
+      if (tab === 'bg' || tab === 'tpl' || tab === 'els' || tab === 'ico' || tab === 'set') paintThumbs();
+      if (tab === 'ico') loadFonts(['mon', 'ant'], function () { if (host.isConnected && tab === 'ico') paintThumbs(); });
+      if (tab === 'lay' && renId) { var rn = q(panel, 'input.rn'); if (rn) { rn.focus(); rn.select(); } }
+      updQt();
       if (tab === 'bg') paintPhotos();
+      if (tab === 'bg' || tab === 'tpl') { var ch = q(panel, '.ds-chips button.on'); if (ch && ch.parentNode) ch.parentNode.scrollLeft = Math.max(0, ch.offsetLeft - 24); }
       if (tab === 'set' && selEl() && selEl().t === 'text') loadCat(cat);
       if (tab === 'prj') { listProjects(); if (off.st === 'idle') startOfficial(false); if (off.admin) { if (admList) paintAdminList(); else loadAdminList(); } }
     }
@@ -1655,42 +3734,218 @@
       });
     }
     /* ---- pointeur : sélection, déplacement avec repères magnétiques, taille, rotation */
+    /* ---- barre du haut : zoom, main, aimantation, grille, règles */
+    function setHint(key) { var h = q(host, '.ds-hint'); if (!h) return; h.hidden = !key; if (key) q(h, '[data-hint]').textContent = tr(key); }
+    function updToggles() {
+      var on = { hand: handMode || tool === 'hand', snap: snapOn, grid: S.grid !== 'none', rul: rulOn };
+      Object.keys(on).forEach(function (k) { var b = q(bar, '[data-bar="' + k + '"]'); if (b) { b.classList.toggle('on', !!on[k]); b.setAttribute('aria-pressed', on[k] ? 'true' : 'false'); } });
+      var zl = q(host, '[data-zl]'); if (zl) zl.textContent = Math.round(zoom * 100) + '%';
+    }
+    function applyZoom(keepCentre) {
+      if (!vp || !cv) return;
+      var fr = keepCentre && vp.scrollWidth > vp.clientWidth ? [(vp.scrollLeft + vp.clientWidth / 2) / vp.scrollWidth, (vp.scrollTop + vp.clientHeight / 2) / Math.max(1, vp.scrollHeight)] : null;
+      cv.style.width = ''; cv.style.height = ''; vp.classList.add('fit');
+      if (zoom > 1.001) {
+        var r0 = cv.getBoundingClientRect();
+        if (r0.width > 0) { vp.classList.remove('fit'); cv.style.width = Math.round(r0.width * zoom) + 'px'; cv.style.height = Math.round(r0.height * zoom) + 'px'; }
+        if (fr) { vp.scrollLeft = fr[0] * vp.scrollWidth - vp.clientWidth / 2; vp.scrollTop = fr[1] * vp.scrollHeight - vp.clientHeight / 2; }
+      }
+      updToggles(); redraw();
+    }
+    function barAct(a) {
+      if (a === 'zin') { zoom = clamp(zoom * 1.3, 1, 6); applyZoom(true); }
+      else if (a === 'zout') { zoom = clamp(zoom / 1.3, 1, 6); applyZoom(true); }
+      else if (a === 'zfit') { zoom = 1; applyZoom(); }
+      else if (a === 'hand') { handMode = !handMode; if (handMode && tool !== 'sel') setTool('sel'); updToggles(); setHint(handMode ? 'h_hand' : ''); }
+      else if (a === 'snap') { snapOn = !snapOn; updToggles(); ctx.toast(tr(snapOn ? 'm_snap_on' : 'm_snap_off')); }
+      else if (a === 'grid') { S.grid = S.grid === 'none' ? 'thirds' : S.grid === 'thirds' ? 'grid' : 'none'; updToggles(); redraw(); }
+      else if (a === 'rul') { rulOn = !rulOn; updToggles(); redraw(); }
+    }
+    /* ---- zone de texte toujours visible sous l'aperçu */
+    var qt = null, qtx = null, qtc = null;
+    function fitQt() { if (!qtx) return; qtx.style.height = '38px'; qtx.style.height = Math.min(84, Math.max(38, qtx.scrollHeight)) + 'px'; }
+    function updQt() {
+      if (!qt) return; var el = selEl(), show = !!(el && el.t === 'text' && tool === 'sel');
+      qt.hidden = !show; if (!show) return;
+      if (document.activeElement !== qtx) qtx.value = el.txt;
+      qtc.value = hexOk(el.col, '#ffffff'); fitQt();
+    }
+    function focusQt() { if (qt && !qt.hidden) { try { qtx.focus(); qtx.setSelectionRange(qtx.value.length, qtx.value.length); } catch (e) { /* ignore */ } } }
+    function setTool(t) {
+      tool = t; penPts = []; if (t !== 'sel') handMode = false;
+      var key = t === 'brush' ? 'h_brush' : t === 'marker' ? 'h_marker' : t === 'erase' ? 'h_erase' : t === 'pen' ? 'h_pen' : t === 'wand' ? 'h_wand' : t === 'hand' ? 'h_hand' : '';
+      setHint(key); updToggles(); updQt(); if (cv) cv.style.cursor = t === 'sel' ? '' : 'crosshair'; if (tab === 'drw') renderPanel(); redraw();
+    }
+    /* ---- règles, repères et aides visuelles (aperçu seulement, jamais exportés) */
+    function drawRulers(c, w, h, k) {
+      var d = dims(S), t = 16 * k, i, major, len, x, y;
+      c.save(); c.fillStyle = 'rgba(20,38,63,0.8)'; c.fillRect(0, 0, w, t); c.fillRect(0, 0, t, h); c.strokeStyle = 'rgba(255,255,255,0.9)'; c.fillStyle = '#ffffff'; c.lineWidth = 1 * k; c.font = '700 ' + 8.5 * k + 'px sans-serif'; c.textBaseline = 'top'; c.textAlign = 'left';
+      for (i = 0; i <= 20; i++) {
+        major = i % 4 === 0; len = major ? t * 0.75 : t * 0.35; x = w * i / 20; y = h * i / 20;
+        c.beginPath(); c.moveTo(x, t - len); c.lineTo(x, t); c.moveTo(t - len, y); c.lineTo(t, y); c.stroke();
+        if (major && i < 20) { c.fillText(String(Math.round(d[0] * i / 20)), x + 2 * k, 1 * k); c.save(); c.translate(t - 2 * k, y + 2 * k); c.rotate(-Math.PI / 2); c.textAlign = 'right'; c.fillText(String(Math.round(d[1] * i / 20)), 0, -1 * k); c.restore(); }
+      }
+      c.restore();
+    }
+    function drawAids(c, w, h, k) {
+      (S.gl || []).forEach(function (g) { c.save(); c.strokeStyle = '#00b8d9'; c.lineWidth = 1.5 * k; c.beginPath(); if (g.t === 'v') { c.moveTo(g.p * w, 0); c.lineTo(g.p * w, h); } else { c.moveTo(0, g.p * h); c.lineTo(w, g.p * h); } c.stroke(); c.restore(); });
+      msel.forEach(function (id) { var e2 = getEl(id); if (!e2 || e2.id === sel || e2.hide) return; var g = geo(e2); c.save(); c.translate(g.cx, g.cy); c.rotate(g.rot * PI / 180); c.strokeStyle = '#1d4f91'; c.lineWidth = 1.5 * k; c.setLineDash([5 * k, 4 * k]); c.strokeRect(-g.w / 2, -g.h / 2, g.w, g.h); c.restore(); });
+      if (tool === 'pen' && penPts.length) {
+        c.save(); c.strokeStyle = brush.c; c.fillStyle = '#ffffff'; c.lineWidth = 2.5 * k; c.beginPath(); penPts.forEach(function (p, i) { if (i) c.lineTo(p[0] * w, p[1] * h); else c.moveTo(p[0] * w, p[1] * h); }); c.stroke();
+        penPts.forEach(function (p, i) { c.beginPath(); c.arc(p[0] * w, p[1] * h, (i === 0 ? 7 : 5) * k, 0, 6.2832); c.fill(); c.stroke(); }); c.restore();
+      }
+      if (rulOn) drawRulers(c, w, h, k);
+    }
     function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; }
     function hit(p) {
       for (var i = S.els.length - 1; i >= 0; i--) {
-        var el = S.els[i]; if (el.hide) continue;
+        var el = S.els[i]; if (el.hide || el.t === 'draw') continue;
         var g = geo(el), a = rotPt(p.x - g.cx, p.y - g.cy, -g.rot), pad = 14 * kk();
         if (Math.abs(a.x) <= g.w / 2 + pad && Math.abs(a.y) <= g.h / 2 + pad) return el;
       }
       return null;
     }
     function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+    function groupOf(el) { return el && el.gid ? S.els.filter(function (x) { return x.gid === el.gid; }) : (el ? [el] : []); }
+    var fillTarget = '', tapInfo = null;
+    /* ---- aimantation : bords et centre de la page, des autres éléments, repères perso */
+    function aabb(el) { var g = geo(el), a = g.rot * PI / 180, cw = Math.abs(Math.cos(a)), sw = Math.abs(Math.sin(a)); return { w: g.w * cw + g.h * sw, h: g.w * sw + g.h * cw, W: g.W, H: g.H }; }
+    function snapPos(el, nx, ny) {
+      var bb = aabb(el), th = 8 * kk(), xs = [0, 0.5, 1], ys = [0, 0.5, 1], bx = null, by = null, bdx = 1e9, bdy = 1e9, i, c, d;
+      (S.gl || []).forEach(function (g) { (g.t === 'v' ? xs : ys).push(g.p); });
+      S.els.forEach(function (o) { if (o === el || o.hide || o.t === 'draw' || (el.gid && o.gid === el.gid)) return; var b2 = aabb(o); xs.push(o.x - b2.w / 2 / b2.W, o.x, o.x + b2.w / 2 / b2.W); ys.push(o.y - b2.h / 2 / b2.H, o.y, o.y + b2.h / 2 / b2.H); });
+      var mine = [[-bb.w / 2 / bb.W, 0], [0, 1], [bb.w / 2 / bb.W, 2]], mineY = [[-bb.h / 2 / bb.H, 0], [0, 1], [bb.h / 2 / bb.H, 2]];
+      mine.forEach(function (m) { xs.forEach(function (v) { d = v - (nx + m[0]); if (Math.abs(d * bb.W) < th && Math.abs(d) < Math.abs(bdx)) { bdx = d; bx = v; } }); });
+      mineY.forEach(function (m) { ys.forEach(function (v) { d = v - (ny + m[0]); if (Math.abs(d * bb.H) < th && Math.abs(d) < Math.abs(bdy)) { bdy = d; by = v; } }); });
+      if (bx !== null) { nx += bdx; guides.push({ t: 'v', p: bx }); }
+      if (by !== null) { ny += bdy; guides.push({ t: 'h', p: by }); }
+      void i; void c;
+      return { x: nx, y: ny };
+    }
+    /* ---- dessin à main levée, gomme, stylo, baguette magique */
+    function normPt(p) { var pd = previewDims(); return [+(p.x / pd[0]).toFixed(4), +(p.y / pd[1]).toFixed(4)]; }
+    function drawLayerNow() {
+      var el = selEl(); if (el && el.t === 'draw' && !el.hide && !el.lock) return el;
+      var all = S.els.filter(function (x) { return x.t === 'draw' && !x.hide && !x.lock; }); if (all.length) { el = all[all.length - 1]; sel = el.id; return el; }
+      el = newDraw({ nm: tr('l_draw') }); S.els.push(el); sel = el.id; return el;
+    }
+    function capture(e) { try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } }
+    function beginStroke(p, e) {
+      var el = drawLayerNow(), s = { k: tool === 'marker' ? 'marker' : 'brush', c: brush.c, w: brush.w, o: brush.o, p: [normPt(p)] };
+      el.strokes.push(s); drag = { mode: 'stroke', el: el, s: s, last: p, moved: false }; capture(e); redraw();
+    }
+    function eraseAt(p) {
+      var pd = previewDims(), m = Math.min(pd[0], pd[1]), r = Math.max(14 * kk(), brush.w / 1000 * m * 1.2), changed = false;
+      S.els.forEach(function (el) {
+        if (el.t !== 'draw' || el.hide || el.lock) return;
+        var keep = el.strokes.filter(function (s) { var rr = r + s.w / 1000 * m / 2; return !s.p.some(function (q2) { return Math.hypot(q2[0] * pd[0] - p.x, q2[1] * pd[1] - p.y) < rr; }); });
+        if (keep.length !== el.strokes.length) { el.strokes = keep; changed = true; }
+      });
+      return changed;
+    }
+    function finishPen() {
+      if (penPts.length < 3) { ctx.toast(tr('m_pen_min')); return; }
+      var xs = penPts.map(function (p) { return p[0]; }), ys = penPts.map(function (p) { return p[1]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      var w = Math.max(0.01, x1 - x0), h = Math.max(0.01, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      var pts = penPts.map(function (p) { return [+((p[0] - cx) / w).toFixed(4), +((p[1] - cy) / h).toFixed(4)]; });
+      var e = newShape({ kind: 'poly', x: cx, y: cy, w: w, h: h, pts: pts, col: brush.c }); S.els.push(e); sel = e.id; penPts = []; setTool('sel'); tab = 'set'; push(); renderPanel(); redraw();
+    }
+    function imgToCanvas(img, maxSide) {
+      var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = Math.min(1, (maxSide || 1600) / Math.max(iw, ih)), c = mkCanvas(iw * k, ih * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c;
+    }
+    /* Gomme « baguette magique » : efface la zone de couleur proche à partir d'un point (ou depuis les bords). Marche bien sur fond uni ou peu dégradé. */
+    function floodErase(cv, seeds, tol) {
+      var w = cv.width, h = cv.height, g = cv.getContext('2d'), id = g.getImageData(0, 0, w, h), d = id.data, vis = new Uint8Array(w * h), rem = new Uint8Array(w * h), n = 0, t2 = tol * tol * 3, st2 = Math.pow(tol * 0.35, 2) * 3, far2 = Math.pow(tol * 2.2, 2) * 3;
+      seeds.forEach(function (sd) {
+        if (vis[sd]) return; var sr = d[sd * 4], sg = d[sd * 4 + 1], sb = d[sd * 4 + 2], stack = [sd]; vis[sd] = 1; rem[sd] = 1; n++;
+        while (stack.length) {
+          var cur = stack.pop(), cx = cur % w, cy = (cur - cx) / w, pr = d[cur * 4], pg = d[cur * 4 + 1], pb = d[cur * 4 + 2], nb = [cx > 0 ? cur - 1 : -1, cx < w - 1 ? cur + 1 : -1, cy > 0 ? cur - w : -1, cy < h - 1 ? cur + w : -1], j;
+          for (j = 0; j < 4; j++) {
+            var q2 = nb[j]; if (q2 < 0 || vis[q2]) continue; vis[q2] = 1;
+            if (d[q2 * 4 + 3] < 8) { rem[q2] = 1; stack.push(q2); continue; }
+            var r = d[q2 * 4], gg = d[q2 * 4 + 1], b = d[q2 * 4 + 2], ds = (r - sr) * (r - sr) + (gg - sg) * (gg - sg) + (b - sb) * (b - sb), dp = (r - pr) * (r - pr) + (gg - pg) * (gg - pg) + (b - pb) * (b - pb);
+            if (ds <= t2 || (dp <= st2 && ds <= far2)) { rem[q2] = 1; n++; stack.push(q2); }
+          }
+        }
+      });
+      if (n < w * h * 0.002) return 0;
+      var i, edge = new Uint8Array(w * h);
+      for (i = 0; i < w * h; i++) { if (rem[i]) d[i * 4 + 3] = 0; }
+      for (i = 0; i < w * h; i++) {
+        if (rem[i]) continue; var x = i % w, y = (i - x) / w;
+        if ((x > 0 && rem[i - 1]) || (x < w - 1 && rem[i + 1]) || (y > 0 && rem[i - w]) || (y < h - 1 && rem[i + w])) { edge[i] = 1; }
+      }
+      for (i = 0; i < w * h; i++) {
+        if (edge[i]) { d[i * 4 + 3] = Math.round(d[i * 4 + 3] * 0.45); continue; }
+        if (rem[i]) continue; var x2 = i % w, y2 = (i - x2) / w;
+        if ((x2 > 0 && edge[i - 1]) || (x2 < w - 1 && edge[i + 1]) || (y2 > 0 && edge[i - w]) || (y2 < h - 1 && edge[i + w])) d[i * 4 + 3] = Math.round(d[i * 4 + 3] * 0.8);
+      }
+      g.putImageData(id, 0, 0); return n / (w * h);
+    }
+    function replaceImage(el, cv, keepName) {
+      var data = cv.toDataURL('image/png'); dataUrlToImage(data, function (img) { if (!img) { ctx.toast(ctx.t('unavailable')); return; } var iid = uid(); imgs[iid] = img; srcs[iid] = data; el.iid = iid; void keepName; push(); renderPanel(); redraw(); });
+    }
+    function wandAt(el, p) {
+      var img = imgs[el.iid]; if (!img) return;
+      var g = geo(el), a = rotPt(p.x - g.cx, p.y - g.cy, -g.rot), ux = (el.flip === 'x' ? -a.x : a.x) / g.w + 0.5, uy = (el.flip === 'y' ? -a.y : a.y) / g.h + 0.5;
+      var b = imgBox(el, g.W, img), iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, cv2 = imgToCanvas(img, 1600), k = cv2.width / iw;
+      var px = Math.floor((b.sx + ux * b.sw) * k), py = Math.floor((b.sy + uy * b.sh) * k);
+      if (px < 0 || py < 0 || px >= cv2.width || py >= cv2.height) return;
+      var res = floodErase(cv2, [py * cv2.width + px], wandTol);
+      if (!res) { ctx.toast(tr('m_wand_none')); return; } replaceImage(el, cv2);
+    }
+    function autoBg(el) {
+      var img = imgs[el.iid]; if (!img) return; var cv2 = imgToCanvas(img, 1600), w = cv2.width, h = cv2.height, seeds = [], i;
+      for (i = 0; i < w; i += Math.max(1, Math.floor(w / 24))) { seeds.push(i, (h - 1) * w + i); }
+      for (i = 0; i < h; i += Math.max(1, Math.floor(h / 24))) { seeds.push(i * w, i * w + w - 1); }
+      var res = floodErase(cv2, seeds, Math.max(18, wandTol)); if (!res) { ctx.toast(tr('m_wand_none')); return; } replaceImage(el, cv2); ctx.toast(tr('m_bg_done'));
+    }
+    function fillFrame(file) {
+      var el = getEl(fillTarget); fillTarget = ''; if (!el) { addImage(file); return; }
+      fileToImage(file, function (img, data) { if (!img) { ctx.toast(ctx.t('unavailable')); return; } var iid = uid(); imgs[iid] = img; srcs[iid] = data; el.iid = iid; el.fx = 0; el.fy = 0; el.fz = 100; push(); renderPanel(); redraw(); });
+    }
+    function startPan(e) { drag = { mode: 'pan', x0: e.clientX, y0: e.clientY, sl: vp.scrollLeft, st: vp.scrollTop, moved: true }; capture(e); }
     function onDown(e) {
       var p = pt(e), el = selEl(), hd, mode = '';
-      if (el && !el.lock) { hd = handles(el); var tol = 22 * hd.k; if (dist(p, hd.rot) < tol) mode = 'rot'; else if (dist(p, hd.scale) < tol) mode = 'scale'; }
+      if (tool === 'hand' || handMode) { e.preventDefault(); startPan(e); return; }
+      if (tool === 'brush' || tool === 'marker') { e.preventDefault(); beginStroke(p, e); return; }
+      if (tool === 'erase') { e.preventDefault(); var ch = eraseAt(p); drag = { mode: 'erase', moved: false, changed: ch }; capture(e); redraw(); return; }
+      if (tool === 'pen') { e.preventDefault(); penPts.push(normPt(p)); if (tab === 'drw') renderPanel(); redraw(); return; }
+      if (tool === 'wand') { e.preventDefault(); var th = hit(p); if (th && th.t === 'img') wandAt(th, p); return; }
+      if (el && !el.lock && el.t !== 'draw') { hd = handles(el); var tol = 22 * hd.k; if (dist(p, hd.rot) < tol) mode = 'rot'; else if (dist(p, hd.scale) < tol) mode = 'scale'; }
+      tapInfo = null;
       if (!mode) {
         el = hit(p);
-        if (!el) { if (sel) { sel = null; renderPanel(); redraw(); } return; }
-        if (sel !== el.id || tab === 'tpl' || tab === 'fmt' || tab === 'prj') { sel = el.id; if (tab === 'tpl' || tab === 'fmt' || tab === 'prj') tab = 'set'; if (tab === 'set' || tab === 'els') renderPanel(); }
+        if (!el) { if (zoom > 1.001) { e.preventDefault(); startPan(e); return; } if (sel) { sel = null; renderPanel(); redraw(); } updQt(); return; }
+        var was = sel === el.id;
+        if (!was || tab === 'tpl' || tab === 'fmt' || tab === 'prj' || tab === 'bg') { sel = el.id; if (tab === 'tpl' || tab === 'fmt' || tab === 'prj' || tab === 'bg') tab = 'set'; if (tab === 'set' || tab === 'els' || tab === 'lay') renderPanel(); }
+        tapInfo = { id: el.id, was: was };
         mode = el.lock ? '' : 'move';
       }
-      e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+      e.preventDefault(); capture(e);
       if (!mode) { redraw(); return; }
-      var g = geo(el); drag = { mode: mode, el: el, p0: p, x0: el.x, y0: el.y, sz0: el.sz, w0: el.w, h0: el.h, rot0: el.rot || 0, d0: Math.max(1, dist(p, { x: g.cx, y: g.cy })), moved: false };
-      redraw();
+      var g = geo(el); drag = { mode: mode, el: el, p0: p, x0: el.x, y0: el.y, sz0: el.sz, w0: el.w, h0: el.h, rot0: el.rot || 0, d0: Math.max(1, dist(p, { x: g.cx, y: g.cy })), moved: false,
+        grp: groupOf(el).filter(function (x) { return x !== el && !x.lock; }).map(function (x) { return { el: x, x0: x.x, y0: x.y }; }) };
+      updQt(); redraw();
     }
     function onMove(e) {
-      if (!drag) return; e.preventDefault();
-      var p = pt(e), el = drag.el, g = geo(el), W = g.W, Hh = g.H;
+      if (!drag) return;
+      if (drag.mode === 'pan') { e.preventDefault(); vp.scrollLeft = drag.sl - (e.clientX - drag.x0); vp.scrollTop = drag.st - (e.clientY - drag.y0); return; }
+      e.preventDefault();
+      var p = pt(e), el = drag.el;
+      if (drag.mode === 'stroke') { if (dist(p, drag.last) < 1.4 * kk()) return; drag.s.p.push(normPt(p)); drag.last = p; drag.moved = true; redraw(); return; }
+      if (drag.mode === 'erase') { if (eraseAt(p)) drag.changed = true; redraw(); return; }
+      var g = geo(el), W = g.W, Hh = g.H;
+      if (!drag.moved && dist(p, drag.p0) < 3 * kk()) return;
       if (drag.mode === 'move') {
-        var nx = drag.x0 + (p.x - drag.p0.x) / W, ny = drag.y0 + (p.y - drag.p0.y) / Hh, th = 0.012; guides = [];
-        var xs = [0.5], ys = [0.5]; S.els.forEach(function (o2) { if (o2 !== el && !o2.hide) { xs.push(o2.x); ys.push(o2.y); } });
-        var bx = null, by = null; xs.forEach(function (v) { if (Math.abs(nx - v) < th && (bx === null || Math.abs(nx - v) < Math.abs(nx - bx))) bx = v; }); ys.forEach(function (v) { if (Math.abs(ny - v) < th && (by === null || Math.abs(ny - v) < Math.abs(ny - by))) by = v; });
-        if (bx !== null) { nx = bx; guides.push({ t: 'v', p: bx }); } if (by !== null) { ny = by; guides.push({ t: 'h', p: by }); }
-        el.x = clamp(nx, -0.2, 1.2); el.y = clamp(ny, -0.2, 1.2);
+        var nx = drag.x0 + (p.x - drag.p0.x) / W, ny = drag.y0 + (p.y - drag.p0.y) / Hh; guides = [];
+        if (snapOn) { var sn = snapPos(el, nx, ny); nx = sn.x; ny = sn.y; }
+        el.x = clamp(nx, -0.3, 1.3); el.y = clamp(ny, -0.3, 1.3);
+        drag.grp.forEach(function (m) { m.el.x = clamp(m.x0 + (el.x - drag.x0), -0.3, 1.3); m.el.y = clamp(m.y0 + (el.y - drag.y0), -0.3, 1.3); });
       } else if (drag.mode === 'scale') {
         var f = clamp(dist(p, { x: g.cx, y: g.cy }) / drag.d0, 0.1, 8);
-        if (el.t === 'text') { el.sz = clamp(drag.sz0 * f, 1, 80); el.w = clamp(drag.w0 * f, 0.08, 1.6); } else if (el.t === 'img') el.w = clamp(drag.w0 * f, 0.04, 2); else { el.w = clamp(drag.w0 * f, 0.02, 2); el.h = clamp(drag.h0 * f, 0.01, 2); }
+        if (el.t === 'text') { el.sz = clamp(drag.sz0 * f, 1, 80); el.w = clamp(drag.w0 * f, 0.08, 1.6); } else if (el.t === 'img') el.w = clamp(drag.w0 * f, 0.04, 2); else if (el.t === 'icon') el.w = clamp(drag.w0 * f, 0.02, 1.5); else { el.w = clamp(drag.w0 * f, 0.02, 2); el.h = clamp(drag.h0 * f, 0.01, 2); }
       } else if (drag.mode === 'rot') {
         var ang = Math.atan2(p.y - g.cy, p.x - g.cx) * 180 / PI + 90; if (ang > 180) ang -= 360;
         var nr = Math.round(ang / 15) * 15; el.rot = Math.abs(ang - nr) < 4 ? nr : Math.round(ang);
@@ -1698,9 +3953,41 @@
       drag.moved = true; redraw();
     }
     function onUp() {
-      if (!drag) return; var m = drag.moved; drag = null; guides = [];
-      if (m) { push(); if (tab === 'set') renderPanel(); }
-      redraw();
+      if (!drag) return; var d = drag; drag = null; guides = [];
+      if (d.mode === 'pan') return;
+      if (d.mode === 'stroke') { if (d.s.p.length > 300) { var step = Math.ceil(d.s.p.length / 300); d.s.p = d.s.p.filter(function (_, i) { return i % step === 0 || i === d.s.p.length - 1; }); } push(); if (tab === 'drw' || tab === 'lay') renderPanel(); redraw(); return; }
+      if (d.mode === 'erase') { if (d.changed) { push(); if (tab === 'lay') renderPanel(); } redraw(); return; }
+      if (d.moved) { push(); if (tab === 'set' || tab === 'lay') renderPanel(); }
+      else if (d.mode === 'move' && d.el) {
+        if (d.el.t === 'img' && d.el.fr && !d.el.iid) { fillTarget = d.el.id; var fi = q(host, '[data-addimg]'); if (fi) fi.click(); }
+        else if (d.el.t === 'text' && tapInfo && tapInfo.was) focusQt();
+      }
+      updQt(); redraw();
+    }
+    /* Deux doigts : zoom par pincement ; l'élément qu'un doigt venait de saisir est remis à sa place. */
+    function pDown(e) {
+      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(ptrs);
+      if (ids.length === 2) {
+        if (drag && drag.el && drag.mode !== 'stroke') { var dd = drag; dd.el.x = dd.x0; dd.el.y = dd.y0; if (dd.sz0 != null) dd.el.sz = dd.sz0; dd.el.w = dd.w0; if (dd.h0 != null) dd.el.h = dd.h0; dd.el.rot = dd.rot0; dd.grp.forEach(function (m) { m.el.x = m.x0; m.el.y = m.y0; }); }
+        else if (drag && drag.mode === 'stroke') { var ix = drag.el.strokes.indexOf(drag.s); if (ix >= 0) drag.el.strokes.splice(ix, 1); }
+        drag = null; guides = [];
+        var a = ptrs[ids[0]], b = ptrs[ids[1]]; pinch = { d0: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), z0: zoom }; redraw(); return;
+      }
+      if (ids.length > 2) return;
+      onDown(e);
+    }
+    function pMove(e) {
+      if (ptrs[e.pointerId]) { ptrs[e.pointerId].x = e.clientX; ptrs[e.pointerId].y = e.clientY; }
+      var ids = Object.keys(ptrs);
+      if (pinch && ids.length >= 2) { e.preventDefault(); var a = ptrs[ids[0]], b = ptrs[ids[1]]; zoom = clamp(pinch.z0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d0, 1, 6); applyZoom(true); return; }
+      if (pinch) return;
+      onMove(e);
+    }
+    function pUp(e) {
+      delete ptrs[e.pointerId];
+      if (pinch) { if (Object.keys(ptrs).length < 2) pinch = null; return; }
+      onUp(e);
     }
     /* ---- événements du panneau */
     function setPath(el, k, v) { if (k.indexOf('crop.') === 0) { el.crop = el.crop || {}; el.crop[k.slice(5)] = v; } else el[k] = v; }
@@ -1712,17 +3999,26 @@
       if (k) {
         var sc = +t.getAttribute('data-sc') || 1, v = +t.value / sc, lab = q(host, '[data-vl="' + k + '"]');
         if (lab) lab.textContent = (Math.round(+t.value * 10) / 10) + (t.getAttribute('data-unit') || '');
+        if (k === 'wandTol') { wandTol = +t.value; return; }
+        if (k.indexOf('brush.') === 0) { brush[k.slice(6)] = v; return; }
         if (k.indexOf('bg.') === 0) { S.bg[k.slice(3)] = v; S.bgi = -1; } else if (el) setPath(el, k, v);
         redraw(); return;
       }
-      if (kc) { if (kc.indexOf('bg.') === 0) { S.bg[kc.slice(3)] = t.value; S.bgi = -1; } else if (kc === 'dcc') S.dcc = t.value; else if (el) el[kc] = t.value; redraw(); }
+      if (kc) { if (kc === 'brush.c') { brush.c = t.value; return; } if (kc.indexOf('bg.') === 0) { S.bg[kc.slice(3)] = t.value; S.bgi = -1; } else if (kc === 'dcc') S.dcc = t.value; else if (el) el[kc] = t.value; redraw(); }
     }
     function onChange(e) {
       var t = e.target;
+      if (t.hasAttribute('data-rn')) { var rel = getEl(t.getAttribute('data-rn')); renId = ''; if (rel) { var nv = String(t.value || '').trim().slice(0, 40); if (nv && nv !== layerLabel(rel)) rel.nm = nv; else if (!nv) delete rel.nm; push(); } renderPanel(); return; }
+      if (t.hasAttribute('data-lck')) { var li = t.getAttribute('data-lck'); msel = msel.filter(function (x) { return x !== li; }); if (t.checked) msel.push(li); renderPanel(); redraw(); return; }
+      if (t.hasAttribute('data-glp')) { var gi = +t.getAttribute('data-glp'); if (S.gl && S.gl[gi]) { S.gl[gi].p = clamp(+t.value / 100, 0, 1); push(); redraw(); } return; }
+      if (t.hasAttribute('data-repimg') && t.files && t.files[0]) { var rpe = selEl(); if (rpe && rpe.t === 'img') replaceImgFile(rpe, t.files[0]); t.value = ''; return; }
+      if (t.hasAttribute('data-k') && (t.getAttribute('data-k') === 'wandTol' || t.getAttribute('data-k').indexOf('brush.') === 0)) return;
+      if (t.hasAttribute('data-kc') && t.getAttribute('data-kc') === 'brush.c') { renderPanel(); return; }
       if (t.hasAttribute('data-ktxt') || t.hasAttribute('data-k') || t.hasAttribute('data-kc')) { push(); return; }
       if (t.hasAttribute('data-kb')) {
         var el = selEl(), k = t.getAttribute('data-kb'); if (!el) return;
-        if (k === 'grad') el.col2 = t.checked ? (el.col2 || '#f2c94c') : '';
+        if (k === 'grad') { el.col2 = t.checked ? (el.col2 || '#f2c94c') : ''; if (!t.checked) el.col3 = ''; }
+        else if (k === 'col3on') el.col3 = t.checked ? (el.col3 || '#ff7b54') : '';
         else if (k === 'hlon') { el.hl = t.checked ? (el.hl || '#ffd400') : ''; if (t.checked && Math.abs(lum(el.col) - lum(el.hl)) < 0.35) el.col = inkFor(el.hl); }
         else if (k === 'glon') el.gl = t.checked ? (el.gl || '#ff2d95') : '';
         else if (k === 'lshon') el.lsh = t.checked ? (el.lsh || '#14263f') : '';
@@ -1730,29 +4026,38 @@
         push(); renderPanel(); redraw(); return;
       }
       if (t.hasAttribute('data-fm')) { S.fm = t.value; push(); renderPanel(); redraw(); return; }
-      if (t.hasAttribute('data-cw') || t.hasAttribute('data-ch')) { S.cw = clamp(q(host, '[data-cw]').value, 200, 4000); S.ch = clamp(q(host, '[data-ch]').value, 200, 4000); push(); renderPanel(); redraw(); return; }
+      if (t.hasAttribute('data-cw') || t.hasAttribute('data-ch')) { S.cw = clamp(q(host, '[data-cw]').value, 200, 4000); S.ch = clamp(q(host, '[data-ch]').value, 200, 4000); S.fm = 'custom'; bgKey = ''; push(); renderPanel(); redraw(); return; }
       if (t.hasAttribute('data-bgph') && t.files && t.files[0]) {
         fileToImage(t.files[0], function (img, data) { if (!img) { ctx.toast(ctx.t('unavailable')); return; } imgs.bg = img; srcs.bg = data; bgImgVer++; S.bg.img = img; S.bg.ov = S.bg.ov || 25; S.bgi = -1; bgKey = ''; push(); renderPanel(); redraw(); });
         return;
       }
-      if (t.hasAttribute('data-addimg') && t.files && t.files[0]) { addImage(t.files[0]); t.value = ''; }
+      if (t.hasAttribute('data-aprev') && t.files && t.files[0]) { admPrevFile(t.files[0]); t.value = ''; return; }
+      if (t.hasAttribute('data-addimg') && t.files && t.files[0]) { if (fillTarget) fillFrame(t.files[0]); else addImage(t.files[0]); t.value = ''; }
     }
     function onClick(e) {
       var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
       var a, el = selEl();
+      if ((a = b.getAttribute('data-bar')) && a !== 'new' && a !== 'undo' && a !== 'redo') { barAct(a); return; }
+      if ((a = b.getAttribute('data-tool')) !== null) { setTool(a); return; }
+      if ((a = b.getAttribute('data-qt')) && el && el.t === 'text') { if (a === 'up') el.sz = clamp(el.sz / 0.9, 1, 80); else if (a === 'dn') el.sz = clamp(el.sz * 0.9, 1, 80); push(); if (tab === 'set') renderPanel(); redraw(); return; }
       if ((a = b.getAttribute('data-bar'))) { if (a === 'undo') undo(); else if (a === 'redo') redo(); else if (a === 'new') { applyTpl(simple ? 'blank' : 'blank'); if (simple) { S.els = [newText({ txt: tr('ph_bio'), f: 'lora', b: true, sz: 7.5, col: inkNow(), w: 0.82 })]; sel = S.els[0].id; push(); renderPanel(); redraw(); } } return; }
-      if ((a = b.getAttribute('data-tab'))) { tab = a; renderPanel(); return; }
+      if ((a = b.getAttribute('data-tab'))) { tab = a; if (a === 'drw' && tool === 'sel') setTool('brush'); else if (a !== 'drw' && tool !== 'sel') setTool('sel'); renderPanel(); return; }
       if ((a = b.getAttribute('data-tpl'))) { applyTpl(a); return; }
       if ((a = b.getAttribute('data-tcat'))) { tplCat = a; renderPanel(); return; }
       if ((a = b.getAttribute('data-qual'))) { qual = a === '1' ? 1 : 2; renderPanel(); return; }
-      if ((a = b.getAttribute('data-otpl'))) { openOfficial(a, false); return; }
-      if ((a = b.getAttribute('data-acat'))) { var ti = q(host, '#ds-at'); if (ti) tplTitle = ti.value; tplCatSel = a; renderPanel(); return; }
+      if ((a = b.getAttribute('data-otpl'))) { var orow = (off.list || []).filter(function (t) { return t.id === a; })[0]; if (orow && orow.premium && !orow.owned) openUnlock(orow); else openOfficial(a, false); return; }
+      if ((a = b.getAttribute('data-acat'))) { admSync(); tplCatSel = a; admCatNew = ''; renderPanel(); return; }
+      if ((a = b.getAttribute('data-apm'))) { admSync(); admPrem = a === '1'; renderPanel(); return; }
       if ((a = b.getAttribute('data-adm'))) {
         if (a === 'pub') adminPublish('published'); else if (a === 'draft') adminPublish('draft');
-        else if (a === 'new') { curTpl = ''; tplTitle = ''; renderPanel(); }
+        else if (a === 'meta') admMeta();
+        else if (a === 'new') admReset();
+        else if (a === 'prevrm') { admSync(); admPrev = null; renderPanel(); }
         else adminAct(a, b.getAttribute('data-id'), b.getAttribute('data-st'));
         return;
       }
+      if ((a = b.getAttribute('data-bgcat'))) { if (BGLIB[a]) { bgCat = a; renderPanel(); } return; }
+      if ((a = b.getAttribute('data-bgl'))) { setBgItem(a); return; }
       if ((a = b.getAttribute('data-bgp'))) { setBgPreset(+a); return; }
       if ((a = b.getAttribute('data-bgsc'))) { setScene(a); return; }
       if ((a = b.getAttribute('data-bgpal'))) { var pl = PALS[+a]; if (pl) { S.bg.c1 = pl[1]; S.bg.c2 = pl[2]; S.bg.c3 = pl[3]; S.bgi = -1; fixContrast(); bgKey = ''; push(); renderPanel(); redraw(); } return; }
@@ -1771,14 +4076,45 @@
       if (b.getAttribute('data-bgrm')) { S.bg.img = null; delete imgs.bg; delete srcs.bg; S.bg.ov = 0; bgKey = ''; push(); renderPanel(); redraw(); return; }
       if ((a = b.getAttribute('data-dc'))) { S.dc = a; if (a !== 'none' && !S.dcc) S.dcc = inkNow(); push(); renderPanel(); redraw(); return; }
       if ((a = b.getAttribute('data-grid'))) { S.grid = a; renderPanel(); redraw(); return; }
-      if ((a = b.getAttribute('data-add'))) { if (a === 'text') addText('text'); else if (a === 'img') { var fi = q(host, '[data-addimg]'); if (fi) fi.click(); } else { var sh = q(host, '[data-shapes]'); if (sh) sh.hidden = !sh.hidden; } return; }
+      if ((a = b.getAttribute('data-add'))) { if (a === 'text') addText('text'); else if (a === 'img') { fillTarget = ''; var fi = q(host, '[data-addimg]'); if (fi) fi.click(); } else if (a === 'frame') addFrame(1.25, 'none'); return; }
+      if ((a = b.getAttribute('data-frame'))) { var fp = a.split('|'); addFrame(+fp[0], fp[1]); return; }
+      if ((a = b.getAttribute('data-icg'))) { icoGroup = a; renderPanel(); return; }
+      if ((a = b.getAttribute('data-ico'))) { addIcon(a); return; }
+      if ((a = b.getAttribute('data-icset')) && el && el.t === 'icon') { el.ic = a; push(); renderPanel(); redraw(); return; }
+      if ((a = b.getAttribute('data-stk'))) { addSticker(a); return; }
+      if ((a = b.getAttribute('data-bcol'))) { brush.c = a; renderPanel(); return; }
+      if ((a = b.getAttribute('data-pen'))) { if (a === 'finish') finishPen(); else if (a === 'undo') { penPts.pop(); renderPanel(); redraw(); } else { penPts = []; renderPanel(); redraw(); } return; }
+      if ((a = b.getAttribute('data-dr'))) {
+        if (a === 'new') { var nd = newDraw({ nm: tr('l_draw') + ' ' + (S.els.filter(function (x) { return x.t === 'draw'; }).length + 1) }); S.els.push(nd); sel = nd.id; push(); renderPanel(); redraw(); }
+        else { var dl = el && el.t === 'draw' ? el : S.els.filter(function (x) { return x.t === 'draw'; }).pop(); if (dl && dl.strokes.length) { dl.strokes = []; push(); renderPanel(); redraw(); } }
+        return;
+      }
+      if (b.getAttribute('data-bgauto') && el && el.t === 'img') { autoBg(el); return; }
+      if (b.getAttribute('data-adreset') && el && el.t === 'img') { ['ab', 'ac', 'as', 'ah', 'at', 'ash', 'ahl', 'vg', 'sp', 'bl'].forEach(function (k) { el[k] = 0; }); el.fl = 'none'; push(); renderPanel(); redraw(); return; }
+      if ((a = b.getAttribute('data-crp')) !== null && el && el.t === 'img') { cropTo(el, +a); return; }
+      if ((a = b.getAttribute('data-ratio')) && el && el.t === 'img') { el.fr = +a; push(); renderPanel(); redraw(); return; }
+      if ((a = b.getAttribute('data-fade')) && el && el.t === 'img') { if (a === 'none') el.fd = 0; else { el.fdd = a; if (!el.fd) el.fd = 35; } push(); renderPanel(); redraw(); return; }
+      if (b.getAttribute('data-clrframe') && el && el.t === 'img') { el.iid = ''; el.fx = 0; el.fy = 0; el.fz = 100; push(); renderPanel(); redraw(); return; }
+      if ((a = b.getAttribute('data-grp'))) { if (a === 'group') groupSel(); else if (a === 'ungroup') ungroupSel(); else if (a === 'dup') dupSel(); else if (a === 'del') delSel(); return; }
+      if ((a = b.getAttribute('data-lal'))) { alignSel(a); return; }
+      if ((a = b.getAttribute('data-ldist'))) { distSel(a); return; }
+      if ((a = b.getAttribute('data-orient'))) {
+        var od = dims(S), ow = od[0], oh = od[1], mn = Math.min(ow, oh), mx = Math.max(ow, oh);
+        if (a === 'port') { ow = mn; oh = mx; } else if (a === 'land') { ow = mx; oh = mn; } else { ow = oh = Math.round(Math.sqrt(ow * oh)); }
+        S.cw = clamp(ow, 200, 4000); S.ch = clamp(oh, 200, 4000); S.fm = 'custom'; bgKey = ''; push(); renderPanel(); redraw(); return;
+      }
+      if ((a = b.getAttribute('data-gl'))) {
+        S.gl = S.gl || [];
+        if (a === 'v' || a === 'h') { if (S.gl.length < 12) S.gl.push({ t: a, p: 0.5 }); } else if (a === 'clear') S.gl = []; else if (a === 'rm') S.gl.splice(+b.getAttribute('data-i'), 1);
+        push(); renderPanel(); redraw(); return;
+      }
       if ((a = b.getAttribute('data-shape'))) { addShape(a); return; }
       if ((a = b.getAttribute('data-preset'))) { addText(a); return; }
       if ((a = b.getAttribute('data-idc'))) { ideaCat = a; renderPanel(); return; }
       if ((a = b.getAttribute('data-idea'))) { addIdea(a); return; }
       if ((a = b.getAttribute('data-lay'))) {
         var le = getEl(b.getAttribute('data-id')); if (!le) return;
-        if (a === 'select') { sel = le.id; tab = 'set'; renderPanel(); redraw(); } else if (a === 'up') moveZ(le, 1); else if (a === 'down') moveZ(le, -1);
+        if (a === 'select') { sel = le.id; renderPanel(); redraw(); } else if (a === 'ren') { renId = le.id; renderPanel(); } else if (a === 'up') moveZ(le, 1); else if (a === 'down') moveZ(le, -1);
         else if (a === 'hide') { le.hide = !le.hide; push(); renderPanel(); redraw(); } else if (a === 'lock') { le.lock = !le.lock; push(); renderPanel(); redraw(); } else if (a === 'dup') dupEl(le); else if (a === 'del') delEl(le);
         return;
       }
@@ -1802,16 +4138,23 @@
       }
     }
     /* ---- squelette */
+    function ib(act, icn, lab, extra) { return '<button type="button" class="ds-ib ic" data-bar="' + act + '" title="' + esc(tr(lab)) + '" aria-label="' + esc(tr(lab)) + '"' + (extra || '') + '>' + ic(icn) + '</button>'; }
     host.innerHTML =
-      '<div class="ds-bar" data-bar-row><button type="button" class="ds-ib" data-bar="undo" disabled>' + ic('undo') + esc(tr('b_undo')) + '</button><button type="button" class="ds-ib" data-bar="redo" disabled>' + ic('redo') + esc(tr('b_redo')) + '</button><button type="button" class="ds-ib" data-bar="new">' + ic('plus') + esc(tr('b_new')) + '</button></div>' +
-      '<div class="ds-stage"><canvas id="ds-cv" role="img" aria-label="' + esc(tr('s_preview')) + '"></canvas></div>' +
-      '<div class="ds-tabs" role="group"></div><div id="ds-panel"></div><p class="mp-hint" id="ds-msg" aria-live="polite"></p>' +
+      '<div class="ds-wrap"><div class="ds-top"><div class="ds-bar" data-bar-row>' + ib('undo', 'undo', 'b_undo', ' disabled') + ib('redo', 'redo', 'b_redo', ' disabled') + '<i class="ds-sep"></i>' +
+      ib('zout', 'zoomout', 'b_zout') + '<span class="ds-zl" data-zl>100%</span>' + ib('zin', 'zoomin', 'b_zin') + ib('zfit', 'fit', 'b_zfit') + '<i class="ds-sep"></i>' +
+      ib('hand', 'hand', 'b_hand') + ib('snap', 'magnet', 'b_snap') + ib('grid', 'grid2', 'b_grid') + ib('rul', 'ruler', 'b_rul') + '<i class="ds-sep"></i>' +
+      '<button type="button" class="ds-ib" data-bar="new">' + ic('plus') + esc(tr('b_new')) + '</button></div>' +
+      '<div class="ds-stage"><div class="ds-vp fit"><canvas id="ds-cv" role="img" aria-label="' + esc(tr('s_preview')) + '"></canvas></div></div>' +
+      '<div class="ds-qt" hidden><textarea id="ds-qtx" rows="1" maxlength="600" aria-label="' + esc(tr('s_text')) + '" placeholder="' + esc(tr('q_ph')) + '"></textarea>' +
+      '<button type="button" class="ds-ib" data-qt="dn" aria-label="' + esc(tr('q_smaller')) + '">A-</button><button type="button" class="ds-ib" data-qt="up" aria-label="' + esc(tr('q_bigger')) + '">A+</button><input type="color" data-qt="col" aria-label="' + esc(tr('s_color')) + '"></div>' +
+      '<div class="ds-hint" hidden><span data-hint></span><button type="button" data-tool="sel">' + esc(tr('d_done')) + '</button></div></div>' +
+      '<div class="ds-right"><div class="ds-tabs" role="group"></div><div id="ds-panel"></div><p class="mp-hint" id="ds-msg" aria-live="polite"></p>' +
       '<div class="mp-actions"><button type="button" class="btn btn-primary" data-out="png">' + ctx.svg('download', 16) + ' PNG</button><button type="button" class="btn btn-outline" data-out="jpg">' + ctx.svg('download', 16) + ' JPEG</button><button type="button" class="btn btn-outline" data-out="pdf">' + ctx.svg('download', 16) + ' PDF</button></div>' +
-      '<div class="mp-actions"><button type="button" class="btn btn-outline" data-out="share">' + ctx.svg('share', 16) + ' ' + esc(ctx.t('share')) + '</button><button type="button" class="btn btn-outline" data-out="copyimg">' + esc(tr('o_copyimg')) + '</button>' + (simple ? '<button type="button" class="btn btn-outline" data-out="copyrich">' + esc(tr('o_copyrich')) + '</button><button type="button" class="btn btn-outline" data-out="copy">' + esc(ctx.t('copy')) + '</button>' : '') + '</div>' + (simple ? '<p class="ds-note">' + esc(tr('o_rich_note')) + '</p>' : '');
-    cv = q(host, '#ds-cv'); panel = q(host, '#ds-panel'); bar = q(host, '[data-bar-row]');
+      '<div class="mp-actions"><button type="button" class="btn btn-outline" data-out="share">' + ctx.svg('share', 16) + ' ' + esc(ctx.t('share')) + '</button><button type="button" class="btn btn-outline" data-out="copyimg">' + esc(tr('o_copyimg')) + '</button>' + (simple ? '<button type="button" class="btn btn-outline" data-out="copyrich">' + esc(tr('o_copyrich')) + '</button><button type="button" class="btn btn-outline" data-out="copy">' + esc(ctx.t('copy')) + '</button>' : '') + '</div>' + (simple ? '<p class="ds-note">' + esc(tr('o_rich_note')) + '</p>' : '') + '</div></div>';
+    cv = q(host, '#ds-cv'); panel = q(host, '#ds-panel'); bar = q(host, '[data-bar-row]'); vp = q(host, '.ds-vp');
     /* L'aperçu reste visible pendant qu'on modifie, juste sous l'en-tête collant de l'écran (hauteur mesurée, pas devinée). */
     (function () {
-      var stageEl = cv.parentNode;
+      var stageEl = q(host, '.ds-top');
       function place() {
         try {
           var sc = host.closest && host.closest('.main-menu-panel');
@@ -1824,7 +4167,48 @@
       if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', place);
       if (typeof setTimeout === 'function') setTimeout(place, 250);
     })();
-    cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
+    /* glisser-déposer des calques */
+    var ldrag = null;
+    function layRowAt(x, y) { var n = document.elementFromPoint(x, y), r = n && n.closest ? n.closest('.ds-lay') : null; return r && panel.contains(r) ? r : null; }
+    panel.addEventListener('pointerdown', function (e) {
+      var h = e.target.closest && e.target.closest('[data-lhd]'); if (!h) return;
+      e.preventDefault(); ldrag = { id: h.getAttribute('data-lhd'), row: h.closest('.ds-lay'), over: null, after: false }; ldrag.row.classList.add('dragging');
+      try { h.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+    });
+    panel.addEventListener('pointermove', function (e) {
+      if (!ldrag) return; e.preventDefault();
+      qa(panel, '.ds-lay.dt, .ds-lay.db').forEach(function (r) { r.classList.remove('dt', 'db'); });
+      var r = layRowAt(e.clientX, e.clientY); if (!r || r === ldrag.row) { ldrag.over = null; return; }
+      var rc = r.getBoundingClientRect(); ldrag.after = e.clientY > rc.top + rc.height / 2; ldrag.over = r.getAttribute('data-lid'); r.classList.add(ldrag.after ? 'db' : 'dt');
+    });
+    function layDragEnd() {
+      if (!ldrag) return; var d = ldrag; ldrag = null;
+      qa(panel, '.ds-lay').forEach(function (r) { r.classList.remove('dragging', 'dt', 'db'); });
+      var el2 = getEl(d.id), tg = d.over && getEl(d.over); if (!el2 || !tg) return;
+      S.els.splice(S.els.indexOf(el2), 1); var ti = S.els.indexOf(tg);
+      S.els.splice(d.after ? ti : ti + 1, 0, el2); push(); renderPanel(); redraw();
+    }
+    panel.addEventListener('pointerup', layDragEnd); panel.addEventListener('pointercancel', layDragEnd);
+    panel.addEventListener('keydown', function (e) { if (e.target && e.target.classList && e.target.classList.contains('rn')) { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } else if (e.key === 'Escape') { renId = ''; renderPanel(); } } });
+    panel.addEventListener('focusout', function (e) { if (e.target && e.target.classList && e.target.classList.contains('rn')) setTimeout(function () { if (renId && host.isConnected) { renId = ''; renderPanel(); } }, 0); });
+    /* clavier (ordinateur) : suppr., flèches, annuler/rétablir, dupliquer */
+    cv.setAttribute('tabindex', '0');
+    cv.addEventListener('keydown', function (e) {
+      var el = selEl(), mod = e.ctrlKey || e.metaKey, k = e.key;
+      if (mod && (k === 'z' || k === 'Z')) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+      if (mod && (k === 'y' || k === 'Y')) { e.preventDefault(); redo(); return; }
+      if (!el || el.lock) return;
+      if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); delEl(el); }
+      else if (mod && (k === 'd' || k === 'D')) { e.preventDefault(); dupEl(el); }
+      else if (k.indexOf('Arrow') === 0 && el.t !== 'draw') { e.preventDefault(); var st = e.shiftKey ? 0.01 : 0.002; if (k === 'ArrowLeft') el.x -= st; else if (k === 'ArrowRight') el.x += st; else if (k === 'ArrowUp') el.y -= st; else el.y += st; groupOf(el).forEach(function (m) { if (m !== el && !m.lock) { m.x += k === 'ArrowLeft' ? -st : k === 'ArrowRight' ? st : 0; m.y += k === 'ArrowUp' ? -st : k === 'ArrowDown' ? st : 0; } }); redraw(); clearTimeout(cv._kt); cv._kt = setTimeout(function () { push(); if (tab === 'set') renderPanel(); }, 400); }
+    });
+    cv.addEventListener('pointerdown', pDown); cv.addEventListener('pointermove', pMove); cv.addEventListener('pointerup', pUp); cv.addEventListener('pointercancel', pUp);
+    qt = q(host, '.ds-qt'); qtx = q(host, '#ds-qtx'); qtc = q(host, '[data-qt="col"]');
+    qtx.addEventListener('input', function () { var el = selEl(); if (!el || el.t !== 'text') return; el.txt = qtx.value; fitQt(); var pt2 = q(panel, '#ds-txt'); if (pt2) pt2.value = qtx.value; redraw(); });
+    qtx.addEventListener('change', function () { push(); });
+    qtc.addEventListener('input', function () { var el = selEl(); if (!el || el.t !== 'text') return; el.col = qtc.value; redraw(); });
+    qtc.addEventListener('change', function () { push(); if (tab === 'set') renderPanel(); });
+    if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', function () { if (zoom > 1.001 && host.isConnected) applyZoom(true); });
     host.addEventListener('input', onInput); host.addEventListener('change', onChange); host.addEventListener('click', onClick);
     host.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'ds-phq') { e.preventDefault(); runPhotoSearch(e.target.value); } });
     renderPanel(); fontsThen(); push(); redraw();
@@ -1878,7 +4262,7 @@
     fm_banner: "Bannière|Banner|Banner|Banner|Banner|Banner|Bango|Bannière",
     fm_pin: "Épingle|Pin|Pin|Pin|Pin|Pin|Pin|Pin",
     fm_status: "Statut|Status|Estado|Stato|Status|Status|Hali|Statut",
-    fm_poster: "Affiche A4|Poster A4|Cartel A4|Poster A4|Cartaz A4|Poster A4|Bango A4|Affiche A4",
+    fm_poster: "Affiche ou flyer A4|Poster or flyer A4|Cartel o folleto A4|Poster o volantino A4|Cartaz ou folheto A4|Poster oder Flyer A4|Bango au kipeperushi A4|Affiche to flyer A4",
     fm_poster_a3: "Affiche A3|Poster A3|Cartel A3|Poster A3|Cartaz A3|Poster A3|Bango A3|Affiche A3",
     fm_flyer: "Flyer A5|Flyer A5|Folleto A5|Volantino A5|Folheto A5|Flyer A5|Kipeperushi A5|Flyer A5",
     fm_card: "Carte de visite|Business card|Tarjeta de visita|Biglietto da visita|Cartão de visita|Visitenkarte|Kadi ya biashara|Carte de visite",
@@ -1904,12 +4288,12 @@
     al_center: "Centre|Center|Centro|Centro|Centro|Mitte|Kati|Centre",
     al_right: "Droite|Right|Derecha|Destra|Direita|Rechts|Kulia|Droite",
     /* catégories de polices */
-    c_sc: "Écriture|Script|Cursiva|Corsivo|Cursiva|Schreibschrift|Mwandiko|Script",
-    c_lx: "Luxe|Luxury|Lujo|Lusso|Luxo|Luxus|Anasa|Luxe",
-    c_se: "Serif|Serif|Serif|Serif|Serif|Serif|Serif|Serif",
-    c_sa: "Sans|Sans|Sans|Sans|Sans|Sans|Sans|Sans",
-    c_di: "Titrage|Display|Titulares|Titoli|Títulos|Titel|Vichwa|Titrage",
-    c_fu: "Fantaisie|Fun|Divertida|Fantasia|Divertida|Verspielt|Ya kufurahisha|Fantaisie",
+    c_sc: "Calligraphie|Calligraphy|Caligrafía|Calligrafia|Caligrafia|Kalligrafie|Kaligrafia|Calligraphie",
+    c_lx: "Élégantes|Elegant|Elegantes|Eleganti|Elegantes|Elegant|Maridadi|Ya kitoko",
+    c_se: "Éditoriales|Editorial|Editoriales|Editoriali|Editoriais|Editorial|Ya wahariri|Ya journal",
+    c_sa: "Sans modernes|Modern sans|Sans modernas|Sans moderni|Sans modernas|Moderne Sans|Sans za kisasa|Sans ya sika",
+    c_di: "Publicité|Advertising|Publicidad|Pubblicità|Publicidade|Werbung|Matangazo|Publicité",
+    c_fu: "Décoratives|Decorative|Decorativas|Decorative|Decorativas|Dekorativ|Za mapambo|Ya kobongisa",
     /* décors, lumière, repères */
     d_none: "Aucun|None|Ninguno|Nessuno|Nenhum|Keine|Hakuna|Moko te",
     d_frame: "Cadre|Frame|Marco|Cornice|Moldura|Rahmen|Fremu|Cadre",
@@ -2227,10 +4611,10 @@
     tp_card_gold: "Carte dorée|Gold card|Tarjeta dorada|Biglietto oro|Cartão dourado|Goldene Karte|Kadi ya dhahabu|Carte ya wolo",
     tp_wedding: "Mariage|Wedding|Boda|Matrimonio|Casamento|Hochzeit|Harusi|Libala",
     tpc_all: "Tous|All|Todos|Tutti|Todos|Alle|Zote|Nyonso",
-    tpc_social: "Réseaux|Social|Redes|Social|Redes|Social|Mitandao|Réseaux",
+    tpc_social: "Réseaux sociaux|Social media|Redes sociales|Social media|Redes sociais|Soziale Medien|Mitandao ya kijamii|Marézo sociaux",
     tpc_biz: "Business|Business|Negocios|Business|Negócios|Business|Biashara|Business",
     tpc_event: "Événements|Events|Eventos|Eventi|Eventos|Events|Matukio|Événements",
-    tpc_edu: "Formation|Education|Educación|Formazione|Educação|Bildung|Elimu|Liteya",
+    tpc_edu: "Éducation|Education|Educación|Istruzione|Educação|Bildung|Elimu|Liteya",
     tpc_card: "Cartes|Cards|Tarjetas|Biglietti|Cartões|Karten|Kadi|Ba cartes",
     tpc_other: "Autre|Other|Otro|Altro|Outro|Andere|Nyingine|Mosusu",
     ph_hl1: "Service fiable|Reliable service|Servicio confiable|Servizio affidabile|Serviço confiável|Zuverlässiger Service|Huduma ya kuaminika|Mosala ya bondimi",
@@ -2322,7 +4706,383 @@
     o_rich_note: "Les couleurs ne passent pas dans un message WhatsApp, Facebook ou Instagram écrit en texte simple. Pour les garder, envoyez l’image (Partager ou Copier l’image) : elle convient aussi pour un statut. « Copier avec les couleurs » fonctionne dans Gmail, Word ou Notes.|Colours do not survive in a plain-text WhatsApp, Facebook or Instagram message. To keep them, send the image (Share or Copy the image): it also works for a status. “Copy with colours” works in Gmail, Word or Notes.|Los colores no se mantienen en un mensaje de texto simple de WhatsApp, Facebook o Instagram. Para conservarlos, envíe la imagen (Compartir o Copiar la imagen): sirve también para un estado. «Copiar con colores» funciona en Gmail, Word o Notas.|I colori non restano in un messaggio di solo testo su WhatsApp, Facebook o Instagram. Per mantenerli invia l’immagine (Condividi o Copia l’immagine): va bene anche per uno stato. «Copia con i colori» funziona in Gmail, Word o Note.|As cores não ficam numa mensagem de texto simples do WhatsApp, Facebook ou Instagram. Para mantê-las, envie a imagem (Partilhar ou Copiar a imagem): serve também para um status. «Copiar com as cores» funciona no Gmail, Word ou Notas.|Farben bleiben in einer reinen Textnachricht bei WhatsApp, Facebook oder Instagram nicht erhalten. Senden Sie dafür das Bild (Teilen oder Bild kopieren): Es eignet sich auch für einen Status. «Mit Farben kopieren» funktioniert in Gmail, Word oder Notizen.|Rangi hazibaki katika ujumbe wa maandishi ya kawaida wa WhatsApp, Facebook au Instagram. Ili kuzihifadhi, tuma picha (Shiriki au Nakili picha): inafaa pia kwa hali. «Nakili na rangi» inafanya kazi kwenye Gmail, Word au Notes.|Langi ekotikala te na nsango ya makomi ya pɛtɛɛ ya WhatsApp, Facebook to Instagram. Mpo na kobomba yango, tinda elilingi (Kokabola to Kokopi elilingi) : ebongi mpe mpo na status. «Kokopi na langi» esalaka na Gmail, Word to Notes.",
     o_copied_img: "Image copiée.|Image copied.|Imagen copiada.|Immagine copiata.|Imagem copiada.|Bild kopiert.|Picha imenakiliwa.|Elilingi ekopami.",
     o_copied_rich: "Texte copié avec ses couleurs.|Text copied with its colours.|Texto copiado con sus colores.|Testo copiato con i suoi colori.|Texto copiado com as suas cores.|Text mit Farben kopiert.|Maandishi yamenakiliwa na rangi zake.|Makomi ekopami na langi na yango.",
-    o_copy_fail: "Votre téléphone ne permet pas cette copie ici. Utilisez Partager ou télécharger l’image.|Your phone does not allow this copy here. Use Share or download the image.|Su teléfono no permite esta copia aquí. Use Compartir o descargue la imagen.|Il telefono non permette questa copia qui. Usa Condividi o scarica l’immagine.|O seu telefone não permite esta cópia aqui. Use Partilhar ou transfira a imagem.|Ihr Telefon erlaubt dieses Kopieren hier nicht. Nutzen Sie Teilen oder laden Sie das Bild herunter.|Simu yako hairuhusu nakala hii hapa. Tumia Shiriki au pakua picha.|Telefone na yo endimi kokopi oyo awa te. Salela Kokabola to zwa elilingi."
+    o_copy_fail: "Votre téléphone ne permet pas cette copie ici. Utilisez Partager ou télécharger l’image.|Your phone does not allow this copy here. Use Share or download the image.|Su teléfono no permite esta copia aquí. Use Compartir o descargue la imagen.|Il telefono non permette questa copia qui. Usa Condividi o scarica l’immagine.|O seu telefone não permite esta cópia aqui. Use Partilhar ou transfira a imagem.|Ihr Telefon erlaubt dieses Kopieren hier nicht. Nutzen Sie Teilen oder laden Sie das Bild herunter.|Simu yako hairuhusu nakala hii hapa. Tumia Shiriki au pakua picha.|Telefone na yo endimi kokopi oyo awa te. Salela Kokabola to zwa elilingi.",
+    t_ico: "Icônes|Icons|Iconos|Icone|Ícones|Symbole|Aikoni|Ba icônes",
+    t_drw: "Dessin|Draw|Dibujo|Disegno|Desenho|Zeichnen|Chora|Dessin",
+    t_lay: "Calques|Layers|Capas|Livelli|Camadas|Ebenen|Tabaka|Ba calques",
+    b_zout: "Dézoomer|Zoom out|Alejar|Riduci|Reduzir|Verkleinern|Punguza|Kokitisa",
+    b_zin: "Zoomer|Zoom in|Acercar|Ingrandisci|Ampliar|Vergrößern|Kuza|Kobakisa",
+    b_zfit: "Ajuster à l'écran|Fit to screen|Ajustar a la pantalla|Adatta allo schermo|Ajustar à tela|An Bildschirm anpassen|Rekebisha skrini|Kokokisa na ecran",
+    b_hand: "Main : déplacer la vue|Hand: move the view|Mano: mover la vista|Mano: sposta la vista|Mão: mover a vista|Hand: Ansicht verschieben|Mkono: sogeza mwonekano|Loboko : kokende na vue",
+    b_snap: "Aimantation|Snapping|Imán|Aggancio|Ímã|Einrasten|Mvuto|Aimantation",
+    b_grid: "Grille|Grid|Cuadrícula|Griglia|Grade|Raster|Gridi|Grille",
+    b_rul: "Règles|Rulers|Reglas|Righelli|Réguas|Lineale|Rula|Ba règles",
+    q_ph: "Écris ton texte ici|Type your text here|Escribe tu texto aquí|Scrivi qui il testo|Digite seu texto aqui|Text hier eingeben|Andika maandishi hapa|Koma texte na yo awa",
+    q_smaller: "Texte plus petit|Smaller text|Texto más pequeño|Testo più piccolo|Texto menor|Kleinerer Text|Maandishi madogo|Texte moke",
+    q_bigger: "Texte plus grand|Bigger text|Texto más grande|Testo più grande|Texto maior|Größerer Text|Maandishi makubwa|Texte monene",
+    d_done: "Terminé|Done|Listo|Fatto|Concluído|Fertig|Imekamilika|Esili",
+    h_hand: "Glisse pour déplacer la vue.|Drag to move the view.|Arrastra para mover la vista.|Trascina per spostare la vista.|Arraste para mover a vista.|Ziehen, um die Ansicht zu verschieben.|Buruta kusogeza mwonekano.|Tika mpo na kokende na vue.",
+    h_brush: "Pinceau : dessine avec le doigt.|Brush: draw with your finger.|Pincel: dibuja con el dedo.|Pennello: disegna con il dito.|Pincel: desenhe com o dedo.|Pinsel: mit dem Finger zeichnen.|Brashi: chora kwa kidole.|Pinceau : sala dessin na mosapi.",
+    h_marker: "Surligneur : trait large et transparent.|Highlighter: wide, see-through stroke.|Resaltador: trazo ancho y transparente.|Evidenziatore: tratto largo e trasparente.|Marca-texto: traço largo e transparente.|Textmarker: breiter, transparenter Strich.|Kialama: mstari mpana unaoonekana.|Surligneur : ligne monene ya pɛtɛɛ.",
+    h_erase: "Gomme : touche un trait pour l'effacer.|Eraser: touch a stroke to delete it.|Goma: toca un trazo para borrarlo.|Gomma: tocca un tratto per cancellarlo.|Borracha: toque em um traço para apagá-lo.|Radierer: Strich berühren, um ihn zu löschen.|Kifutio: gusa mstari ili kuufuta.|Gomme : kota na ligne mpo na kolongola yango.",
+    h_pen: "Stylo : touche pour poser des points, puis termine la forme.|Pen: tap to place points, then finish the shape.|Pluma: toca para poner puntos y termina la forma.|Penna: tocca per mettere punti, poi termina la forma.|Caneta: toque para colocar pontos e termine a forma.|Stift: Punkte antippen, dann die Form abschließen.|Kalamu: gusa kuweka nukta, kisha maliza umbo.|Stylo : kota mpo na kotia ba points, sima osilisa lolenge.",
+    h_wand: "Baguette : touche une couleur de la photo pour l'effacer.|Wand: tap a colour of the photo to erase it.|Varita: toca un color de la foto para borrarlo.|Bacchetta: tocca un colore della foto per cancellarlo.|Varinha: toque em uma cor da foto para apagá-la.|Zauberstab: Farbe im Foto antippen, um sie zu löschen.|Fimbo: gusa rangi ya picha ili kuifuta.|Baguette : kota na langi ya photo mpo na kolongola yango.",
+    m_snap_on: "Aimantation activée.|Snapping on.|Imán activado.|Aggancio attivo.|Ímã ativado.|Einrasten an.|Mvuto umewashwa.|Aimantation esali.",
+    m_snap_off: "Aimantation désactivée.|Snapping off.|Imán desactivado.|Aggancio disattivato.|Ímã desativado.|Einrasten aus.|Mvuto umezimwa.|Aimantation esali te.",
+    m_pen_min: "Pose au moins 3 points.|Place at least 3 points.|Pon al menos 3 puntos.|Metti almeno 3 punti.|Coloque pelo menos 3 pontos.|Setze mindestens 3 Punkte.|Weka angalau nukta 3.|Tia ata ba points 3.",
+    m_wand_none: "Rien à effacer ici. Essaie une zone de couleur plus unie ou augmente la tolérance.|Nothing to erase here. Try a plainer colour area or raise the tolerance.|Nada que borrar aquí. Prueba una zona de color más lisa o sube la tolerancia.|Niente da cancellare qui. Prova un'area di colore più uniforme o aumenta la tolleranza.|Nada para apagar aqui. Tente uma área de cor mais lisa ou aumente a tolerância.|Hier gibt es nichts zu löschen. Wähle eine gleichmäßigere Farbfläche oder erhöhe die Toleranz.|Hakuna cha kufuta hapa. Jaribu eneo la rangi moja zaidi au ongeza uvumilivu.|Eloko ya kolongola te awa. Meka esika ya langi moko to bakisa tolérance.",
+    m_bg_done: "Fond supprimé.|Background removed.|Fondo eliminado.|Sfondo rimosso.|Fundo removido.|Hintergrund entfernt.|Mandharinyuma imeondolewa.|Fond elongolami.",
+    l_draw: "Dessin|Drawing|Dibujo|Disegno|Desenho|Zeichnung|Mchoro|Dessin",
+    ph_photo: "Touche pour ajouter une photo|Tap to add a photo|Toca para añadir una foto|Tocca per aggiungere una foto|Toque para adicionar uma foto|Tippen, um ein Foto hinzuzufügen|Gusa kuongeza picha|Kota mpo na kotia photo",
+    a_frame: "Cadre photo|Photo frame|Marco de foto|Cornice foto|Moldura de foto|Fotorahmen|Fremu ya picha|Cadre ya photo",
+    s_shapes: "Formes|Shapes|Formas|Forme|Formas|Formen|Maumbo|Ba formes",
+    s_frames: "Cadres photo prêts|Ready photo frames|Marcos de foto listos|Cornici foto pronte|Molduras prontas|Fertige Fotorahmen|Fremu tayari za picha|Ba cadres ya photo esili",
+    e_hint: "Touche un élément pour l'ajouter. Il apparaît au centre de l'aperçu : déplace-le avec le doigt.|Tap an element to add it. It appears in the middle of the preview: drag it with your finger.|Toca un elemento para añadirlo. Aparece en el centro de la vista previa: arrástralo con el dedo.|Tocca un elemento per aggiungerlo. Appare al centro dell'anteprima: trascinalo con il dito.|Toque em um elemento para adicioná-lo. Ele aparece no centro da pré-visualização: arraste-o com o dedo.|Tippe ein Element an, um es hinzuzufügen. Es erscheint in der Mitte der Vorschau: Mit dem Finger verschieben.|Gusa kipengele ili kukiongeza. Kinaonekana katikati ya hakiki: kiburute kwa kidole.|Kota na eloko mpo na kotia yango. Ewuti na katikati ya aperçu : tika yango na mosapi.",
+    s_icons: "Icônes|Icons|Iconos|Icone|Ícones|Symbole|Aikoni|Ba icônes",
+    s_comp: "Composants prêts|Ready components|Componentes listos|Componenti pronti|Componentes prontos|Fertige Bausteine|Vipengele tayari|Ba composants esili",
+    ig_contact: "Contact|Contact|Contacto|Contatti|Contato|Kontakt|Mawasiliano|Contact",
+    ig_biz: "Commerce|Business|Negocios|Commercio|Negócios|Geschäft|Biashara|Commerce",
+    ig_life: "Vie et loisirs|Life and leisure|Vida y ocio|Vita e svago|Vida e lazer|Leben und Freizeit|Maisha na burudani|Bomoi na eyamba",
+    ig_media: "Médias et création|Media and creation|Medios y creación|Media e creazione|Mídia e criação|Medien und Kreatives|Vyombo na ubunifu|Média na création",
+    ig_people: "Personnes et symboles|People and symbols|Personas y símbolos|Persone e simboli|Pessoas e símbolos|Menschen und Symbole|Watu na alama|Bato na ba symboles",
+    st_bar: "Barre de contact|Contact bar|Barra de contacto|Barra contatti|Barra de contato|Kontaktleiste|Upau wa mawasiliano|Barre ya contact",
+    st_badge: "Badge de date|Date badge|Insignia de fecha|Badge data|Selo de data|Datumsabzeichen|Beji ya tarehe|Badge ya date",
+    st_ticket: "Étiquette inclinée|Tilted tag|Etiqueta inclinada|Etichetta inclinata|Etiqueta inclinada|Schräges Etikett|Lebo iliyoinama|Étiquette ya kokweya",
+    st_price: "Carte de prix|Price card|Tarjeta de precio|Scheda prezzo|Cartão de preço|Preiskarte|Kadi ya bei|Carte ya ntalo",
+    st_qr: "Cadre QR|QR frame|Marco QR|Cornice QR|Moldura QR|QR-Rahmen|Fremu ya QR|Cadre QR",
+    st_check: "Liste à cocher|Checklist|Lista de verificación|Lista di controllo|Lista de verificação|Checkliste|Orodha ya kukagua|Liste ya ba cases",
+    st_glass: "Barre vitrée|Glass bar|Barra de cristal|Barra vetro|Barra de vidro|Glasleiste|Upau wa kioo|Barre ya verre",
+    st_wave: "Vague séparatrice|Wave divider|Divisor de ola|Divisore a onda|Divisor ondulado|Wellentrenner|Kigawanyo cha wimbi|Mbonge ya kokabola",
+    ph_mon: "DÉC|DEC|DIC|DIC|DEZ|DEZ|DES|DES",
+    ph_from: "À partir de|From|Desde|Da|A partir de|Ab|Kuanzia|Uta",
+    ph_chk1: "Livraison rapide|Fast delivery|Entrega rápida|Consegna veloce|Entrega rápida|Schnelle Lieferung|Uwasilishaji wa haraka|Livraison noki",
+    ph_chk2: "Qualité garantie|Guaranteed quality|Calidad garantizada|Qualità garantita|Qualidade garantida|Garantierte Qualität|Ubora uliohakikishwa|Kalite ya solo",
+    ph_chk3: "Prix accessibles|Affordable prices|Precios accesibles|Prezzi accessibili|Preços acessíveis|Faire Preise|Bei nafuu|Ntalo ya pɛtɛɛ",
+    ph_qr: "Scannez-moi|Scan me|Escanéame|Scansionami|Escaneie-me|Scan mich|Nichanganue|Scan ngai",
+    d_tools: "Outils de dessin|Drawing tools|Herramientas de dibujo|Strumenti di disegno|Ferramentas de desenho|Zeichenwerkzeuge|Zana za kuchora|Ba outils ya dessin",
+    d_brush: "Pinceau|Brush|Pincel|Pennello|Pincel|Pinsel|Brashi|Pinceau",
+    d_marker: "Surligneur|Highlighter|Resaltador|Evidenziatore|Marca-texto|Textmarker|Kialama|Surligneur",
+    d_erase: "Gomme|Eraser|Goma|Gomma|Borracha|Radierer|Kifutio|Gomme",
+    d_pen: "Stylo (forme)|Pen (shape)|Pluma (forma)|Penna (forma)|Caneta (forma)|Stift (Form)|Kalamu (umbo)|Stylo (lolenge)",
+    d_size: "Épaisseur|Thickness|Grosor|Spessore|Espessura|Dicke|Unene|Mozindo",
+    d_finish: "Terminer la forme|Finish the shape|Terminar la forma|Termina la forma|Terminar a forma|Form abschließen|Maliza umbo|Suka lolenge",
+    d_undo_pt: "Retirer le dernier point|Remove last point|Quitar el último punto|Rimuovi l'ultimo punto|Remover o último ponto|Letzten Punkt entfernen|Ondoa nukta ya mwisho|Longola point ya nsuka",
+    d_cancel: "Annuler la forme|Cancel the shape|Cancelar la forma|Annulla la forma|Cancelar a forma|Form abbrechen|Ghairi umbo|Boya lolenge",
+    d_new: "Nouveau calque de dessin|New drawing layer|Nueva capa de dibujo|Nuovo livello di disegno|Nova camada de desenho|Neue Zeichenebene|Tabaka mpya ya mchoro|Calque sika ya dessin",
+    d_clear: "Effacer tout le dessin|Clear the whole drawing|Borrar todo el dibujo|Cancella tutto il disegno|Apagar todo o desenho|Ganze Zeichnung löschen|Futa mchoro wote|Longola dessin nyonso",
+    d_tip: "Choisis un outil, puis dessine directement sur l'aperçu. Chaque trait reste sur son propre calque et s'annule avec le bouton Annuler.|Pick a tool, then draw directly on the preview. Strokes stay on their own layer and can be undone with the Undo button.|Elige una herramienta y dibuja directamente en la vista previa. Los trazos quedan en su propia capa y se deshacen con el botón Deshacer.|Scegli uno strumento e disegna direttamente sull'anteprima. I tratti restano sul loro livello e si annullano con il pulsante Annulla.|Escolha uma ferramenta e desenhe diretamente na pré-visualização. Os traços ficam na própria camada e se desfazem com o botão Desfazer.|Wähle ein Werkzeug und zeichne direkt in der Vorschau. Striche bleiben auf ihrer eigenen Ebene und lassen sich mit Rückgängig entfernen.|Chagua zana kisha chora moja kwa moja kwenye hakiki. Mistari hubaki kwenye tabaka lake na hutenduliwa kwa kitufe cha Tendua.|Pona outil, sima sala dessin na aperçu. Ba traits ekotikala na calque na yango, mpe okoki kozongisa na bouton Kozongisa.",
+    d_wand_tol: "Tolérance de la baguette|Wand tolerance|Tolerancia de la varita|Tolleranza della bacchetta|Tolerância da varinha|Zauberstab-Toleranz|Uvumilivu wa fimbo|Tolérance ya baguette",
+    d_wand_hint: "Choisis une photo, puis touche la couleur à effacer sur l'aperçu.|Pick a photo, then tap the colour to erase on the preview.|Elige una foto y toca el color que quieres borrar en la vista previa.|Scegli una foto, poi tocca sull'anteprima il colore da cancellare.|Escolha uma foto e toque na cor a apagar na pré-visualização.|Wähle ein Foto und tippe in der Vorschau auf die zu löschende Farbe.|Chagua picha kisha gusa rangi ya kufuta kwenye hakiki.|Pona photo, sima kota na langi ya kolongola na aperçu.",
+    l_rename: "Renommer|Rename|Renombrar|Rinomina|Renomear|Umbenennen|Badilisha jina|Bongola nkombo",
+    l_group: "Grouper|Group|Agrupar|Raggruppa|Agrupar|Gruppieren|Kusanya|Kosangisa",
+    l_ungroup: "Dégrouper|Ungroup|Desagrupar|Separa|Desagrupar|Gruppierung aufheben|Tenganisha|Kokabola",
+    l_grp: "Groupe|Group|Grupo|Gruppo|Grupo|Gruppe|Kundi|Groupe",
+    l_icon: "Icône|Icon|Icono|Icona|Ícone|Symbol|Aikoni|Icône",
+    l_pick: "Cocher pour sélectionner|Tick to select|Marca para seleccionar|Spunta per selezionare|Marque para selecionar|Zum Auswählen anhaken|Weka tiki kuchagua|Pona na croix",
+    l_drag: "Glisser pour changer l'ordre|Drag to reorder|Arrastra para reordenar|Trascina per riordinare|Arraste para reordenar|Ziehen zum Umsortieren|Buruta kupanga upya|Tika mpo na kobongola ordre",
+    l_align: "Aligner la sélection|Align the selection|Alinear la selección|Allinea la selezione|Alinhar a seleção|Auswahl ausrichten|Panga uteuzi|Kokokisa ba oyo opesi",
+    l_distH: "Répartir horizontalement|Distribute horizontally|Distribuir horizontalmente|Distribuisci in orizzontale|Distribuir na horizontal|Horizontal verteilen|Gawanya kwa mlalo|Kokabola na horizontal",
+    l_distV: "Répartir verticalement|Distribute vertically|Distribuir verticalmente|Distribuisci in verticale|Distribuir na vertical|Vertikal verteilen|Gawanya kwa wima|Kokabola na vertical",
+    l_hint: "Coche plusieurs calques pour les grouper, les aligner ou les répartir. Glisse la poignée pour changer l'ordre.|Tick several layers to group, align or distribute them. Drag the handle to change the order.|Marca varias capas para agruparlas, alinearlas o distribuirlas. Arrastra el asa para cambiar el orden.|Spunta più livelli per raggrupparli, allinearli o distribuirli. Trascina la maniglia per cambiare l'ordine.|Marque várias camadas para agrupá-las, alinhá-las ou distribuí-las. Arraste a alça para mudar a ordem.|Hake mehrere Ebenen an, um sie zu gruppieren, auszurichten oder zu verteilen. Ziehe den Griff, um die Reihenfolge zu ändern.|Weka tiki kwenye tabaka kadhaa ili kuzikusanya, kuzipanga au kuzigawanya. Buruta kishikio kubadilisha mpangilio.|Pona ba calques mingi mpo na kosangisa, kokokisa to kokabola yango. Tika poignée mpo na kobongola ordre.",
+    l_n: "{0} calques|{0} layers|{0} capas|{0} livelli|{0} camadas|{0} Ebenen|Tabaka {0}|Ba calques {0}",
+    s_skx: "Inclinaison horizontale|Horizontal skew|Inclinación horizontal|Inclinazione orizzontale|Inclinação horizontal|Horizontale Neigung|Mwinamo wa mlalo|Kokweya ya horizontal",
+    s_sky: "Inclinaison verticale|Vertical skew|Inclinación vertical|Inclinazione verticale|Inclinação vertical|Vertikale Neigung|Mwinamo wa wima|Kokweya ya vertical",
+    s_under: "Souligné|Underline|Subrayado|Sottolineato|Sublinhado|Unterstrichen|Mstari chini|Souligné",
+    s_shc: "Ombre portée|Drop shadow|Sombra paralela|Ombra esterna|Sombra projetada|Schlagschatten|Kivuli cha nje|Ombre portée",
+    s_sh_col: "Couleur de l'ombre|Shadow colour|Color de la sombra|Colore dell'ombra|Cor da sombra|Schattenfarbe|Rangi ya kivuli|Couleur ya ombre",
+    s_sh_op: "Force de l'ombre|Shadow strength|Intensidad de la sombra|Intensità dell'ombra|Intensidade da sombra|Schattenstärke|Nguvu ya kivuli|Makasi ya ombre",
+    s_sh_blur: "Flou de l'ombre|Shadow blur|Desenfoque de la sombra|Sfocatura dell'ombra|Desfoque da sombra|Schattenunschärfe|Ukungu wa kivuli|Mwa fulu ya ombre",
+    s_sh_x: "Décalage horizontal|Horizontal offset|Desplazamiento horizontal|Scostamento orizzontale|Deslocamento horizontal|Horizontaler Versatz|Mwelekeo wa mlalo|Décalage ya horizontal",
+    s_sh_y: "Décalage vertical|Vertical offset|Desplazamiento vertical|Scostamento verticale|Deslocamento vertical|Vertikaler Versatz|Mwelekeo wa wima|Décalage ya vertical",
+    s_gtype: "Type de dégradé|Gradient type|Tipo de degradado|Tipo di sfumatura|Tipo de gradiente|Verlaufstyp|Aina ya mteremko|Lolenge ya dégradé",
+    gt_l: "Linéaire|Linear|Lineal|Lineare|Linear|Linear|Mstari|Linéaire",
+    gt_r: "Radial|Radial|Radial|Radiale|Radial|Radial|Duara|Radial",
+    s_col3_on: "Troisième couleur|Third colour|Tercer color|Terzo colore|Terceira cor|Dritte Farbe|Rangi ya tatu|Couleur ya misato",
+    s_wave_h: "Hauteur de la courbe|Curve height|Altura de la curva|Altezza della curva|Altura da curva|Kurvenhöhe|Urefu wa mkunjo|Molai ya courbe",
+    s_icon_pick: "Changer d'icône|Change icon|Cambiar icono|Cambia icona|Trocar ícone|Symbol ändern|Badilisha aikoni|Bongola icône",
+    s_mask: "Forme de la photo (masque)|Photo shape (mask)|Forma de la foto (máscara)|Forma della foto (maschera)|Forma da foto (máscara)|Fotoform (Maske)|Umbo la picha (kinyago)|Lolenge ya photo (masque)",
+    mk_none: "Aucune|None|Ninguna|Nessuna|Nenhuma|Keine|Hakuna|Moko te",
+    mk_circle: "Cercle|Circle|Círculo|Cerchio|Círculo|Kreis|Duara|Cercle",
+    mk_squircle: "Arrondi|Rounded|Redondeado|Arrotondato|Arredondado|Abgerundet|Mviringo|Arrondi",
+    mk_heart: "Cœur|Heart|Corazón|Cuore|Coração|Herz|Moyo|Motema",
+    mk_star: "Étoile|Star|Estrella|Stella|Estrela|Stern|Nyota|Étoile",
+    mk_hex: "Hexagone|Hexagon|Hexágono|Esagono|Hexágono|Sechseck|Pembe sita|Hexagone",
+    mk_diamond: "Losange|Diamond|Rombo|Rombo|Losango|Raute|Rombo|Losange",
+    mk_tri: "Triangle|Triangle|Triángulo|Triangolo|Triângulo|Dreieck|Pembetatu|Triangle",
+    s_fade: "Fondu des bords|Edge fade|Desvanecido de bordes|Dissolvenza dei bordi|Esmaecimento das bordas|Randverlauf|Kufifia kwa kingo|Fondu ya bords",
+    fd_none: "Aucun|None|Ninguno|Nessuno|Nenhum|Keiner|Hakuna|Moko te",
+    fd_b: "Bas|Bottom|Abajo|Basso|Base|Unten|Chini|Nse",
+    fd_t: "Haut|Top|Arriba|Alto|Topo|Oben|Juu|Likolo",
+    fd_l: "Gauche|Left|Izquierda|Sinistra|Esquerda|Links|Kushoto|Gauche",
+    fd_r: "Droite|Right|Derecha|Destra|Direita|Rechts|Kulia|Droite",
+    fd_x: "Gauche et droite|Left and right|Izquierda y derecha|Sinistra e destra|Esquerda e direita|Links und rechts|Kushoto na kulia|Gauche na droite",
+    fd_y: "Haut et bas|Top and bottom|Arriba y abajo|Alto e basso|Topo e base|Oben und unten|Juu na chini|Likolo na nse",
+    fd_o: "Tous les bords|All edges|Todos los bordes|Tutti i bordi|Todas as bordas|Alle Ränder|Kingo zote|Ba bords nyonso",
+    s_fade_len: "Longueur du fondu|Fade length|Longitud del desvanecido|Lunghezza della dissolvenza|Comprimento do esmaecimento|Länge des Verlaufs|Urefu wa kufifia|Molai ya fondu",
+    s_adjust: "Réglages de la photo|Photo adjustments|Ajustes de la foto|Regolazioni foto|Ajustes da foto|Fotoanpassungen|Marekebisho ya picha|Ba réglages ya photo",
+    ad_b: "Luminosité|Brightness|Brillo|Luminosità|Brilho|Helligkeit|Mwangaza|Mwinda",
+    ad_c: "Contraste|Contrast|Contraste|Contrasto|Contraste|Kontrast|Utofautishaji|Contraste",
+    ad_s: "Saturation|Saturation|Saturación|Saturazione|Saturação|Sättigung|Ujazo wa rangi|Saturation",
+    ad_h: "Teinte|Hue|Tono|Tonalità|Matiz|Farbton|Rangi kuu|Teinte",
+    ad_t: "Température|Temperature|Temperatura|Temperatura|Temperatura|Temperatur|Joto|Température",
+    ad_sh: "Ombres|Shadows|Sombras|Ombre|Sombras|Schatten|Vivuli|Ba ombres",
+    ad_hl: "Hautes lumières|Highlights|Altas luces|Luci|Realces|Lichter|Mwanga mkali|Ba lumières",
+    ad_vg: "Vignette|Vignette|Viñeta|Vignettatura|Vinheta|Vignette|Giza kando|Vignette",
+    ad_sp: "Sépia|Sepia|Sepia|Seppia|Sépia|Sepia|Sepia|Sepia",
+    ad_reset: "Réinitialiser les réglages|Reset adjustments|Restablecer ajustes|Ripristina regolazioni|Redefinir ajustes|Anpassungen zurücksetzen|Weka upya marekebisho|Kozongisa ba réglages",
+    fl_noir: "Noir intense|Deep black|Negro intenso|Nero intenso|Preto intenso|Tiefschwarz|Nyeusi kali|Moindo makasi",
+    fl_pop: "Pop|Pop|Pop|Pop|Pop|Pop|Pop|Pop",
+    fl_matte: "Mat|Matte|Mate|Opaco|Fosco|Matt|Hafifu|Mat",
+    fl_drama: "Dramatique|Dramatic|Dramático|Drammatico|Dramático|Dramatisch|Ya kuigiza|Ya makasi",
+    s_crop_pre: "Recadrage rapide|Quick crop|Recorte rápido|Ritaglio rapido|Corte rápido|Schnellzuschnitt|Kata haraka|Kokata noki",
+    cr_free: "Libre|Free|Libre|Libero|Livre|Frei|Huru|Libre",
+    s_autobg: "Supprimer le fond automatiquement|Remove the background automatically|Eliminar el fondo automáticamente|Rimuovi lo sfondo automaticamente|Remover o fundo automaticamente|Hintergrund automatisch entfernen|Ondoa mandharinyuma kiotomatiki|Longola fond na ndenge ya automatique",
+    s_autobg_note: "Marche bien sur un fond uni ou peu dégradé. Pour un fond compliqué, utilise la baguette ou le détourage manuel.|Works best on a plain or lightly graded background. For a busy background, use the wand.|Funciona mejor con un fondo liso o poco degradado. Para un fondo complicado, usa la varita.|Funziona meglio su sfondo uniforme o poco sfumato. Per uno sfondo complesso usa la bacchetta.|Funciona melhor em fundo liso ou pouco degradê. Para um fundo complicado, use a varinha.|Funktioniert am besten bei einfarbigem oder leicht verlaufendem Hintergrund. Bei komplexem Hintergrund nutze den Zauberstab.|Inafaa zaidi kwenye mandharinyuma tupu au yenye mteremko kidogo. Kwa mandharinyuma tata, tumia fimbo.|Esalaka malamu na fond ya langi moko to dégradé moke. Mpo na fond ya mpasi, salela baguette.",
+    s_wand_go: "Baguette magique : effacer une couleur|Magic wand: erase a colour|Varita mágica: borrar un color|Bacchetta magica: cancella un colore|Varinha mágica: apagar uma cor|Zauberstab: Farbe löschen|Fimbo ya uchawi: futa rangi|Baguette magique : kolongola langi",
+    s_fr_ratio: "Format du cadre|Frame ratio|Formato del marco|Formato della cornice|Formato da moldura|Rahmenformat|Umbo la fremu|Format ya cadre",
+    s_fr_zoom: "Zoom de la photo|Photo zoom|Zoom de la foto|Zoom della foto|Zoom da foto|Foto-Zoom|Kukuza picha|Zoom ya photo",
+    s_fr_x: "Décaler horizontalement|Shift horizontally|Mover horizontalmente|Sposta in orizzontale|Mover na horizontal|Horizontal verschieben|Sogeza kwa mlalo|Bongola na horizontal",
+    s_fr_y: "Décaler verticalement|Shift vertically|Mover verticalmente|Sposta in verticale|Mover na vertical|Vertikal verschieben|Sogeza kwa wima|Bongola na vertical",
+    s_replace: "Remplacer la photo|Replace the photo|Reemplazar la foto|Sostituisci la foto|Substituir a foto|Foto ersetzen|Badilisha picha|Bongola photo",
+    s_rm_photo: "Vider le cadre|Empty the frame|Vaciar el marco|Svuota la cornice|Esvaziar a moldura|Rahmen leeren|Futa picha ya fremu|Longola photo na cadre",
+    s_draw_edit: "Ce calque contient des traits de dessin. Utilise l'onglet Dessin pour en ajouter ou la gomme pour en retirer.|This layer holds drawing strokes. Use the Draw tab to add more or the eraser to remove some.|Esta capa contiene trazos de dibujo. Usa la pestaña Dibujo para añadir más o la goma para quitar.|Questo livello contiene tratti di disegno. Usa la scheda Disegno per aggiungerne o la gomma per toglierne.|Esta camada contém traços de desenho. Use a aba Desenho para adicionar ou a borracha para remover.|Diese Ebene enthält Zeichenstriche. Mit dem Tab Zeichnen fügst du welche hinzu, mit dem Radierer entfernst du sie.|Tabaka hili lina mistari ya mchoro. Tumia kichupo cha Chora kuongeza au kifutio kuondoa.|Calque oyo ezali na ba traits ya dessin. Salela onglet Dessin mpo na kobakisa to gomme mpo na kolongola.",
+    s_orient: "Orientation|Orientation|Orientación|Orientamento|Orientação|Ausrichtung|Mwelekeo|Orientation",
+    o_port: "Portrait|Portrait|Vertical|Verticale|Retrato|Hochformat|Wima|Portrait",
+    o_land: "Paysage|Landscape|Horizontal|Orizzontale|Paisagem|Querformat|Mlalo|Paysage",
+    o_sq: "Carré|Square|Cuadrado|Quadrato|Quadrado|Quadrat|Mraba|Carré",
+    s_custom_dim: "Largeur et hauteur libres (en pixels)|Free width and height (in pixels)|Ancho y alto libres (en píxeles)|Larghezza e altezza libere (in pixel)|Largura e altura livres (em pixels)|Freie Breite und Höhe (in Pixel)|Upana na urefu huru (kwa pikseli)|Largeur na hauteur ya bonsomi (na pixels)",
+    g_guides: "Repères personnalisés|Custom guides|Guías personalizadas|Guide personalizzate|Guias personalizadas|Eigene Hilfslinien|Miongozo maalum|Ba repères ya yo moko",
+    g_add_v: "Repère vertical|Vertical guide|Guía vertical|Guida verticale|Guia vertical|Vertikale Hilfslinie|Mwongozo wima|Repère ya vertical",
+    g_add_h: "Repère horizontal|Horizontal guide|Guía horizontal|Guida orizzontale|Guia horizontal|Horizontale Hilfslinie|Mwongozo mlalo|Repère ya horizontal",
+    g_clear: "Effacer les repères|Clear guides|Borrar las guías|Cancella le guide|Limpar guias|Hilfslinien löschen|Futa miongozo|Longola ba repères",
+    g_note: "Les repères, les règles et la grille aident à placer les éléments ; ils ne sont jamais exportés. Les éléments s'aimantent aux repères.|Guides, rulers and the grid help you place elements; they are never exported. Elements snap to guides.|Las guías, las reglas y la cuadrícula ayudan a colocar los elementos; nunca se exportan. Los elementos se imantan a las guías.|Guide, righelli e griglia aiutano a posizionare gli elementi; non vengono mai esportati. Gli elementi si agganciano alle guide.|Guias, réguas e grade ajudam a posicionar os elementos; nunca são exportadas. Os elementos se alinham às guias.|Hilfslinien, Lineale und Raster helfen beim Platzieren; sie werden nie exportiert. Elemente rasten an Hilfslinien ein.|Miongozo, rula na gridi husaidia kuweka vipengele; havitolewi kamwe. Vipengele hushikamana na miongozo.|Ba repères, ba règles na grille esalisaka kotia ba éléments ; ebimisamaka ata moke te. Ba éléments ekangamaka na ba repères.",
+    sh_rframe: "Cadre|Frame|Marco|Cornice|Moldura|Rahmen|Fremu|Cadre",
+    sh_larrow: "Flèche longue|Long arrow|Flecha larga|Freccia lunga|Seta longa|Langer Pfeil|Mshale mrefu|Flèche molai",
+    sh_line: "Trait|Line|Línea|Linea|Linha|Linie|Mstari|Ligne",
+    sh_pent: "Pentagone|Pentagon|Pentágono|Pentagono|Pentágono|Fünfeck|Pembe tano|Pentagone",
+    sh_hex: "Hexagone|Hexagon|Hexágono|Esagono|Hexágono|Sechseck|Pembe sita|Hexagone",
+    sh_oct: "Octogone|Octagon|Octágono|Ottagono|Octógono|Achteck|Pembe nane|Octogone",
+    sh_trap: "Trapèze|Trapezoid|Trapecio|Trapezio|Trapézio|Trapez|Trapezoidi|Trapèze",
+    sh_para: "Parallélogramme|Parallelogram|Paralelogramo|Parallelogramma|Paralelogramo|Parallelogramm|Msambamba|Parallélogramme",
+    sh_bubble: "Bulle|Speech bubble|Burbuja|Fumetto|Balão|Sprechblase|Kiputo|Bulle",
+    sh_ticket: "Ticket|Ticket|Entrada|Biglietto|Ingresso|Ticket|Tiketi|Ticket",
+    sh_tag: "Étiquette|Tag|Etiqueta|Etichetta|Etiqueta|Etikett|Lebo|Étiquette",
+    sh_ribbon: "Ruban|Ribbon|Cinta|Nastro|Fita|Band|Utepe|Ruban",
+    sh_wave: "Vague|Wave|Ola|Onda|Onda|Welle|Wimbi|Mbonge",
+    sh_arc: "Arche|Arch|Arco|Arco|Arco|Bogen|Tao|Arche",
+    sh_cross: "Croix|Cross|Cruz|Croce|Cruz|Kreuz|Msalaba|Ekulusu",
+    sh_moon: "Lune|Moon|Luna|Luna|Lua|Mond|Mwezi|Sanza",
+    sh_poly: "Forme libre|Free shape|Forma libre|Forma libera|Forma livre|Freie Form|Umbo huru|Lolenge ya bonsomi",
+    d_wand: "Baguette magique|Magic wand|Varita mágica|Bacchetta magica|Varinha mágica|Zauberstab|Fimbo ya uchawi|Baguette magique",
+    c_ge: "Géométriques|Geometric|Geométricas|Geometriche|Geométricas|Geometrisch|Za kijiometri|Géométriques",
+    c_mi: "Minimalistes|Minimalist|Minimalistas|Minimaliste|Minimalistas|Minimalistisch|Za kiasi|Minimalistes",
+    c_hl: "Titres condensés|Condensed headlines|Titulares condensados|Titoli condensati|Títulos condensados|Schmale Titel|Vichwa nyembamba|Ba titres ya molai",
+    c_ft: "Futuristes|Futuristic|Futuristas|Futuristici|Futuristas|Futuristisch|Za siku zijazo|Ya mikolo ekoya",
+    c_hw: "À la main|Handwritten|A mano|A mano libera|À mão|Handschrift|Mwandiko wa mkono|Na loboko",
+    c_sm: "Petits textes|Small text|Texto pequeño|Testi piccoli|Texto pequeno|Kleiner Text|Maandishi madogo|Ba texte moke",
+    bc_ph: "Photographiques|Photographic|Fotográficos|Fotografici|Fotográficos|Fotografisch|Za picha|Ya bafoto",
+    bc_ab: "Abstraits|Abstract|Abstractos|Astratti|Abstratos|Abstrakt|Dhahania|Abstrait",
+    bc_gr: "Dégradés modernes|Modern gradients|Degradados modernos|Sfumature moderne|Degradês modernos|Moderne Verläufe|Rangi za kisasa|Dégradé ya sika",
+    bc_pa: "Papier texturé|Textured paper|Papel texturizado|Carta texturizzata|Papel texturizado|Strukturpapier|Karatasi yenye umbile|Papye ya texture",
+    bc_to: "Papier déchiré|Torn paper|Papel rasgado|Carta strappata|Papel rasgado|Zerrissenes Papier|Karatasi iliyopasuka|Papye ya kopasuka",
+    bc_cr: "Papier froissé|Crumpled paper|Papel arrugado|Carta stropicciata|Papel amassado|Zerknülltes Papier|Karatasi iliyokunjwa|Papye ya kokunana",
+    bc_me: "Métalliques|Metallic|Metálicos|Metallici|Metálicos|Metallisch|Vya chuma|Ya métal",
+    bc_li: "Effets de lumière|Light effects|Efectos de luz|Effetti di luce|Efeitos de luz|Lichteffekte|Athari za mwanga|Effets ya mwinda",
+    bc_ge: "Géométriques|Geometric|Geométricos|Geometrici|Geométricos|Geometrisch|Maumbo ya jiometri|Ya géométrie",
+    bc_mi: "Minimalistes|Minimalist|Minimalistas|Minimalisti|Minimalistas|Minimalistisch|Rahisi|Minimaliste",
+    bc_te: "Technologiques|Technology|Tecnológicos|Tecnologici|Tecnológicos|Technologie|Teknolojia|Ya technologie",
+    bc_ad: "Publicitaires|Advertising|Publicitarios|Pubblicitari|Publicitários|Werbung|Matangazo|Ya publicité",
+    bc_lu: "Luxe|Luxury|Lujo|Lusso|Luxo|Luxus|Anasa|Luxe",
+    bc_na: "Naturels|Natural|Naturales|Naturali|Naturais|Natur|Asili|Ya nature",
+    bc_ar: "Architecturaux|Architectural|Arquitectónicos|Architettonici|Arquitetônicos|Architektur|Usanifu majengo|Ya architecture",
+    sc_circuit: "Circuit électronique|Circuit board|Circuito electrónico|Circuito elettronico|Circuito eletrônico|Platine|Saketi ya elektroniki|Circuit ya électronique",
+    sc_datagrid: "Grille de données|Data grid|Cuadrícula de datos|Griglia di dati|Grade de dados|Datenraster|Gridi ya data|Grille ya données",
+    sc_skyline: "Gratte-ciel|Skyline|Rascacielos|Grattacieli|Arranha-céus|Skyline|Majengo marefu|Bandako milai",
+    sc_facade: "Façade vitrée|Glass facade|Fachada de cristal|Facciata vetrata|Fachada de vidro|Glasfassade|Ukuta wa kioo|Facade ya talatala",
+    sc_flow: "Vagues fluides|Flowing waves|Ondas fluidas|Onde fluide|Ondas fluidas|Fließende Wellen|Mawimbi yanayotiririka|Mbonge ya mayi",
+    s_bgcats: "Catégories de fonds|Background categories|Categorías de fondos|Categorie di sfondi|Categorias de fundos|Hintergrund-Kategorien|Aina za mandharinyuma|Bitanga ya fond",
+    bg_cnt: "{0} fonds|{0} backgrounds|{0} fondos|{0} sfondi|{0} fundos|{0} Hintergründe|Mandharinyuma {0}|Fond {0}",
+    s_custom_bg: "Personnaliser le fond|Customize the background|Personalizar el fondo|Personalizza lo sfondo|Personalizar o fundo|Hintergrund anpassen|Badilisha mandharinyuma|Bongola fond",
+    bg_ph_note: "Les photos ne sont pas fournies par l’application : importez la vôtre ou cherchez une photo libre de droits ci-dessous. Les fonds ci-dessus sont des ambiances dessinées par l’application.|Photos are not bundled with the app: import your own or search a free photo below. The backgrounds above are moods drawn by the app.|Las fotos no vienen con la aplicación: importa la tuya o busca una foto libre abajo. Los fondos de arriba son ambientes dibujados por la aplicación.|Le foto non sono incluse nell’app: importa la tua o cerca una foto libera qui sotto. Gli sfondi sopra sono atmosfere disegnate dall’app.|As fotos não vêm com o aplicativo: importe a sua ou procure uma foto livre abaixo. Os fundos acima são ambientes desenhados pelo aplicativo.|Fotos sind nicht in der App enthalten: Importiere dein eigenes oder suche unten ein freies Foto. Die Hintergründe oben sind von der App gezeichnete Stimmungen.|Picha hazijumuishwi kwenye programu: leta yako au tafuta picha huru hapa chini. Mandharinyuma ya juu ni mandhari zilizochorwa na programu.|Bafoto ezali na application te: kotisa ya yo to luka foto ya ofele awa na nse. Bafond ya likolo ezali bilili ya application.",
+    pt_apply: "Envoyez votre candidature|Send your application|Envía tu candidatura|Invia la tua candidatura|Envie sua candidatura|Senden Sie Ihre Bewerbung|Tuma ombi lako|Tinda candidature na yo",
+    pt_ask: "Posez-moi vos questions|Ask me anything|Hazme tus preguntas|Fammi le tue domande|Faça suas perguntas|Stellen Sie mir Fragen|Niulize maswali yako|Senga mituna na yo",
+    pt_back: "Rentrée scolaire|Back to school|Vuelta al cole|Ritorno a scuola|Volta às aulas|Schulanfang|Kufungua shule|Kozonga na kelasi",
+    pt_baths: "2 salles de bain|2 bathrooms|2 baños|2 bagni|2 banheiros|2 Badezimmer|Bafu 2|Bandako 2 ya kosukola",
+    pt_beds: "3 chambres|3 bedrooms|3 habitaciones|3 camere|3 quartos|3 Schlafzimmer|Vyumba 3 vya kulala|Bashambre 3",
+    pt_best: "Le meilleur choix|The best choice|La mejor opción|La scelta migliore|A melhor escolha|Die beste Wahl|Chaguo bora|Eloko ya malamu koleka",
+    pt_care: "Soins et beauté|Care and beauty|Cuidado y belleza|Cura e bellezza|Cuidado e beleza|Pflege und Schönheit|Huduma na urembo|Bokengi mpe kitoko",
+    pt_cert: "Certificat inclus|Certificate included|Certificado incluido|Certificato incluso|Certificado incluso|Zertifikat inklusive|Cheti kimejumuishwa|Certificat ezali",
+    pt_coll: "Nouvelle collection|New collection|Nueva colección|Nuova collezione|Nova coleção|Neue Kollektion|Mkusanyiko mpya|Collection ya sika",
+    pt_deliv: "Livraison à domicile|Home delivery|Entrega a domicilio|Consegna a domicilio|Entrega em domicílio|Lieferung nach Hause|Uwasilishaji nyumbani|Kopesa na ndako",
+    pt_dl: "Téléchargez maintenant|Download now|Descarga ahora|Scarica ora|Baixe agora|Jetzt herunterladen|Pakua sasa|Zwa yango sikoyo",
+    pt_edu1: "Enseignants qualifiés|Qualified teachers|Profesores cualificados|Insegnanti qualificati|Professores qualificados|Qualifizierte Lehrer|Walimu wenye sifa|Bateyi ya mayele",
+    pt_edu2: "Encadrement personnalisé|Personalized support|Acompañamiento personalizado|Supporto personalizzato|Acompanhamento personalizado|Persönliche Betreuung|Usimamizi binafsi|Bokokisi ya moko na moko",
+    pt_edu3: "Inscriptions ouvertes|Enrollment open|Inscripciones abiertas|Iscrizioni aperte|Inscrições abertas|Anmeldung offen|Usajili umefunguliwa|Bokomisi nkombo efungwami",
+    pt_exclu: "Offre exclusive|Exclusive offer|Oferta exclusiva|Offerta esclusiva|Oferta exclusiva|Exklusives Angebot|Ofa ya kipekee|Offre exclusive",
+    pt_fest: "Festival|Festival|Festival|Festival|Festival|Festival|Tamasha|Festival",
+    pt_flash: "Vente flash|Flash sale|Venta flash|Vendita lampo|Venda relâmpago|Blitzverkauf|Mauzo ya haraka|Vente flash",
+    pt_free: "Entrée libre|Free entry|Entrada libre|Ingresso libero|Entrada livre|Freier Eintritt|Kuingia bure|Kokota ofele",
+    pt_grow: "Boostez votre visibilité|Boost your visibility|Impulsa tu visibilidad|Aumenta la tua visibilità|Aumente sua visibilidade|Steigern Sie Ihre Sichtbarkeit|Ongeza mwonekano wako|Bakisa bomonisi na yo",
+    pt_ic_ads: "Publicités|Ads|Anuncios|Annunci|Anúncios|Werbung|Matangazo|Publicité",
+    pt_ic_cert: "Certificat|Certificate|Certificado|Certificato|Certificado|Zertifikat|Cheti|Certificat",
+    pt_ic_content: "Contenus|Content|Contenidos|Contenuti|Conteúdos|Inhalte|Maudhui|Contenu",
+    pt_ic_play: "Jouer|Play|Jugar|Giocare|Brincar|Spielen|Kucheza|Kosakana",
+    pt_ic_quiz: "Exercices|Exercises|Ejercicios|Esercizi|Exercícios|Übungen|Mazoezi|Mimeseno",
+    pt_ic_read: "Lire|Read|Leer|Leggere|Ler|Lesen|Kusoma|Kotanga",
+    pt_ic_res: "Résultats|Results|Resultados|Risultati|Resultados|Ergebnisse|Matokeo|Mbuma",
+    pt_ic_video: "Vidéos|Videos|Vídeos|Video|Vídeos|Videos|Video|Bavidéo",
+    pt_ic_write: "Écrire|Write|Escribir|Scrivere|Escrever|Schreiben|Kuandika|Kokoma",
+    pt_job1: "Poste à temps plein|Full-time position|Puesto a tiempo completo|Posizione a tempo pieno|Vaga em tempo integral|Vollzeitstelle|Nafasi ya muda wote|Mosala ya mokolo mobimba",
+    pt_job2: "Expérience souhaitée|Experience preferred|Se valora experiencia|Esperienza gradita|Experiência desejada|Erfahrung erwünscht|Uzoefu unapendelewa|Expérience esengeli",
+    pt_job3: "Début immédiat|Immediate start|Incorporación inmediata|Inizio immediato|Início imediato|Sofortiger Beginn|Kuanza mara moja|Kobanda mbala moko",
+    pt_kids: "Apprendre en s’amusant|Learning is fun|Aprender jugando|Imparare giocando|Aprender brincando|Spielend lernen|Kujifunza kwa kucheza|Koyekola na kosakana",
+    pt_menu_day: "Menu du jour|Menu of the day|Menú del día|Menu del giorno|Menu do dia|Tagesmenü|Menyu ya leo|Menu ya lelo",
+    pt_mk1: "Plus de clients|More customers|Más clientes|Più clienti|Mais clientes|Mehr Kunden|Wateja zaidi|Bakiliya mingi",
+    pt_mk2: "Plus de visibilité|More visibility|Más visibilidad|Più visibilità|Mais visibilidade|Mehr Sichtbarkeit|Mwonekano zaidi|Bomonisi mingi",
+    pt_mk3: "Plus de ventes|More sales|Más ventas|Più vendite|Mais vendas|Mehr Verkäufe|Mauzo zaidi|Bivandi mingi",
+    pt_mod1: "Introduction et bases|Introduction and basics|Introducción y bases|Introduzione e basi|Introdução e bases|Einführung und Grundlagen|Utangulizi na misingi|Ebandeli mpe misolo ya liboso",
+    pt_mod2: "Exercices pratiques|Practical exercises|Ejercicios prácticos|Esercizi pratici|Exercícios práticos|Praktische Übungen|Mazoezi ya vitendo|Mimeseno ya misala",
+    pt_mod3: "Projet final|Final project|Proyecto final|Progetto finale|Projeto final|Abschlussprojekt|Mradi wa mwisho|Projet ya suka",
+    pt_newapp: "Nouvelle application|New app|Nueva aplicación|Nuova app|Novo aplicativo|Neue App|Programu mpya|Application ya sika",
+    pt_no: "Non|No|No|No|Não|Nein|Hapana|Te",
+    pt_yes: "Oui|Yes|Sí|Sì|Sim|Ja|Ndiyo|Iyo",
+    pt_notice_h: "Avis important|Important notice|Aviso importante|Avviso importante|Aviso importante|Wichtige Mitteilung|Tangazo muhimu|Litangi ya ntina",
+    pt_notice_t: "Écrivez ici le message à communiquer à vos clients ou à votre équipe.|Write here the message for your customers or your team.|Escribe aquí el mensaje para tus clientes o tu equipo.|Scrivi qui il messaggio per i tuoi clienti o il tuo team.|Escreva aqui a mensagem para seus clientes ou sua equipe.|Schreiben Sie hier die Nachricht für Ihre Kunden oder Ihr Team.|Andika hapa ujumbe kwa wateja wako au timu yako.|Koma awa nsango mpo na bakiliya na yo to equipe na yo.",
+    pt_online: "Cours en ligne|Online course|Curso en línea|Corso online|Curso online|Online-Kurs|Kozi mtandaoni|Cours na internet",
+    pt_park: "Parking sécurisé|Secure parking|Parking seguro|Parcheggio sicuro|Estacionamento seguro|Sicherer Parkplatz|Maegesho salama|Parking ya libateli",
+    pt_party: "Grande soirée|Big party|Gran fiesta|Grande festa|Grande festa|Große Party|Sherehe kubwa|Fête monene",
+    pt_poll: "Votre avis compte|Your opinion matters|Tu opinión cuenta|La tua opinione conta|Sua opinião conta|Ihre Meinung zählt|Maoni yako ni muhimu|Likanisi na yo ezali na motuya",
+    pt_report: "Rapport annuel|Annual report|Informe anual|Rapporto annuale|Relatório anual|Jahresbericht|Ripoti ya mwaka|Rapport ya mbula",
+    pt_rsvp: "Confirmez votre présence|Please confirm your attendance|Confirma tu asistencia|Conferma la tua presenza|Confirme sua presença|Bitte um Zusage|Thibitisha kuhudhuria|Tinda ete okoya",
+    pt_sale_h: "À vendre|For sale|En venta|In vendita|À venda|Zu verkaufen|Inauzwa|Ekotisama",
+    pt_social: "Gérez vos réseaux|Manage your social media|Gestiona tus redes|Gestisci i tuoi social|Gerencie suas redes|Verwalten Sie Ihre Netzwerke|Simamia mitandao yako|Kokamba bamarézo na yo",
+    pt_soldes: "Soldes|Sale|Rebajas|Saldi|Liquidação|Ausverkauf|Punguzo|Soldes",
+    pt_speakers: "Nos intervenants|Our speakers|Nuestros ponentes|I nostri relatori|Nossos palestrantes|Unsere Referenten|Wazungumzaji wetu|Bayebisi ya biso",
+    pt_summit: "Sommet|Summit|Cumbre|Vertice|Cúpula|Gipfel|Mkutano mkuu|Sommet",
+    pt_svc_a: "Conseil|Consulting|Asesoría|Consulenza|Consultoria|Beratung|Ushauri|Toli",
+    pt_svc_b: "Réalisation|Delivery|Realización|Realizzazione|Realização|Umsetzung|Utekelezaji|Kosala",
+    pt_svc_c: "Suivi|Follow-up|Seguimiento|Monitoraggio|Acompanhamento|Betreuung|Ufuatiliaji|Bokengi",
+    pt_svc_d: "Support|Support|Soporte|Supporto|Suporte|Support|Msaada|Lisungi",
+    pt_tip: "Astuce du jour|Tip of the day|Consejo del día|Consiglio del giorno|Dica do dia|Tipp des Tages|Ushauri wa leo|Toli ya lelo",
+    pt_today: "Aujourd’hui seulement|Today only|Solo hoy|Solo oggi|Só hoje|Nur heute|Leo tu|Lelo kaka",
+    pt_today_dish: "Plat du jour|Dish of the day|Plato del día|Piatto del giorno|Prato do dia|Tagesgericht|Chakula cha leo|Bilei ya lelo",
+    pt_up: "Jusqu’à|Up to|Hasta|Fino a|Até|Bis zu|Hadi|Tii na",
+    pt_welcome: "Bienvenue|Welcome|Bienvenido|Benvenuto|Bem-vindo|Willkommen|Karibu|Boyei malamu",
+    pt_years: "ans|years|años|anni|anos|Jahre|miaka|bambula",
+    tp_pub_bold: "Pub explosive|Bold ad|Anuncio impactante|Annuncio d’impatto|Anúncio impactante|Starke Werbung|Tangazo kali|Pub makasi",
+    tp_pub_split: "Pub photo et bandeau|Photo and banner ad|Anuncio foto y banda|Annuncio foto e fascia|Anúncio foto e faixa|Foto-Banner-Werbung|Tangazo la picha|Pub na foto",
+    tp_prod_hero: "Produit vedette|Hero product|Producto estrella|Prodotto in evidenza|Produto destaque|Starprodukt|Bidhaa kuu|Produit ya liboso",
+    tp_prod_dark: "Produit élégant sombre|Dark elegant product|Producto elegante oscuro|Prodotto elegante scuro|Produto elegante escuro|Dunkles Premiumprodukt|Bidhaa ya kifahari|Produit ya kitoko na molili",
+    tp_corp_report: "Rapport d’entreprise|Company report|Informe de empresa|Rapporto aziendale|Relatório da empresa|Unternehmensbericht|Ripoti ya kampuni|Rapport ya société",
+    tp_corp_welcome: "Bienvenue entreprise|Company welcome|Bienvenida de empresa|Benvenuto aziendale|Boas-vindas da empresa|Firmenwillkommen|Karibu kampuni|Boyei malamu ya société",
+    tp_tech_cyber: "Cyber et informatique|Cyber and IT|Ciber e informática|Cyber e informatica|Ciber e informática|Cyber und IT|Mtandao na TEHAMA|Cyber mpe informatique",
+    tp_tech_app: "Lancement d’application|App launch|Lanzamiento de app|Lancio app|Lançamento de app|App-Start|Uzinduzi wa programu|Kobandisa application",
+    tp_evt_party: "Soirée spéciale|Party night|Noche de fiesta|Serata speciale|Noite de festa|Partynacht|Usiku wa sherehe|Butu ya fête",
+    tp_evt_fest: "Festival coloré|Colorful festival|Festival colorido|Festival colorato|Festival colorido|Buntes Festival|Tamasha la rangi|Festival ya langi",
+    tp_conf_summit: "Sommet et intervenants|Summit and speakers|Cumbre y ponentes|Vertice e relatori|Cúpula e palestrantes|Gipfel und Referenten|Mkutano na wazungumzaji|Sommet na bayebisi",
+    tp_conf_talk: "Conférence vedette|Featured talk|Conferencia destacada|Conferenza in evidenza|Palestra em destaque|Hauptvortrag|Mhadhara mkuu|Conférence ya liboso",
+    tp_form_course: "Formation et certificat|Course and certificate|Formación y certificado|Formazione e certificato|Formação e certificado|Kurs und Zertifikat|Mafunzo na cheti|Formation na certificat",
+    tp_form_online: "Cours en ligne|Online course|Curso en línea|Corso online|Curso online|Online-Kurs|Kozi mtandaoni|Cours na internet",
+    tp_edu_back: "Rentrée des classes|Back to school|Vuelta a clases|Rientro a scuola|Volta às aulas|Schulbeginn|Kufungua shule|Kozonga na kelasi",
+    tp_edu_kids: "École des enfants|Kids school|Escuela infantil|Scuola per bambini|Escola infantil|Kinderschule|Shule ya watoto|Kelasi ya bana",
+    tp_resto_menu2: "Menu élégant|Elegant menu|Menú elegante|Menu elegante|Menu elegante|Elegantes Menü|Menyu ya kifahari|Menu ya kitoko",
+    tp_resto_promo: "Plat du jour|Dish of the day|Plato del día|Piatto del giorno|Prato do dia|Tagesgericht|Chakula cha leo|Bilei ya lelo",
+    tp_mode_collection: "Collection mode|Fashion collection|Colección de moda|Collezione moda|Coleção de moda|Modekollektion|Mkusanyiko wa mitindo|Collection ya mode",
+    tp_mode_beauty: "Soins et beauté|Care and beauty|Cuidado y belleza|Cura e bellezza|Cuidado e beleza|Pflege und Schönheit|Huduma na urembo|Bokengi mpe kitoko",
+    tp_immo_sale: "Maison à vendre|House for sale|Casa en venta|Casa in vendita|Casa à venda|Haus zu verkaufen|Nyumba inauzwa|Ndako ekotisama",
+    tp_immo_rent: "Location immobilière|Property rental|Alquiler de inmueble|Affitto immobile|Aluguel de imóvel|Immobilienvermietung|Nyumba ya kupangisha|Ndako ya kofutela",
+    tp_mkt_growth: "Croissance digitale|Digital growth|Crecimiento digital|Crescita digitale|Crescimento digital|Digitales Wachstum|Ukuaji wa kidijitali|Bokoli ya digital",
+    tp_mkt_social: "Réseaux sociaux pro|Pro social media|Redes sociales pro|Social media pro|Redes sociais pro|Social Media Pro|Mitandao ya kitaalamu|Marézo ya professionnel",
+    tp_soc_tip: "Astuce du jour|Tip of the day|Consejo del día|Consiglio del giorno|Dica do dia|Tipp des Tages|Ushauri wa leo|Toli ya lelo",
+    tp_soc_ask: "Questions-réponses|Q and A|Preguntas y respuestas|Domande e risposte|Perguntas e respostas|Fragen und Antworten|Maswali na majibu|Mituna na eyano",
+    tp_bday_gold: "Anniversaire doré|Golden birthday|Cumpleaños dorado|Compleanno dorato|Aniversário dourado|Goldener Geburtstag|Siku ya kuzaliwa ya dhahabu|Mbotama ya wolo",
+    tp_bday_kids: "Anniversaire enfant|Kids birthday|Cumpleaños infantil|Compleanno bambini|Aniversário infantil|Kindergeburtstag|Siku ya kuzaliwa ya mtoto|Mbotama ya mwana",
+    tp_inv_elegant: "Invitation élégante|Elegant invitation|Invitación elegante|Invito elegante|Convite elegante|Elegante Einladung|Mwaliko wa kifahari|Libyangi ya kitoko",
+    tp_inv_party: "Invitation soirée|Party invitation|Invitación de fiesta|Invito alla festa|Convite de festa|Partyeinladung|Mwaliko wa sherehe|Libyangi ya fête",
+    tp_ann_notice: "Avis officiel|Official notice|Aviso oficial|Avviso ufficiale|Aviso oficial|Offizielle Mitteilung|Tangazo rasmi|Litangi ya officiel",
+    tp_ann_hiring: "Offre d’emploi|Job offer|Oferta de empleo|Offerta di lavoro|Oferta de emprego|Stellenangebot|Nafasi ya kazi|Offre ya mosala",
+    tp_promo_flash: "Vente flash|Flash sale|Venta flash|Vendita lampo|Venda relâmpago|Blitzverkauf|Mauzo ya haraka|Vente flash",
+    tp_promo_week: "Soldes de la semaine|Weekly sale|Rebajas de la semana|Saldi della settimana|Liquidação da semana|Wochenangebot|Punguzo la wiki|Soldes ya poso",
+    tp_serv_list: "Liste de services|Service list|Lista de servicios|Elenco servizi|Lista de serviços|Leistungsliste|Orodha ya huduma|Lisiti ya mosala",
+    tp_serv_pro: "Services en 4 blocs|Services in 4 tiles|Servicios en 4 bloques|Servizi in 4 blocchi|Serviços em 4 blocos|Leistungen in 4 Kacheln|Huduma 4|Misala na bloc 4",
+    tpc_pub: "Publicité commerciale|Commercial advertising|Publicidad comercial|Pubblicità commerciale|Publicidade comercial|Gewerbliche Werbung|Matangazo ya biashara|Publicité ya commerce",
+    tpc_prod: "Promotion de produits|Product promotion|Promoción de productos|Promozione prodotti|Promoção de produtos|Produktwerbung|Kutangaza bidhaa|Promotion ya produits",
+    tpc_corp: "Communication d’entreprise|Corporate communication|Comunicación corporativa|Comunicazione aziendale|Comunicação corporativa|Unternehmenskommunikation|Mawasiliano ya kampuni|Communication ya société",
+    tpc_tech: "Technologie et informatique|Technology and IT|Tecnología e informática|Tecnologia e informatica|Tecnologia e informática|Technologie und IT|Teknolojia na TEHAMA|Technologie mpe informatique",
+    tpc_conf: "Conférences|Conferences|Conferencias|Conferenze|Conferências|Konferenzen|Makongamano|Conférences",
+    tpc_form: "Formations|Training|Formación|Formazione|Formação|Schulungen|Mafunzo|Formations",
+    tpc_resto: "Restaurants|Restaurants|Restaurantes|Ristoranti|Restaurantes|Restaurants|Migahawa|Restaurants",
+    tpc_mode: "Mode et beauté|Fashion and beauty|Moda y belleza|Moda e bellezza|Moda e beleza|Mode und Schönheit|Mitindo na urembo|Mode mpe kitoko",
+    tpc_immo: "Immobilier|Real estate|Inmobiliaria|Immobiliare|Imobiliário|Immobilien|Mali isiyohamishika|Immobilier",
+    tpc_mkt: "Marketing digital|Digital marketing|Marketing digital|Marketing digitale|Marketing digital|Digitales Marketing|Masoko ya kidijitali|Marketing digital",
+    tpc_bday: "Anniversaires|Birthdays|Cumpleaños|Compleanni|Aniversários|Geburtstage|Siku za kuzaliwa|Mbotama",
+    tpc_invite: "Invitations|Invitations|Invitaciones|Inviti|Convites|Einladungen|Mialiko|Mayangi",
+    tpc_ann: "Annonces professionnelles|Business announcements|Anuncios profesionales|Annunci professionali|Anúncios profissionais|Geschäftliche Anzeigen|Matangazo ya kitaalamu|Bitangi ya professionnel",
+    tpc_promo: "Promotions et soldes|Promotions and sales|Promociones y rebajas|Promozioni e saldi|Promoções e liquidações|Aktionen und Ausverkauf|Ofa na punguzo|Promotions na soldes",
+    tpc_serv: "Présentation de services|Service presentation|Presentación de servicios|Presentazione servizi|Apresentação de serviços|Leistungsübersicht|Uwasilishaji wa huduma|Komonisa misala",
+    s_boxal: "Aligner dans la boîte (largeur fixe)|Align inside the box (fixed width)|Alinear dentro de la caja (ancho fijo)|Allinea nel riquadro (larghezza fissa)|Alinhar dentro da caixa (largura fixa)|Im Feld ausrichten (feste Breite)|Panga ndani ya kisanduku (upana usiobadilika)|Kobongisa na kati ya sanduku (bonene ya kotelema)",
+    s_tplcats: "Catégories de modèles|Template categories|Categorías de plantillas|Categorie di modelli|Categorias de modelos|Vorlagenkategorien|Makundi ya violezo|Bituluku ya bamodèle",
+    tp_premium: "Premium|Premium|Premium|Premium|Premium|Premium|Premium|Premium",
+    tp_owned: "Débloqué|Unlocked|Desbloqueada|Sbloccato|Desbloqueado|Freigeschaltet|Imefunguliwa|Efungwami",
+    tp_unlock_t: "Modèle premium|Premium template|Plantilla premium|Modello premium|Modelo premium|Premium-Vorlage|Kiolezo cha premium|Modèle ya premium",
+    tp_unlock_btn: "Débloquer pour {n}|Unlock for {n}|Desbloquear por {n}|Sblocca per {n}|Desbloquear por {n}|Für {n} freischalten|Fungua kwa {n}|Fungola na {n}",
+    tp_unlock_hint: "Paiement unique avec ton portefeuille. Une fois débloqué, tu peux l’ouvrir et le modifier quand tu veux.|One-time payment from your wallet. Once unlocked, you can open and edit it any time.|Pago único con tu monedero. Una vez desbloqueada, puedes abrirla y editarla cuando quieras.|Pagamento unico dal tuo portafoglio. Una volta sbloccato, puoi aprirlo e modificarlo quando vuoi.|Pagamento único com a sua carteira. Depois de desbloqueado, pode abri-lo e editá-lo quando quiser.|Einmalzahlung aus deinem Wallet. Einmal freigeschaltet, kannst du sie jederzeit öffnen und bearbeiten.|Malipo ya mara moja kutoka kwenye pochi yako. Ukishafungua, unaweza kukifungua na kukihariri wakati wowote.|Kofuta mbala moko na portefeuille na yo. Soki efungwami, okoki kofungola mpe kobongisa yango ntango nyonso.",
+    tp_cancel: "Annuler|Cancel|Cancelar|Annulla|Cancelar|Abbrechen|Ghairi|Kozika",
+    tp_buying: "Déblocage en cours…|Unlocking…|Desbloqueando…|Sblocco in corso…|Desbloqueando…|Wird freigeschaltet…|Inafungua…|Ezali kofungola…",
+    tp_unlocked: "Modèle débloqué. Nouveau solde : {n}|Template unlocked. New balance: {n}|Plantilla desbloqueada. Nuevo saldo: {n}|Modello sbloccato. Nuovo saldo: {n}|Modelo desbloqueado. Novo saldo: {n}|Vorlage freigeschaltet. Neuer Kontostand: {n}|Kiolezo kimefunguliwa. Salio jipya: {n}|Modèle efungwami. Solde ya sika: {n}",
+    tp_nofunds: "Solde insuffisant. Recharge ton portefeuille pour débloquer ce modèle.|Not enough balance. Top up your wallet to unlock this template.|Saldo insuficiente. Recarga tu monedero para desbloquear esta plantilla.|Saldo insufficiente. Ricarica il portafoglio per sbloccare questo modello.|Saldo insuficiente. Recarregue a sua carteira para desbloquear este modelo.|Guthaben reicht nicht. Lade dein Wallet auf, um diese Vorlage freizuschalten.|Salio halitoshi. Jaza pochi yako ili kufungua kiolezo hiki.|Solde ekoki te. Bakisa mbongo na portefeuille mpo na kofungola modèle oyo.",
+    ad_newcat: "Nouvelle catégorie (facultatif)|New category (optional)|Nueva categoría (opcional)|Nuova categoria (facoltativa)|Nova categoria (opcional)|Neue Kategorie (optional)|Kategoria mpya (si lazima)|Etuluku ya sika (soki olingi)",
+    ad_newcat_ph: "Ex. : Mariage|E.g. Wedding|Ej.: Boda|Es. Matrimonio|Ex.: Casamento|z. B. Hochzeit|Mf. Harusi|Ndakisa : Libala",
+    ad_desc: "Description (facultatif)|Description (optional)|Descripción (opcional)|Descrizione (facoltativa)|Descrição (opcional)|Beschreibung (optional)|Maelezo (si lazima)|Ndimbola (soki olingi)",
+    ad_access: "Accès au modèle|Template access|Acceso a la plantilla|Accesso al modello|Acesso ao modelo|Zugang zur Vorlage|Ufikiaji wa kiolezo|Kokota na modèle",
+    ad_free: "Gratuit|Free|Gratis|Gratuito|Grátis|Kostenlos|Bure|Ya ofele",
+    ad_premium: "Premium (payant)|Premium (paid)|Premium (de pago)|Premium (a pagamento)|Premium (pago)|Premium (kostenpflichtig)|Premium (cha kulipia)|Premium (ya kofutela)",
+    ad_price: "Prix du modèle (en dollars)|Template price (in dollars)|Precio de la plantilla (en dólares)|Prezzo del modello (in dollari)|Preço do modelo (em dólares)|Preis der Vorlage (in Dollar)|Bei ya kiolezo (kwa dola)|Ntalo ya modèle (na dolare)",
+    ad_price_need: "Indique un prix supérieur à 0 pour un modèle premium.|Enter a price above 0 for a premium template.|Indica un precio superior a 0 para una plantilla premium.|Indica un prezzo superiore a 0 per un modello premium.|Indique um preço acima de 0 para um modelo premium.|Gib für eine Premium-Vorlage einen Preis über 0 an.|Weka bei zaidi ya 0 kwa kiolezo cha premium.|Tia ntalo koleka 0 mpo na modèle ya premium.",
+    ad_prev: "Image d’aperçu|Preview image|Imagen de vista previa|Immagine di anteprima|Imagem de pré-visualização|Vorschaubild|Picha ya hakiki|Elilingi ya komona liboso",
+    ad_prev_hint: "Facultatif. Sans image, l’aperçu est dessiné automatiquement à partir de ton affiche.|Optional. Without an image, the preview is drawn automatically from your poster.|Opcional. Sin imagen, la vista previa se dibuja automáticamente a partir de tu cartel.|Facoltativa. Senza immagine, l’anteprima viene disegnata automaticamente dal tuo poster.|Opcional. Sem imagem, a pré-visualização é desenhada automaticamente a partir do seu cartaz.|Optional. Ohne Bild wird die Vorschau automatisch aus deinem Plakat erzeugt.|Si lazima. Bila picha, hakiki huchorwa moja kwa moja kutoka bango lako.|Soki olingi. Soki elilingi ezali te, ekosalema yango moko na affiche na yo.",
+    ad_prev_pick: "Choisir une image|Choose an image|Elegir una imagen|Scegli un’immagine|Escolher uma imagem|Bild wählen|Chagua picha|Pona elilingi",
+    ad_prev_rm: "Retirer l’image|Remove image|Quitar imagen|Rimuovi immagine|Remover imagem|Bild entfernen|Ondoa picha|Longola elilingi",
+    ad_meta: "Enregistrer les infos seulement|Save info only|Guardar solo la información|Salva solo le info|Guardar só as informações|Nur Infos speichern|Hifadhi maelezo tu|Kobomba bansango kaka",
+    ad_info: "Infos|Info|Info|Info|Info|Infos|Maelezo|Bansango",
+    ad_editing_info: "Modification des infos du modèle : le dessin ne change pas.|Editing template info: the design does not change.|Edición de la información de la plantilla: el diseño no cambia.|Modifica delle info del modello: il disegno non cambia.|Edição das informações do modelo: o desenho não muda.|Vorlageninfos bearbeiten: Das Design bleibt unverändert.|Kuhariri maelezo ya kiolezo: muundo haubadiliki.|Kobongisa makambo ya modèle : elilingi ebongwani te.",
+    ad_saved_i: "Infos du modèle enregistrées.|Template info saved.|Información de la plantilla guardada.|Info del modello salvate.|Informações do modelo guardadas.|Vorlageninfos gespeichert.|Maelezo ya kiolezo yamehifadhiwa.|Makambo ya modèle ebombami.",
+    fm_adposter: "Affiche publicitaire|Advertising poster|Cartel publicitario|Manifesto pubblicitario|Cartaz publicitário|Werbeplakat|Bango la matangazo|Affiche ya publicité",
+    tp_ref_agence: "Agence de communication|Communication agency|Agencia de comunicación|Agenzia di comunicazione|Agência de comunicação|Kommunikationsagentur|Wakala wa mawasiliano|Agence ya communication",
+    tp_ref_bday_blue: "Anniversaire sur fond bleu|Birthday on blue|Cumpleaños en azul|Compleanno su blu|Aniversário em azul|Geburtstag in Blau|Kuzaliwa kwa buluu|Mokolo ya kobotama na bleu",
+    tp_ref_design_prix: "Cours de design à prix promo|Design course promo price|Curso de diseño en oferta|Corso di design in promo|Curso de design em promoção|Designkurs im Angebot|Kozi ya usanifu kwa bei ya ofa|Kelasi ya design na ntalo moke",
+    tp_ref_formation: "Spéciale formation|Special training|Formación especial|Formazione speciale|Formação especial|Spezialausbildung|Mafunzo maalum|Formation ya mikolo",
+    tp_ref_concert: "Méga célébration (concert)|Mega celebration (concert)|Mega celebración (concierto)|Mega celebrazione (concerto)|Mega celebração (concerto)|Mega-Feier (Konzert)|Sherehe kubwa (tamasha)|Mégacélébration (concert)",
+    tp_ref_bday_ribbons: "Anniversaire rubans colorés|Birthday colourful ribbons|Cumpleaños con cintas|Compleanno con nastri|Aniversário com fitas|Geburtstag mit Bändern|Kuzaliwa na riboni|Mokolo ya kobotama na ba ruban",
+    tp_ref_semaine: "Bonne semaine|Have a great week|Buena semana|Buona settimana|Boa semana|Gute Woche|Wiki njema|Poso malamu",
+    tp_ref_car: "Services automobiles|Car services|Servicios de automóviles|Servizi auto|Serviços automóveis|Autoservices|Huduma za magari|Misala ya motuka",
+    tp_ref_pourquoi: "Pourquoi tu ne l’affiches pas ?|Why don’t you show it?|¿Por qué no la muestras?|Perché non la mostri?|Por que não a mostra?|Warum zeigst du es nicht?|Kwa nini hukionyeshi?|Mpo na nini olakisaka yango te?",
+    tp_ref_business: "Visuels pour business|Visuals for business|Visuales para negocios|Visual per il business|Visuais para negócios|Visuals fürs Business|Picha za biashara|Bililingi mpo na business",
+    tp_ref_artiste: "Bon retour, artiste|Welcome back, artist|Bienvenido, artista|Bentornato, artista|Bem-vindo de volta, artista|Willkommen zurück, Künstler|Karibu tena, msanii|Boyei malamu, artiste",
+    tp_ref_domaine: "Offre domaine 1 an|1-year domain offer|Oferta de dominio 1 año|Offerta dominio 1 anno|Oferta de domínio 1 ano|Domain-Angebot 1 Jahr|Ofa ya kikoa mwaka 1|Offre ya domaine mbula 1",
+    tp_ref_celebration: "Spéciale célébration|Special celebration|Celebración especial|Celebrazione speciale|Celebração especial|Besondere Feier|Sherehe maalum|Fête ya mikolo",
+    tp_ref_weekend: "C’est le week-end|It’s the weekend|Es fin de semana|È il weekend|É fim de semana|Es ist Wochenende|Ni wikendi|Ezali weekend",
+    tp_q_besoin: "Besoin d’un visuel d’identité|Need a brand visual|¿Necesitas un visual de identidad?|Ti serve un visual d’identità?|Precisa de um visual de identidade?|Brauchst du ein Identitäts-Visual?|Unahitaji picha ya utambulisho?|Olingi elilingi ya identité ?",
+    tp_q_booster: "Booster vos produits et services|Boost your products and services|Impulsa tus productos y servicios|Potenzia prodotti e servizi|Impulsione produtos e serviços|Bringe Produkte und Services voran|Kuza bidhaa na huduma|Bongisa biloko mpe misala",
+    tp_q_qualite: "La qualité dans les visuels|Quality in visuals|La calidad en los visuales|La qualità nei visual|A qualidade nos visuais|Qualität in Visuals|Ubora katika picha|Kalite na bililingi",
+    tp_q_lipanda: "Fête de l’indépendance|Independence Day|Día de la Independencia|Festa dell’indipendenza|Dia da Independência|Unabhängigkeitstag|Siku ya Uhuru|Mokolo ya Bonsomi",
+    tp_q_caleb: "Anniversaire Plus One Today|Birthday Plus One Today|Cumpleaños Plus One Today|Compleanno Plus One Today|Aniversário Plus One Today|Geburtstag Plus One Today|Kuzaliwa Plus One Today|Mokolo ya kobotama Plus One Today",
+    tp_q_lundi: "Bon lundi|Happy Monday|Feliz lunes|Buon lunedì|Boa segunda-feira|Guten Montag|Jumatatu njema|Lundi malamu",
+    tp_q_dimanche: "Demain, c’est dimanche|Tomorrow is Sunday|Mañana es domingo|Domani è domenica|Amanhã é domingo|Morgen ist Sonntag|Kesho ni Jumapili|Lobi ezali dimanche",
+    tp_q_semaine_j: "Bon début de semaine (services)|Great start to the week (services)|Buen comienzo de semana (servicios)|Buon inizio settimana (servizi)|Bom início de semana (serviços)|Guter Wochenstart (Leistungen)|Mwanzo mwema wa wiki (huduma)|Ebandeli malamu ya poso (misala)",
+    tp_q_simplicite: "Citation : la simplicité|Quote: simplicity|Cita: la simplicidad|Citazione: la semplicità|Citação: a simplicidade|Zitat: Einfachheit|Nukuu: urahisi|Maloba : simplicité",
+    tp_q_debut: "Bon début de semaine|Great start to the week|Buen comienzo de semana|Buon inizio di settimana|Bom início de semana|Guter Start in die Woche|Mwanzo mwema wa wiki|Ebandeli malamu ya poso",
+    tp_q_concevoir: "Concevoir, créer, imprimer|Design, create, print|Diseñar, crear, imprimir|Progettare, creare, stampare|Conceber, criar, imprimir|Entwerfen, erstellen, drucken|Buni, tengeneza, chapisha|Concevoir, créer, imprimer",
+    tp_q_onedaygo: "Événement : One Day to Go|Event: One Day to Go|Evento: One Day to Go|Evento: One Day to Go|Evento: One Day to Go|Event: One Day to Go|Tukio: One Day to Go|Likambo : One Day to Go",
+    tp_q_formation_ia: "Formation IA / Hackathon|AI training / Hackathon|Formación IA / Hackathon|Formazione IA / Hackathon|Formação IA / Hackathon|KI-Schulung / Hackathon|Mafunzo ya AI / Hackathon|Formation ya IA / Hackathon",
+    tp_q_lunettes: "Événement : ministère (portrait)|Event: ministry (portrait)|Evento: ministerio (retrato)|Evento: ministero (ritratto)|Evento: ministério (retrato)|Event: Dienst (Porträt)|Tukio: huduma (picha)|Likambo : mosala (elilingi)",
+    tp_q_bday_rubans: "Anniversaire rubans|Birthday ribbons|Cumpleaños con cintas|Compleanno con nastri|Aniversário com fitas|Geburtstag mit Bändern|Kuzaliwa na riboni|Mokolo ya kobotama na ba ruban",
+    tp_q_bday_bleu: "Anniversaire bleu|Birthday blue|Cumpleaños azul|Compleanno blu|Aniversário azul|Geburtstag blau|Kuzaliwa buluu|Mokolo ya kobotama bleu",
+    tp_q_bday_or: "Anniversaire doré|Birthday gold|Cumpleaños dorado|Compleanno oro|Aniversário dourado|Geburtstag golden|Kuzaliwa dhahabu|Mokolo ya kobotama wolo",
+    tp_q_bday_rouge: "Anniversaire rouge|Birthday red|Cumpleaños rojo|Compleanno rosso|Aniversário vermelho|Geburtstag rot|Kuzaliwa nyekundu|Mokolo ya kobotama motane",
+    tp_q_bday_violet: "Anniversaire violet|Birthday purple|Cumpleaños morado|Compleanno viola|Aniversário roxo|Geburtstag lila|Kuzaliwa zambarau|Mokolo ya kobotama violet",
+    tp_q_bday_fenetre: "Anniversaire fenêtre|Birthday window|Cumpleaños ventana|Compleanno finestra|Aniversário janela|Geburtstag Fenster|Kuzaliwa dirisha|Mokolo ya kobotama fenêtre",
+    s_sty: "Étirement vertical|Vertical stretch|Estiramiento vertical|Allungamento verticale|Alongamento vertical|Vertikale Streckung|Kunyoosha wima|Kolona na likolo"
   };
   var DICT = {};
   Object.keys(RAW).forEach(function (k) { DICT[k] = RAW[k].split('|'); });
@@ -2346,7 +5106,7 @@
   var api = {
     mountStudio: mountStudio,
     mountBio: mountBio,
-    _t: { DICT: DICT, MISSING: MISSING, LANGS: LANGS, FONTS: FONTS, PRESETS: PRESETS, FORMATS: FORMATS, TPLS: TPLS, PATS: PATS, TEXS: TEXS, FXS: FXS, DECS: DECS, drawBg: drawBg, drawText: drawText, newText: newText, bgClean: bgClean, TPL_META: TPL_META, TPL_CATS: TPL_CATS, SCENES: SCENES, PALS: PALS, tr: tr, setLang: function (l) { ctx.lang = l; } }
+    _t: { DICT: DICT, MISSING: MISSING, LANGS: LANGS, FONTS: FONTS, PRESETS: PRESETS, FORMATS: FORMATS, TPLS: TPLS, PATS: PATS, TEXS: TEXS, FXS: FXS, DECS: DECS, drawBg: drawBg, drawText: drawText, newText: newText, newShape: newShape, newIcon: newIcon, newImg: newImg, newDraw: newDraw, drawEl: drawEl, drawScene: drawScene, ICON_LIB: ICON_LIB, ICON_GROUPS: ICON_GROUPS, SHAPE_KINDS: SHAPE_KINDS, IMG_PRESETS: IMG_PRESETS, MASK_KINDS: MASK_KINDS, applyAdjust: applyAdjust, bgClean: bgClean, TPL_META: TPL_META, TPL_CATS: TPL_CATS, SCENES: SCENES, PALS: PALS, BGLIB: BGLIB, BGCATS: BGCATS, buildTpl: buildTpl, FM: FM, NT: NT, PRESET_N: PRESETS.length, tr: tr, setLang: function (l) { ctx.lang = l; }, setEdit: function (v) { EDIT = v; } }
   };
   root.CNDesign = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

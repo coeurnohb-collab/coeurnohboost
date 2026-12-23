@@ -398,7 +398,9 @@ html[data-theme="dark"] .modal.main-menu-panel{
 .mp-hub-section .mp-b-new{border-radius:50%}
 
 /* ---------- Boîte à outils : liste de cartes horizontales (icône + titre + description) ---------- */
-#mp-tools-list{grid-template-columns:1fr;gap:10px}
+#mp-tools-list .mp-grid{grid-template-columns:1fr;gap:10px}
+.mp-tools-h{margin:16px 4px 8px;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.mp-tools-h:first-child{margin-top:4px}
 #mp-tools-list .mp-tile{
   display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;
   min-height:0;padding:14px 40px 14px 14px;border:none;border-radius:18px;box-shadow:var(--mp-shadow);
@@ -428,3 +430,15 @@ html[data-theme="dark"] .modal.main-menu-panel{
 @media (prefers-reduced-motion:reduce){
   .main-menu-panel > div[id^="menu-screen-"]:not(.hidden){animation:none}
 }
+
+/* ---------- Boîte à outils : recherche, familles, cartes ---------- */
+.mp-tools-search{margin:0 0 10px}
+.mp-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 0 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.mp-chip{flex:0 0 auto;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;min-height:38px;white-space:nowrap}
+.mp-chip small{font-weight:800;opacity:.7;margin-left:2px}
+.mp-chip.on{background:#14263f;border-color:#14263f;color:#fff}
+.mp-chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.mp-tools-h{margin:14px 0 8px;font-size:.88rem;font-weight:800;color:#28374f;letter-spacing:-.01em}
+.mp-tools-wrap .mp-tile{min-height:132px}
+.mp-tools-note{margin:16px 0 4px;font-size:.78rem;color:var(--muted);text-align:center}
+@media (min-width:900px){#menu-screen-tools .mp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

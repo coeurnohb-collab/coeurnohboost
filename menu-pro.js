@@ -374,6 +374,13 @@ var MOCKUP_AI_ENABLED = false;
     sec_immo: ['Immobilier & voyages', 'Real estate & travel', 'Inmobiliaria y viajes', 'Immobili e viaggi', 'Imóveis e viagens', 'Nyumba na safari', 'Ba ndako mpe mobembo'],
     sec_community: ['Communauté & évènements', 'Community & events', 'Comunidad y eventos', 'Comunità ed eventi', 'Comunidade e eventos', 'Jamii na matukio', 'Lisanga mpe ba événements'],
     tools_title: ['Boîte à outils', 'Toolbox', 'Herramientas', 'Strumenti', 'Ferramentas', 'Zana', 'Esaleli'],
+    tc_all: ['Tous', 'All', 'Todos', 'Tutti', 'Todos', 'Zote', 'Nyonso'],
+    tc_design: ['Design et images', 'Design and images', 'Diseño e imágenes', 'Design e immagini', 'Design e imagens', 'Muundo na picha', 'Bobongisi mpe bililingi'],
+    tc_social: ['Réseaux sociaux', 'Social media', 'Redes sociales', 'Social network', 'Redes sociais', 'Mitandao ya kijamii', 'Bino ya mikanda ya bato'],
+    tc_util: ['Utilitaires', 'Utilities', 'Utilidades', 'Utilità', 'Utilitários', 'Huduma za kila siku', 'Misala ya mikolo nyonso'],
+    tools_search_ph: ['Chercher un outil…', 'Search a tool…', 'Buscar una herramienta…', 'Cerca uno strumento…', 'Procurar uma ferramenta…', 'Tafuta zana…', 'Luka esaleli…'],
+    tools_none: ['Aucun outil ne correspond.', 'No tool matches.', 'Ninguna herramienta coincide.', 'Nessuno strumento corrisponde.', 'Nenhuma ferramenta corresponde.', 'Hakuna zana inayolingana.', 'Esaleli moko te ekokani.'],
+    tools_free_note: ['Tous ces outils sont gratuits : aucun abonnement, aucun paiement.', 'All these tools are free: no subscription, no payment.', 'Todas estas herramientas son gratuitas: sin suscripción ni pago.', 'Tutti questi strumenti sono gratuiti: nessun abbonamento, nessun pagamento.', 'Todas estas ferramentas são gratuitas: sem assinatura nem pagamento.', 'Zana hizi zote ni bure: hakuna usajili wala malipo.', 'Esaleli oyo nyonso ezali ya ofele : abonnement te, kofuta te.'],
     tools_sub: ['Des outils 100 % gratuits, sans plan payant.', '100% free tools, no paid plan needed.', 'Herramientas 100 % gratuitas, sin plan de pago.', 'Strumenti 100% gratuiti, senza piano a pagamento.', 'Ferramentas 100% gratuitas, sem plano pago.', 'Zana 100 % bure, bila mpango wa malipo.', 'Esaleli 100 % ya ofele, na plan ya kofuta te.'],
     promo_title: ['Passe au niveau Pro', 'Go Pro', 'Pasa al nivel Pro', 'Passa a Pro', 'Suba para o Pro', 'Panda hadi kiwango cha Pro', 'Wuta na niveau ya Pro'],
     promo_sub: ['Site Premium, Business Pro, campagnes de visibilité', 'Premium site, Business Pro, visibility campaigns', 'Sitio Premium, Business Pro, campañas de visibilidad', 'Sito Premium, Business Pro, campagne di visibilità', 'Site Premium, Business Pro, campanhas de visibilidade', 'Tovuti ya Premium, Business Pro, kampeni za kuonekana', 'Site Premium, Business Pro, ba campagnes ya komonana'],
@@ -396,7 +403,7 @@ var MOCKUP_AI_ENABLED = false;
     tool_fx: ['Convertisseur de devises', 'Currency converter', 'Conversor de divisas', 'Convertitore di valuta', 'Conversor de moedas', 'Kibadilisha sarafu', 'Esaleli ya kobongola mbongo'],
     tool_fx_d: ['USD, CDF, FCFA, EUR… taux en direct', 'USD, CDF, XOF, EUR… live rates', 'USD, CDF, XOF, EUR… tasas en vivo', 'USD, CDF, XOF, EUR… tassi in diretta', 'USD, CDF, XOF, EUR… taxas ao vivo', 'USD, CDF, FCFA, EUR… viwango vya moja kwa moja', 'USD, CDF, FCFA, EUR… ntalo na ntango oyo'],
     tool_meme: ["Générateur d'affiches", 'Poster generator', 'Generador de carteles', 'Generatore di poster', 'Gerador de cartazes', 'Kitengeneza mabango', 'Esali ya ba affiches'],
-    tool_meme_d: ['Texte stylé sur fond noir ou sur ta photo', 'Styled text on black or on your photo', 'Texto con estilo en negro o en tu foto', 'Testo in stile su nero o sulla tua foto', 'Texto estilizado em preto ou na sua foto', 'Maandishi ya mtindo kwenye mandhari nyeusi au kwenye picha yako', 'Maloba ya kitoko likolo ya moindo to likolo ya photo na yo'],
+    tool_meme_d: ['Affiches, flyers et visuels : modèles, photos, calques', 'Posters, flyers and visuals: templates, photos, layers', 'Carteles, flyers y visuales: plantillas, fotos, capas', 'Poster, volantini e visual: modelli, foto, livelli', 'Cartazes, flyers e visuais: modelos, fotos, camadas', 'Mabango, vipeperushi na picha: violezo, picha, tabaka', 'Ba affiches, flyers mpe bililingi : ba modèles, ba photos, ba couches'],
     tool_mockup: ['Mockups produits', 'Product mockups', 'Mockups de producto', 'Mockup di prodotto', 'Mockups de produto', 'Mockup za bidhaa', 'Ba mockups ya bapaleli'],
     tool_mockup_d: ['Montre tes produits sur des modèles (t-shirts, emballages)', 'Show your products on models (t-shirts, packaging)', 'Muestra tus productos en modelos (camisetas, empaques)', 'Mostra i tuoi prodotti su modelli (t-shirt, imballaggi)', 'Mostre seus produtos em modelos (camisetas, embalagens)', 'Onyesha bidhaa zako kwenye mifano (fulana, vifungashio)', 'Lakisa bapaleli na yo likolo ya ba modèles (ba t-shirts, ba emballages)'],
     tool_hash: ['Générateur de hashtags', 'Hashtag generator', 'Generador de hashtags', 'Generatore di hashtag', 'Gerador de hashtags', 'Kitengeneza hashtag', 'Esali ya ba hashtags'],
@@ -551,6 +558,13 @@ var MOCKUP_AI_ENABLED = false;
     "sec_immo": "Immobilien & Reisen",
     "sec_community": "Community & Events",
     "tools_title": "Toolbox",
+    "tc_all": "Alle",
+    "tc_design": "Design und Bilder",
+    "tc_social": "Soziale Netzwerke",
+    "tc_util": "Hilfsmittel",
+    "tools_search_ph": "Ein Tool suchen…",
+    "tools_none": "Kein Tool passt.",
+    "tools_free_note": "Alle diese Tools sind kostenlos: kein Abo, keine Zahlung.",
     "tools_sub": "100 % kostenlose Tools, ohne kostenpflichtigen Plan.",
     "promo_title": "Werde Pro",
     "promo_sub": "Premium-Website, Business Pro, Reichweiten-Kampagnen",
@@ -572,7 +586,7 @@ var MOCKUP_AI_ENABLED = false;
     "tool_fx": "Währungsrechner",
     "tool_fx_d": "USD, CDF, FCFA, EUR… Live-Kurse",
     "tool_meme": "Poster-Generator",
-    "tool_meme_d": "Stilvoller Text auf schwarzem Hintergrund oder auf deinem Foto",
+    "tool_meme_d": "Poster, Flyer und Visuals: Vorlagen, Fotos, Ebenen",
     "tool_mockup": "Produkt-Mockups",
     "tool_mockup_d": "Zeig deine Produkte auf Vorlagen (T-Shirts, Verpackungen)",
     "tool_hash": "Hashtag-Generator",
@@ -804,14 +818,14 @@ var MOCKUP_AI_ENABLED = false;
     { id: 'alerts', grp: 'service', sec: 'community', tk: 'svc_alerts', ic: 'bell', c: ['#ff8787', '#e03131'], b: 'free', fn: 'openAlertsScreen', kw: 'alerte avis perdu objet alert notice' },
 
     // ---- Boîte à outils (100 % gratuite) ----
-    { id: 't_qr', grp: 'tool', lk: 'tool_qr', dk: 'tool_qr_d', ic: 'qr', c: ['#495057', '#212529'], b: '', tool: 'qr', kw: 'qr code scan lien link' },
-    { id: 't_wa', grp: 'tool', lk: 'tool_wa', dk: 'tool_wa_d', ic: 'chat', c: ['#40c057', '#2b8a3e'], b: '', tool: 'wa', kw: 'whatsapp wa.me contact message lien telegram instagram facebook tiktok youtube linkedin snapchat pinterest messenger sms email' },
-    { id: 't_font', grp: 'tool', lk: 'tool_font', dk: 'tool_font_d', ic: 'type', c: ['#f06595', '#c2255c'], b: '', tool: 'font', kw: 'texte style police bio gras cursif font fancy instagram tiktok' },
-    { id: 't_fx', grp: 'tool', lk: 'tool_fx', dk: 'tool_fx_d', ic: 'exchange', c: ['#15aabf', '#0b7285'], b: 'badge_new', tool: 'fx', kw: 'devise change taux dollar franc cdf fcfa euro currency exchange convert' },
-    { id: 't_meme', grp: 'tool', lk: 'tool_meme', dk: 'tool_meme_d', ic: 'meme', c: ['#ffd43b', '#f2b600'], b: '', tool: 'meme', kw: 'affiche citation texte image meme generateur photo jaune noir poster quote' },
-    { id: 't_mockup', grp: 'tool', lk: 'tool_mockup', dk: 'tool_mockup_d', ic: 'mockup', c: ['#6c5ce7', '#4b3fb0'], b: '', tool: 'mockup', kw: 'mockup produit t-shirt tshirt emballage packaging design vetement pochette sachet' },
-    { id: 't_hash', grp: 'tool', lk: 'tool_hash', dk: 'tool_hash_d', ic: 'hash', c: ['#7950f2', '#5f3dc4'], b: '', tool: 'hash', kw: 'hashtag tags tiktok instagram viral' },
-    { id: 't_loc', grp: 'tool', lk: 'tool_loc', dk: 'tool_loc_d', ic: 'locate', c: ['#f76707', '#c92a2a'], b: '', tool: 'loc', kw: 'localisation position gps sos urgence carte partage appareil perdu telephone retrouver location map emergency find phone lost' },
+    { id: 't_qr', grp: 'tool', tc: 'util', lk: 'tool_qr', dk: 'tool_qr_d', ic: 'qr', c: ['#495057', '#212529'], b: '', tool: 'qr', kw: 'qr code scan lien link' },
+    { id: 't_wa', grp: 'tool', tc: 'social', lk: 'tool_wa', dk: 'tool_wa_d', ic: 'chat', c: ['#40c057', '#2b8a3e'], b: '', tool: 'wa', kw: 'whatsapp wa.me contact message lien telegram instagram facebook tiktok youtube linkedin snapchat pinterest messenger sms email' },
+    { id: 't_font', grp: 'tool', tc: 'social', lk: 'tool_font', dk: 'tool_font_d', ic: 'type', c: ['#f06595', '#c2255c'], b: '', tool: 'font', kw: 'texte style police bio gras cursif font fancy instagram tiktok' },
+    { id: 't_fx', grp: 'tool', tc: 'util', lk: 'tool_fx', dk: 'tool_fx_d', ic: 'exchange', c: ['#15aabf', '#0b7285'], b: 'new', tool: 'fx', kw: 'devise change taux dollar franc cdf fcfa euro currency exchange convert' },
+    { id: 't_meme', grp: 'tool', tc: 'design', lk: 'tool_meme', dk: 'tool_meme_d', ic: 'meme', c: ['#ffd43b', '#f2b600'], b: '', tool: 'meme', kw: 'affiche citation texte image meme generateur photo jaune noir poster quote' },
+    { id: 't_mockup', grp: 'tool', tc: 'design', lk: 'tool_mockup', dk: 'tool_mockup_d', ic: 'mockup', c: ['#6c5ce7', '#4b3fb0'], b: '', tool: 'mockup', kw: 'mockup produit t-shirt tshirt emballage packaging design vetement pochette sachet' },
+    { id: 't_hash', grp: 'tool', tc: 'social', lk: 'tool_hash', dk: 'tool_hash_d', ic: 'hash', c: ['#7950f2', '#5f3dc4'], b: '', tool: 'hash', kw: 'hashtag tags tiktok instagram viral' },
+    { id: 't_loc', grp: 'tool', tc: 'util', lk: 'tool_loc', dk: 'tool_loc_d', ic: 'locate', c: ['#f76707', '#c92a2a'], b: '', tool: 'loc', kw: 'localisation position gps sos urgence carte partage appareil perdu telephone retrouver location map emergency find phone lost' },
 
     // ---- Accès rapides de l'application ----
     { id: 'wallet', grp: 'core', tk: 'tab_wallet', ic: 'wallet', c: ['#20c997', '#087f5b'], go: function () { call('closeMainMenu'); call('showDashTab', 'wallet'); }, kw: 'portefeuille recharge solde argent mobile money crypto carte wallet balance top up deposit' },
@@ -970,7 +984,10 @@ var MOCKUP_AI_ENABLED = false;
     var screens = document.createElement('div');
     screens.innerHTML =
       '<div id="menu-screen-tools" class="hidden">' + backHeader('categories', 'mp-tools-title') +
-      '<p class="mp-intro" id="mp-tools-sub"></p><div class="mp-grid" id="mp-tools-list"></div></div>' +
+      '<p class="mp-intro" id="mp-tools-sub"></p>' +
+      '<div class="mp-search-wrap mp-tools-search">' + svg('search', 18) + '<input type="search" id="mp-tools-q" class="mp-search-input" autocomplete="off" enterkeyhint="search"></div>' +
+      '<div class="mp-chips" id="mp-tools-cats" role="group"></div>' +
+      '<div class="mp-tools-wrap" id="mp-tools-list"></div><p class="mp-tools-note" id="mp-tools-note"></p></div>' +
       '<div id="menu-screen-tool" class="hidden">' + backHeader('tools', 'mp-tool-title') + '<div id="mp-tool-body"></div></div>' +
       '<div id="menu-screen-plans" class="hidden">' + backHeader('categories', 'mp-plans-title') + '<div id="mp-plans-body"></div></div>';
     while (screens.firstChild) panel.appendChild(screens.firstChild);
@@ -996,6 +1013,11 @@ var MOCKUP_AI_ENABLED = false;
     });
     bindGrid($('mp-services-hub'));
     bindGrid($('mp-tools-list'));
+    $('mp-tools-q').addEventListener('input', function () { toolsQ = this.value; renderToolsList(); });
+    $('mp-tools-cats').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-tc]') : null;
+      if (b) { toolsCat = b.getAttribute('data-tc'); renderToolsList(); }
+    });
     panel.addEventListener('click', function (ev) {
       var back = ev.target.closest ? ev.target.closest('[data-mp-back]') : null;
       if (back) call('showMenuScreen', back.getAttribute('data-mp-back'));
@@ -1051,10 +1073,24 @@ var MOCKUP_AI_ENABLED = false;
     }).join('');
   }
 
+  /* Boîte à outils : recherche, familles (design, réseaux sociaux, utilitaires) et cartes par famille. */
+  var TOOL_CATS = ['design', 'social', 'util'], toolsCat = 'all', toolsQ = '';
   function renderToolsList() {
     var el = $('mp-tools-list');
     if (!el) return;
-    el.innerHTML = ENTRIES.filter(function (e) { return e.grp === 'tool'; }).map(function (e) { return tileHtml(e, true); }).join('');
+    var all = ENTRIES.filter(function (e) { return e.grp === 'tool'; }), q = norm(toolsQ.trim());
+    var bar = $('mp-tools-cats');
+    if (bar) bar.innerHTML = ['all'].concat(TOOL_CATS).map(function (c) {
+      var n = c === 'all' ? all.length : all.filter(function (e) { return e.tc === c; }).length;
+      return '<button type="button" data-tc="' + c + '" class="mp-chip' + (c === toolsCat ? ' on' : '') + '" aria-pressed="' + (c === toolsCat) + '">' + esc(L('tc_' + c)) + ' <small>' + n + '</small></button>';
+    }).join('');
+    var shown = all.filter(function (e) {
+      return (toolsCat === 'all' || e.tc === toolsCat) && (!q || norm(labelOf(e) + ' ' + (e.dk ? L(e.dk) : '') + ' ' + e.kw).indexOf(q) >= 0);
+    });
+    el.innerHTML = shown.length ? TOOL_CATS.map(function (c) {
+      var g = shown.filter(function (e) { return e.tc === c; });
+      return g.length ? '<h3 class="mp-tools-h">' + esc(L('tc_' + c)) + '</h3><div class="mp-grid">' + g.map(function (e) { return tileHtml(e, true); }).join('') + '</div>' : '';
+    }).join('') : '<div class="mp-empty">' + esc(L('tools_none')) + '</div>';
   }
 
   function renderChrome() {
@@ -1072,6 +1108,8 @@ var MOCKUP_AI_ENABLED = false;
     var bb = $('mp-row-plans-badge'); if (bb) bb.textContent = L('badge_premium').replace(/^.*\+\s*/, '') + ' / Pro';
     var tt = $('mp-tools-title'); if (tt) tt.textContent = L('tools_title');
     var ts = $('mp-tools-sub'); if (ts) ts.textContent = L('tools_sub');
+    var tq = $('mp-tools-q'); if (tq) tq.placeholder = L('tools_search_ph');
+    var tn = $('mp-tools-note'); if (tn) tn.textContent = L('tools_free_note');
     var pl = $('mp-plans-title'); if (pl) pl.textContent = L('plans_row');
   }
 
@@ -1264,7 +1302,7 @@ var MOCKUP_AI_ENABLED = false;
   function openLocationCenter(tab) { withLocationModule(function (lc) { lc.open(tab); }); }
 
   /* ---------- Boîte à outils v2 (module chargé à la demande : toolbox-pro.js) ---------- */
-  var TOOLBOX_SRC = 'toolbox-pro.js?v=20261220';
+  var TOOLBOX_SRC = 'toolbox-pro.js?v=20261224';
   var TOOLBOX_IDS = { qr: 1, wa: 1, font: 1, fx: 1, meme: 1, hash: 1 };
   var tbWaiting = null;
   function withToolbox(ok, fail) {

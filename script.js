@@ -788,6 +788,8 @@ const WALLET_TX_LABELS = {
   event_income_reversed: { label: 'Reprise revenu (billet annulé)', icon: 'undo' },
   course_enrollment: { label: 'Inscription à un cours', icon: 'book' },
   course_income: { label: 'Revenu formation', icon: 'book' },
+  design_template: { label: 'Modèle de design premium', icon: 'image' },
+  design_income: { label: 'Revenu modèles de design', icon: 'image' },
   book_purchase: { label: 'Achat d\'un livre', icon: 'bookopen' },
   book_income: { label: 'Vente de livre', icon: 'bookopen' },
   order_income: { label: 'Revenu commande SMM', icon: 'cart' },
