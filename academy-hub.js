@@ -344,7 +344,7 @@
     sc.addEventListener('load', function () { cb(window.CNVisual || null); });
   }
   // Module « cours complet + certificat » : chargé à la demande, comme le module d'images.
-  var PACK_JS = 'academy-pack.js?v=20261218';
+  var PACK_JS = 'academy-pack.js?v=20261225';
   var PACK_LBL = ['Télécharger le cours complet', 'Download the full course', 'Descargar el curso completo', 'Scarica il corso completo', 'Baixar o curso completo', 'Gesamten Kurs herunterladen', 'Pakua kozi kamili', 'Kozwa mateya nyonso'];
   var PACK_LG = ['fr', 'en', 'es', 'it', 'pt', 'de', 'sw', 'ln'];
   function packLabel() { var i = PACK_LG.indexOf(lang()); return PACK_LBL[i < 0 ? 1 : i]; }

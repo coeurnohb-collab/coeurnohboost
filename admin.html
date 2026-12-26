@@ -61,6 +61,7 @@
     <!-- ---- Statistiques ---- -->
     <div class="admin-tab" id="admin-tab-stats">
       <div class="stats-cards" id="admin-stats-cards"></div>
+      <div id="admin-dash-box"></div>
     </div>
 
     <!-- ---- Sites créés ---- -->
@@ -254,9 +255,17 @@
       <div id="admin-exams-box"></div>
     </div>
 
+    <!-- ---- Certificats de l'Académie ---- -->
+    <div class="admin-tab hidden" id="admin-tab-certs">
+      <h2 class="page-title">Certificats de l'Académie</h2>
+      <p class="muted" style="margin-bottom:14px">Les élèves qui ont terminé, l'aperçu complet du certificat avant de le délivrer, la validation ou le refus, la correction, le téléchargement et l'annulation. Chaque certificat a un numéro unique et un code que chacun peut vérifier.</p>
+      <div id="admin-certs-box"></div>
+    </div>
+
     <!-- ---- Utilisateurs ---- -->
     <div class="admin-tab hidden" id="admin-tab-users">
       <h2 class="page-title">Utilisateurs</h2>
+      <div id="admin-users-tools"></div>
       <div id="admin-users-list"></div>
     </div>
 
@@ -267,6 +276,7 @@
         <h3>État actuel</h3>
         <p class="muted" id="automation-status">Vérification...</p>
       </div>
+      <div id="admin-pricing-center"></div>
       <div class="order-box">
         <h3>Pour activer l'automatisation complète</h3>
         <p class="muted small">Ces étapes se font une seule fois, en dehors de ce panel (sur Vercel) :</p>
@@ -578,6 +588,11 @@
 <script src="ops-admin.js?v=4"></script>
 <script src="admin-messages.js?v=3"></script>
 <script src="admin-exams.js?v=1"></script>
+<script src="academy-pack.js?v=20261225"></script>
+<script src="admin-certs.js?v=1"></script>
+<script src="admin-dash.js?v=1"></script>
+<script src="admin-pricing.js?v=1"></script>
+<script src="admin-users.js?v=1"></script>
 <script src="a11y-pro.js?v=3"></script>
 </body>
 </html>

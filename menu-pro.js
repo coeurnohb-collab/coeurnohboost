@@ -1302,7 +1302,7 @@ var MOCKUP_AI_ENABLED = false;
   function openLocationCenter(tab) { withLocationModule(function (lc) { lc.open(tab); }); }
 
   /* ---------- Boîte à outils v2 (module chargé à la demande : toolbox-pro.js) ---------- */
-  var TOOLBOX_SRC = 'toolbox-pro.js?v=20261224';
+  var TOOLBOX_SRC = 'toolbox-pro.js?v=20261226';
   var TOOLBOX_IDS = { qr: 1, wa: 1, font: 1, fx: 1, meme: 1, hash: 1 };
   var tbWaiting = null;
   function withToolbox(ok, fail) {

@@ -518,7 +518,25 @@
     }).sort(function (x, y) { return x.a.localeCompare(y.a, locale()); });
     return (itemCache[k] = out);
   }
-  function curNameIn(code, lang) { try { return new Intl.DisplayNames([lang], { type: 'currency' }).of(code) || code; } catch (e) { return code; } }
+  /* Noms des monnaies intégrés : certains téléphones (anciens navigateurs, Android allégé) ne donnent que le code
+     (« CDF — CDF »). Cette table sert de secours, en français et en anglais. */
+  var CUR_TXT = 'AFN:afghani afghan|Afghan Afghani;ALL:lek albanais|Albanian Lek;DZD:dinar algérien|Algerian Dinar;EUR:euro|Euro;AOA:kwanza angolais|Angolan Kwanza;XCD:dollar des Caraïbes orientales|East Caribbean Dollar;ARS:peso argentin|Argentine Peso;AMD:dram arménien|Armenian Dram;AUD:dollar australien|Australian Dollar;AZN:manat azéri|Azerbaijani Manat;BSD:dollar bahaméen|Bahamian Dollar;BHD:dinar bahreïni|Bahraini Dinar;BDT:taka bangladeshi|Bangladeshi Taka;BBD:dollar barbadien|Barbadian Dollar;BYN:rouble biélorusse|Belarusian Ruble;BZD:dollar bélizéen|Belize Dollar;XOF:franc CFA (BCEAO)|West African CFA Franc;BTN:ngultrum bouthanais|Bhutanese Ngultrum;BOB:boliviano bolivien|Bolivian Boliviano;BAM:mark convertible bosniaque|Bosnia-Herzegovina Convertible Mark;BWP:pula botswanais|Botswanan Pula;BRL:réal brésilien|Brazilian Real;BND:dollar brunéien|Brunei Dollar;BGN:lev bulgare|Bulgarian Lev;BIF:franc burundais|Burundian Franc;KHR:riel cambodgien|Cambodian Riel;XAF:franc CFA (BEAC)|Central African CFA Franc;CAD:dollar canadien|Canadian Dollar;CVE:escudo capverdien|Cape Verdean Escudo;CLP:peso chilien|Chilean Peso;CNY:yuan renminbi chinois|Chinese Yuan;COP:peso colombien|Colombian Peso;KMF:franc comorien|Comorian Franc;CDF:franc congolais|Congolese Franc;CRC:colón costaricain|Costa Rican Colón;CUP:peso cubain|Cuban Peso;CZK:couronne tchèque|Czech Koruna;DKK:couronne danoise|Danish Krone;DJF:franc djiboutien|Djiboutian Franc;DOP:peso dominicain|Dominican Peso;USD:dollar des États-Unis|US Dollar;EGP:livre égyptienne|Egyptian Pound;ERN:nafka érythréen|Eritrean Nakfa;SZL:lilangeni swazi|Swazi Lilangeni;ETB:birr éthiopien|Ethiopian Birr;FJD:dollar fidjien|Fijian Dollar;GMD:dalasi gambien|Gambian Dalasi;GEL:lari géorgien|Georgian Lari;GHS:cédi ghanéen|Ghanaian Cedi;GTQ:quetzal guatémaltèque|Guatemalan Quetzal;GNF:franc guinéen|Guinean Franc;GYD:dollar du Guyana|Guyanaese Dollar;HTG:gourde haïtienne|Haitian Gourde;HNL:lempira hondurien|Honduran Lempira;HKD:dollar de Hong Kong|Hong Kong Dollar;HUF:forint hongrois|Hungarian Forint;ISK:couronne islandaise|Icelandic Króna;INR:roupie indienne|Indian Rupee;IDR:roupie indonésienne|Indonesian Rupiah;IRR:riyal iranien|Iranian Rial;IQD:dinar irakien|Iraqi Dinar;ILS:nouveau shekel israélien|Israeli New Shekel;JMD:dollar jamaïcain|Jamaican Dollar;JPY:yen japonais|Japanese Yen;JOD:dinar jordanien|Jordanian Dinar;KZT:tenge kazakh|Kazakhstani Tenge;KES:shilling kényan|Kenyan Shilling;KWD:dinar koweïtien|Kuwaiti Dinar;KGS:som kirghize|Kyrgyz Som;LAK:kip laotien|Laotian Kip;LBP:livre libanaise|Lebanese Pound;LSL:loti lesothan|Lesotho Loti;LRD:dollar libérien|Liberian Dollar;LYD:dinar libyen|Libyan Dinar;CHF:franc suisse|Swiss Franc;MOP:pataca macanaise|Macanese Pataca;MGA:ariary malgache|Malagasy Ariary;MWK:kwacha malawite|Malawian Kwacha;MYR:ringgit malais|Malaysian Ringgit;MVR:rufiyaa maldivienne|Maldivian Rufiyaa;MRU:ouguiya mauritanien|Mauritanian Ouguiya;MUR:roupie mauricienne|Mauritian Rupee;MXN:peso mexicain|Mexican Peso;MDL:leu moldave|Moldovan Leu;MNT:tugrik mongol|Mongolian Tugrik;MAD:dirham marocain|Moroccan Dirham;MZN:metical mozambicain|Mozambican Metical;MMK:kyat myanmarais|Myanmar Kyat;NAD:dollar namibien|Namibian Dollar;NPR:roupie népalaise|Nepalese Rupee;NZD:dollar néo-zélandais|New Zealand Dollar;NIO:córdoba oro nicaraguayen|Nicaraguan Córdoba;NGN:naira nigérian|Nigerian Naira;KPW:won nord-coréen|North Korean Won;MKD:denar macédonien|Macedonian Denar;NOK:couronne norvégienne|Norwegian Krone;OMR:riyal omanais|Omani Rial;PKR:roupie pakistanaise|Pakistani Rupee;PAB:balboa panaméen|Panamanian Balboa;PGK:kina papouan-néo-guinéen|Papua New Guinean Kina;PYG:guaraní paraguayen|Paraguayan Guarani;PEN:sol péruvien|Peruvian Sol;PHP:peso philippin|Philippine Peso;PLN:zloty polonais|Polish Zloty;QAR:riyal qatari|Qatari Riyal;RON:leu roumain|Romanian Leu;RUB:rouble russe|Russian Ruble;RWF:franc rwandais|Rwandan Franc;WST:tala samoan|Samoan Tala;STN:dobra santoméen|São Tomé & Príncipe Dobra;SAR:riyal saoudien|Saudi Riyal;RSD:dinar serbe|Serbian Dinar;SCR:roupie des Seychelles|Seychellois Rupee;SLE:leone sierra-léonais|Sierra Leonean Leone;SGD:dollar de Singapour|Singapore Dollar;SBD:dollar des îles Salomon|Solomon Islands Dollar;SOS:shilling somalien|Somali Shilling;ZAR:rand sud-africain|South African Rand;KRW:won sud-coréen|South Korean Won;SSP:livre sud-soudanaise|South Sudanese Pound;LKR:roupie srilankaise|Sri Lankan Rupee;SDG:livre soudanaise|Sudanese Pound;SRD:dollar surinamais|Surinamese Dollar;SEK:couronne suédoise|Swedish Krona;SYP:livre syrienne|Syrian Pound;TWD:nouveau dollar taïwanais|New Taiwan Dollar;TJS:somoni tadjik|Tajikistani Somoni;TZS:shilling tanzanien|Tanzanian Shilling;THB:baht thaïlandais|Thai Baht;TOP:pa’anga tongan|Tongan Paʻanga;TTD:dollar de Trinité-et-Tobago|Trinidad & Tobago Dollar;TND:dinar tunisien|Tunisian Dinar;TRY:livre turque|Turkish Lira;TMT:nouveau manat turkmène|Turkmenistani Manat;UGX:shilling ougandais|Ugandan Shilling;UAH:hryvnia ukrainienne|Ukrainian Hryvnia;AED:dirham des Émirats arabes unis|United Arab Emirates Dirham;GBP:livre sterling|British Pound;UYU:peso uruguayen|Uruguayan Peso;UZS:sum ouzbek|Uzbekistani Som;VUV:vatu vanuatuan|Vanuatu Vatu;VES:bolivar vénézuélien|Venezuelan Bolívar;VND:dông vietnamien|Vietnamese Dong;YER:riyal yéménite|Yemeni Rial;ZMW:kwacha zambien|Zambian Kwacha;ZWG:or du Zimbabwe|Zimbabwean Gold;XPF:franc CFP|CFP Franc;AWG:florin arubais|Aruban Florin;ANG:florin antillais|Netherlands Antillean Guilder';
+  var CUR_TAB = null;
+  function curTab() {
+    if (CUR_TAB) return CUR_TAB;
+    CUR_TAB = {};
+    CUR_TXT.split(';').forEach(function (r) { var i = r.indexOf(':'); if (i < 0) return; var p = r.slice(i + 1).split('|'); CUR_TAB[r.slice(0, i)] = { fr: p[0], en: p[1] || p[0] }; });
+    return CUR_TAB;
+  }
+  function capFirst(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+  function curNameIn(code, lang) {
+    var l = lang === 'ln' ? 'fr' : lang, n = '';
+    try { n = new Intl.DisplayNames([l], { type: 'currency' }).of(code) || ''; } catch (e) { n = ''; }
+    if (n && n !== code) return n;
+    var t = curTab()[code];
+    if (t) return capFirst(/^(fr|ln)$/.test(l) ? t.fr : t.en);
+    return code;
+  }
   function currencyItems(rates) {
     var k = 'u' + ctx.lang + Object.keys(rates).length; if (itemCache[k]) return itemCache[k];
     var by = {}, valid = {};
@@ -1444,7 +1462,7 @@
     var a = Math.abs(n), o = a >= 1000 ? { maximumFractionDigits: 2 } : a >= 1 ? { maximumFractionDigits: 4 } : a === 0 ? { maximumFractionDigits: 0 } : { maximumSignificantDigits: 4 };
     try { return new Intl.NumberFormat(locale(), o).format(n); } catch (e) { return String(n); }
   }
-  function curName(code) { try { return new Intl.DisplayNames([ctx.lang === 'ln' ? 'fr' : ctx.lang], { type: 'currency' }).of(code) || code; } catch (e) { return code; } }
+  function curName(code) { return curNameIn(code, ctx.lang); }
   function clock(ms) { try { return new Date(ms).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit', second: '2-digit' }); } catch (e) { return ''; } }
   function stamp(ms) { try { return new Date(ms).toLocaleString(locale(), { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
 
@@ -1460,7 +1478,7 @@
       '<button type="button" class="mp-swap" id="tbx-swap" aria-label="swap">' + ctx.svg('swap', 18) + '</button>' +
       '<div class="mp-field"><label>' + esc(tr('fx_to')) + '</label>' + cbHtml('tbx-to', 'cur', saved.t || 'CDF', tr('fx_to')) + '</div>' +
       '<div class="mp-result-card" aria-live="polite"><div class="mp-result-big" id="tbx-res">…</div><div class="mp-result-sub" id="tbx-sub">' + esc(ctx.t('fx_loading')) + '</div><div class="mp-result-sub" id="tbx-inv"></div></div>' +
-      '<div id="tbx-others"></div><p class="mp-hint" id="tbx-note"></p>';
+      '<div id="tbx-others"></div><p class="mp-hint" id="tbx-note"></p><div aria-hidden="true" style="height:84px"></div>';
     var amt = q(body, '#tbx-amt'), from = q(body, '#tbx-from'), to = q(body, '#tbx-to');
 
     var noRates = null;
@@ -2027,7 +2045,7 @@
   };
 
   /* ---------------------------------------------------------------- studio de design (fichier chargé à la demande) */
-  var DESIGN_SRC = 'design-pro.js?v=20261224';
+  var DESIGN_SRC = 'design-pro.js?v=20261226';
   function loadDesign() { return ensureScript(DESIGN_SRC, function () { return !!(root.CNDesign && root.CNDesign.mountStudio); }); }
   function openDesign(body, kind, fallback) {
     var withToggle = kind === 'bio';

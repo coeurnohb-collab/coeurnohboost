@@ -233,6 +233,7 @@ const ADMIN_GROUPS = [
     { id: "monetization", label: "Monétisation", icon: "💵" },
     { id: "academy", label: "Académie", icon: "🎓" },
     { id: "exams", label: "Examens (bibliothèque)", icon: "📚" },
+    { id: "certs", label: "Certificats", icon: "🏅" },
     { id: "domains", label: "Prix Site & Entreprise", icon: "🌐" },
     { id: "resellers", label: "API revendeurs", icon: "🔌" } ] },
   { title: "Sites & Entreprises", tabs: [
@@ -287,7 +288,7 @@ function showAdminTab(tab) {
   if (tab === 'sites') loadSitesAdmin();
   if (tab === 'businesses') loadBusinessesAdmin();
 
-  if (tab === 'stats') loadStats();
+  if (tab === 'stats') { loadStats(); if (window.loadDashAdmin) window.loadDashAdmin(); }
   if (tab === 'orders') loadOrdersAdmin();
   if (tab === 'deposits') loadDepositsAdmin();
   if (tab === 'profit') loadProfitAdmin();
@@ -296,6 +297,7 @@ function showAdminTab(tab) {
   if (tab === 'monetization') { loadMonetizationAdmin(); loadMockupAiPricing(); }
   if (tab === 'academy') loadAcademyAiConfig();
   if (tab === 'exams' && window.loadExamsAdmin) window.loadExamsAdmin();
+  if (tab === 'certs' && window.loadCertsAdmin) window.loadCertsAdmin();
   if (tab === 'shop') loadShopAdmin();
   if (tab === 'withdrawals') loadWithdrawalsAdmin();
   if (tab === 'panels' && window.loadPanelsAdmin) window.loadPanelsAdmin();
@@ -304,10 +306,10 @@ function showAdminTab(tab) {
   if (tab === 'reports') loadReportsAdmin();
   if (tab === 'errors') loadErrorsAdmin();
   if (tab === 'announcements') { loadAnnouncementsAdmin(); loadScheduledBroadcastsAdmin(); updateSchedRecurrenceFields(); }
-  if (tab === 'users') loadUsersAdmin();
+  if (tab === 'users') { loadUsersAdmin(); if (window.loadUsersTools) window.loadUsersTools(); }
   if (tab === 'media' && window.loadMediaAdmin) window.loadMediaAdmin();
   if (tab === 'team' && window.loadTeamAdmin) window.loadTeamAdmin();
-  if (tab === 'automation') { loadAutomationStatus(); loadServiceMapAdmin(); }
+  if (tab === 'automation') { loadAutomationStatus(); loadServiceMapAdmin(); if (window.loadPricingCenter) window.loadPricingCenter(); }
 }
 
 /* =========================================================
@@ -906,6 +908,10 @@ function renderPricingEditor(platformId) {
     </div>
   `;
 }
+/* Centre des tarifs (admin-pricing.js) : point de sauvegarde automatique avant une modification, et confirmation d'un changement sensible.
+   Si le centre n'est pas chargé ou si le serveur ne répond pas, l'enregistrement continue normalement (jamais bloqué). */
+async function pxSnap(label) { try { if (window.pxBeforeChange) await window.pxBeforeChange(label); } catch (e) { /* ne bloque jamais l'enregistrement */ } }
+function pxAsk(lines, title) { try { return window.pxConfirm ? window.pxConfirm(lines, title) : true; } catch (e) { return true; } }
 async function savePricing(platformId) {
   const services = SERVICE_CATALOG[platformId] || [];
   const updated = services.map((s, i) => ({
@@ -916,7 +922,15 @@ async function savePricing(platformId) {
       vip: parseFloat(document.getElementById(`price-${platformId}-${i}-vip`).value) || s.price.vip
     }
   }));
+  // Changement important (plus de 30 %) : on demande une confirmation en montrant l'ancien et le nouveau prix.
+  const bigPrice = [];
+  services.forEach((s, i) => ['standard', 'premium', 'vip'].forEach((q) => {
+    const o = Number(s.price[q]), n = Number(updated[i].price[q]);
+    if (o > 0 && Math.abs(n - o) / o > 0.3) bigPrice.push((s.label || s.type) + ' · ' + q + ' : ' + o + ' → ' + n + ' $ / 1000 (' + (n > o ? '+' : '') + Math.round((n - o) / o * 100) + ' %)');
+  }));
+  if (!pxAsk(bigPrice, 'Changement important de prix (' + platformId + ')')) return;
   try {
+    await pxSnap('Avant modification des tarifs ' + platformId);
     await db.collection('pricing').doc(platformId).set({ services: updated });
     applyPricingOverrides({ [platformId]: updated });
     const msg = document.getElementById('pricing-saved-msg');
@@ -987,6 +1001,7 @@ async function savePackagesPricing(platformId) {
     price: parseFloat(document.getElementById(`package-${platformId}-${i}`).value) || 0
   }));
   try {
+    await pxSnap('Avant modification des packages ' + platformId);
     await db.collection('bundle_pricing').doc(platformId).set({ bundles: updated });
     applyBundlePricingOverrides({ [platformId]: updated });
     const msg = document.getElementById('packages-saved-msg');
@@ -1043,6 +1058,7 @@ async function saveMonetizationPricing() {
     }
   }));
   try {
+    await pxSnap('Avant modification des prix de monétisation');
     await db.collection('pricing').doc('monetization').set({ services: updated });
     applyMonetizationOverrides(updated);
     const msg = document.getElementById('monetization-saved-msg');
@@ -1077,6 +1093,7 @@ async function saveMockupAiPricing() {
   const freeQuota = Math.max(0, Math.floor(parseFloat(document.getElementById('mockup-ai-free-quota').value) || 0));
   const priceUsd = Math.max(0, parseFloat(document.getElementById('mockup-ai-price').value) || 0);
   try {
+    await pxSnap('Avant modification des maquettes IA');
     await db.collection('app_config').doc('mockup_ai').set({
       freeQuota, priceUsd, updatedAt: new Date().toISOString(), updatedBy: ADMIN_UID
     }, { merge: true });
@@ -1191,6 +1208,7 @@ async function saveAcademyAiConfig() {
   data.domainAccess = access;
   data.updatedAt = new Date().toISOString(); data.updatedBy = ADMIN_UID;
   try {
+    await pxSnap('Avant modification de la configuration Académie');
     await db.collection('app_config').doc('academy_ai').set(data, { merge: true });
     if (msg) { msg.textContent = 'Enregistré : appliqué immédiatement pour tous les utilisateurs.'; setTimeout(() => { msg.textContent = ''; }, 3500); }
   } catch (e) {
@@ -1246,7 +1264,7 @@ function admUserRow(doc) {
         <div class="admin-row-top">
           <div class="adm-av" aria-hidden="true">${escapeHtml(nm.charAt(0).toUpperCase())}</div>
           <div class="adm-user-main">
-            <div class="admin-row-title">${escapeHtml(nm)}${(window.__admOnline && window.__admOnline.uids.has(doc.id)) ? '<span class="adm-online">En ligne</span>' : ''}${d.verified ? `<span class="adm-ok" title="Vendeur vérifié">${admIco('check', 14)}</span>` : ''}</div>
+            <div class="admin-row-title">${escapeHtml(nm)}${(window.__admOnline && window.__admOnline.uids.has(doc.id)) ? '<span class="adm-online">En ligne</span>' : ''}${d.verified ? `<span class="adm-ok" title="Vendeur vérifié">${admIco('check', 14)}</span>` : ''}${d.suspended ? '<span class="adm-pill" style="color:#c0392b;border-color:#c0392b">Suspendu</span>' : ''}</div>
             <div class="admin-row-meta">${escapeHtml(d.email || d.phone || '')}</div>
             <div class="admin-row-meta">Inscrit le ${admWhen(d.createdAt)}</div>
             <div class="admin-row-meta">${escapeHtml(seenTxt)}</div>
@@ -1503,6 +1521,7 @@ async function importDefaultServiceMap() {
     });
     const defaults = await res.json();
     if (!res.ok) throw new Error(defaults.error || 'Erreur serveur');
+    await pxSnap('Avant import des ID fournisseur par défaut');
     const batch = db.batch();
     Object.keys(defaults).forEach(platform => {
       batch.set(db.collection('service_map').doc(platform), defaults[platform]);
@@ -1619,7 +1638,16 @@ async function saveServiceMapPlatform() {
       vip: vipVal === '' ? null : parseInt(vipVal, 10)
     };
   });
+  // Un ID fournisseur qui change : on le fait confirmer (une faute de frappe enverrait les commandes vers un autre service).
+  const idChanges = [];
+  const oldMap = serviceMapCache[platform] || {};
+  Object.keys(updated).forEach((type) => ['standard', 'premium', 'vip'].forEach((q) => {
+    const o = oldMap[type] && oldMap[type][q], n = updated[type][q];
+    if (o !== undefined && o !== null && o !== n) idChanges.push(type + ' · ' + q + ' : ' + o + ' → ' + (n === null ? 'aucun (traitement manuel)' : n));
+  }));
+  if (!pxAsk(idChanges, 'ID fournisseur modifié (' + platform + ')')) return;
   try {
+    await pxSnap('Avant modification des ID fournisseur ' + platform);
     await db.collection('service_map').doc(platform).set(updated);
     serviceMapCache[platform] = updated;
     const msg = document.getElementById('service-map-saved-msg');
@@ -1634,6 +1662,7 @@ async function deleteServiceMapPlatform() {
   const platform = serviceMapActivePlatform;
   if (!confirm(`Supprimer TOUTE la plateforme "${platform}" d'ici ? Les commandes pour cette plateforme retomberont sur le fichier de secours (si il la contient), sinon en traitement manuel.`)) return;
   try {
+    await pxSnap('Avant suppression de la plateforme ' + platform + ' (ID fournisseur)');
     await db.collection('service_map').doc(platform).delete();
     delete serviceMapCache[platform];
     serviceMapActivePlatform = null;
@@ -2514,6 +2543,7 @@ async function saveSitePricingConfig() {
     planDiscounts[kind] = out;
   }
   try {
+    await pxSnap('Avant modification des prix Site & Entreprise');
     await db.collection('pricing').doc('site').set({ premiumPriceMonth, domainPriceMonth, businessProPrice, planDiscounts }, { merge: true });
     const msg = document.getElementById('site-pricing-saved-msg');
     msg.classList.remove('hidden');

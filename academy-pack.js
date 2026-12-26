@@ -106,6 +106,11 @@
     cCong: ['Félicitations !', 'Congratulations!', '¡Felicidades!', 'Congratulazioni!', 'Parabéns!', 'Glückwunsch!', 'Hongera!', 'Bravo !'],
     cCongS: ['Tu as terminé toutes les leçons de « {t} ». Ton certificat t\'attend.', 'You finished every lesson of "{t}". Your certificate is waiting.', 'Terminaste todas las lecciones de «{t}». Tu certificado te espera.', 'Hai completato tutte le lezioni di «{t}». Il tuo certificato ti aspetta.', 'Você concluiu todas as lições de «{t}». Seu certificado está esperando.', 'Du hast alle Lektionen von «{t}» abgeschlossen. Dein Zertifikat wartet.', 'Umemaliza masomo yote ya «{t}». Cheti chako kinakusubiri.', 'Osilisi mateya nyonso ya «{t}». Satifika na yo ezali kozela yo.'],
     cConfirm: ['Obtenir le certificat pour {p} $ ? Ce montant sera débité de ton portefeuille.', 'Get the certificate for {p} $? This amount will be taken from your wallet.', '¿Obtener el certificado por {p} $? Este importe se descontará de tu billetera.', 'Ottenere il certificato per {p} $? Importo addebitato dal tuo portafoglio.', 'Obter o certificado por {p} $? Esse valor será debitado da sua carteira.', 'Zertifikat für {p} $ erhalten? Der Betrag wird deinem Wallet abgezogen.', 'Kupata cheti kwa {p} $? Kiasi hiki kitakatwa kwenye pochi yako.', 'Zwa satifika na {p} $ ? Mbongo oyo ekobima na portefeuille na yo.'],
+    cMarkPrev: ['APERÇU — NON VALIDÉ', 'PREVIEW — NOT VALID', 'VISTA PREVIA — NO VÁLIDO', 'ANTEPRIMA — NON VALIDO', 'PRÉVIA — NÃO VÁLIDO', 'VORSCHAU — NICHT GÜLTIG', 'MUHTASARI — HAUNA UHALALI', 'APERÇU — ELONGI TE'],
+    cMarkRev: ['ANNULÉ', 'CANCELLED', 'ANULADO', 'ANNULLATO', 'CANCELADO', 'UNGÜLTIG', 'IMEFUTWA', 'EBOMBAMI'],
+    cNum: ['N° {n}', 'No. {n}', 'N.º {n}', 'N. {n}', 'N.º {n}', 'Nr. {n}', 'Na. {n}', 'N° {n}'],
+    cPendT: ['Demande envoyée', 'Request sent', 'Solicitud enviada', 'Richiesta inviata', 'Pedido enviado', 'Anfrage gesendet', 'Ombi limetumwa', 'Esengo etindami'],
+    cPendS: ["Ton certificat sera délivré après vérification par l'équipe de l'Académie. Tu recevras une notification dès qu'il est prêt : rouvre ensuite cet écran pour le télécharger.", 'Your certificate will be issued after the Academy team has checked it. You will get a notification as soon as it is ready: then reopen this screen to download it.', 'Tu certificado se emitirá cuando el equipo de la Academia lo revise. Recibirás una notificación en cuanto esté listo: vuelve a abrir esta pantalla para descargarlo.', "Il tuo certificato sarà emesso dopo la verifica del team dell'Accademia. Riceverai una notifica appena è pronto: riapri questa schermata per scaricarlo.", 'Seu certificado será emitido depois da verificação pela equipe da Academia. Você receberá uma notificação assim que estiver pronto: reabra esta tela para baixá-lo.', 'Dein Zertifikat wird nach der Prüfung durch das Akademie-Team ausgestellt. Du bekommst eine Benachrichtigung, sobald es fertig ist: öffne dann diesen Bildschirm erneut, um es herunterzuladen.', 'Cheti chako kitatolewa baada ya timu ya Akademia kukihakiki. Utapata arifa mara kitakapokuwa tayari: fungua tena skrini hii ili ukipakue.', "Satifika na yo ekopesama sima ya bokengi na equipe ya Académie. Okozwa notification soki ekomi pene: fungola lisusu ecran oyo mpo na kozwa yango."],
     cWork: ['Création du certificat…', 'Creating the certificate…', 'Creando el certificado…', 'Creazione del certificato…', 'Criando o certificado…', 'Zertifikat wird erstellt…', 'Inaunda cheti…', 'Kosala satifika…'],
     cDone: ['Parcours terminé', 'Course completed', 'Curso completado', 'Percorso completato', 'Percurso concluído', 'Kurs abgeschlossen', 'Kozi imekamilika', 'Mateya esili'],
     cLater: ['Plus tard', 'Later', 'Más tarde', 'Più tardi', 'Mais tarde', 'Später', 'Baadaye', 'Sima']
@@ -545,11 +550,15 @@
     try { if (window.CNQR && window.CNQR.svg && c.code) qr = window.CNQR.svg(verifyUrl(c.code), { fg: CN, bg: '#ffffff', margin: 1 }); } catch (e) { qr = ''; }
     if (qr) s += qr.replace('<svg ', '<svg x="940" y="668" width="84" height="84" ');
     s += '<text x="982" y="766" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="' + CN + '">' + esc(c.code || '') + '</text>';
+    if (c.number != null && c.number !== '') s += '<text x="982" y="781" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="10.5" fill="' + CG + '">' + esc(T('cNum', { n: String(c.number).padStart(6, '0') })) + '</text>';
     // rosette : anneau orange festonné, disque marine, orbite et globe, deux rubans
     var rp = []; for (var k = 0; k < 48; k++) { var ag = Math.PI * 2 * k / 48, rr = k % 2 ? 41 : 46; rp.push((Math.cos(ag) * rr).toFixed(1) + ',' + (Math.sin(ag) * rr).toFixed(1)); }
     s += '<g transform="translate(1012 338)"><path d="M-20 34 L-34 80 L-18 70 L-8 86 L0 40z" fill="' + CO + '"/><path d="M20 34 L34 80 L18 70 L8 86 L0 40z" fill="' + CO + '"/>' +
       '<polygon points="' + rp.join(' ') + '" fill="' + CO + '"/><circle r="36" fill="' + CN + '"/><circle r="36" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 4"/>' +
       '<ellipse rx="28" ry="10" transform="rotate(-24)" fill="none" stroke="#f5a623" stroke-width="3"/><circle r="14" cx="0" cy="0" fill="' + CO + '"/><circle cx="-4" cy="-4" r="5" fill="#f5a623"/><circle cx="24" cy="-17" r="3.4" fill="#f5a623"/></g>';
+    // Filigrane : « aperçu » (avant délivrance, réservé à l'administrateur) ou « annulé » (certificat retiré). Jamais sur un certificat valide.
+    var mk = o.mark || (c.status === 'revoked' ? 'revoked' : '');
+    if (mk) s += '<g transform="translate(' + (W / 2) + ' ' + (H / 2) + ') rotate(-22)"><text text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="' + (mk === 'revoked' ? 150 : 66) + '" fill="' + (mk === 'revoked' ? '#c62828' : '#14263f') + '" fill-opacity="' + (mk === 'revoked' ? '0.22' : '0.13') + '" stroke="' + (mk === 'revoked' ? '#c62828' : '#14263f') + '" stroke-opacity="0.35" stroke-width="3">' + esc(T(mk === 'revoked' ? 'cMarkRev' : 'cMarkPrev')) + '</text></g>';
     s += '</svg>';
     return s;
   }
@@ -654,9 +663,14 @@
     ctx.toast(T('cWork'), 'info');
     try {
       var r = await ctx.call('academy_study', { op: 'cert', pathId: ctx.path.id });
+      if (r && r.pending) {
+        // Validation manuelle active : la demande est enregistrée, rien n'est encore débité ni délivré.
+        ctx.sheet(T('cPendT'), '<div class="cnh-empty" style="padding:8px 0 4px"><span class="cnh-dom">' + icon(ctx, 'cap') + '</span><p class="cnh-sub" style="margin:0">' + esc(T('cPendS')) + '</p></div>');
+        return;
+      }
       ctx.path.certCode = r.code;
       if (!r.already && price > 0 && typeof r.newBalance === 'number') ctx.setBalance(r.newBalance);
-      showCert(ctx, { code: r.code, studentName: r.studentName, courseTitle: r.courseTitle, issuedAt: r.issuedAt, quizAvg: r.quizAvg, examScore: r.examScore, lessons: r.lessons, level: r.level, levelLabel: ctx.levelLabel, domainLabel: r.domainLabel || ctx.domainLabel, hours: r.hours, skills: (ctx.path.modules || []).map(function (m) { return m && m.title; }).filter(Boolean).slice(0, 4) });
+      showCert(ctx, { code: r.code, number: r.number, studentName: r.studentName, courseTitle: r.courseTitle, issuedAt: r.issuedAt, quizAvg: r.quizAvg, examScore: r.examScore, lessons: r.lessons, level: r.level, levelLabel: ctx.levelLabel, domainLabel: r.domainLabel || ctx.domainLabel, hours: r.hours, skills: (ctx.path.modules || []).map(function (m) { return m && m.title; }).filter(Boolean).slice(0, 4) });
     } catch (e) { ctx.toast(ctx.errMsg(e), 'error'); }
   }
 
@@ -673,5 +687,5 @@
     });
   }
 
-  window.CNAcadPack = { isFatal: isFatal, open: open, certificate: certificate, celebrate: celebrate, showCert: showCert, certSvg: certSvg, T: T, D: D, LG: LG, verifyUrl: verifyUrl, loadQr: loadQr };
+  window.CNAcadPack = { printCert: printCert, pngCert: pngCert, isFatal: isFatal, open: open, certificate: certificate, celebrate: celebrate, showCert: showCert, certSvg: certSvg, T: T, D: D, LG: LG, verifyUrl: verifyUrl, loadQr: loadQr };
 })();
