@@ -687,3 +687,28 @@ html.cnv-playing .cnvo .cnh-sheet-b{padding-bottom:18px}
 .cnh-lb .cnh-score{justify-content:center;padding:0;background:transparent}
 .cnh-lb .cnh-score b{color:var(--cnh-ink)}
 @media (min-width:640px){.cnh-lb-grid{grid-template-columns:1fr 1fr}.cnh-lb .cnh-exo-body{max-width:760px;margin:0 auto;width:100%}}
+
+/* Fenêtre du certificat (academy-pack.js) : carte d'état, aperçu, informations, actions, plein écran */
+.cnh-cm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.cnh-cm-zoom{appearance:none;border:1px solid var(--cnh-act-line);background:var(--cnh-card);color:var(--cnh-brand-ink);font:inherit;font-size:var(--cnh-fs-sm);font-weight:600;min-height:36px;padding:0 12px;border-radius:var(--cnh-r-sm);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.cnh-cm-zoom:hover{border-color:var(--cnh-brand)}
+.cnh-cm-zoom .cnh-ico{width:16px;height:16px}
+.cnh-cm-paper{cursor:zoom-in;box-shadow:var(--cnh-shadow)}
+.cnh-cm-paper:focus-visible,.cnh-cm-zoom:focus-visible,.cnh-cm-act:focus-visible,.cnh-cz-x:focus-visible{outline:3px solid var(--cnh-action-ring);outline-offset:2px}
+.cnh-cm-info{margin-top:12px;border:1px solid var(--cnh-line);border-radius:var(--cnh-r);background:var(--cnh-card);overflow:hidden}
+.cnh-cm-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 14px;font-size:var(--cnh-fs-sm)}
+.cnh-cm-row+.cnh-cm-row{border-top:1px solid var(--cnh-line)}
+.cnh-cm-row span{color:var(--cnh-sub);flex:0 0 auto}
+.cnh-cm-row b{color:var(--cnh-ink);font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
+.cnh-cm-code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;font-size:var(--cnh-fs-sm)}
+.cnh-cm-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:10px}
+.cnh-cm-act{appearance:none;border:1px solid var(--cnh-act-line);background:var(--cnh-card);color:var(--cnh-brand-ink);font:inherit;font-size:var(--cnh-fs-sm);font-weight:600;min-height:60px;padding:8px 6px;border-radius:var(--cnh-r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.cnh-cm-act:hover{border-color:var(--cnh-brand)}.cnh-cm-act:active{transform:scale(.985)}
+.cnh-cm-act .cnh-ico{width:20px;height:20px}
+.cnh-cm-note{margin:12px 2px 0;font-size:var(--cnh-fs-xs);line-height:1.45;color:var(--cnh-sub)}
+.cnh-cz{position:fixed;inset:0;z-index:100003;background:var(--cnh-night,#14263f);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-out;animation:cnh-fade .18s ease}
+.cnh-cz-in{flex:none;background:#fff;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.45);width:min(calc(100vh - 96px),calc((100vw - 20px) * 1.414));transform:rotate(90deg);overflow:hidden}
+.cnh-cz-in svg{display:block;width:100%;height:auto}
+.cnh-cz-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.cnh-cz-x .cnh-ico{width:20px;height:20px}
+@media (orientation:landscape){.cnh-cz-in{transform:none;width:min(calc(100vw - 40px),calc((100vh - 40px) * 1.414))}}

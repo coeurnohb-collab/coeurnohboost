@@ -224,6 +224,34 @@
     qr_https: ["« https:// » ajouté automatiquement.", "\"https://\" added automatically.", "Se añadió «https://» automáticamente.", "«https://» aggiunto automaticamente.", "«https://» adicionado automaticamente.", "„https://“ wurde automatisch ergänzt.", "« https:// » imeongezwa kiotomatiki.", "« https:// » etiyami automatiquement."],
     qr_need: ["Complète les champs pour créer le QR.", "Fill in the fields to create the QR.", "Completa los campos para crear el QR.", "Compila i campi per creare il QR.", "Preencha os campos para criar o QR.", "Fülle die Felder aus, um den QR zu erstellen.", "Jaza sehemu ili kutengeneza QR.", "Etisa ba champs mpo na kosala QR."],
     qr_info: ["Version {0} · {1} octets", "Version {0} · {1} bytes", "Versión {0} · {1} bytes", "Versione {0} · {1} byte", "Versão {0} · {1} bytes", "Version {0} · {1} Bytes", "Toleo {0} · baiti {1}", "Version {0} · octets {1}"],
+    qr_logo: ["Logo au centre", "Center logo", "Logo en el centro", "Logo al centro", "Logo no centro", "Logo in der Mitte", "Nembo katikati", "Logo na katikati"],
+    qr_lg_auto: ["Automatique", "Automatic", "Automático", "Automatico", "Automático", "Automatisch", "Kiotomatiki", "Automatique"],
+    qr_lg_none: ["Aucun", "None", "Ninguno", "Nessuno", "Nenhum", "Keins", "Hakuna", "Moko te"],
+    qr_lg_mine: ["Mon logo", "My logo", "Mi logo", "Il mio logo", "Meu logo", "Mein Logo", "Nembo yangu", "Logo na ngai"],
+    qr_lg_pick: ["Choisir une image", "Choose an image", "Elegir una imagen", "Scegli un'immagine", "Escolher uma imagem", "Bild wählen", "Chagua picha", "Pona elilingi"],
+    qr_lg_hint: ["Le logo de la plateforme est reconnu à partir du lien (WhatsApp, Instagram, TikTok…). Il reste petit pour que le QR se scanne bien.", "The platform logo is recognised from the link (WhatsApp, Instagram, TikTok…). It stays small so the QR still scans well.", "El logo de la plataforma se reconoce por el enlace (WhatsApp, Instagram, TikTok…). Es pequeño para que el QR se escanee bien.", "Il logo della piattaforma è riconosciuto dal link (WhatsApp, Instagram, TikTok…). Resta piccolo per far leggere bene il QR.", "O logótipo da plataforma é reconhecido pelo link (WhatsApp, Instagram, TikTok…). Fica pequeno para o QR ler bem.", "Das Logo der Plattform wird am Link erkannt (WhatsApp, Instagram, TikTok…). Es bleibt klein, damit der QR gut lesbar bleibt.", "Nembo ya jukwaa hutambuliwa kutoka kiungo (WhatsApp, Instagram, TikTok…). Inabaki ndogo ili QR isomeke vizuri.", "Logo ya plateforme eyebani na lien (WhatsApp, Instagram, TikTok…). Ezali moke mpo QR esalama malamu."],
+    qr_lg_found: ["Logo détecté : {0}", "Logo detected: {0}", "Logo detectado: {0}", "Logo rilevato: {0}", "Logótipo detetado: {0}", "Logo erkannt: {0}", "Nembo imegunduliwa: {0}", "Logo emonani: {0}"],
+    qr_lg_nofound: ["Aucun logo reconnu pour ce lien : le QR reste simple. Tu peux ajouter ton propre logo.", "No logo recognised for this link: the QR stays plain. You can add your own logo.", "No se reconoce ningún logo para este enlace: el QR queda simple. Puedes añadir tu logo.", "Nessun logo riconosciuto per questo link: il QR resta semplice. Puoi aggiungere il tuo logo.", "Nenhum logótipo reconhecido para este link: o QR fica simples. Podes adicionar o teu logótipo.", "Für diesen Link wurde kein Logo erkannt: der QR bleibt schlicht. Du kannst dein eigenes Logo hinzufügen.", "Hakuna nembo iliyotambuliwa kwa kiungo hiki: QR inabaki rahisi. Unaweza kuongeza nembo yako.", "Logo moko te eyebani mpo na lien oyo: QR ezali simple. Okoki kobakisa logo na yo."],
+    qc_title: ["Carte à partager", "Card to share", "Tarjeta para compartir", "Scheda da condividere", "Cartão para partilhar", "Karte zum Teilen", "Kadi ya kushiriki", "Carte ya kokabola"],
+    qc_hint: ["Une carte avec photo de profil, nom et QR, prête à envoyer ou à publier.", "A card with profile photo, name and QR, ready to send or post.", "Una tarjeta con foto de perfil, nombre y QR, lista para enviar o publicar.", "Una scheda con foto profilo, nome e QR, pronta da inviare o pubblicare.", "Um cartão com foto de perfil, nome e QR, pronto a enviar ou publicar.", "Eine Karte mit Profilfoto, Name und QR, bereit zum Senden oder Posten.", "Kadi yenye picha ya wasifu, jina na QR, tayari kutuma au kuchapisha.", "Carte na foto ya profil, nkombo mpe QR, esili mpo na kotinda to kotia."],
+    qc_name: ["Nom affiché", "Displayed name", "Nombre mostrado", "Nome mostrato", "Nome mostrado", "Angezeigter Name", "Jina linaloonekana", "Nkombo emonani"],
+    qc_sub: ["Sous-titre", "Subtitle", "Subtítulo", "Sottotitolo", "Subtítulo", "Untertitel", "Kichwa kidogo", "Titre moke"],
+    qc_cap: ["Texte sous la carte", "Text under the card", "Texto bajo la tarjeta", "Testo sotto la scheda", "Texto sob o cartão", "Text unter der Karte", "Maandishi chini ya kadi", "Makomi na nse ya carte"],
+    qc_photo: ["Photo de profil", "Profile photo", "Foto de perfil", "Foto profilo", "Foto de perfil", "Profilfoto", "Picha ya wasifu", "Foto ya profil"],
+    qc_ph_auto: ["Auto", "Auto", "Auto", "Auto", "Auto", "Auto", "Kiotomatiki", "Auto"],
+    qc_ph_mine: ["Ma photo", "My photo", "Mi foto", "La mia foto", "Minha foto", "Mein Foto", "Picha yangu", "Foto na ngai"],
+    qc_ph_none: ["Sans photo", "No photo", "Sin foto", "Senza foto", "Sem foto", "Ohne Foto", "Bila picha", "Foto te"],
+    qc_color: ["Couleur de la carte", "Card colour", "Color de la tarjeta", "Colore della scheda", "Cor do cartão", "Kartenfarbe", "Rangi ya kadi", "Langi ya carte"],
+    qc_dl: ["Télécharger la carte", "Download the card", "Descargar la tarjeta", "Scarica la scheda", "Transferir o cartão", "Karte herunterladen", "Pakua kadi", "Zwa carte"],
+    qc_share: ["Partager la carte", "Share the card", "Compartir la tarjeta", "Condividi la scheda", "Partilhar o cartão", "Karte teilen", "Shiriki kadi", "Kabola carte"],
+    qc_av_search: ["Recherche de la photo de {0}…", "Looking for the photo of {0}…", "Buscando la foto de {0}…", "Cerco la foto di {0}…", "A procurar a foto de {0}…", "Suche das Foto von {0}…", "Natafuta picha ya {0}…", "Koluka foto ya {0}…"],
+    qc_av_ok: ["Photo de profil trouvée.", "Profile photo found.", "Foto de perfil encontrada.", "Foto profilo trovata.", "Foto de perfil encontrada.", "Profilfoto gefunden.", "Picha ya wasifu imepatikana.", "Foto ya profil emonani."],
+    qc_av_fail: ["Photo introuvable automatiquement : choisis-la dans ta galerie (« Ma photo »).", "Photo not found automatically: pick it from your gallery (“My photo”).", "No se encontró la foto automáticamente: elígela de tu galería («Mi foto»).", "Foto non trovata automaticamente: scegli dalla galleria («La mia foto»).", "Foto não encontrada automaticamente: escolhe-a na galeria («Minha foto»).", "Foto nicht automatisch gefunden: wähle sie aus deiner Galerie („Mein Foto“).", "Picha haikupatikana yenyewe: ichague kwenye ghala yako («Picha yangu»).", "Foto emonani te: pona yango na galerie na yo («Foto na ngai»)."],
+    qc_av_nohandle: ["Pour cette plateforme, la photo ne peut pas être prise automatiquement : choisis-la dans ta galerie (« Ma photo »).", "For this platform the photo cannot be fetched automatically: pick it from your gallery (“My photo”).", "En esta plataforma la foto no se puede obtener automáticamente: elígela de tu galería («Mi foto»).", "Per questa piattaforma la foto non può essere presa automaticamente: scegli dalla galleria («La mia foto»).", "Nesta plataforma a foto não pode ser obtida automaticamente: escolhe-a na galeria («Minha foto»).", "Für diese Plattform kann das Foto nicht automatisch geholt werden: wähle es aus deiner Galerie („Mein Foto“).", "Kwa jukwaa hili picha haiwezi kuchukuliwa yenyewe: ichague kwenye ghala yako («Picha yangu»).", "Mpo na plateforme oyo, foto ekoki kozwama te yango moko: pona yango na galerie na yo («Foto na ngai»)."],
+    qc_av_ext: ["La photo publique du compte est cherchée avec un service externe (unavatar.io).", "The account’s public photo is looked up with an external service (unavatar.io).", "La foto pública de la cuenta se busca con un servicio externo (unavatar.io).", "La foto pubblica dell’account viene cercata con un servizio esterno (unavatar.io).", "A foto pública da conta é procurada com um serviço externo (unavatar.io).", "Das öffentliche Foto des Kontos wird über einen externen Dienst gesucht (unavatar.io).", "Picha ya umma ya akaunti inatafutwa kwa huduma ya nje (unavatar.io).", "Foto ya mokili ya compte ekolukama na service ya libanda (unavatar.io)."],
+    qc_group: ["Groupe {0}", "{0} group", "Grupo de {0}", "Gruppo {0}", "Grupo de {0}", "{0}-Gruppe", "Kikundi cha {0}", "Etuluku ya {0}"],
+    qc_cap_def: ["Scanne ce code QR avec l’appareil photo de ton téléphone pour ouvrir {0}.", "Scan this QR code with your phone camera to open {0}.", "Escanea este código QR con la cámara de tu teléfono para abrir {0}.", "Inquadra questo codice QR con la fotocamera del telefono per aprire {0}.", "Digitaliza este código QR com a câmara do telemóvel para abrir {0}.", "Scanne diesen QR-Code mit der Handykamera, um {0} zu öffnen.", "Skani msimbo huu wa QR kwa kamera ya simu yako ili kufungua {0}.", "Scan code QR oyo na camera ya telefone na yo mpo na kofungola {0}."],
+    qc_cap_grp: ["Scanne ou importe ce code QR avec l’appareil photo de {0} pour rejoindre ce groupe.", "Scan or upload this QR code using the {0} camera to join this group.", "Escanea o sube este código QR con la cámara de {0} para unirte a este grupo.", "Inquadra o carica questo codice QR con la fotocamera di {0} per unirti a questo gruppo.", "Digitaliza ou carrega este código QR com a câmara do {0} para entrar neste grupo.", "Scanne oder lade diesen QR-Code mit der {0}-Kamera hoch, um der Gruppe beizutreten.", "Skani au pakia msimbo huu wa QR kwa kamera ya {0} ili ujiunge na kikundi hiki.", "Scan to kotia code QR oyo na camera ya {0} mpo na kokota na etuluku oyo."],
     // --- WhatsApp
     wa_country: ["Pays", "Country", "País", "Paese", "País", "Land", "Nchi", "Mboka"],
     wa_number: ["Numéro (sans l'indicatif)", "Number (without country code)", "Número (sin prefijo)", "Numero (senza prefisso)", "Número (sem indicativo)", "Nummer (ohne Vorwahl)", "Nambari (bila msimbo wa nchi)", "Motango (na code ya mboka te)"],
@@ -301,6 +329,26 @@
     hs_sel: ["{0} choisis sur {1}", "{0} selected of {1}", "{0} elegidos de {1}", "{0} scelti su {1}", "{0} escolhidos de {1}", "{0} von {1} gewählt", "{0} kati ya {1}", "{0} ya {1} ependami"],
     hs_copy_sel: ["Copier la sélection", "Copy selection", "Copiar selección", "Copia selezione", "Copiar seleção", "Auswahl kopieren", "Nakili ulizochagua", "Kopi oyo opona"],
     hs_tip: ["Conseil : {0} hashtags maximum pour ce réseau. Touche un hashtag pour le retirer.", "Tip: {0} hashtags maximum for this platform. Tap a hashtag to remove it.", "Consejo: máximo {0} hashtags en esta red. Toca un hashtag para quitarlo.", "Consiglio: massimo {0} hashtag su questa piattaforma. Tocca un hashtag per rimuoverlo.", "Dica: no máximo {0} hashtags nesta rede. Toque num hashtag para removê-lo.", "Tipp: höchstens {0} Hashtags für dieses Netzwerk. Tippe auf einen Hashtag, um ihn zu entfernen.", "Ushauri: hashtag {0} kwa kiwango cha juu kwenye mtandao huu. Gusa hashtag ili kuiondoa.", "Toli : ba hashtags {0} na likolo mpo na réseau oyo. Fina hashtag mpo na kolongola yango."],
+    hc_title: ["Ta carte hashtags", "Your hashtag card", "Tu tarjeta de hashtags", "La tua carta hashtag", "O teu cartão de hashtags", "Deine Hashtag-Karte", "Kadi yako ya hashtag", "Karte na yo ya hashtag"],
+    hc_hint: ["Elle se met à jour toute seule avec tes hashtags. Télécharge-la en image pour la publier ou l'envoyer.", "It updates by itself with your hashtags. Download it as an image to post or send it.", "Se actualiza sola con tus hashtags. Descárgala como imagen para publicarla o enviarla.", "Si aggiorna da sola con i tuoi hashtag. Scaricala come immagine per pubblicarla o inviarla.", "Atualiza-se sozinho com as tuas hashtags. Descarrega-o como imagem para publicar ou enviar.", "Sie aktualisiert sich selbst mit deinen Hashtags. Lade sie als Bild herunter, um sie zu posten oder zu senden.", "Inajisasisha yenyewe na hashtag zako. Ipakue kama picha ili kuichapisha au kuituma.", "Ekobongisama yango moko na ba hashtags na yo. Telecharger yango lokola elilingi mpo na kotia to kotinda."],
+    hc_count: ["Hashtags sur la carte", "Hashtags on the card", "Hashtags en la tarjeta", "Hashtag sulla carta", "Hashtags no cartão", "Hashtags auf der Karte", "Hashtag kwenye kadi", "Ba hashtags na karte"],
+    hc_none: ["Choisis au moins un hashtag pour voir ta carte.", "Pick at least one hashtag to see your card.", "Elige al menos un hashtag para ver tu tarjeta.", "Scegli almeno un hashtag per vedere la carta.", "Escolhe pelo menos uma hashtag para ver o cartão.", "Wähle mindestens einen Hashtag, um die Karte zu sehen.", "Chagua angalau hashtag moja ili kuona kadi yako.", "Pona nzela moko ya hashtag mpo na komona karte na yo."],
+    hc_edit: ["Changer les textes de la carte", "Change the card texts", "Cambiar los textos de la tarjeta", "Cambia i testi della carta", "Mudar os textos do cartão", "Kartentexte ändern", "Badilisha maandishi ya kadi", "Bongola makomi ya karte"],
+    hc_f_brand: ["Nom en haut à gauche", "Name at the top left", "Nombre arriba a la izquierda", "Nome in alto a sinistra", "Nome em cima à esquerda", "Name oben links", "Jina juu kushoto", "Nkombo na likolo na mwango ya lobɔkɔ ya mwasi"],
+    hc_f_badge: ["Étiquette en haut à droite", "Label at the top right", "Etiqueta arriba a la derecha", "Etichetta in alto a destra", "Etiqueta em cima à direita", "Etikett oben rechts", "Lebo juu kulia", "Etiquette na likolo na ngambo ya mobali"],
+    hc_f_acc: ["Mot en couleur du titre", "Coloured word of the title", "Palabra de color del título", "Parola colorata del titolo", "Palavra colorida do título", "Farbiges Wort im Titel", "Neno lenye rangi la kichwa", "Liloba ya langi ya motó ya makomi"],
+    hc_f_url: ["Adresse en bas", "Address at the bottom", "Dirección abajo", "Indirizzo in basso", "Endereço em baixo", "Adresse unten", "Anwani chini", "Adrese na nse"],
+    hc_f_btn: ["Texte du bouton", "Button text", "Texto del botón", "Testo del pulsante", "Texto do botão", "Text des Buttons", "Maandishi ya kitufe", "Makomi ya bouton"],
+    hc_reset: ["Remettre les textes d'origine", "Reset the original texts", "Restablecer los textos originales", "Ripristina i testi originali", "Repor os textos originais", "Originaltexte wiederherstellen", "Rudisha maandishi ya awali", "Zongisa makomi ya liboso"],
+    hc_dl: ["Télécharger la carte", "Download the card", "Descargar la tarjeta", "Scarica la carta", "Descarregar o cartão", "Karte herunterladen", "Pakua kadi", "Telecharger karte"],
+    hc_sh: ["Partager la carte", "Share the card", "Compartir la tarjeta", "Condividi la carta", "Partilhar o cartão", "Karte teilen", "Shiriki kadi", "Kabola karte"],
+    hc_badge: ["GUIDE CRÉATEUR", "CREATOR GUIDE", "GUÍA CREADOR", "GUIDA CREATOR", "GUIA CRIADOR", "CREATOR-GUIDE", "MWONGOZO", "GUIDE"],
+    hc_for: ["pour", "for", "para", "per", "para", "für", "kwa", "mpo na"],
+    hc_sub: ["Copie ces {0} pour booster ta portée, arriver sur la page Explorer et surfer sur l'audio tendance.", "Steal these {0} to boost reach, hit the Explore page, and ride trending audio.", "Copia estos {0} para aumentar tu alcance, llegar a Explorar y subirte al audio de moda.", "Copia questi {0} per aumentare la portata, arrivare su Esplora e cavalcare l'audio di tendenza.", "Copia estas {0} para aumentar o alcance, chegar ao Explorar e aproveitar o áudio em alta.", "Kopiere diese {0}, um mehr Reichweite zu bekommen, auf der Explore-Seite zu landen und Trend-Sounds zu nutzen.", "Nakili {0} hizi ili kuongeza ufikiaji, kuonekana kwenye Explore na kutumia sauti zinazovuma.", "Kopi {0} oyo mpo na kobakisa bato oyo bamoni yo mpe kokóta na Explore."],
+    hc_label: ["TENDANCES DU JOUR", "TRENDING TODAY", "TENDENCIA HOY", "TENDENZE DI OGGI", "EM ALTA HOJE", "HEUTE IM TREND", "INAVUMA LEO", "TRENDING LELO"],
+    hc_save1: ["Enregistre pour ", "Save for ", "Guarda para ", "Salva per ", "Guarda para ", "Speichere für ", "Hifadhi kwa ", "Bomba mpo na "],
+    hc_save2: ["plus tard.", "later.", "después.", "dopo.", "depois.", "später.", "baadaye.", "sima."],
+    hc_btn: ["Lire plus", "Read more", "Leer más", "Leggi di più", "Ler mais", "Mehr lesen", "Soma zaidi", "Tanga mingi"],
     hs_save: ["Enregistrer cet ensemble", "Save this set", "Guardar este conjunto", "Salva questo set", "Salvar este conjunto", "Dieses Set speichern", "Hifadhi seti hii", "Bomba ensemble oyo"],
     hs_mine: ["Mes ensembles", "My sets", "Mis conjuntos", "I miei set", "Meus conjuntos", "Meine Sets", "Seti zangu", "Ba ensemble na ngai"],
     hs_del: ["Supprimer", "Delete", "Eliminar", "Elimina", "Excluir", "Löschen", "Futa", "Longola"],
@@ -454,7 +502,10 @@
       '.tb-fsn{flex:1 1 100%;font-size:.72rem;font-weight:800;color:#28374f}' +
       '.tb-fsc{flex:1 1 100%;font-size:.72rem;color:#4a5b73;font-weight:700}.tb-fsc.over{color:#a32020}' +
       '.tb-det2>summary{cursor:pointer;font-weight:800;font-size:.84rem;margin-bottom:8px}' +
-      '.tb-add{display:flex;gap:8px}.tb-add input{flex:1;min-width:0}';
+      '.tb-add{display:flex;gap:8px}.tb-add input{flex:1;min-width:0}' +
+      '.tb-cardprev{margin:10px 0 12px;border-radius:16px;overflow:hidden;background:#0b0a0f;line-height:0;border:1px solid var(--line,#d5dce6)}.tb-cardprev canvas{display:block;width:100%;height:auto}' +
+      '.tb-cardprev.is-empty{line-height:1.4;padding:28px 16px;text-align:center;color:#c9ccd6;font-size:.88rem}' +
+      '.tb-cfields{margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#d5dce6)}';
     document.head.appendChild(s);
   }
 
@@ -670,6 +721,117 @@
   /* ================================================================ QR CODE */
   var QR_PRESETS = ['#000000', '#14263f', '#1d4f91', '#28374f', '#0b6e4f', '#7a1f2b'];
   var QR_VERSION = '20261215';
+
+  /* ---- Logo de la plateforme au centre du QR + carte à partager (photo de profil, nom, QR) ----
+     Le logo est reconnu à partir du lien (WhatsApp, Instagram, TikTok…). Il couvre ~4 % de la surface : le QR (correction d'erreur M, 15 %) reste lisible.
+     Les logos sont dessinés ici (aucune image externe). La photo de profil automatique est un essai « au mieux » via un service public (unavatar.io). */
+  var QR_BRANDS = {
+    whatsapp: {"n":"WhatsApp","c":"#25D366","round":1,"hosts":["wa.me","whatsapp.com","whatsapp.net"],"g":"<path d=\"M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.3A9 9 0 1 0 12 3zm0 1.8a7.2 7.2 0 0 1 6.1 11l-.2.3.3 3.4-3.4-1-.3.1a7.2 7.2 0 1 1-2.5-13.8zm-3.5 3.9c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.15.2 2 3.1 4.9 4.2 2.4.9 2.9.7 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.15-1.4-.05-.1-.2-.2-.4-.35-.2-.1-1.3-.6-1.5-.7-.2-.1-.35-.15-.5.15-.15.3-.6.7-.7.85-.15.15-.25.15-.45.05-.2-.1-.9-.35-1.7-1.1-.6-.55-1.05-1.25-1.15-1.45-.15-.25 0-.35.1-.5.1-.1.2-.25.3-.4.1-.15.15-.25.2-.4.05-.15.05-.3 0-.4-.05-.1-.5-1.3-.7-1.75-.2-.45-.35-.4-.5-.4z\"/>"},
+    instagram: {"n":"Instagram","c":"#C13584","grad":1,"stroke":1,"hosts":["instagram.com","instagr.am"],"av":"instagram","g":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><circle cx=\"17.2\" cy=\"6.8\" r=\"1.1\" fill=\"#fff\" stroke=\"none\"/>"},
+    tiktok: {"n":"TikTok","c":"#111111","hosts":["tiktok.com"],"av":"tiktok","g":"<path d=\"M16.6 5.82c-1.02-.9-1.63-2.14-1.7-3.52h-3.13v13.4c0 1.6-1.3 2.9-2.9 2.9a2.9 2.9 0 0 1-2.9-2.9 2.9 2.9 0 0 1 2.9-2.9c.3 0 .58.05.85.13V9.75a6.15 6.15 0 0 0-.85-.06A6.11 6.11 0 0 0 2.8 15.8a6.11 6.11 0 0 0 6.07 6.1 6.11 6.11 0 0 0 6.07-6.1V9.02a9.34 9.34 0 0 0 4.79 1.32V7.2c-1.05 0-2.28-.5-3.13-1.38z\"/>"},
+    facebook: {"n":"Facebook","c":"#1877F2","round":1,"hosts":["facebook.com","fb.com","fb.me","fb.watch"],"g":"<path d=\"M14 8.5h2V5.5h-2c-2.2 0-3.5 1.4-3.5 3.6V11H8v3h2.5v6h3v-6H16l.5-3h-3V9.3c0-.5.2-.8.9-.8z\"/>"},
+    youtube: {"n":"YouTube","c":"#FF0000","hosts":["youtube.com","youtu.be"],"av":"youtube","g":"<path d=\"M9.8 15.5V8.5l6.2 3.5-6.2 3.5z\"/>"},
+    twitter: {"n":"X","c":"#111111","hosts":["twitter.com","x.com"],"av":"twitter","g":"<path d=\"M6 5l12.8 14h-2.4L4.6 5H6zm-.7 14L11 12.5 5.3 5H4l7.4 8.7L3.3 19h2z\"/>"},
+    telegram: {"n":"Telegram","c":"#26A5E4","round":1,"hosts":["t.me","telegram.me","telegram.org"],"av":"telegram","g":"<path d=\"M21 4.3 3.4 11.2c-.9.35-.87 1.65.04 1.94l4.4 1.4 1.7 5.35c.25.78 1.24.95 1.75.3l2.5-3.1 4.55 3.36c.7.5 1.7.13 1.9-.72L23 5.4c.2-.9-.7-1.6-1.5-1.1zM8.8 13.7l8.6-6c.2-.14.4.1.2.3l-7 6.7-.3 3.3-1.5-4.3z\"/>"},
+    snapchat: {"n":"Snapchat","c":"#FFFC00","gc":"#111111","hosts":["snapchat.com"],"av":"snapchat","g":"<path d=\"M12 3.5c2.6 0 4.4 1.9 4.4 4.4 0 1 0 2 .1 2.4.1.3.6.5 1.1.5.4 0 .8-.1 1-.1.3 0 .5.2.5.5s-.2.4-.5.6c-.4.2-1 .5-1 .9 0 .5 1.2 1.5 2.7 1.7.2 0 .4.2.3.5-.1.5-1 .8-1.9 1-.1.3-.2.6-.3.8-.1.2-.3.3-.6.3h-1c-.4 0-.7.1-1.1.4-.5.4-1.1.9-2.5.9s-2-.5-2.5-.9c-.4-.3-.7-.4-1.1-.4h-1c-.3 0-.5-.1-.6-.3-.1-.2-.2-.5-.3-.8-.9-.2-1.8-.5-1.9-1-.1-.3.1-.5.3-.5 1.5-.2 2.7-1.2 2.7-1.7 0-.4-.6-.7-1-.9-.3-.2-.5-.3-.5-.6s.2-.5.5-.5c.2 0 .6.1 1 .1.5 0 1-.2 1.1-.5.1-.4.1-1.4.1-2.4 0-2.5 1.8-4.4 4.4-4.4z\"/>"},
+    linkedin: {"n":"LinkedIn","c":"#0A66C2","hosts":["linkedin.com","lnkd.in"],"g":"<path d=\"M6.94 8.5H4V20h2.94V8.5zM5.47 4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM20 13.3c0-3-1.6-4.4-3.7-4.4-1.7 0-2.5 1-2.9 1.6V8.5H10.4c.04.9 0 11.5 0 11.5h2.94v-6.4c0-.35.03-.7.13-.95.28-.7.9-1.4 1.97-1.4 1.4 0 1.96 1.05 1.96 2.6v6.15H20v-6.7z\"/>"},
+    pinterest: {"n":"Pinterest","c":"#E60023","round":1,"hosts":["pinterest.com","pin.it"],"g":"<path d=\"M12 3.5a8.5 8.5 0 0 0-3.1 16.4c-.05-.7-.1-1.8 0-2.6l1.1-4.9s-.3-.6-.3-1.4c0-1.35.8-2.35 1.75-2.35.8 0 1.2.6 1.2 1.35 0 .8-.5 2.05-.8 3.2-.25.95.5 1.75 1.4 1.75 1.7 0 2.85-2.2 2.85-4.8 0-2-1.35-3.5-3.8-3.5-2.8 0-4.5 2.05-4.5 4.35 0 .8.25 1.35.6 1.8.15.2.2.25.13.5-.05.15-.15.6-.2.75-.05.25-.25.35-.5.25-1.3-.55-1.9-1.95-1.9-3.55 0-2.65 2.2-5.8 6.6-5.8 3.5 0 5.9 2.55 5.9 5.3 0 3.6-2 6.3-4.95 6.3-1 0-1.9-.55-2.25-1.15l-.6 2.4c-.2.8-.6 1.6-.95 2.2A8.5 8.5 0 1 0 12 3.5z\"/>"},
+    twitch: {"n":"Twitch","c":"#9146FF","hosts":["twitch.tv"],"av":"twitch","g":"<path d=\"M5 3 3.5 6.6v12.7H8V22l3-2.7h3.6L19.5 15V3H5zm12.6 11.1-2.7 2.6h-3.6l-2.4 2.2v-2.2H5.9V4.9h11.7v9.2z\"/><path d=\"M14.6 7.5h1.7v4.6h-1.7zM9.9 7.5h1.7v4.6H9.9z\"/>"},
+    spotify: {"n":"Spotify","c":"#1DB954","round":1,"hosts":["spotify.com","open.spotify.com","spoti.fi"],"g":"<path d=\"M12 2.5A9.5 9.5 0 1 0 21.5 12 9.5 9.5 0 0 0 12 2.5zm4.2 13.7a.6.6 0 0 1-.8.2c-2.2-1.35-5-1.65-8.3-.9a.6.6 0 1 1-.27-1.17c3.6-.82 6.7-.47 9.2 1.05a.6.6 0 0 1 .17.8zm1.1-2.65a.75.75 0 0 1-1.03.25c-2.5-1.55-6.3-2-9.25-1.1a.75.75 0 1 1-.44-1.44c3.4-1 7.6-.5 10.47 1.25a.75.75 0 0 1 .25 1.04zm.1-2.75C14.6 9 8.9 8.8 5.98 9.7a.9.9 0 1 1-.53-1.72c3.36-1 9.65-.77 13.3 1.4a.9.9 0 1 1-.93 1.54z\"/>"},
+    discord: {"n":"Discord","c":"#5865F2","hosts":["discord.gg","discord.com","discordapp.com"],"g":"<path d=\"M19.5 5.6a16 16 0 0 0-4-1.25l-.2.4a14 14 0 0 1 3.5 1.3 15.3 15.3 0 0 0-13.6 0 13 13 0 0 1 3.5-1.3l-.2-.4a16 16 0 0 0-4 1.25C2 9.7 1.3 13.6 1.6 17.5a16 16 0 0 0 4.8 2.4l.6-1a10 10 0 0 1-1.6-.8c.15-.1.3-.2.4-.3a11.5 11.5 0 0 0 9.9 0c.15.1.3.2.4.3-.5.3-1 .6-1.6.8l.6 1a16 16 0 0 0 4.8-2.4c.4-4.5-.7-8.3-2.4-11.9zM8.9 14.9c-.9 0-1.6-.85-1.6-1.9s.7-1.9 1.6-1.9 1.6.85 1.6 1.9-.7 1.9-1.6 1.9zm6.2 0c-.9 0-1.6-.85-1.6-1.9s.7-1.9 1.6-1.9 1.6.85 1.6 1.9-.7 1.9-1.6 1.9z\"/>"},
+    threads: {"n":"Threads","c":"#111111","hosts":["threads.net","threads.com"],"av":"instagram","g":"<path d=\"M12.2 22c-2.9 0-5.2-.9-6.7-2.6-1.4-1.6-2.1-3.9-2.2-6.9v-.9c.1-3 .8-5.3 2.2-6.9C7 3 9.3 2 12.2 2c2.6 0 4.7.8 6.2 2.3 1.2 1.3 2 3 2.2 5l-1.9.4c-.15-1.6-.75-2.9-1.7-3.9-1.15-1.15-2.8-1.75-4.9-1.75-2.35 0-4.15.8-5.3 2.3-1 1.3-1.6 3.15-1.7 5.5v.3c.05 2.4.65 4.3 1.7 5.6 1.15 1.5 2.95 2.3 5.3 2.3 2 0 3.5-.5 4.5-1.5.85-.85 1.3-1.9 1.35-3.1-.5.3-1.15.5-2 .6a5 5 0 0 1-2.9-.4c-1.1-.5-1.75-1.4-1.75-2.5 0-1.2.7-2.15 1.9-2.65a5.5 5.5 0 0 1 3.3-.2c-.15-.65-.45-1.15-.9-1.5-.5-.4-1.2-.6-2-.6-1.1 0-2 .4-2.6 1.15l-1.5-1.1c.9-1.2 2.35-1.85 4.1-1.85 1.3 0 2.4.35 3.2 1 1 .8 1.55 2 1.6 3.5v.1c1.15.7 1.85 1.85 1.85 3.35 0 1.85-.85 3.35-2.35 4.4-1.35.9-3.05 1.35-4.95 1.35zm.85-8.85c-.75-.05-1.5.05-2.05.3-.55.25-.8.6-.8 1.05 0 .5.35.85.95 1.05.6.2 1.35.2 2-.05.75-.3 1.15-.9 1.2-1.8v-.35a4 4 0 0 0-1.3-.2z\"/>"},
+    reddit: {"n":"Reddit","c":"#FF4500","round":1,"hosts":["reddit.com","redd.it"],"av":"reddit","g":"<path d=\"M22 12.3c0-1.2-1-2.2-2.2-2.2-.6 0-1.1.2-1.5.6-1.4-1-3.3-1.6-5.4-1.7l1-4.5 3.2.7c0 .9.7 1.6 1.6 1.6.9 0 1.6-.7 1.6-1.6s-.7-1.6-1.6-1.6c-.6 0-1.2.4-1.4.9l-3.6-.8c-.2 0-.4.1-.4.3l-1.1 5c-2.1.1-4 .7-5.4 1.7-.4-.4-.9-.6-1.5-.6-1.2 0-2.2 1-2.2 2.2 0 .9.5 1.6 1.2 2-.05.25-.05.5-.05.75 0 2.8 3.4 5.1 7.7 5.1s7.7-2.3 7.7-5.1c0-.25 0-.5-.05-.75.7-.4 1.15-1.15 1.15-2.05zM7.5 13.5c0-.7.6-1.3 1.3-1.3.7 0 1.3.6 1.3 1.3 0 .7-.6 1.3-1.3 1.3-.7 0-1.3-.6-1.3-1.3zm7.7 3.6c-.8.8-2 1.15-3.2 1.15s-2.4-.35-3.2-1.15c-.15-.15-.15-.4 0-.55.15-.15.4-.15.55 0 .6.6 1.6.9 2.65.9s2.05-.3 2.65-.9c.15-.15.4-.15.55 0 .15.15.15.4 0 .55zm-.4-2.3c-.7 0-1.3-.6-1.3-1.3 0-.7.6-1.3 1.3-1.3.7 0 1.3.6 1.3 1.3 0 .7-.6 1.3-1.3 1.3z\"/>"},
+    soundcloud: {"n":"SoundCloud","c":"#FF5500","hosts":["soundcloud.com"],"av":"soundcloud","g":"<path d=\"M8.5 10.2v7.3h9.8c1.7 0 3.1-1.4 3.1-3.1 0-1.7-1.35-3.05-3.05-3.1-.15-2.1-1.9-3.7-4-3.7-1.05 0-2 .4-2.7 1.05-.3-.3-.7-.45-1.1-.45-.9 0-1.6.7-1.6 1.6v.4zm-1.3 7.3V11c-.3-.1-.6-.15-.9-.15-.65 0-1.15.5-1.15 1.15v5.1c0 .35.25.6.6.6h1.45zm-2.7-.4v-4.2c-.6.1-1 .6-1 1.2v2.5c0 .35.25.65.6.65.15 0 .3-.05.4-.15z\"/>"},
+  };
+
+  function cardClean(c) {
+    c = c && typeof c === 'object' ? c : {};
+    return { name: String(c.name || '').slice(0, 60), sub: String(c.sub || '').slice(0, 60), cap: String(c.cap || '').slice(0, 180), bg: /^#[0-9a-f]{6}$/i.test(c.bg || '') ? c.bg : '', av: /^(auto|custom|none)$/.test(c.av) ? c.av : 'auto' };
+  }
+  function brandOf(text) {
+    var u; try { u = new URL(String(text || '').trim()); } catch (e) { return null; }
+    if (!/^https?:$/.test(u.protocol)) return null;
+    var host = u.hostname.toLowerCase().replace(/^(www|m|mobile|web)\./, ''), key = null;
+    Object.keys(QR_BRANDS).some(function (k) { return QR_BRANDS[k].hosts.some(function (h) { if (host === h || host.slice(-h.length - 1) === '.' + h) { key = k; return true; } return false; }); });
+    if (!key) return null;
+    var seg = u.pathname.split('/').filter(Boolean), first = seg[0] || '', handle = '', m;
+    var RESERVED = /^(p|reel|reels|stories|explore|tv|share|intent|home|i|hashtag|watch|channel|c|user|playlist|results|search|login|signup|about|help|groups|pages|profile\.php|joinchat|addstickers|s|add|story|live|video|videos|discover|foryou|following|accounts|direct)$/i;
+    if (key === 'instagram' || key === 'threads') { first = first.replace(/^@/, ''); if (/^[A-Za-z0-9._]{1,30}$/.test(first) && !RESERVED.test(first)) handle = first; }
+    else if (key === 'tiktok') { if ((m = /^@([A-Za-z0-9._]{1,30})$/.exec(first))) handle = m[1]; }
+    else if (key === 'twitter') { if (/^[A-Za-z0-9_]{1,15}$/.test(first) && !RESERVED.test(first)) handle = first; }
+    else if (key === 'youtube') { if ((m = /^@([\w.-]{1,40})$/.exec(first))) handle = m[1]; }
+    else if (key === 'telegram') { if (/^[A-Za-z0-9_]{4,32}$/.test(first) && !RESERVED.test(first)) handle = first; }
+    else if (key === 'twitch') { if (/^[A-Za-z0-9_]{3,25}$/.test(first) && !RESERVED.test(first)) handle = first; }
+    else if (key === 'reddit') { if (/^(u|user)$/i.test(first) && /^[\w-]{1,30}$/.test(seg[1] || '')) handle = seg[1]; }
+    else if (key === 'soundcloud') { if (/^[\w-]{2,40}$/.test(first) && !RESERVED.test(first)) handle = first; }
+    else if (key === 'snapchat') { if (/^add$/i.test(first) && /^[\w.-]{1,30}$/.test(seg[1] || '')) handle = seg[1]; }
+    return { key: key, host: host, handle: handle, group: host === 'chat.whatsapp.com', url: u.href };
+  }
+  function brandInner(key) {
+    var b = QR_BRANDS[key], s = 2.7, off = 50 - 12 * s, gc = b.gc || '#ffffff', fill = b.grad ? 'url(#cnig)' : b.c;
+    var defs = b.grad ? '<defs><linearGradient id="cnig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs>' : '';
+    var plate = b.round ? '<circle cx="50" cy="50" r="50" fill="#fff"/><circle cx="50" cy="50" r="43" fill="' + fill + '"/>'
+      : '<rect width="100" height="100" rx="26" fill="#fff"/><rect x="7" y="7" width="86" height="86" rx="21" fill="' + fill + '"/>';
+    return defs + plate + '<g transform="translate(' + off + ' ' + off + ') scale(' + s + ')" ' + (b.stroke ? 'fill="none" stroke="' + gc + '" stroke-width="1.8"' : 'fill="' + gc + '"') + '>' + b.g.split('#fff').join(gc) + '</g>';
+  }
+  var brandImgs = {};
+  function brandImage(key, cb) {
+    if (brandImgs[key]) return cb(brandImgs[key]);
+    var img = new Image();
+    img.onload = function () { brandImgs[key] = img; cb(img); };
+    img.onerror = function () { cb(null); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="320" height="320">' + brandInner(key) + '</svg>');
+  }
+  function coverDraw(c, img, cx, cy, d) {
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = Math.max(d / w, d / h);
+    c.drawImage(img, cx - w * k / 2, cy - h * k / 2, w * k, h * k);
+  }
+  /* Dessine le logo au centre d'un QR déjà tracé par drawQr (n = nombre de modules). */
+  function paintLogo(cv, n, src, done, ok) {
+    var c = cv.getContext('2d'), px = cv.width, scale = px / (n + 8), size = Math.round(n * scale * 0.21), mid = px / 2;
+    if (src.kind === 'custom') {
+      c.fillStyle = '#ffffff'; c.beginPath(); c.arc(mid, mid, size / 2, 0, Math.PI * 2); c.fill();
+      c.save(); c.beginPath(); c.arc(mid, mid, size / 2 - size * 0.06, 0, Math.PI * 2); c.clip(); coverDraw(c, src.img, mid, mid, size); c.restore();
+      return done();
+    }
+    brandImage(src.key, function (img) { if (img && (!ok || ok())) c.drawImage(img, Math.round(mid - size / 2), Math.round(mid - size / 2), size, size); done(); });
+  }
+  function logoSvg(n, src) {
+    var t = n + 8, size = n * 0.21, x = (t - size) / 2;
+    if (src.kind === 'custom') return '<circle cx="' + t / 2 + '" cy="' + t / 2 + '" r="' + size / 2 + '" fill="#fff"/><clipPath id="cnlg"><circle cx="' + t / 2 + '" cy="' + t / 2 + '" r="' + (size / 2 - size * 0.06) + '"/></clipPath><image href="' + src.url + '" x="' + x + '" y="' + x + '" width="' + size + '" height="' + size + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#cnlg)"/>';
+    return '<g transform="translate(' + x + ' ' + x + ') scale(' + size / 100 + ')">' + brandInner(src.key) + '</g>';
+  }
+  function fileToImage(file, side, cb) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var cv = document.createElement('canvas'), k = Math.min(1, side / Math.max(img.width, img.height));
+        cv.width = Math.max(1, Math.round(img.width * k)); cv.height = Math.max(1, Math.round(img.height * k));
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        var url = cv.toDataURL('image/png'), out = new Image(); out.onload = function () { cb(out, url); }; out.src = url;
+      };
+      img.onerror = function () { cb(null); }; img.src = String(rd.result);
+    };
+    rd.onerror = function () { cb(null); }; rd.readAsDataURL(file);
+  }
+  /* Photo de profil publique : essai au mieux via un service externe (pas de clé, pas de compte). Échec = on propose la galerie. */
+  var avatarCache = {};
+  function avatarLoad(provider, handle) {
+    var k = provider + '/' + handle.toLowerCase();
+    if (avatarCache[k]) return avatarCache[k];
+    avatarCache[k] = new Promise(function (resolve) {
+      var img = new Image(), done = false, to = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 9000);
+      img.crossOrigin = 'anonymous';
+      img.onload = function () {
+        if (done) return; done = true; clearTimeout(to);
+        try { var t = document.createElement('canvas'); t.width = t.height = 2; var c = t.getContext('2d'); c.drawImage(img, 0, 0, 2, 2); c.getImageData(0, 0, 1, 1); resolve(img); } catch (e) { resolve(null); }
+      };
+      img.onerror = function () { if (!done) { done = true; clearTimeout(to); resolve(null); } };
+      img.src = 'https://unavatar.io/' + encodeURIComponent(provider) + '/' + encodeURIComponent(handle) + '?fallback=false';
+    }).then(function (r) { if (!r) delete avatarCache[k]; return r; });
+    return avatarCache[k];
+  }
   function qrEnsure() {
     return ensureScript('qr-lite.js?v=' + QR_VERSION, function () { return !!(root.CNQR && root.CNQR.encode); });
   }
@@ -692,7 +854,7 @@
     }
     return px;
   }
-  function qrSvg(m, fg, bg, shape) {
+  function qrSvg(m, fg, bg, shape, logo) {
     var n = m.length, qt = 4, t = n + qt * 2, d = '', i = '';
     for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
       if (!m[y][x]) continue;
@@ -702,7 +864,7 @@
       else i += '<rect x="' + X + '" y="' + Y + '" width="1" height="1" rx="0.32"/>';
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + ' ' + t + '" width="' + t * 8 + '" height="' + t * 8 + '" role="img" aria-label="QR code">' +
-      '<rect width="' + t + '" height="' + t + '" fill="' + bg + '"/><g fill="' + fg + '"><path d="' + d + '"/>' + i + '</g></svg>';
+      '<rect width="' + t + '" height="' + t + '" fill="' + bg + '"/><g fill="' + fg + '"><path d="' + d + '"/>' + i + '</g>' + (logo ? logoSvg(n, logo) : '') + '</svg>';
   }
   function lum(hex) {
     var h = String(hex || '#000000').replace('#', '');
@@ -768,11 +930,12 @@
   builders.qr = function (body) {
     var user = ctx.getUser();
     var st = store.get('cn_tb_qr', null) || {};
-    st = { type: QR_TYPES.indexOf(st.type) >= 0 ? st.type : 'text', shape: /^(square|rounded|dots)$/.test(st.shape) ? st.shape : 'square', size: [512, 1024, 2048].indexOf(st.size) >= 0 ? st.size : 1024, fg: /^#[0-9a-f]{6}$/i.test(st.fg || '') ? st.fg : '#000000', bg: /^#[0-9a-f]{6}$/i.test(st.bg || '') ? st.bg : '#ffffff', pay: PAY_METHODS.indexOf(st.pay) >= 0 ? st.pay : 'momo', p: (st.p && typeof st.p === 'object') ? st.p : {} };
+    st = { type: QR_TYPES.indexOf(st.type) >= 0 ? st.type : 'text', shape: /^(square|rounded|dots)$/.test(st.shape) ? st.shape : 'square', size: [512, 1024, 2048].indexOf(st.size) >= 0 ? st.size : 1024, fg: /^#[0-9a-f]{6}$/i.test(st.fg || '') ? st.fg : '#000000', bg: /^#[0-9a-f]{6}$/i.test(st.bg || '') ? st.bg : '#ffffff', pay: PAY_METHODS.indexOf(st.pay) >= 0 ? st.pay : 'momo', p: (st.p && typeof st.p === 'object') ? st.p : {}, logo: /^(auto|none|custom)$/.test(st.logo) ? st.logo : 'auto', card: cardClean(st.card) };
     var saveSt = function () { store.set('cn_tb_qr', st); };
     var pend = root.CNToolbox.pendingQr; root.CNToolbox.pendingQr = null;
     if (pend && pend.text) st.type = 'text';
     var current = { text: '', matrix: null };
+    var custom = { logo: null, logoUrl: '', av: null }, rid = 0, brandSig = '', brandTimer = null, avKey = '';
 
     function segHtml(list, active, attr, labelFn) {
       return '<div class="tb-seg sm" role="group">' + list.map(function (v) {
@@ -824,14 +987,129 @@
         '<div class="mp-two"><label class="mp-color"><input type="color" id="tbq-fg" value="' + st.fg + '"><span>' + esc(ctx.t('qr_fg')) + '</span></label>' +
         '<label class="mp-color"><input type="color" id="tbq-bg" value="' + st.bg + '"><span>' + esc(ctx.t('qr_bg')) + '</span></label></div>' +
         '<h4 style="margin-top:12px">' + esc(tr('qr_size')) + '</h4><div id="tbq-size"></div></div>' +
+        '<div class="tb-card" id="tbq-style"></div>' +
         '<div class="tb-stage"><canvas id="tbq-canvas" width="330" height="330" role="img" aria-label="QR code"></canvas></div>' +
         '<p class="mp-hint" id="tbq-msg" aria-live="polite"></p>' +
         '<div class="mp-actions"><button type="button" class="btn btn-primary" id="tbq-png">' + ctx.svg('download', 16) + ' ' + esc(tr('c_save_png')) + '</button>' +
         '<button type="button" class="btn btn-outline" id="tbq-svg">' + ctx.svg('download', 16) + ' ' + esc(tr('qr_svg')) + '</button></div>' +
         '<div class="mp-actions"><button type="button" class="btn btn-outline" id="tbq-share">' + ctx.svg('share', 16) + ' ' + esc(ctx.t('share')) + '</button>' +
         '<button type="button" class="btn btn-outline" id="tbq-copy">' + esc(ctx.t('copy')) + '</button></div>' +
+        '<div id="tbq-cardbox"></div>' +
         '<p class="mp-hint">' + esc(tr('qr_test')) + '</p>';
-      paintTypes(); paintForm(); paintOptions();
+      paintTypes(); paintForm(); paintOptions(); paintStyle(); paintCardBox();
+    }
+    /* ---- logo au centre ---- */
+    function curBrand() { return (st.type === 'wa' || st.type === 'text') && current.text ? brandOf(current.text) : null; }
+    function logoSrc() {
+      if (st.logo === 'none') return null;
+      if (st.logo === 'custom') return custom.logo ? { kind: 'custom', img: custom.logo, url: custom.logoUrl } : null;
+      var b = curBrand(); return b ? { kind: 'brand', key: b.key } : null;
+    }
+    function paintLogoMsg() {
+      var e = q(body, '#tbq-lgmsg'); if (!e) return; var b = curBrand(), linkType = st.type === 'wa' || st.type === 'text';
+      e.textContent = st.logo === 'auto' ? (b ? tr('qr_lg_found', QR_BRANDS[b.key].n) : (current.matrix && linkType ? tr('qr_lg_nofound') : tr('qr_lg_hint'))) : (st.logo === 'custom' && !custom.logo ? tr('qr_lg_pick') : tr('qr_lg_hint'));
+    }
+    function paintStyle() {
+      var box = q(body, '#tbq-style'); if (!box) return;
+      box.innerHTML = '<h4>' + esc(tr('qr_logo')) + '</h4>' + segHtml(['auto', 'none', 'custom'], st.logo, 'data-logo', function (v) { return tr(v === 'auto' ? 'qr_lg_auto' : v === 'none' ? 'qr_lg_none' : 'qr_lg_mine'); }) +
+        (st.logo === 'custom' ? '<label class="tb-file" style="margin-top:10px"><input type="file" id="tbq-logo-file" accept="image/*">' + esc(tr('qr_lg_pick')) + '</label>' : '') +
+        '<p class="mp-hint" id="tbq-lgmsg" aria-live="polite"></p>';
+      paintLogoMsg();
+    }
+    /* ---- carte à partager ---- */
+    function cardDefaults() {
+      var b = curBrand(), n = b ? QR_BRANDS[b.key].n : '', dom = '';
+      if (!b && current.text) { try { dom = new URL(current.text).hostname.replace(/^www\./, ''); } catch (e) { dom = ''; } }
+      return { b: b, name: b ? (b.handle ? '@' + b.handle : n) : dom, sub: b ? (b.group ? tr('qc_group', n) : (b.handle ? n : '')) : '', cap: b ? (b.group ? tr('qc_cap_grp', n) : tr('qc_cap_def', n)) : tr('qc_cap_def', dom || '…'), bg: b ? QR_BRANDS[b.key].c : '#14263f' };
+    }
+    function paintCardBox() {
+      var box = q(body, '#tbq-cardbox'); if (!box) return;
+      if (st.type !== 'text' && st.type !== 'wa') { box.innerHTML = ''; brandSig = ''; return; }
+      var d = cardDefaults(), c = st.card;
+      brandSig = (d.b ? d.b.key + '|' + d.b.handle + '|' + d.b.group : '') + '|' + st.type;
+      function fld(id, k, val, ph, ta) {
+        return '<div class="mp-field"><label for="tbq-' + id + '">' + esc(tr(k)) + '</label>' + (ta ? '<textarea id="tbq-' + id + '" data-cf="' + id + '" class="text-input" rows="2" maxlength="180" placeholder="' + esc(ph) + '">' + esc(val) + '</textarea>'
+          : '<input id="tbq-' + id + '" data-cf="' + id + '" class="text-input" maxlength="60" autocomplete="off" placeholder="' + esc(ph) + '" value="' + esc(val) + '">') + '</div>';
+      }
+      box.innerHTML = '<div class="tb-card"><h4>' + esc(tr('qc_title')) + '</h4><p class="mp-hint" style="margin:0 0 8px">' + esc(tr('qc_hint')) + '</p>' +
+        fld('name', 'qc_name', c.name, d.name) + fld('sub', 'qc_sub', c.sub, d.sub) + fld('cap', 'qc_cap', c.cap, d.cap, 1) +
+        '<h4 style="margin-top:12px">' + esc(tr('qc_photo')) + '</h4>' + segHtml(['auto', 'custom', 'none'], c.av, 'data-av', function (v) { return tr(v === 'auto' ? 'qc_ph_auto' : v === 'custom' ? 'qc_ph_mine' : 'qc_ph_none'); }) +
+        (c.av === 'custom' ? '<label class="tb-file" style="margin-top:10px"><input type="file" id="tbq-av-file" accept="image/*">' + esc(tr('qr_lg_pick')) + '</label>' : '') +
+        '<p class="mp-hint" id="tbq-avs" aria-live="polite"></p>' +
+        '<div class="mp-two" style="align-items:center;margin-top:8px"><label class="mp-color"><input type="color" id="tbq-cbg" value="' + (c.bg || d.bg) + '"><span>' + esc(tr('qc_color')) + '</span></label><button type="button" class="tb-mini alt" id="tbq-cbg-auto">' + esc(tr('qc_ph_auto')) + '</button></div>' +
+        '<div class="mp-actions"><button type="button" class="btn btn-primary" id="tbq-cdl">' + ctx.svg('download', 16) + ' ' + esc(tr('qc_dl')) + '</button>' +
+        '<button type="button" class="btn btn-outline" id="tbq-csh">' + ctx.svg('share', 16) + ' ' + esc(tr('qc_share')) + '</button></div></div>';
+      avatarStatus();
+    }
+    function avatarTarget() {
+      var d = cardDefaults(), b = d.b;
+      return b && QR_BRANDS[b.key].av && b.handle ? { provider: QR_BRANDS[b.key].av, handle: b.handle } : null;
+    }
+    function avatarStatus() {
+      var e = q(body, '#tbq-avs'); if (!e) return; var c = st.card;
+      if (c.av === 'none') { e.textContent = ''; return; }
+      if (c.av === 'custom') { e.textContent = custom.av ? '' : tr('qr_lg_pick'); return; }
+      var t = avatarTarget();
+      if (!t) { e.textContent = curBrand() || current.matrix ? tr('qc_av_nohandle') : ''; return; }
+      var key = t.provider + '/' + t.handle.toLowerCase();
+      e.textContent = tr('qc_av_search', '@' + t.handle) + ' ' + tr('qc_av_ext'); avKey = key;
+      avatarLoad(t.provider, t.handle).then(function (img) {
+        if (avKey !== key || !live(body)) return; var e2 = q(body, '#tbq-avs'); if (e2 && st.card.av === 'auto') e2.textContent = img ? tr('qc_av_ok') : tr('qc_av_fail');
+      });
+    }
+    function resolveAvatar(cb) {
+      var c = st.card; if (c.av === 'none') return cb(null);
+      if (c.av === 'custom') return cb(custom.av);
+      var t = avatarTarget(); if (!t) return cb(null);
+      avatarLoad(t.provider, t.handle).then(cb);
+    }
+    function afterRender() {
+      paintLogoMsg();
+      var d = cardDefaults(), sig = (st.type === 'text' || st.type === 'wa') ? ((d.b ? d.b.key + '|' + d.b.handle + '|' + d.b.group : '') + '|' + st.type) : '';
+      if (sig !== brandSig && !(q(body, '#tbq-cardbox') && q(body, '#tbq-cardbox').contains(document.activeElement))) {
+        clearTimeout(brandTimer); brandTimer = setTimeout(function () { if (live(body)) paintCardBox(); }, 450);
+      }
+    }
+    function roundRect(c2, x, y, w, h, r) { c2.beginPath(); c2.moveTo(x + r, y); c2.arcTo(x + w, y, x + w, y + h, r); c2.arcTo(x + w, y + h, x, y + h, r); c2.arcTo(x, y + h, x, y, r); c2.arcTo(x, y, x + w, y, r); c2.closePath(); }
+    function cardFonts() {
+      if (!(root.FontFace && root.document && document.fonts)) return Promise.resolve();
+      var jobs = [['cn-f-mont-800.woff', '800'], ['cn-f-mont-500.woff', '500']].map(function (f) {
+        return new FontFace('Montserrat', 'url(/' + f[0] + ') format("woff")', { weight: f[1] }).load().then(function (ff) { document.fonts.add(ff); });
+      });
+      return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 2500); })]).catch(function () { /* police système */ });
+    }
+    function cardBlob(cb) {
+      if (!current.matrix || (st.type !== 'text' && st.type !== 'wa')) { ctx.toast(tr('qr_need')); return; }
+      var d = cardDefaults(), c0 = st.card, b = d.b, W = 1080, H = 1920, SANS = '"Montserrat","Helvetica Neue",Arial,sans-serif';
+      var name = (c0.name || d.name || 'QR').trim(), sub = c0.sub || d.sub, cap = c0.cap || d.cap, bg = c0.bg || d.bg, src = logoSrc();
+      cardFonts().then(function () { resolveAvatar(function (avImg) { (b ? function (f) { brandImage(b.key, f); } : function (f) { f(null); })(function (bImg) {
+        var qrCv = document.createElement('canvas'); drawQr(qrCv, current.matrix, 640, st.fg, st.bg, st.shape);
+        function draw() {
+          var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d'); c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+          if (b && QR_BRANDS[b.key].grad && !c0.bg) { var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#515BD4'); g.addColorStop(0.38, '#9B3DB5'); g.addColorStop(0.72, '#DD2A7B'); g.addColorStop(1, '#F58529'); c.fillStyle = g; } else c.fillStyle = bg;
+          c.fillRect(0, 0, W, H);
+          var light = lum(bg) > 0.55 && !(b && QR_BRANDS[b.key].grad && !c0.bg), ink = light ? '#14263f' : '#ffffff';
+          var cx = 90, cy = 470, cw = 900, ch = 1030, ax = W / 2, ar = 150;
+          c.save(); c.shadowColor = 'rgba(0,0,0,0.28)'; c.shadowBlur = 70; c.shadowOffsetY = 26; c.fillStyle = '#ffffff'; roundRect(c, cx, cy, cw, ch, 64); c.fill(); c.restore();
+          c.fillStyle = '#ffffff'; c.beginPath(); c.arc(ax, cy, ar + 14, 0, Math.PI * 2); c.fill();
+          c.save(); c.beginPath(); c.arc(ax, cy, ar, 0, Math.PI * 2); c.clip();
+          if (avImg) coverDraw(c, avImg, ax, cy, ar * 2);
+          else if (bImg) c.drawImage(bImg, ax - ar, cy - ar, ar * 2, ar * 2);
+          else { c.fillStyle = '#14263f'; c.fillRect(ax - ar, cy - ar, ar * 2, ar * 2); c.fillStyle = '#ffffff'; c.font = '800 150px ' + SANS; c.fillText((name.replace(/^@/, '').charAt(0) || 'Q').toUpperCase(), ax, cy + 52); }
+          c.restore();
+          var y = cy + ar + 96; c.fillStyle = '#14263f'; c.font = '800 66px ' + SANS;
+          wrapLines(c, name, cw - 110).slice(0, 2).forEach(function (t) { c.fillText(t, W / 2, y); y += 78; });
+          y -= 78;
+          if (sub) { y += 62; c.fillStyle = '#5b6778'; c.font = '500 42px ' + SANS; c.fillText(wrapLines(c, sub, cw - 110)[0], W / 2, y); }
+          var qTop = y + 50, qSize = Math.min(600, cy + ch - 56 - qTop);
+          c.drawImage(qrCv, (W - qSize) / 2, qTop, qSize, qSize);
+          c.fillStyle = ink; c.font = '500 46px ' + SANS; var cy2 = cy + ch + 120;
+          wrapLines(c, cap, 860).slice(0, 4).forEach(function (t) { c.fillText(t, W / 2, cy2); cy2 += 64; });
+          c.globalAlpha = 0.7; c.font = '500 28px ' + SANS; c.fillText(tr('pc_foot'), W / 2, H - 60); c.globalAlpha = 1;
+          cv.toBlob(function (bl) { if (bl) cb(bl, 'coeurnoh-carte-qr.png'); }, 'image/png');
+        }
+        if (src) paintLogo(qrCv, current.matrix.length, src, draw); else draw();
+      }); }); });
     }
     function paintTypes() { q(body, '#tbq-types').innerHTML = segHtml(QR_TYPES, st.type, 'data-type', function (v) { return tr(QR_TYPE_KEY[v]); }); }
     function paintForm() {
@@ -1042,12 +1320,16 @@
         c.clearRect(0, 0, canvas.width, canvas.height);
         msg.textContent = p.err ? (p.err === 'wa_invalid' ? ctx.t('wa_invalid') : tr(p.err)) : tr('qr_need');
         if (p.err) msg.classList.add('err');
+        rid++; afterRender();
         return;
       }
       var m = root.CNQR ? root.CNQR.encode(p.text) : null;
       if (!m) { c.clearRect(0, 0, canvas.width, canvas.height); msg.classList.add('err'); msg.textContent = ctx.t('qr_too_long'); return; }
       drawQr(canvas, m, 660, st.fg, st.bg, st.shape);
       current = { text: p.text, matrix: m };
+      var myId = ++rid, lgSrc = logoSrc();
+      if (lgSrc) paintLogo(canvas, m.length, lgSrc, function () { }, function () { return myId === rid; });
+      afterRender();
       var bytes = (typeof TextEncoder !== 'undefined') ? new TextEncoder().encode(p.text).length : p.text.length;
       var warn = (lum(st.fg) >= lum(st.bg) || contrast(st.fg, st.bg) < 3) ? ctx.t('qr_contrast') + ' ' : '';
       msg.textContent = warn + (p.auto ? tr('qr_https') + ' ' : '') + tr('qr_info', (m.length - 17) / 4, bytes) + (p.crypto ? ' ' + tr('pay_crypto_warn') + (p.net ? ' ' + tr('pay_net_note', p.net) : '') : '');
@@ -1055,9 +1337,11 @@
     }
     function exportBlob(kind, cb) {
       if (!current.matrix) return;
-      if (kind === 'svg') { cb(new Blob([qrSvg(current.matrix, st.fg, st.bg, st.shape)], { type: 'image/svg+xml' }), 'coeurnoh-qr.svg'); return; }
+      var src = logoSrc();
+      if (kind === 'svg') { cb(new Blob([qrSvg(current.matrix, st.fg, st.bg, st.shape, src)], { type: 'image/svg+xml' }), 'coeurnoh-qr.svg'); return; }
       var big = document.createElement('canvas'); drawQr(big, current.matrix, st.size, st.fg, st.bg, st.shape);
-      big.toBlob(function (b) { if (b) cb(b, 'coeurnoh-qr.png'); }, 'image/png');
+      var fin = function () { big.toBlob(function (b) { if (b) cb(b, 'coeurnoh-qr.png'); }, 'image/png'); };
+      if (src) paintLogo(big, current.matrix.length, src, fin); else fin();
     }
 
     layout();
@@ -1066,9 +1350,9 @@
 
     on(body, 'click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('button') : null; if (!b || !body.contains(b)) return;
-      var type = b.getAttribute('data-type'), shape = b.getAttribute('data-shape'), size = b.getAttribute('data-size'), col = b.getAttribute('data-c'), fill = b.getAttribute('data-fill'), pay = b.getAttribute('data-pay');
+      var type = b.getAttribute('data-type'), shape = b.getAttribute('data-shape'), size = b.getAttribute('data-size'), col = b.getAttribute('data-c'), fill = b.getAttribute('data-fill'), pay = b.getAttribute('data-pay'), lgo = b.getAttribute('data-logo'), avs = b.getAttribute('data-av');
       if (pay) { st.pay = pay; saveSt(); paintForm(); render(); }
-      else if (type) { st.type = type; saveSt(); paintTypes(); paintForm(); render(); }
+      else if (type) { st.type = type; saveSt(); paintTypes(); paintForm(); render(); paintCardBox(); }
       else if (shape) { st.shape = shape; saveSt(); paintOptions(); render(); }
       else if (size) { st.size = parseInt(size, 10); saveSt(); paintOptions(); }
       else if (col) { st.fg = col; q(body, '#tbq-fg').value = col; saveSt(); paintOptions(); render(); }
@@ -1087,13 +1371,20 @@
       else if (b.getAttribute('data-pdel') != null) { var l3 = profList(); l3.splice(+b.getAttribute('data-pdel'), 1); store.set('cn_tb_qr_prof', l3); paintProf(); }
       else if (b.id === 'tbq-card') payCardBlob(function (blob, name) { saveBlob(blob, name); });
       else if (b.id === 'tbq-cardshare') payCardBlob(function (blob, name) { shareBlob(blob, name, ''); });
+      else if (lgo) { st.logo = lgo; saveSt(); paintStyle(); render(); }
+      else if (avs) { st.card.av = avs; saveSt(); paintCardBox(); }
+      else if (b.id === 'tbq-cbg-auto') { st.card.bg = ''; saveSt(); paintCardBox(); }
+      else if (b.id === 'tbq-cdl') cardBlob(function (blob, name) { saveBlob(blob, name); });
+      else if (b.id === 'tbq-csh') cardBlob(function (blob, name) { shareBlob(blob, name, ''); });
       else if (b.id === 'tbq-png') exportBlob('png', function (blob, name) { saveBlob(blob, name); });
       else if (b.id === 'tbq-svg') exportBlob('svg', function (blob, name) { saveBlob(blob, name); });
       else if (b.id === 'tbq-share') exportBlob('png', function (blob, name) { shareBlob(blob, name, current.text.length < 300 ? current.text : ''); });
       else if (b.id === 'tbq-copy') { if (current.text) copy(current.text, b); }
     });
     on(body, 'input', function (ev) {
-      var id = ev.target.id;
+      var id = ev.target.id, cf = ev.target.getAttribute && ev.target.getAttribute('data-cf');
+      if (cf) { st.card[cf] = ev.target.value.slice(0, cf === 'cap' ? 180 : 60); saveSt(); return; }
+      if (id === 'tbq-cbg') { st.card.bg = ev.target.value; saveSt(); return; }
       if (ev.target.closest && ev.target.closest('#tbq-form')) rememberPay();
       if (id === 'tbq-fg') { st.fg = ev.target.value; saveSt(); paintOptions(); render(); }
       else if (id === 'tbq-bg') { st.bg = ev.target.value; saveSt(); render(); }
@@ -1101,6 +1392,8 @@
     });
     on(body, 'change', function (ev) {
       var tg = ev.target;
+      if (tg.id === 'tbq-logo-file' && tg.files && tg.files[0]) { fileToImage(tg.files[0], 512, function (img, url) { if (!img) { ctx.toast(ctx.t('unavailable')); return; } custom.logo = img; custom.logoUrl = url; paintStyle(); render(); }); return; }
+      if (tg.id === 'tbq-av-file' && tg.files && tg.files[0]) { fileToImage(tg.files[0], 768, function (img) { if (!img) { ctx.toast(ctx.t('unavailable')); return; } custom.av = img; avatarStatus(); }); return; }
       if (!(tg.closest && tg.closest('#tbq-form'))) return;
       rememberPay();
       if (st.type === 'pay' && tg.getAttribute && tg.getAttribute('data-f') && tg.tagName === 'SELECT') {
@@ -1944,11 +2237,127 @@
     shuf(HS_PACKS.general, seed).forEach(add);
     return out.slice(0, 48);
   }
+  /* ---------------------------------------------------------------- carte « hashtags » : même mise en page que l'exemple « 13 hashtags for Reels »
+     (fond noir, tuiles numérotées sur 2 colonnes, # en couleurs, titre blanc + mot orange, pied de carte avec bouton). Mesures prises sur l'image d'exemple (736 px de large). */
+  var HC = { S: 1080 / 736, BG: '#0b0a0f', TILE: '#1b1a22', TILEB: '#242328', ACC: '#ff6326', NUM: '#a3a2aa', COLS: ['#ff6326', '#e0245e', '#9584fa', '#ffa8ff', '#10b883', '#fbb143'] };
+  var HC_ACCENT = { instagram: 'Reels', tiktok: 'TikTok', facebook: 'Facebook', x: 'X', youtube: 'Shorts', linkedin: 'LinkedIn' };
+  var hcFontP = null;
+  function hcFonts() {
+    if (hcFontP) return hcFontP;
+    if (!(root.FontFace && root.document && document.fonts)) { hcFontP = Promise.resolve(); return hcFontP; }
+    var jobs = [['CNHC Black', 'cn-f-archivoblack.woff', '400'], ['CNHC Sans', 'cn-f-mont-500.woff', '500'], ['CNHC Sans', 'cn-f-mont-800.woff', '800']].map(function (f) {
+      return new FontFace(f[0], 'url(/' + f[1] + ') format("woff")', { weight: f[2] }).load().then(function (ff) { document.fonts.add(ff); }, function () { /* police du téléphone */ });
+    });
+    hcFontP = Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 3500); })]).then(function () { /* prêt */ });
+    return hcFontP;
+  }
+  /* Texte avec espace entre les lettres (même résultat sur tous les téléphones) ; renvoie la largeur. */
+  function hcSpaced(c, text, x, y, sp, draw) {
+    var w = 0, i, cw;
+    for (i = 0; i < text.length; i++) { cw = c.measureText(text[i]).width; if (draw) c.fillText(text[i], x + w, y); w += cw + (i < text.length - 1 ? sp : 0); }
+    return w;
+  }
+  function hcRound(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  /* d = { tags[], brand, badge, forw, accent, sub (avec {0}), label, save1, save2, url, btn } */
+  function drawHashCard(d) {
+    var s = HC.S, W = 1080, tags = d.tags || [], n = tags.length, i, c, cv = document.createElement('canvas');
+    var pitch = 97.17, th = 83, gap = 13, X0 = 31, X1 = 704, FULL = X1 - X0, CW = 331;
+    var SANS = '"CNHC Sans","Montserrat","Helvetica Neue",Arial,sans-serif', TXT = 'Arial,"Liberation Sans",Helvetica,Roboto,sans-serif', BLK = '"CNHC Black","Archivo Black","Arial Black",Impact,sans-serif';
+    cv.width = W; cv.height = 1620; c = cv.getContext('2d');
+    /* titre : taille réglée pour que « 13 hashtags » mesure comme dans l'exemple */
+    c.font = '400 100px ' + BLK; var tw100 = c.measureText(n + ' hashtags').width || 600, tsize = Math.min(397 * s / (c.measureText('13 hashtags').width || 600) * 100, 408 * s / tw100 * 100);
+    /* phrase d'explication (le groupe « N hashtags » est en gras), à la ligne si besoin */
+    var subSize = 16.2 * s, parts = String(d.sub || '').split('{0}'), cnt = n + ' hashtags', words = [];
+    function pushWords(t, b) { String(t).split(/\s+/).filter(Boolean).forEach(function (w) { words.push({ t: w, b: b }); }); }
+    pushWords(parts[0], false); if (parts.length > 1) { pushWords(cnt, true); pushWords(parts.slice(1).join(' '), false); }
+    var lines = [], cur = [], curW = 0, maxW = FULL * s, spw;
+    c.font = '400 ' + subSize + 'px ' + TXT; spw = c.measureText(' ').width;
+    words.forEach(function (w) {
+      c.font = (w.b ? '700 ' : '400 ') + subSize + 'px ' + TXT; var ww = c.measureText(w.t).width;
+      if (cur.length && curW + spw + ww > maxW) { lines.push(cur); cur = []; curW = 0; }
+      cur.push({ t: w.t, b: w.b, w: ww }); curW += (cur.length > 1 ? spw : 0) + ww;
+    });
+    if (cur.length) lines.push(cur);
+    var shift = (Math.max(1, lines.length) - 1) * 23;
+    var rows = Math.max(1, Math.ceil(n / 2)), top = 292 + shift, bottom = top + (rows - 1) * pitch + th;
+    var Hr = Math.max(bottom + 146, 760), H = Math.round(Hr * s);
+    cv.height = H; c = cv.getContext('2d');
+    c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
+    /* fond + deux halos très discrets (rouge en haut à droite, orange en bas à gauche) */
+    c.fillStyle = HC.BG; c.fillRect(0, 0, W, H);
+    var g = c.createRadialGradient(W, 30 * s, 0, W, 30 * s, 520 * s); g.addColorStop(0, 'rgba(225,29,72,0.115)'); g.addColorStop(1, 'rgba(225,29,72,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createRadialGradient(0, H, 0, 0, H, 560 * s); g.addColorStop(0, 'rgba(255,99,38,0.10)'); g.addColorStop(1, 'rgba(255,99,38,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    /* nom en haut à gauche + étiquette en haut à droite */
+    c.fillStyle = '#ffffff'; c.font = '500 100px ' + SANS; var bw100 = c.measureText(d.brand).width || 100, bsize = Math.min(24.6 * s, 230 * s / bw100 * 100);
+    c.font = '500 ' + bsize + 'px ' + SANS; c.fillText(d.brand, X0 * s, 47.5 * s);
+    c.strokeStyle = '#ffffff'; c.lineWidth = 0.7 * s; c.strokeText(d.brand, X0 * s, 47.5 * s);
+    var bs = 8.9 * s, bsp = 1.5 * s; c.font = '800 ' + bs + 'px ' + SANS;
+    var bt = String(d.badge || '').toUpperCase(), btw = hcSpaced(c, bt, 0, 0, bsp, false), pw = btw + 25 * s, px = X1 * s - pw;
+    c.fillStyle = 'rgba(255,99,38,0.15)'; hcRound(c, px, 32 * s, pw, 22 * s, 11 * s); c.fill();
+    c.strokeStyle = 'rgba(255,99,38,0.32)'; c.lineWidth = 1.2; c.stroke();
+    c.fillStyle = HC.ACC; hcSpaced(c, bt, px + 12.5 * s, 46.4 * s, bsp, true);
+    /* titre en deux lignes */
+    c.font = '400 ' + tsize + 'px ' + BLK; if ('letterSpacing' in c) c.letterSpacing = (-0.6 * s) + 'px';
+    function heavy(txt, x, y, col, sz) { c.fillStyle = col; c.strokeStyle = col; c.lineWidth = sz * 0.034; c.fillText(txt, x, y); c.strokeText(txt, x, y); }
+    heavy(n + ' hashtags', X0 * s, 147 * s, '#ffffff', tsize);
+    var l2a = String(d.forw || '') + ' ', l2b = String(d.accent || '') + '.', size2 = tsize, w2;
+    c.font = '400 ' + size2 + 'px ' + BLK; w2 = c.measureText(l2a + l2b).width;
+    if (w2 > FULL * s) { size2 = size2 * FULL * s / w2; c.font = '400 ' + size2 + 'px ' + BLK; w2 = c.measureText(l2a + l2b).width; }
+    heavy(l2a, X0 * s, 203 * s, '#ffffff', size2); var wa = c.measureText(l2a).width;
+    heavy(l2b, X0 * s + wa, 203 * s, HC.ACC, size2);
+    if ('letterSpacing' in c) c.letterSpacing = '0px';
+    /* explication */
+    lines.forEach(function (ln, li) {
+      var xx = X0 * s;
+      ln.forEach(function (w, wi) {
+        c.font = (w.b ? '700 ' : '400 ') + subSize + 'px ' + TXT; c.fillStyle = w.b ? '#ffffff' : 'rgba(255,255,255,0.86)';
+        c.fillText(w.t, xx, (237 + li * 23) * s); xx += w.w + spw;
+      });
+    });
+    /* « TENDANCES DU JOUR » + filet */
+    c.font = '800 ' + 11 * s + 'px ' + SANS; c.fillStyle = HC.ACC;
+    var lw = hcSpaced(c, String(d.label || '').toUpperCase(), X0 * s + 1, (276 + shift) * s, 2.75 * s, true);
+    c.fillStyle = 'rgba(255,255,255,0.07)'; c.fillRect(X0 * s + lw + 12 * s, (271.6 + shift) * s, (X1 - X0) * s - lw - 12 * s, Math.max(1, 1.2 * s * 0.8));
+    /* tuiles numérotées */
+    for (i = 0; i < n; i++) {
+      var full = (i === n - 1) && (n % 2 === 1), col = i % 2, row = Math.floor(i / 2), tx = X0 + (full ? 0 : col * (CW + gap)), tw = full ? FULL : CW, ty = top + row * pitch;
+      c.fillStyle = HC.TILE; hcRound(c, tx * s, ty * s, tw * s, th * s, 16 * s); c.fill();
+      c.strokeStyle = HC.TILEB; c.lineWidth = Math.max(1, s * 0.85); c.stroke();
+      c.fillStyle = HC.NUM; c.font = '400 ' + 15 * s + 'px ' + BLK; hcSpaced(c, ('0' + (i + 1)).slice(-2), (tx + 24) * s, (ty + 46.5) * s, 0.9 * s, true);
+      var raw = String(tags[i] || '').replace(/^#/, ''), size = 28.4 * s, avail = (tw - 68 - 7) * s, hw;
+      c.font = '400 ' + size + 'px ' + BLK; hw = c.measureText('#').width;
+      var textW = c.measureText(raw).width;
+      if (hw + textW > avail) { size = Math.max(10 * s, size * avail / (hw + textW)); c.font = '400 ' + size + 'px ' + BLK; hw = c.measureText('#').width; }
+      c.lineWidth = size * 0.018;
+      c.fillStyle = c.strokeStyle = HC.COLS[i % HC.COLS.length]; c.fillText('#', (tx + 68) * s, (ty + 51.5) * s); c.strokeText('#', (tx + 68) * s, (ty + 51.5) * s);
+      c.fillStyle = c.strokeStyle = '#ffffff'; c.fillText(raw, (tx + 68) * s + hw, (ty + 51.5) * s); c.strokeText(raw, (tx + 68) * s + hw, (ty + 51.5) * s);
+    }
+    /* pied de carte */
+    var fy = Hr - 82;
+    c.fillStyle = 'rgba(255,255,255,0.07)'; c.fillRect(X0 * s, fy * s, FULL * s, Math.max(1, 1.2 * s * 0.8));
+    c.font = '800 ' + 16.2 * s + 'px ' + SANS; c.fillStyle = '#ffffff'; var s1 = String(d.save1 || ''), wv = c.measureText(s1).width;
+    c.fillText(s1, X0 * s, (fy + 31) * s); c.fillStyle = HC.ACC; c.fillText(String(d.save2 || ''), X0 * s + wv, (fy + 31) * s);
+    c.font = '800 ' + 9.2 * s + 'px ' + SANS; c.fillStyle = '#7e7d86'; hcSpaced(c, String(d.url || '').toUpperCase(), X0 * s, (fy + 46) * s, 1.2 * s, true);
+    /* bouton orange avec flèche */
+    c.font = '800 ' + 12.6 * s + 'px ' + SANS; var btx = String(d.btn || ''), btw2 = c.measureText(btx).width, bw = 20 + btw2 / s + 9 + 18 + 17, bx = X1 - bw, by = fy + 15, bh = 36;
+    c.save(); c.shadowColor = 'rgba(255,99,38,0.38)'; c.shadowBlur = 20 * s; c.shadowOffsetY = 6 * s;
+    g = c.createLinearGradient(bx * s, 0, X1 * s, 0); g.addColorStop(0, '#ff6326'); g.addColorStop(1, '#e64a12'); c.fillStyle = g; hcRound(c, bx * s, by * s, bw * s, bh * s, bh / 2 * s); c.fill(); c.restore();
+    c.fillStyle = '#ffffff'; c.fillText(btx, (bx + 20) * s, (by + 22.2) * s);
+    var ccx = (X1 - 17 - 9) * s, ccy = (by + bh / 2) * s;
+    c.fillStyle = 'rgba(0,0,0,0.17)'; c.beginPath(); c.arc(ccx, ccy, 9 * s, 0, 6.2832); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.92)'; c.lineWidth = 1.3 * s; c.lineCap = 'round'; c.beginPath(); c.moveTo(ccx - 3.6 * s, ccy); c.lineTo(ccx + 3.6 * s, ccy); c.moveTo(ccx + 1.2 * s, ccy - 2.6 * s); c.lineTo(ccx + 3.8 * s, ccy); c.lineTo(ccx + 1.2 * s, ccy + 2.6 * s); c.stroke();
+    return cv;
+  }
+
   builders.hash = function (body) {
     var saved = store.get('cn_tb_hs_opt', {}) || {};
     var o = { niche: HS_PACKS[saved.niche] ? saved.niche : 'general', region: HS_REGIONS[saved.region] ? saved.region : 'cd', plat: HS_PLATFORMS[saved.plat] ? saved.plat : 'instagram', seed: 0,
       tone: ['warm', 'pro', 'insp', 'promo'].indexOf(saved.tone) >= 0 ? saved.tone : 'warm', len: ['s', 'm', 'l'].indexOf(saved.len) >= 0 ? saved.len : 'm', wt: saved.wt !== false, cs: 0 };
     var cand = [], sel = {};
+    var HC_COUNTS = [6, 9, 13, 16, 20];
+    var hcs = store.get('cn_tb_hs_card', {}) || {}; if (typeof hcs !== 'object') hcs = {};
+    o.hn = HC_COUNTS.indexOf(hcs.n) >= 0 ? hcs.n : 13; o.hedit = false;
+    var hcLast = null, hcTok = 0, hcTimer = null;
     function nicheLabel(k) { return T['n_' + k] ? tr('n_' + k) : ctx.t('n_' + k); }
     body.innerHTML =
       '<div class="mp-field"><label for="tbh-kw">' + esc(ctx.t('hs_kw')) + '</label><input type="text" id="tbh-kw" class="text-input" maxlength="40" autocomplete="off"></div>' +
@@ -1958,9 +2367,49 @@
       '<div class="mp-field"><label for="tbh-reg">' + esc(tr('hs_region')) + '</label><select id="tbh-reg" class="text-input">' +
       HS_REGION_LIST.map(function (k) { return '<option value="' + k + '"' + (k === o.region ? ' selected' : '') + '>' + esc(regionLabel(k)) + '</option>'; }).join('') + '</select></div>' +
       '<div class="mp-field"><label>' + esc(tr('hs_platform')) + '</label><div class="tb-seg sm" id="tbh-plat"></div></div>' +
-      '<div id="tbh-out" aria-live="polite"></div><div id="tbh-cap" class="tb-cap"></div><div id="tbh-saved"></div>';
+      '<div id="tbh-cardbox"></div><div id="tbh-out" aria-live="polite"></div><div id="tbh-cap" class="tb-cap"></div><div id="tbh-saved"></div>';
     var kw = q(body, '#tbh-kw'), city = q(body, '#tbh-city'), niche = q(body, '#tbh-niche'), out = q(body, '#tbh-out');
     function limit() { return HS_PLATFORMS[o.plat]; }
+    /* ---- carte à partager (même modèle que l'exemple « 13 hashtags for Reels ») ---- */
+    function hcText(k) { var v = hcs[k]; return typeof v === 'string' && v.trim() ? v.trim().slice(0, 40) : ''; }
+    function hcDefaults() {
+      return { brand: 'coeurnoh', badge: tr('hc_badge'), accent: HC_ACCENT[o.plat] || 'Reels', url: 'coeurnohuniverse.com', btn: tr('hc_btn') };
+    }
+    function hcData() {
+      var d = hcDefaults(), tags = chosen().slice(0, o.hn);
+      return { tags: tags, brand: hcText('brand') || d.brand, badge: hcText('badge') || d.badge, forw: tr('hc_for'), accent: hcText('accent') || d.accent, sub: tr('hc_sub'), label: tr('hc_label'), save1: tr('hc_save1'), save2: tr('hc_save2'), url: hcText('url') || d.url, btn: hcText('btn') || d.btn };
+    }
+    function paintCardBox() {
+      var box = q(body, '#tbh-cardbox'); if (!box) return; var d = hcDefaults();
+      function fld(k, key) { return '<div class="mp-field"><label for="tbh-cf-' + k + '">' + esc(tr(key)) + '</label><input type="text" id="tbh-cf-' + k + '" data-hcf="' + k + '" class="text-input" maxlength="40" autocomplete="off" placeholder="' + esc(d[k]) + '" value="' + esc(hcs[k] || '') + '"></div>'; }
+      box.innerHTML = '<div class="tb-card"><h4>' + esc(tr('hc_title')) + '</h4><p class="mp-hint" style="margin:0 0 4px">' + esc(tr('hc_hint')) + '</p>' +
+        '<div class="tb-cardprev" id="tbh-cprev"><canvas id="tbh-cv" width="540" height="810" role="img" aria-label="' + esc(tr('hc_title')) + '"></canvas></div>' +
+        '<div class="mp-field"><label>' + esc(tr('hc_count')) + '</label><div class="tb-seg sm" id="tbh-cn">' + HC_COUNTS.map(function (v) { return '<button type="button" data-hcn="' + v + '" class="' + (v === o.hn ? 'on' : '') + '" aria-pressed="' + (v === o.hn) + '">' + v + '</button>'; }).join('') + '</div></div>' +
+        '<div class="mp-actions"><button type="button" class="btn btn-primary" id="tbh-cdl">' + esc(tr('hc_dl')) + '</button><button type="button" class="btn btn-outline" id="tbh-csh">' + esc(tr('hc_sh')) + '</button></div>' +
+        '<div class="mp-actions"><button type="button" class="tb-mini alt" id="tbh-cedit" aria-expanded="' + o.hedit + '">' + esc(tr('hc_edit')) + '</button></div>' +
+        (o.hedit ? '<div class="tb-cfields">' + fld('brand', 'hc_f_brand') + fld('badge', 'hc_f_badge') + fld('accent', 'hc_f_acc') + fld('url', 'hc_f_url') + fld('btn', 'hc_f_btn') + '<button type="button" class="tb-mini alt" id="tbh-creset">' + esc(tr('hc_reset')) + '</button></div>' : '') + '</div>';
+      renderCard();
+    }
+    function renderCard() {
+      clearTimeout(hcTimer);
+      hcTimer = setTimeout(function () {
+        var my = ++hcTok, d = hcData(), prev = q(body, '#tbh-cprev'); if (!prev) return;
+        if (!d.tags.length) { prev.classList.add('is-empty'); prev.innerHTML = esc(tr('hc_none')); hcLast = null; return; }
+        hcFonts().then(function () {
+          if (my !== hcTok || !body.isConnected) return;
+          var cv = drawHashCard(d); hcLast = cv;
+          var pv = q(body, '#tbh-cv');
+          if (!pv) { prev.classList.remove('is-empty'); prev.innerHTML = '<canvas id="tbh-cv" role="img" aria-label="' + esc(tr('hc_title')) + '"></canvas>'; pv = q(body, '#tbh-cv'); }
+          prev.classList.remove('is-empty');
+          var pw = 720, ph = Math.round(cv.height * pw / cv.width); pv.width = pw; pv.height = ph;
+          var pc = pv.getContext('2d'); pc.imageSmoothingQuality = 'high'; pc.drawImage(cv, 0, 0, pw, ph);
+        });
+      }, 60);
+    }
+    function cardBlob(cb) {
+      var d = hcData(); if (!d.tags.length) { ctx.toast(tr('hc_none')); return; }
+      hcFonts().then(function () { drawHashCard(d).toBlob(function (b) { if (b) cb(b, 'coeurnoh-hashtags.png'); }, 'image/png'); });
+    }
     function paintSegs() {
       q(body, '#tbh-plat').innerHTML = Object.keys(HS_PLATFORMS).map(function (p) { return '<button type="button" data-plat="' + p + '" class="' + (p === o.plat ? 'on' : '') + '">' + HS_PLATFORM_NAME[p] + ' · ' + HS_PLATFORMS[p] + '</button>'; }).join('');
     }
@@ -1982,6 +2431,7 @@
         '<div class="mp-actions"><button type="button" class="btn btn-outline" id="tbh-save">' + esc(tr('hs_save')) + '</button></div>';
       paintSaved();
       paintCaps();
+      renderCard();
     }
     var capFail = false, capList = [];
     function paintCaps() {
@@ -2010,7 +2460,12 @@
     on(body, 'click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('button') : null; if (!b || !body.contains(b)) return;
       var a;
-      if ((a = b.getAttribute('data-plat'))) { o.plat = a; paintSegs(); regenerate(); }
+      if ((a = b.getAttribute('data-plat'))) { o.plat = a; paintSegs(); regenerate(); paintCardBox(); }
+      else if ((a = b.getAttribute('data-hcn'))) { o.hn = +a; hcs.n = o.hn; store.set('cn_tb_hs_card', hcs); paintCardBox(); }
+      else if (b.id === 'tbh-cdl') cardBlob(function (blob, name) { saveBlob(blob, name); });
+      else if (b.id === 'tbh-csh') cardBlob(function (blob, name) { shareBlob(blob, name, ''); });
+      else if (b.id === 'tbh-cedit') { o.hedit = !o.hedit; paintCardBox(); }
+      else if (b.id === 'tbh-creset') { hcs = { n: o.hn }; store.set('cn_tb_hs_card', hcs); paintCardBox(); }
       else if ((a = b.getAttribute('data-tag'))) {
         if (sel[a]) delete sel[a]; else if (chosen().length >= limit()) { ctx.toast(tr('hs_tip', limit())); return; } else sel[a] = 1;
         paintOut();
@@ -2038,14 +2493,15 @@
       else if ((a = b.getAttribute('data-del'))) { var l2 = store.get('cn_tb_hs_sets', []) || []; l2.splice(+a, 1); store.set('cn_tb_hs_sets', l2); paintSaved(); }
     });
     on(kw, 'input', regenerate); on(city, 'input', regenerate);
+    on(body, 'input', function (ev) { var k = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-hcf'); if (!k) return; hcs[k] = String(ev.target.value).slice(0, 40); store.set('cn_tb_hs_card', hcs); renderCard(); });
     on(body, 'change', function (ev) { if (ev.target && ev.target.id === 'tbh-wt') { o.wt = !!ev.target.checked; store.set('cn_tb_hs_opt', o); paintCaps(); } });
     on(niche, 'change', function () { o.niche = niche.value; o.seed = 0; regenerate(); });
     on(q(body, '#tbh-reg'), 'change', function (ev) { o.region = ev.target.value; o.seed = 0; regenerate(); });
-    paintSegs(); regenerate(); loadCaps();
+    paintSegs(); paintCardBox(); regenerate(); loadCaps();
   };
 
   /* ---------------------------------------------------------------- studio de design (fichier chargé à la demande) */
-  var DESIGN_SRC = 'design-pro.js?v=20261226';
+  var DESIGN_SRC = 'design-pro.js?v=20261228';
   function loadDesign() { return ensureScript(DESIGN_SRC, function () { return !!(root.CNDesign && root.CNDesign.mountStudio); }); }
   function openDesign(body, kind, fallback) {
     var withToggle = kind === 'bio';
@@ -2104,6 +2560,8 @@
   var api = {
     pendingQr: null,
     has: function (id) { return !!builders[id]; },
+    /* carte « hashtags » (réutilisable) : renvoie un canvas prêt à enregistrer */
+    hashCard: function (data) { return hcFonts().then(function () { return drawHashCard(data); }); },
     build: function (id, body, c) {
       if (!builders[id] || !body) return false;
       c = c || {};

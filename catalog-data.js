@@ -346,5 +346,5 @@ function planAddMonths(baseMs, months) {
    dont une fonction serveur pourrait avoir besoin pour recalculer un prix
    de maniere fiable (verification anti-fraude). */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { SERVICE_CATALOG, QUALITY_TIERS, PLATFORMS, applyPricingOverrides, PLAN_MONTHS, PLAN_DEFAULT_DISCOUNTS, cleanPlanDiscounts, planQuote, planQuotes, planAddMonths };
+  module.exports = { SERVICE_CATALOG, QUALITY_TIERS, PLATFORMS, BUNDLES, applyPricingOverrides, PLAN_MONTHS, PLAN_DEFAULT_DISCOUNTS, cleanPlanDiscounts, planQuote, planQuotes, planAddMonths };
 }

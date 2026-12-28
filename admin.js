@@ -259,6 +259,7 @@ function initAdminPanel() {
     ${ADMIN_GROUPS.map(g => `<div class="adm-group" data-group><h6>${escapeHtml(g.title)}</h6>${g.tabs.map(t =>
       `<button type="button" data-tab="${t.id}" onclick="showAdminTab('${t.id}')"><span class="adm-ic">${t.icon}</span><span class="adm-lb">${t.label}</span></button>`).join('')}</div>`).join('')}`;
   showAdminTab('stats');
+  if (window.initWatchBadge) window.initWatchBadge();
 }
 function toggleAdminMenu(force) {
   const open = typeof force === 'boolean' ? force : !document.body.classList.contains('adm-menu-open');
@@ -309,7 +310,7 @@ function showAdminTab(tab) {
   if (tab === 'users') { loadUsersAdmin(); if (window.loadUsersTools) window.loadUsersTools(); }
   if (tab === 'media' && window.loadMediaAdmin) window.loadMediaAdmin();
   if (tab === 'team' && window.loadTeamAdmin) window.loadTeamAdmin();
-  if (tab === 'automation') { loadAutomationStatus(); loadServiceMapAdmin(); if (window.loadPricingCenter) window.loadPricingCenter(); }
+  if (tab === 'automation') { loadAutomationStatus(); loadServiceMapAdmin(); if (window.loadWatchBox) window.loadWatchBox(); if (window.loadPricingCenter) window.loadPricingCenter(); }
 }
 
 /* =========================================================

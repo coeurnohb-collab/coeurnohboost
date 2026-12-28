@@ -144,7 +144,7 @@
   function certSheetHtml(c) {
     var d = new Date(c.issuedAt);
     var date = isNaN(d) ? '' : d.toLocaleDateString(lang());
-    return '<div class="cn-cert-sheet"><div class="brand">COEURNOH UNIVERSE · ACADÉMIE</div>' +
+    return '<div class="cn-cert-sheet"><div class="brand">COEURNOH ACADEMY</div>' +
       '<div style="margin:10px 0;color:#b8962e">' + icon('<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>').replace('width="20" height="20"', 'width="44" height="44"') + '</div>' +
       '<h2>' + esc(tx('cHead')) + '</h2><div>' + esc(tx('cGiven')) + '</div><div class="name">' + esc(c.studentName) + '</div>' +
       '<div>' + esc(tx('cFor')) + '</div><div class="course">' + esc(c.courseTitle) + '</div>' +
@@ -153,18 +153,46 @@
       (c.number != null ? '<div style="font:600 .8rem system-ui,sans-serif;color:#64748b;margin-top:6px">' + esc(tx('cNumber')) + ' ' + esc(String(c.number).padStart(6, '0')) + '</div>' : '') +
       '<div class="code">' + esc(c.code) + '</div></div>';
   }
+  /* Le dessin du certificat est celui de academy-pack.js (même modèle que l'Académie) ; l'ancien cadre n'est plus qu'un secours. */
+  var CERT_ICO = {"check": "<path d=\"M20 6 9 17l-5-5\"/>", "alert": "<path d=\"M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/>", "eye": "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "download": "<path d=\"M12 3v12M7 10l5 5 5-5M4 21h16\"/>", "print": "<path d=\"M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z\"/>", "share": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"m8.6 13.5 6.8 4M15.4 6.5l-6.8 4\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>"};
+  function certIc(n) { return '<svg class="cnh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (CERT_ICO[n] || '') + '</svg>'; }
+  function loadPack(cb) {
+    if (window.CNAcadPack) { cb(window.CNAcadPack); return; }
+    var done = false;
+    function fin(v) { if (!done) { done = true; cb(v); } }
+    var sc = document.querySelector('script[data-cn-ap]');
+    if (!sc) {
+      sc = document.createElement('script'); sc.src = 'academy-pack.js?v=20261227'; sc.async = true; sc.setAttribute('data-cn-ap', '1');
+      sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); fin(null); };
+      document.head.appendChild(sc);
+    }
+    sc.addEventListener('load', function () { fin(window.CNAcadPack || null); });
+    sc.addEventListener('error', function () { fin(null); });
+    setTimeout(function () { fin(window.CNAcadPack || null); }, 7000);
+  }
   async function showCertificate(code) {
     try {
       var c = await call('academy_cert', { op: 'verify', code: code });
-      modal(c.revoked ? tx('cTitle') : tx('cOkTitle'), function (body) {
-        body.innerHTML = (c.revoked ? '<div role="alert" style="background:#fdecea;color:#b3261e;border:1px solid #f5c2bd;border-radius:10px;padding:10px 12px;margin-bottom:10px;font:600 .9rem system-ui,sans-serif">' + esc(tx('cRevoked')) + '</div>' : '') + certSheetHtml({ code: c.code, number: c.number, studentName: c.studentName, courseTitle: c.courseTitle, ownerName: c.ownerName, issuedAt: c.issuedAt, quizAvg: c.quizAvg });
-        var row = document.createElement('div'); row.className = 'cn-st-row cn-st-noprint'; row.style.marginTop = '12px';
-        row.appendChild(btn(tx('cPrint'), 'btn-primary', function () { document.body.classList.add('cn-printing'); window.print(); setTimeout(function () { document.body.classList.remove('cn-printing'); }, 800); }));
-        row.appendChild(btn(tx('cLink'), 'btn-outline', function () {
-          var link = window.location.origin + window.location.pathname + '?cert=' + c.code;
-          if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { toast(tx('cCopied'), 'success'); }); else window.prompt('', link);
-        }));
-        body.appendChild(row);
+      var data = { code: c.code, number: c.number, studentName: c.studentName, courseTitle: c.courseTitle, ownerName: c.ownerName, issuedAt: c.issuedAt, quizAvg: c.quizAvg, status: c.revoked ? 'revoked' : 'issued' };
+      loadPack(function (P) {
+        if (P && P.showCert) {
+          var ctx = {
+            ic: certIc, toast: toast,
+            sheet: function (title, html) { var host = null; modal(c.revoked ? tx('cTitle') : tx('cOkTitle'), function (body) { body.innerHTML = html; host = body; }); return host; }
+          };
+          P.showCert(ctx, data);
+          return;
+        }
+        modal(c.revoked ? tx('cTitle') : tx('cOkTitle'), function (body) {
+          body.innerHTML = (c.revoked ? '<div role="alert" style="background:#fdecea;color:#b3261e;border:1px solid #f5c2bd;border-radius:10px;padding:10px 12px;margin-bottom:10px;font:600 .9rem system-ui,sans-serif">' + esc(tx('cRevoked')) + '</div>' : '') + certSheetHtml(data);
+          var row = document.createElement('div'); row.className = 'cn-st-row cn-st-noprint'; row.style.marginTop = '12px';
+          row.appendChild(btn(tx('cPrint'), 'btn-primary', function () { document.body.classList.add('cn-printing'); window.print(); setTimeout(function () { document.body.classList.remove('cn-printing'); }, 800); }));
+          row.appendChild(btn(tx('cLink'), 'btn-outline', function () {
+            var link = window.location.origin + window.location.pathname + '?cert=' + c.code;
+            if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { toast(tx('cCopied'), 'success'); }); else window.prompt('', link);
+          }));
+          body.appendChild(row);
+        });
       });
     } catch (e) { toast(errMsg(e) === tx('fail') ? tx('cInvalid') : errMsg(e), 'error'); }
   }

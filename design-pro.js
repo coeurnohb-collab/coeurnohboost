@@ -33,7 +33,7 @@
   function mix(h1, h2, t) { var a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16), r = [16, 8, 0].map(function (s) { return Math.round((a >> s & 255) * (1 - t) + (b >> s & 255) * t); }); return '#' + r.map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
 
   /* ================================================================ POLICES */
-  var DXC = ['sa', 'ge', 'mi', 'lx', 'se', 'di', 'hl', 'ft', 'sc', 'hw', 'fu', 'sm'];
+  var DXC = ['sa', 'ge', 'mi', 'lx', 'se', 'di', 'hl', 'ft', 'sc', 'sg', 'br', 'hw', 'af', 'fu', 'sm'];
   function fL(id, n, c, fam, files, fb) { var ws = Object.keys(files).map(Number).sort(function (a, b) { return a - b; }); return { id: id, n: n, c: c, fam: fam, files: files, ws: ws, fb: fb, g: '' }; }
   function fG(id, n, c, gfam, ws, fb) { return { id: id, n: n, c: c, fam: n, files: null, ws: ws, fb: fb, g: gfam }; }
   var SER = 'Georgia, serif', SAN = 'Arial, sans-serif', IMP = 'Impact, sans-serif', CUR = 'cursive';
@@ -149,6 +149,73 @@
     fG('hom', 'Homemade Apple', 'hw', 'Homemade+Apple', [400], CUR),
     fG('han', 'Handlee', 'hw', 'Handlee', [400], CUR),
     fG('ree', 'Reenie Beanie', 'hw', 'Reenie+Beanie', [400], CUR),
+    /* Signatures (V64 : style des listes de signatures de tes images ; polices libres équivalentes) */
+    fG('mrs', 'Mrs Saint Delafield', 'sg', 'Mrs+Saint+Delafield', [400], CUR),
+    fG('her', 'Herr Von Muellerhoff', 'sg', 'Herr+Von+Muellerhoff', [400], CUR),
+    fG('mol', 'Monsieur La Doulaise', 'sg', 'Monsieur+La+Doulaise', [400], CUR),
+    fG('mdh', 'Mr De Haviland', 'sg', 'Mr+De+Haviland', [400], CUR),
+    fG('mbd', 'Mr Bedfort', 'sg', 'Mr+Bedfort', [400], CUR),
+    fG('mfa', 'Miss Fajardose', 'sg', 'Miss+Fajardose', [400], CUR),
+    fG('wat', 'Waterfall', 'sg', 'Waterfall', [400], CUR),
+    fG('ali', 'Allison', 'sg', 'Allison', [400], CUR),
+    fG('bir', 'Birthstone', 'sg', 'Birthstone', [400], CUR),
+    fG('whi', 'Whisper', 'sg', 'Whisper', [400], CUR),
+    fG('lic', 'Licorice', 'sg', 'Licorice', [400], CUR),
+    fG('ims', 'Imperial Script', 'sg', 'Imperial+Script', [400], CUR),
+    fG('eph', 'Ephesis', 'sg', 'Ephesis', [400], CUR),
+    fG('lux', 'Luxurious Script', 'sg', 'Luxurious+Script', [400], CUR),
+    fG('mea', 'Mea Culpa', 'sg', 'Mea+Culpa', [400], CUR),
+    fG('sen', 'Send Flowers', 'sg', 'Send+Flowers', [400], CUR),
+    fG('sts', 'Style Script', 'sg', 'Style+Script', [400], CUR),
+    fG('bab', 'Babylonica', 'sg', 'Babylonica', [400], CUR),
+    fG('gqo', 'Grey Qo', 'sg', 'Grey+Qo', [400], CUR),
+    fG('est', 'Estonia', 'sg', 'Estonia', [400], CUR),
+    fG('hur', 'Hurricane', 'sg', 'Hurricane', [400], CUR),
+    fG('mdn', 'Moon Dance', 'sg', 'Moon+Dance', [400], CUR),
+    fG('pcf', 'Passions Conflict', 'sg', 'Passions+Conflict', [400], CUR),
+    fG('vuj', 'Vujahday Script', 'sg', 'Vujahday+Script', [400], CUR),
+    fG('nau', 'The Nautigal', 'sg', 'The+Nautigal:wght@400;700', [400, 700], CUR),
+    fG('win', 'WindSong', 'sg', 'WindSong:wght@400;500', [400, 500], CUR),
+    fG('cri2', 'Corinthia', 'sg', 'Corinthia:wght@400;700', [400, 700], CUR),
+    /* Pinceau et marqueurs (V64) */
+    fG('kol', 'Kolker Brush', 'br', 'Kolker+Brush', [400], CUR),
+    fG('cbr', 'Comforter Brush', 'br', 'Comforter+Brush', [400], CUR),
+    fG('wbr', 'Water Brush', 'br', 'Water+Brush', [400], CUR),
+    fG('ooh', 'Oooh Baby', 'br', 'Oooh+Baby', [400], CUR),
+    fG('spl', 'Splash', 'br', 'Splash', [400], CUR),
+    fG('bea', 'Beau Rivage', 'br', 'Beau+Rivage', [400], CUR),
+    fG('smo', 'Smooch', 'br', 'Smooch', [400], CUR),
+    fG('mys', 'My Soul', 'br', 'My+Soul', [400], CUR),
+    fG('twi', 'Twinkle Star', 'br', 'Twinkle+Star', [400], CUR),
+    fG('car2', 'Carattere', 'br', 'Carattere', [400], CUR),
+    fG('bnr', 'Bonheur Royale', 'br', 'Bonheur+Royale', [400], CUR),
+    fG('csb', 'Caveat Brush', 'br', 'Caveat+Brush', [400], CUR),
+    fG('cls', 'Clicker Script', 'br', 'Clicker+Script', [400], CUR),
+    fG('arz', 'Arizonia', 'br', 'Arizonia', [400], CUR),
+    /* Titres et affiches (V64 : titres larges, condensés, rétro, abîmés) */
+    fG('rac', 'Racing Sans One', 'af', 'Racing+Sans+One', [400], IMP),
+    fG('fug', 'Fugaz One', 'af', 'Fugaz+One', [400], IMP),
+    fG('ato', 'Antonio', 'af', 'Antonio:wght@300;700', [300, 700], IMP),
+    fG('sec', 'Saira Extra Condensed', 'af', 'Saira+Extra+Condensed:wght@300;800', [300, 800], IMP),
+    fG('zen', 'Zen Dots', 'af', 'Zen+Dots', [400], SAN),
+    fG('unb', 'Unbounded', 'af', 'Unbounded:wght@400;800', [400, 800], SAN),
+    fG('cap', 'Caprasimo', 'af', 'Caprasimo', [400], SER),
+    fG('chn', 'Chonburi', 'af', 'Chonburi', [400], SER),
+    fG('glk', 'Gloock', 'af', 'Gloock', [400], SER),
+    fG('bag', 'Bagel Fat One', 'af', 'Bagel+Fat+One', [400], 'Arial Black, sans-serif'),
+    fG('lon', 'Londrina Solid', 'af', 'Londrina+Solid:wght@400;900', [400, 900], 'Arial Black, sans-serif'),
+    fG('rmo', 'Rubik Mono One', 'af', 'Rubik+Mono+One', [400], 'Arial Black, sans-serif'),
+    fG('rdi', 'Rubik Distressed', 'af', 'Rubik+Distressed', [400], 'Arial Black, sans-serif'),
+    fG('rsp', 'Rubik Spray Paint', 'af', 'Rubik+Spray+Paint', [400], 'Arial Black, sans-serif'),
+    fG('rgl', 'Rubik Glitch', 'af', 'Rubik+Glitch', [400], 'Arial Black, sans-serif'),
+    fG('bui', 'Bungee Inline', 'af', 'Bungee+Inline', [400], 'Arial Black, sans-serif'),
+    fG('bus', 'Bungee Shade', 'af', 'Bungee+Shade', [400], 'Arial Black, sans-serif'),
+    fG('bko', 'Black Ops One', 'af', 'Black+Ops+One', [400], 'Arial Black, sans-serif'),
+    fG('sig', 'Sigmar One', 'af', 'Sigmar+One', [400], 'Arial Black, sans-serif'),
+    fG('pay', 'Paytone One', 'af', 'Paytone+One', [400], 'Arial Black, sans-serif'),
+    fG('ban', 'Bangers', 'af', 'Bangers', [400], IMP),
+    fG('kan', 'Kanit', 'af', 'Kanit:wght@400;800', [400, 800], SAN),
+    fG('tou', 'Tourney', 'af', 'Tourney:wght@400;800', [400, 800], SAN),
     /* Décoratives */
     fL('com', 'Comic Relief', 'fu', 'CN Comic', { 400: 'cn-f-comic.woff', 700: 'cn-f-comic-b.woff' }, 'Comic Sans MS, cursive'),
     fG('fre', 'Fredoka', 'fu', 'Fredoka:wght@400;700', [400, 700], SAN),
@@ -207,7 +274,7 @@
   var PATS = ['none', 'dots', 'grid', 'diag', 'waves', 'rings', 'rays', 'bokeh', 'blobs', 'tri', 'hex'];
   var TEXS = ['none', 'paper', 'crumple', 'torn', 'linen', 'marble', 'gold', 'silver', 'brushed', 'grain'];
   var FXS = ['none', 'glow', 'rays', 'flare', 'vignette', 'depth'];
-  var TORN_SHAPES = ['wave', 'zig', 'step', 'arc', 'rough'];
+  var TORN_SHAPES = ['wave', 'zig', 'step', 'arc', 'rough', 'fine'];
   function bgClean(b) {
     b = b || {};
     return { k: /^(solid|lin|rad|mesh)$/.test(b.k) ? b.k : 'lin', c1: hexOk(b.c1, '#14263f'), c2: hexOk(b.c2, '#1d4f91'), c3: hexOk(b.c3, '#8338ec'), a: clamp(b.a | 0, 0, 360),
@@ -312,6 +379,7 @@
       if (kind === 'zig') y = (Math.abs((i % 8) - 4) / 4 - 0.5) * amp * 0.9 + (R() - 0.5) * amp * 0.12;
       else if (kind === 'step') { if (i % 7 === 0) { var nl = (R() - 0.5) * amp * 0.9; pts.push([x, lvl]); lvl = nl; } y = lvl + (R() - 0.5) * amp * 0.05; }
       else if (kind === 'arc') y = amp * 0.35 - Math.abs(Math.sin((x - n0) / per * Math.PI)) * amp * 0.75 + (R() - 0.5) * amp * 0.1;
+      else if (kind === 'fine') y = (fbm(x / (per * 1.4), 0.5, seed, 3) - 0.5) * amp * 0.7 + (fbm(x / (per * 0.05), 0.5, seed + 5, 3) - 0.5) * amp * 0.22 + (R() - 0.5) * amp * 0.05;
       else if (kind === 'rough') y = (fbm(x / (per * 0.45), 0.5, seed, 5) - 0.5) * amp * 0.9 + (R() - 0.5) * amp * 0.38;
       else y = (fbm(x / (per * 1.2), 0.5, seed, 4) - 0.5) * amp + (R() - 0.5) * amp * 0.13;
       pts.push([x, y]);
@@ -322,7 +390,7 @@
     var th = (bg.to || 0) * Math.PI / 180, sn = Math.sin(th), cs = Math.cos(th), D = Math.hypot(W, H), L = Math.abs(W * sn) + Math.abs(H * cs),
       y0 = ((bg.tp == null ? 46 : bg.tp) / 100 - 0.5) * L, amp = L * 0.09 * ((bg.tr == null ? 50 : bg.tr) / 50), ti = (bg.ti == null ? 70 : bg.ti) / 100,
       tt = (bg.tt || 0) / 100, rim = L * 0.012 * (0.5 + ti), flap = L * 0.075 * ((bg.tf || 0) / 100), tc = bg.tc || '#ffffff', tb = bg.tb || '#e8dfcc',
-      edge = tornEdge(bg.tsh, -D / 2, D / 2, Math.max(4, D / 110), amp, seed), g = c, tmp = null, i, sm = [];
+      edge = tornEdge(bg.tsh, -D / 2, D / 2, bg.tsh === 'fine' ? Math.max(1.5, D / 640) : Math.max(4, D / 110), amp, seed), g = c, tmp = null, i, sm = [];
     c.fillStyle = bg.c1; c.fillRect(0, 0, W, H);
     if (tt > 0) { tmp = mkCanvas(W, H); g = tmp.getContext('2d'); }
     g.save(); g.translate(W / 2, H / 2); g.rotate(th);
@@ -862,7 +930,8 @@
       SOL('#1d4f91', { c2: '#f6f1e7', tx: 'torn', ti: 70, tf: 30 }), SOL('#f2c94c', { c2: '#14263f', tx: 'torn', ti: 60, tf: 45, tb: '#fff3c4', to: 90 }), SOL('#2f9e44', { c2: '#fdfaf3', tx: 'torn', ti: 65, tf: 35, tsh: 'rough' }),
       SOL('#c2185b', { c2: '#fbe9ef', tx: 'torn', ti: 65, tf: 30, tb: '#f5b4cf', to: 180, tp: 34 }), SOL('#111111', { c2: '#f3ead8', tx: 'torn', ti: 75, tf: 0, tsh: 'zig' }), SOL('#e8dcc8', { c2: '#14263f', tx: 'torn', ti: 50, tf: 40, tb: '#c9b99a', tsh: 'arc' }),
       SOL('#6a3de8', { c2: '#f4f0ff', tx: 'torn', ti: 60, tf: 35, tb: '#c9b8ff', to: 45, tp: 50 }), SOL('#f6f1e7', { c2: '#e63946', tx: 'torn', ti: 60, tf: 25, tb: '#ffb3b8', to: 270 }), SOL('#14263f', { c2: '#ffffff', tx: 'torn', ti: 55, tf: 0, tt: 35, tr: 70 }),
-      SOL('#00b8a9', { c2: '#fff7e0', tx: 'torn', ti: 60, tf: 40, tb: '#8fe3da', tsh: 'step', tr: 35 })],
+      SOL('#00b8a9', { c2: '#fff7e0', tx: 'torn', ti: 60, tf: 40, tb: '#8fe3da', tsh: 'step', tr: 35 }),
+      SOL('#13543e', { c2: '#ffffff', tx: 'torn', ti: 55, tf: 0, tsh: 'fine', tr: 90, tp: 50 }), SOL('#4f0f12', { c2: '#e9e9eb', tx: 'torn', ti: 60, tf: 30, tb: '#ffffff', to: 180, tp: 38, tsh: 'fine', tr: 70 }), SOL('#000000', { c2: '#ececec', tx: 'torn', ti: 60, tf: 55, tb: '#ffffff', to: 90, tp: 38, tsh: 'fine', tr: 100 })],
     cr: [PRESETS[25], PRESETS[26], SOL('#ffffff', { tx: 'crumple', ti: 90 }), SOL('#f5e6c8', { tx: 'crumple', ti: 85 }), SOL('#cfe3f5', { tx: 'crumple', ti: 85 }), SOL('#f7d6d6', { tx: 'crumple', ti: 85 }),
       SOL('#2a2a2a', { tx: 'crumple', ti: 70 }), SOL('#e6c15a', { tx: 'crumple', ti: 85 }), SOL('#c9ced4', { tx: 'crumple', ti: 85 }), SOL('#9ec9a6', { tx: 'crumple', ti: 80 })],
     me: [PRESETS[31], PRESETS[32], PRESETS[37], SOL('#b87333', { tx: 'brushed', ti: 75 }), SOL('#e6b8a2', { tx: 'brushed', ti: 75 }), SOL('#4a4f57', { tx: 'brushed', ti: 80 }), SOL('#d9dde2', { tx: 'brushed', ti: 90 }),
@@ -1384,8 +1453,16 @@
     }
     void m;
   }
+  /* V64 : flou d'un texte, d'une forme ou d'une icône (sans « ctx.filter », donc identique sur tous les téléphones). */
+  function drawBlurEl(c, W, H, el, imgs) {
+    var off = mkCanvas(W, H), g = off.getContext('2d');
+    drawEl(g, W, H, Object.assign({}, el, { bl: 0, op: 100 }), imgs);
+    softBlur(off, el.bl * Math.min(W, H) / 400);
+    c.save(); c.globalAlpha = clamp(el.op == null ? 100 : el.op, 0, 100) / 100; c.drawImage(off, 0, 0, W, H); c.restore();
+  }
   function drawEl(c, W, H, el, imgs) {
     if (el.hide) return;
+    if (el.bl > 0 && el.t !== 'img') { drawBlurEl(c, W, H, el, imgs); return; }
     c.save();
     c.translate(el.x * W, el.y * H); c.rotate((el.rot || 0) * Math.PI / 180);
     if (el.skx || el.sky) c.transform(1, Math.tan((el.sky || 0) * Math.PI / 180), Math.tan((el.skx || 0) * Math.PI / 180), 1, 0, 0);
@@ -1473,9 +1550,9 @@
     gold: { col: '#fff1a8', col2: '#d4af37', ga: 180, ol: 2, oc: '#7a5c12', sh: true }
   };
   function applyTxtFx(el, id) { Object.keys(TXT_FX_RESET).forEach(function (k) { el[k] = TXT_FX_RESET[k]; }); var d = TXT_FX[id] || {}; Object.keys(d).forEach(function (k) { el[k] = d[k]; }); }
-  var TPLS = ['promo', 'opening', 'pub_bold', 'pub_split', 'product', 'prod_hero', 'prod_dark', 'min', 'corp_report', 'corp_welcome', 'tech', 'tech_cyber', 'tech_app', 'event', 'concert', 'church', 'evt_party', 'evt_fest', 'conference', 'conf_summit', 'conf_talk', 'course', 'webinar', 'form_course', 'form_online', 'school', 'edu_back', 'edu_kids', 'menu', 'resto_menu2', 'resto_promo', 'salon', 'mode_collection', 'mode_beauty', 'rental', 'immo_sale', 'immo_rent', 'mkt_growth', 'mkt_social', 'hi', 'hl_story', 'hl_pill', 'quote', 'motiv', 'verse', 'thanks', 'soc_tip', 'soc_ask', 'birthday', 'bday_gold', 'bday_kids', 'wedding', 'invite', 'inv_elegant', 'inv_party', 'news', 'job', 'ann_notice', 'ann_hiring', 'sale', 'bfriday', 'promo_flash', 'promo_week', 'flyer_biz', 'fitness', 'serv_list', 'serv_pro', 'card', 'card_dark', 'card_gold', 'ref_agence', 'ref_bday_blue', 'ref_design_prix', 'ref_formation', 'ref_concert', 'ref_bday_ribbons', 'ref_semaine', 'ref_car', 'ref_pourquoi', 'ref_business', 'ref_artiste', 'ref_domaine', 'ref_celebration', 'ref_weekend', 'q_besoin', 'q_booster', 'q_qualite', 'q_lipanda', 'q_caleb', 'q_lundi', 'q_dimanche', 'q_semaine_j', 'q_simplicite', 'q_debut', 'q_concevoir', 'q_onedaygo', 'q_formation_ia', 'q_lunettes', 'q_bday_rubans', 'q_bday_bleu', 'q_bday_or', 'q_bday_rouge', 'q_bday_violet', 'q_bday_fenetre', 'blank', 'wed_classic', 'wed_floral', 'wed_night', 'con_neon', 'con_stage', 'auto_sale', 'auto_rental', 'auto_garage', 'beauty_spa', 'beauty_makeup', 'beauty_hair', 'mode_lookbook', 'mode_sale', 'banner_promo', 'banner_shop', 'banner_join', 'cover_biz', 'cover_channel', 'cover_video', 'igp_tip', 'igp_launch', 'igp_offer', 'fbp_announce', 'fbp_open', 'fbp_community', 'ytt_howto', 'ytt_vs', 'ytt_top', 'mkt_digital'];
+  var TPLS = ['promo', 'opening', 'pub_bold', 'pub_split', 'product', 'prod_hero', 'prod_dark', 'min', 'corp_report', 'corp_welcome', 'tech', 'tech_cyber', 'tech_app', 'event', 'concert', 'church', 'evt_party', 'evt_fest', 'conference', 'conf_summit', 'conf_talk', 'course', 'webinar', 'form_course', 'form_online', 'school', 'edu_back', 'edu_kids', 'menu', 'resto_menu2', 'resto_promo', 'salon', 'mode_collection', 'mode_beauty', 'rental', 'immo_sale', 'immo_rent', 'mkt_growth', 'mkt_social', 'hi', 'hl_story', 'hl_pill', 'quote', 'motiv', 'verse', 'thanks', 'soc_tip', 'soc_ask', 'birthday', 'bday_gold', 'bday_kids', 'wedding', 'invite', 'inv_elegant', 'inv_party', 'news', 'job', 'ann_notice', 'ann_hiring', 'sale', 'bfriday', 'promo_flash', 'promo_week', 'flyer_biz', 'fitness', 'serv_list', 'serv_pro', 'card', 'card_dark', 'card_gold', 'ref_agence', 'ref_bday_blue', 'ref_design_prix', 'ref_formation', 'ref_concert', 'ref_bday_ribbons', 'ref_semaine', 'ref_car', 'ref_pourquoi', 'ref_business', 'ref_artiste', 'ref_domaine', 'ref_celebration', 'ref_weekend', 'q_besoin', 'q_booster', 'q_qualite', 'q_lipanda', 'q_caleb', 'q_lundi', 'q_dimanche', 'q_semaine_j', 'q_simplicite', 'q_debut', 'q_concevoir', 'q_onedaygo', 'q_formation_ia', 'q_lunettes', 'q_bday_rubans', 'q_bday_bleu', 'q_bday_or', 'q_bday_rouge', 'q_bday_violet', 'q_bday_fenetre', 'blank', 'wed_classic', 'wed_floral', 'wed_night', 'con_neon', 'con_stage', 'auto_sale', 'auto_rental', 'auto_garage', 'beauty_spa', 'beauty_makeup', 'beauty_hair', 'mode_lookbook', 'mode_sale', 'banner_promo', 'banner_shop', 'banner_join', 'cover_biz', 'cover_channel', 'cover_video', 'igp_tip', 'igp_launch', 'igp_offer', 'fbp_announce', 'fbp_open', 'fbp_community', 'ytt_howto', 'ytt_vs', 'ytt_top', 'mkt_digital', 'ref_concert_torn', 'ref_savedate', 'ref_wa_qr', 'ref_hashtags', 'ref_headline', 'ref_newpost', 'ref_paper_hole', 'ref_fonts_story', 'ref_signature'];
   var TPL_CATS = ['all', 'pub', 'corp', 'event', 'bday', 'wed', 'concert', 'resto', 'immo', 'auto', 'tech', 'edu', 'mode', 'beauty', 'social', 'mkt', 'promo', 'card', 'invite', 'banner', 'cover', 'igpost', 'fbpost', 'ytthumb', 'prod', 'conf', 'form', 'ann', 'serv'];
-  var TPL_META = { promo: 'pub', opening: 'pub', pub_bold: 'pub', pub_split: 'pub', product: 'prod', prod_hero: 'prod', prod_dark: 'prod', min: 'corp', corp_report: 'corp', corp_welcome: 'corp', tech: 'tech', tech_cyber: 'tech', tech_app: 'tech', event: 'event', concert: 'concert', church: 'event', evt_party: 'event', evt_fest: 'event', conference: 'conf', conf_summit: 'conf', conf_talk: 'conf', course: 'form', webinar: 'form', form_course: 'form', form_online: 'form', school: 'edu', edu_back: 'edu', edu_kids: 'edu', menu: 'resto', resto_menu2: 'resto', resto_promo: 'resto', salon: 'beauty', mode_collection: 'mode', mode_beauty: 'beauty', rental: 'immo', immo_sale: 'immo', immo_rent: 'immo', mkt_growth: 'mkt', mkt_social: 'mkt', hi: 'social', hl_story: 'social', hl_pill: 'social', quote: 'social', motiv: 'social', verse: 'social', thanks: 'social', soc_tip: 'social', soc_ask: 'social', birthday: 'bday', bday_gold: 'bday', bday_kids: 'bday', wedding: 'invite', invite: 'invite', inv_elegant: 'invite', inv_party: 'invite', news: 'ann', job: 'ann', ann_notice: 'ann', ann_hiring: 'ann', sale: 'promo', bfriday: 'promo', promo_flash: 'promo', promo_week: 'promo', flyer_biz: 'serv', fitness: 'serv', serv_list: 'serv', serv_pro: 'serv', card: 'card', card_dark: 'card', card_gold: 'card', ref_agence: 'corp', ref_bday_blue: 'bday', ref_design_prix: 'form', ref_formation: 'form', ref_concert: 'concert', ref_bday_ribbons: 'bday', ref_semaine: 'social', ref_car: 'auto', ref_pourquoi: 'pub', ref_business: 'pub', ref_artiste: 'social', ref_domaine: 'promo', ref_celebration: 'event', ref_weekend: 'prod', q_besoin: 'pub', q_booster: 'promo', q_qualite: 'pub', q_lipanda: 'event', q_caleb: 'bday', q_lundi: 'social', q_dimanche: 'social', q_semaine_j: 'social', q_simplicite: 'social', q_debut: 'social', q_concevoir: 'pub', q_onedaygo: 'event', q_formation_ia: 'form', q_lunettes: 'event', q_bday_rubans: 'bday', q_bday_bleu: 'bday', q_bday_or: 'bday', q_bday_rouge: 'bday', q_bday_violet: 'bday', q_bday_fenetre: 'bday', wed_classic: 'wed', wed_floral: 'wed', wed_night: 'wed', con_neon: 'concert', con_stage: 'concert', auto_sale: 'auto', auto_rental: 'auto', auto_garage: 'auto', beauty_spa: 'beauty', beauty_makeup: 'beauty', beauty_hair: 'beauty', mode_lookbook: 'mode', mode_sale: 'mode', banner_promo: 'banner', banner_shop: 'banner', banner_join: 'banner', cover_biz: 'cover', cover_channel: 'cover', cover_video: 'cover', igp_tip: 'igpost', igp_launch: 'igpost', igp_offer: 'igpost', fbp_announce: 'fbpost', fbp_open: 'fbpost', fbp_community: 'fbpost', ytt_howto: 'ytthumb', ytt_vs: 'ytthumb', ytt_top: 'ytthumb', mkt_digital: 'mkt' };
+  var TPL_META = { promo: 'pub', opening: 'pub', pub_bold: 'pub', pub_split: 'pub', product: 'prod', prod_hero: 'prod', prod_dark: 'prod', min: 'corp', corp_report: 'corp', corp_welcome: 'corp', tech: 'tech', tech_cyber: 'tech', tech_app: 'tech', event: 'event', concert: 'concert', church: 'event', evt_party: 'event', evt_fest: 'event', conference: 'conf', conf_summit: 'conf', conf_talk: 'conf', course: 'form', webinar: 'form', form_course: 'form', form_online: 'form', school: 'edu', edu_back: 'edu', edu_kids: 'edu', menu: 'resto', resto_menu2: 'resto', resto_promo: 'resto', salon: 'beauty', mode_collection: 'mode', mode_beauty: 'beauty', rental: 'immo', immo_sale: 'immo', immo_rent: 'immo', mkt_growth: 'mkt', mkt_social: 'mkt', hi: 'social', hl_story: 'social', hl_pill: 'social', quote: 'social', motiv: 'social', verse: 'social', thanks: 'social', soc_tip: 'social', soc_ask: 'social', birthday: 'bday', bday_gold: 'bday', bday_kids: 'bday', wedding: 'invite', invite: 'invite', inv_elegant: 'invite', inv_party: 'invite', news: 'ann', job: 'ann', ann_notice: 'ann', ann_hiring: 'ann', sale: 'promo', bfriday: 'promo', promo_flash: 'promo', promo_week: 'promo', flyer_biz: 'serv', fitness: 'serv', serv_list: 'serv', serv_pro: 'serv', card: 'card', card_dark: 'card', card_gold: 'card', ref_agence: 'corp', ref_bday_blue: 'bday', ref_design_prix: 'form', ref_formation: 'form', ref_concert: 'concert', ref_bday_ribbons: 'bday', ref_semaine: 'social', ref_car: 'auto', ref_pourquoi: 'pub', ref_business: 'pub', ref_artiste: 'social', ref_domaine: 'promo', ref_celebration: 'event', ref_weekend: 'prod', q_besoin: 'pub', q_booster: 'promo', q_qualite: 'pub', q_lipanda: 'event', q_caleb: 'bday', q_lundi: 'social', q_dimanche: 'social', q_semaine_j: 'social', q_simplicite: 'social', q_debut: 'social', q_concevoir: 'pub', q_onedaygo: 'event', q_formation_ia: 'form', q_lunettes: 'event', q_bday_rubans: 'bday', q_bday_bleu: 'bday', q_bday_or: 'bday', q_bday_rouge: 'bday', q_bday_violet: 'bday', q_bday_fenetre: 'bday', wed_classic: 'wed', wed_floral: 'wed', wed_night: 'wed', con_neon: 'concert', con_stage: 'concert', auto_sale: 'auto', auto_rental: 'auto', auto_garage: 'auto', beauty_spa: 'beauty', beauty_makeup: 'beauty', beauty_hair: 'beauty', mode_lookbook: 'mode', mode_sale: 'mode', banner_promo: 'banner', banner_shop: 'banner', banner_join: 'banner', cover_biz: 'cover', cover_channel: 'cover', cover_video: 'cover', igp_tip: 'igpost', igp_launch: 'igpost', igp_offer: 'igpost', fbp_announce: 'fbpost', fbp_open: 'fbpost', fbp_community: 'fbpost', ytt_howto: 'ytthumb', ytt_vs: 'ytthumb', ytt_top: 'ytthumb', mkt_digital: 'mkt', ref_concert_torn: 'concert', ref_savedate: 'event', ref_wa_qr: 'social', ref_hashtags: 'social', ref_headline: 'social', ref_newpost: 'social', ref_paper_hole: 'pub', ref_fonts_story: 'social', ref_signature: 'social' };
   /* Fond « scène » pour un modèle : couleurs par défaut de la scène, ou d'une palette. */
   function scBg(id, sd, pal, cols) {
     var c = SC_BY[id] || SC_BY.sunset;
@@ -2986,6 +3063,185 @@
     ]);
   };
   /* V63 TPL B END */
+  /* V64 TPL START — modèles tirés des nouvelles images de référence : concert sur papier déchiré, calendrier percé, carte de hashtags, carte QR, titre ombré,
+     ruban « nouvelle publication », trou dans le papier, liste de polices, signature. Tout est modifiable (textes, couleurs, dégradés, ombres, flou).
+     Les photos et le QR sont des cadres à remplir ; les noms, marques et numéros sont des exemples à remplacer. */
+  function jRnd(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  /* Bord déchiré le long d'un chemin (points en fractions de la page) : décalage fixe + dents irrégulières, toujours les mêmes. */
+  function jPath(seed, way, n, off, amp) {
+    var r = jRnd(seed), out = [], i, j, t, a, b, f, m = way.length - 1;
+    for (i = 0; i <= n; i++) {
+      t = i / n * m; j = Math.min(m - 1, Math.floor(t)); f = t - j; a = way[j]; b = way[j + 1];
+      out.push([a[0] + (b[0] - a[0]) * f + off + (r() * 2 - 1) * amp * (i % 3 === 0 ? 1.7 : 0.6), a[1] + (b[1] - a[1]) * f + (r() * 2 - 1) * amp * 0.4]);
+    }
+    return out;
+  }
+  /* Contour déchiré autour d'un centre : rayon irrégulier avec des pointes. */
+  function jRing(seed, cx, cy, rx, ry, n, amp, spike) {
+    var r = jRnd(seed), out = [], i, a, q;
+    for (i = 0; i < n; i++) { a = i / n * Math.PI * 2; q = 1 + (r() * 2 - 1) * amp; if (r() < 0.14) q += spike * (0.5 + r()); out.push([cx + Math.cos(a) * rx * q, cy + Math.sin(a) * ry * q]); }
+    return out;
+  }
+  /* Rend un contour plus rugueux : chaque côté est coupé en n morceaux légèrement décalés. */
+  function jSub(pts, seed, amp, n) {
+    var r = jRnd(seed), out = [], i, j, a, b, f, dx, dy, L;
+    for (i = 0; i < pts.length; i++) {
+      a = pts[i]; b = pts[(i + 1) % pts.length]; out.push(a); dx = b[0] - a[0]; dy = b[1] - a[1]; L = Math.hypot(dx, dy) || 1;
+      for (j = 1; j < n; j++) { f = j / n; out.push([a[0] + dx * f - dy / L * (r() * 2 - 1) * amp, a[1] + dy * f + dx / L * (r() * 2 - 1) * amp]); }
+    }
+    return out;
+  }
+  /* Languettes de papier repliées vers l'intérieur du trou. */
+  function jFlaps(k, pts, cx, cy, from, step, seed, o) {
+    var r = jRnd(seed), out = [], n = pts.length, i, A, B, M, T, s;
+    for (i = from; i < n; i += step) {
+      A = pts[i]; B = pts[(i + 4) % n]; M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; s = 0.2 + r() * 0.22;
+      T = [M[0] + (cx - M[0]) * s + (r() - 0.5) * 0.03, M[1] + (cy - M[1]) * s + (r() - 0.5) * 0.03];
+      out.push(qPA(k, [A, T, B], Object.assign({ col: '#ffffff', col2: '#b4b4b4', ga: 160, sh: true }, o || {})));
+    }
+    return out;
+  }
+  /* r17 — Concert sur papier déchiré (bandes déchirées, date dans un cadre rouge, bandeau jaune) */
+  NT.ref_concert_torn = function () {
+    var k = K('ig_post'), Y = '#f2c500', RD = '#8c1717', i, lines = [], pts;
+    for (i = 0; i < 12; i++) lines.push(qR(k, 0.5, 0.06 + i * 0.078, 1.02, 0.0012, { col: '#c4c4c8', op: 80, rot: i % 2 ? -0.4 : 0.5 }));
+    pts = jPath(21, [[0.042, 0.417], [0.042, 0.761]], 40, 0, 0.004).concat(jPath(22, [[0.241, 0.761], [0.241, 0.417]], 40, 0, 0.004));
+    return tpl('ig_post', { k: 'solid', c1: '#e4e4e7' }, [
+      lines,
+      [qX(k, 'ARTISTE', 0.5, 0.236, 0.6, 24, { f: 'ant', b: false, col: '#111111', ls: 3, sty: 112, flip: 'y', op: 14, bl: 1.6, wm: 'fit' })],
+      [cPh(k, 0.54, 0.62, 0.74, 1.4, { fd: 0, mk: 'none', bw: 0 })],
+      [qR(k, 0.955, 0.68, 0.06, 0.07, { col: '#9fb8ff', col2: '#c9a6ff', ga: 180, op: 55, bl: 3 }), qR(k, 0.955, 0.93, 0.06, 0.06, { col: '#9fb8ff', col2: '#c9a6ff', ga: 180, op: 55, bl: 3 })],
+      [qX(k, 'ARTISTE', 0.5, 0.125, 0.6, 24, { f: 'ant', b: false, col: '#111111', ls: 3, sty: 112, wm: 'fit' })],
+      [qR(k, 0.5, 0.222, 0.33, 0.042, { rad: 100, col: '#8c1717', sh: true }), qX(k, 'En concert !', 0.5, 0.222, 0.27, 3.1, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })],
+      [cPh(k, 0.093, 0.052, 0.1, 1, { mk: 'circle', fd: 0, bw: 3, bc: '#ffffff', sh: true })],
+      [qPA(k, pts, { col: RD, sh: true }),
+       qX(k, '23', 0.141, 0.5, 0.14, 16.5, { f: 'ant', b: false, col: '#ffffff', wm: 'fit' }), qX(k, 'JANVIER', 0.141, 0.571, 0.14, 2.9, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, '2027', 0.141, 0.613, 0.1, 5.2, { f: 'ant', b: false, col: '#ffffff', wm: 'fit' }),
+       qX(k, 'ESPLANADE', 0.141, 0.671, 0.1, 1.7, { f: 'mon', b: true, col: '#ffffff', ls: 10, wm: 'fit' }), qX(k, 'LIEU X', 0.141, 0.711, 0.17, 5.2, { f: 'arc', b: false, col: '#ffffff', ls: 4, wm: 'fit' })],
+      [qX(k, '18H', 0.296, 0.645, 0.1, 3.2, { f: 'arc', b: false, col: '#111111', wm: 'fit' })],
+      [qX(k, 'PASS UNIQUE', 0.857, 0.5, 0.17, 1.7, { f: 'mon', b: true, col: '#111111', wm: 'fit' }), qR(k, 0.857, 0.538, 0.18, 0.046, { col: Y }), qX(k, '3.000F', 0.857, 0.538, 0.13, 4.2, { f: 'ant', b: false, col: '#111111', wm: 'fit' }),
+       qCurve(k, [0.775, 0.588], [0.84, 0.575], [0.93, 0.582], 0.002, 0.0035, { col: '#111111' }), qCurve(k, [0.8, 0.598], [0.87, 0.592], [0.93, 0.59], 0.002, 0.003, { col: '#111111' })],
+      [qX(k, 'VOTRE LOGO', 0.14, 0.905, 0.12, 1.6, { f: 'arc', b: false, col: '#111111', wm: 'fit' })],
+      [qPA(k, [[0, 0]].concat(jPath(11, [[0.03, 0], [0.045, 0.3], [0.025, 0.62], [0.04, 1]], 70, 0, 0.011), [[0, 1]]), { col: '#f3f3f4', sh: true }),
+       qPA(k, [[1, 0]].concat(jPath(12, [[0.965, 0], [0.955, 0.35], [0.975, 0.7], [0.958, 1]], 70, 0, 0.011), [[1, 1]]), { col: '#f3f3f4', sh: true }),
+       qPA(k, jPath(13, [[0.493, 0], [0.51, 0.12], [0.535, 0.3], [0.52, 0.45], [0.51, 0.62], [0.49, 0.78], [0.485, 1]], 90, -0.006, 0.005).concat(jPath(14, [[0.485, 1], [0.49, 0.78], [0.51, 0.62], [0.52, 0.45], [0.535, 0.3], [0.51, 0.12], [0.493, 0]], 90, 0.011, 0.005)), { col: '#fbfbfb', sh: true })],
+      [qR(k, 0.535, 0.955, 0.51, 0.036, { col: Y }), qX(k, 'INFOLINE +243 000 000 000 / 000 000 000', 0.535, 0.955, 0.48, 2.2, { f: 'mon', b: true, col: '#111111', wm: 'fit' })],
+    ]);
+  };
+  /* r18 — « Save the date » : calendrier de papier percé, trou rouge */
+  NT.ref_savedate = function () {
+    var k = K('ig_post'), cols = [0.231, 0.322, 0.412, 0.503, 0.593, 0.68, 0.77], rows = [0.545, 0.5975, 0.65, 0.7025, 0.755], days = ['Di', 'Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa'], nums = [31, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 1, 2, 3, 4],
+      grid = [], num = [], head = [], i, ring = jRing(31, 0.5, 0.61, 0.224, 0.18, 64, 0.045, 0.13);
+    days.forEach(function (d, c) { head.push(qX(k, d, cols[c], 0.497, 0.05, 1.9, { f: 'mon', b: false, col: '#333333', wm: 'fit' })); });
+    nums.forEach(function (n, j) { var c = j % 7, r = Math.floor(j / 7); num.push(qX(k, String(n), cols[c], rows[r], 0.06, 2.6, { f: 'mon', b: false, col: (j === 0 || j === 34) ? '#9a9a9a' : '#2a2a2a', wm: 'fit' })); });
+    for (i = 0; i < 6; i++) grid.push(qR(k, 0.5, 0.5185 + i * 0.0525, 0.635, 0.0014, { col: '#a9a9a9', op: 80 }));
+    for (i = 0; i < 8; i++) grid.push(qR(k, 0.1855 + i * 0.0902, 0.64, 0.0012, 0.245, { col: '#a9a9a9', op: 70 }));
+    return tpl('ig_post', { k: 'solid', c1: '#0e0000' }, [
+      [qR(k, 0.5, 0.78, 1.1, 0.7, { col: '#0e0000', col2: '#7e0000', ga: 180 }), qO(k, 0.02, 1.0, 1.15, { col: '#ff1a1a', col2: '#ff1a1a00', gt: 'r', op: 95 }), qO(k, 0.0, 1.0, 0.3, { col: '#ffffff', col2: '#ffffff00', gt: 'r', op: 90 })],
+      [qX(k, 'VOTRE LOGO', 0.12, 0.068, 0.17, 3.4, { f: 'mon', b: true, col: '#e62117', wm: 'fit' }), qL(k, 'Nom de l’organisation', 0.083, 0.1, 0.36, 3.4, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' })],
+      [qR(k, 0.838, 0.05, 0.1, 0.017, { rad: 100, col: '#e0262d', col2: '#8f0d12', ga: 180 }), qX(k, 'THÈME', 0.838, 0.05, 0.08, 1.1, { f: 'mon', b: true, col: '#ffffff', ls: 12, wm: 'fit' }),
+       qX(k, 'TON THÈME :', 0.8, 0.093, 0.3, 5.2, { f: 'ant', b: false, col: '#ffffff', wm: 'fit' }), qX(k, 'Devenir toi !', 0.79, 0.135, 0.22, 3.4, { f: 'mrd', b: false, col: '#ffffff', rot: -5, wm: 'fit' }), qR(k, 0.79, 0.152, 0.2, 0.0035, { col: '#e0262d', rot: -3 })],
+      [qR(k, 0.5, 0.548, 0.66, 0.573, { col: '#ffffff', col2: '#c3c3c3', ga: 180, sh: true }),
+       qX(k, 'Réservez la date', 0.5, 0.343, 0.5, 6.7, { f: 'mon', b: true, col: '#161616', wm: 'fit' }), qX(k, 'Marquez vos calendriers', 0.5, 0.384, 0.46, 2.4, { f: 'mon', b: true, col: '#161616', ls: 30, wm: 'fit' }),
+       qR(k, 0.5, 0.6, 0.64, 0.365, { rad: 4, col: '#e6e6e6', col2: '#c4c4c4', ga: 180, bw: 1, bc: '#bdbdbd' }),
+       qL(k, 'Juin 2026', 0.21, 0.447, 0.16, 2.4, { f: 'mon', b: false, col: '#222222', wm: 'fit' }),
+       k.S({ kind: 'tri', x: 0.69, y: 0.445, w: 0.016, h: k.sq(0.016) * 0.85, col: '#555555' }), k.S({ kind: 'tri', x: 0.779, y: 0.445, w: 0.016, h: k.sq(0.016) * 0.85, col: '#555555', rot: 180 })],
+      [grid, head, num, qR(k, 0.77, 0.543, 0.075, k.sq(0.075) * 0.86, { rad: 14, col: '#dedede', bw: 3, bc: '#3fbfc5' }), qX(k, '6', 0.77, 0.543, 0.05, 2.6, { f: 'mon', b: false, col: '#2a2a2a', wm: 'fit' })],
+      [qPA(k, ring, { col: '#ff2a2a', col2: '#6a0000', gt: 'r', sh: true }), jFlaps(k, ring, 0.5, 0.61, 2, 9, 32)],
+      [qX(k, 'C’est officiel', 0.5, 0.531, 0.22, 3.6, { f: 'mrd', b: false, col: '#ffffff', rot: -5, wm: 'fit' }), qX(k, '06', 0.5, 0.585, 0.19, 9.5, { f: 'unb', b: true, col: '#ffffff', wm: 'fit' }),
+       qX(k, 'JUIN', 0.5, 0.643, 0.17, 7.6, { f: 'ant', b: false, col: '#ffffff', ls: 2, wm: 'fit' }), qX(k, '2 0 2 6', 0.5, 0.689, 0.12, 2.2, { f: 'mon', b: false, col: '#ffd5d5', ls: 30, wm: 'fit' })],
+      [qR(k, 0.374, 0.944, 0.047, k.sq(0.047), { rad: 30, col: '#e8141c', bw: 3, bc: '#ffffff' }), k.I({ ic: 'camera', x: 0.374, y: 0.944, w: 0.026, col: '#ffffff' }), qL(k, '@votrecompte', 0.412, 0.944, 0.26, 2.7, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+  /* r19 — Carte QR WhatsApp (fond vert, carte blanche, photo ronde) */
+  NT.ref_wa_qr = function () {
+    var k = K('ig_story');
+    return tpl('ig_story', { k: 'solid', c1: '#27c76f' }, [
+      [qR(k, 0.5, 0.452, 0.829, 0.48, { rad: 7, col: '#ffffff', sh: true, shb: 40, shy: 14, sha: 30 })],
+      [cPh(k, 0.5, 0.2095, 0.148, 1, { mk: 'circle', fd: 0, bw: 5, bc: '#ffffff', sh: true })],
+      [qX(k, 'Nom du groupe', 0.5, 0.286, 0.5, 6.4, { f: 'cri_i', b: true, col: '#111111', ls: 4, wm: 'fit' }), qX(k, 'Groupe WhatsApp', 0.5, 0.319, 0.34, 3.6, { f: 'int', b: false, col: '#555555', wm: 'fit' })],
+      [k.I({ ic: 'qrbox', x: 0.5, y: 0.5, w: 0.55, col: '#000000' }), qO(k, 0.5, 0.5, 0.135, { col: '#ffffff' }), qO(k, 0.5, 0.5, 0.1, { col: '#ffffff', bw: 5, bc: '#111111' }), k.I({ ic: 'call', x: 0.5, y: 0.5, w: 0.055, col: '#111111' })],
+      [qX(k, 'Scannez ou importez ce code QR avec\nla caméra WhatsApp pour rejoindre ce groupe', 0.5, 0.812, 0.7, 3.5, { f: 'int', b: false, col: '#ffffff', lh: 120, wm: 'fit' })]
+    ]);
+  };
+  /* r20 — Carte « 13 hashtags » (fond noir, cartes sombres, chiffres et # en couleur) */
+  NT.ref_hashtags = function () {
+    var k = K('pin'), tags = ['instagramreels', 'reels', 'explorepage', 'instagood', 'viralreels', 'contentcreator', 'trendingreels', 'socialmedia', 'instatrend', 'reelsoftheday', 'instareel', 'newreel', 'discoverme'],
+      cl = ['#ff6b2c', '#e11d5a', '#7c6cf0', '#e879f9', '#10b981', '#f5a623'], out = [], cardL = [0.042, 0.508];
+    tags.forEach(function (tg, i) {
+      var last = i === 12, col = last ? 0 : i % 2, row = last ? 6 : Math.floor(i / 2), y = 0.3025 + row * 0.08786, x0 = cardL[col], c = cl[i % 6], n = (i < 9 ? '0' : '') + (i + 1);
+      out.push(qR(k, last ? 0.5 : x0 + 0.2248, y, last ? 0.9158 : 0.4497, 0.0752, { rad: 28, col: '#1a1a22', bw: 1, bc: '#2b2b35' }),
+        qL(k, n, x0 + 0.0315, y, 0.06, 2.77, { f: 'mon', b: true, col: '#8a8a96', ls: 6, wm: 'one' }), qL(k, '#', x0 + 0.091, y, 0.04, 3.88, { f: 'arc', b: false, col: c, wm: 'one' }), qL(k, tg, x0 + 0.118, y, 0.33, 3.88, { f: 'arc', b: false, col: '#ffffff', wm: 'one' }));
+    });
+    return tpl('pin', { k: 'solid', c1: '#0b0b10' }, [
+      [qO(k, 0.98, 0.04, 0.9, { col: '#4a1219', col2: '#4a121900', gt: 'r', op: 60 }), qO(k, 0.0, 1.0, 0.8, { col: '#5a2a0e', col2: '#5a2a0e00', gt: 'r', op: 55 })],
+      [qL(k, 'votremarque', 0.042, 0.037, 0.3, 3.7, { f: 'pop', b: true, col: '#ffffff', wm: 'one' }), qR(k, 0.876, 0.039, 0.164, 0.0199, { rad: 100, col: '#2a1511', bw: 1, bc: '#7a3318' }), qX(k, 'GUIDE CRÉATEUR', 0.876, 0.039, 0.14, 1.05, { f: 'mon', b: true, col: '#ff6a2c', ls: 12, wm: 'fit' })],
+      [qL(k, '13 hashtags', 0.042, 0.115, 0.7, 7.82, { f: 'arc', b: false, col: '#ffffff', ol: 0.5, oc: '#ffffff', lh: 100, wm: 'one' }), qL(k, 'pour', 0.042, 0.164, 0.3, 7.82, { f: 'arc', b: false, col: '#ffffff', ol: 0.5, oc: '#ffffff', wm: 'one' }), qL(k, 'Reels.', 0.259, 0.164, 0.5, 7.82, { f: 'arc', b: false, col: '#ff6b2c', ol: 0.5, oc: '#ff6b2c', wm: 'one' })],
+      [qL(k, 'Copiez ces', 0.042, 0.21, 0.14, 2.09, { f: 'mon', b: false, col: '#d8d8de', wm: 'one' }), qL(k, '13 hashtags', 0.1597, 0.21, 0.14, 2.09, { f: 'mon', b: true, col: '#ffffff', wm: 'one' }), qL(k, 'pour booster votre portée et passer sur la page Explorer.', 0.2955, 0.21, 0.67, 2.09, { f: 'mon', b: false, col: '#d8d8de', wm: 'one' })],
+      [qL(k, 'TENDANCE DU JOUR', 0.042, 0.247, 0.25, 1.45, { f: 'mon', b: true, col: '#ff6a2c', ls: 15, wm: 'one' }), qR(k, 0.6, 0.247, 0.696, 0.0013, { col: '#2a2a31' })],
+      out,
+      [qR(k, 0.5, 0.927, 0.916, 0.0012, { col: '#23232a' }), qL(k, 'Enregistrez pour', 0.042, 0.944, 0.3, 2.25, { f: 'mon', b: true, col: '#ffffff', wm: 'one' }), qL(k, 'plus tard.', 0.248, 0.944, 0.2, 2.25, { f: 'mon', b: true, col: '#ff6b2c', wm: 'one' }),
+       qL(k, 'VOTRESITE.COM / BLOG', 0.042, 0.963, 0.3, 1.1, { f: 'mon', b: true, col: '#9a9aa4', ls: 8, wm: 'one' }),
+       qR(k, 0.865, 0.9556, 0.183, 0.0356, { rad: 100, col: '#f9622a', sh: true, shc: '#f9622a', sha: 50, shb: 40 }), qX(k, 'Lire la suite', 0.845, 0.9556, 0.12, 1.9, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qO(k, 0.94, 0.9556, 0.02, { col: '#ffffff', op: 25 }), k.I({ ic: 'arrow', x: 0.94, y: 0.9556, w: 0.011, col: '#ffffff' })]
+    ]);
+  };
+  /* r21 — Gros titre avec ombre en mouvement (fond noir, texte blanc, sous-titre orange) */
+  NT.ref_headline = function () {
+    var k = K('yt_thumb');
+    return tpl('yt_thumb', { k: 'solid', c1: '#0c0c0c', p: 'grid', pc: '#ffffff', po: 4 }, [
+      [qX(k, 'MODIFIABLE', 0.5, 0.12, 0.2, 1.6, { f: 'mon', b: true, col: '#ffffff', ls: 30, wm: 'fit' })],
+      [qX(k, 'NOUVEAUTÉ', 0.5, 0.46, 0.715, 34, { f: 'ant', b: false, col: '#ffffff', ls: 2, sty: 125, wm: 'fit' }), qR(k, 0.4, 0.46, 0.075, 0.4, { col: '#0c0c0c', op: 85, bl: 6, rot: 8 }), qR(k, 0.505, 0.5, 0.06, 0.36, { col: '#0c0c0c', op: 70, bl: 6, rot: 8 }), qR(k, 0.62, 0.46, 0.05, 0.36, { col: '#0c0c0c', op: 55, bl: 6, rot: 8 })],
+      [qX(k, 'VOTRE PUBLICATION', 0.5, 0.697, 0.715, 9.6, { f: 'mon', b: true, col: '#f2a30f', wm: 'fit' })],
+      [qX(k, 'TEXTE MODIFIABLE', 0.5, 0.857, 0.2, 2.1, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' }), qX(k, 'Tous les éléments', 0.5, 0.905, 0.2, 1.5, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }), qX(k, 'peuvent être changés', 0.5, 0.936, 0.25, 1.5, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+  /* r22 — Ruban « nouvelle publication » : deux rubans jaunes, l'un net, l'autre flou */
+  NT.ref_newpost = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'solid', c1: '#000000' }, [
+      [qR(k, 0.5, 0.56, 1.5, 0.085, { col: '#f6b91a', col2: '#e0a410', ga: 180, rot: 9 }),
+       qX(k, 'NOUVEAU POST', 0.2, 0.52, 0.34, 4.6, { f: 'mon', b: true, col: '#111111', rot: 9, skx: -12, wm: 'fit' }), qX(k, 'NOUVEAU POST', 0.62, 0.595, 0.34, 4.6, { f: 'mon', b: true, col: '#111111', rot: 9, skx: -12, op: 70, wm: 'fit' })],
+      [qR(k, 0.5, 0.62, 1.5, 0.12, { col: '#f0b312', col2: '#d99a08', ga: 180, rot: -5, bl: 5 }),
+       qX(k, 'NOUVEAU POST', 0.14, 0.655, 0.34, 6, { f: 'mon', b: true, col: '#111111', rot: -5, skx: -12, bl: 5, wm: 'fit' }), qX(k, 'NOUVEAU POST', 0.52, 0.62, 0.34, 6, { f: 'mon', b: true, col: '#111111', rot: -5, skx: -12, bl: 5, wm: 'fit' }), qX(k, 'NOUVEAU POST', 0.95, 0.575, 0.34, 6, { f: 'mon', b: true, col: '#111111', rot: -5, skx: -12, bl: 5, wm: 'fit' })]
+    ]);
+  };
+  /* r23 — Papier percé : feuille grise, trou noir déchiré, languettes blanches */
+  NT.ref_paper_hole = function () {
+    var k = K('a4'), hole = [[0.516, 0.155], [0.54, 0.175], [0.608, 0.185], [0.665, 0.205], [0.75, 0.2], [0.827, 0.205], [0.77, 0.225], [0.72, 0.25], [0.757, 0.32], [0.81, 0.323], [0.75, 0.34], [0.771, 0.39], [0.764, 0.46], [0.813, 0.575], [0.735, 0.59], [0.743, 0.64], [0.651, 0.7], [0.665, 0.74], [0.82, 0.752], [0.707, 0.76], [0.608, 0.765], [0.552, 0.79], [0.545, 0.885], [0.495, 0.87], [0.41, 0.88], [0.382, 0.865], [0.297, 0.83], [0.276, 0.79], [0.269, 0.745], [0.141, 0.74], [0.269, 0.735], [0.283, 0.68], [0.233, 0.545], [0.212, 0.535], [0.163, 0.525], [0.283, 0.495], [0.297, 0.42], [0.269, 0.4], [0.226, 0.39], [0.347, 0.38], [0.354, 0.31], [0.347, 0.26], [0.226, 0.245], [0.325, 0.247], [0.368, 0.235], [0.424, 0.243], [0.488, 0.28], [0.495, 0.225]];
+    return tpl('a4', { k: 'solid', c1: '#e3e3e4' }, [
+      [qO(k, 0.5, 0.45, 1.2, { col: '#f1f1f2', col2: '#f1f1f200', gt: 'r', op: 80 })],
+      [qCurve(k, [0.37, 0.073], [0.45, 0.071], [0.54, 0.077], 0.0015, 0.003, { col: '#f7f7f7', sh: true }), qCurve(k, [0.125, 0.39], [0.16, 0.388], [0.19, 0.394], 0.0012, 0.0025, { col: '#f7f7f7', sh: true }), qCurve(k, [0.565, 0.88], [0.72, 0.89], [0.88, 0.888], 0.002, 0.0015, { col: '#f7f7f7', sh: true })],
+      [qPA(k, jSub(hole, 7, 0.0045, 4), { col: '#0b0b0b', col2: '#262626', ga: 200, sh: true })],
+      [qPA(k, [[0.22, 0.555], [0.275, 0.68], [0.23, 0.55]], { col: '#ffffff', col2: '#cfcfcf', ga: 120, sh: true }), qPA(k, [[0.225, 0.81], [0.262, 0.745], [0.39, 0.86]], { col: '#ffffff', col2: '#c9c9c9', ga: 140, sh: true }),
+       qPA(k, [[0.56, 0.775], [0.665, 0.755], [0.82, 0.75], [0.7, 0.77]], { col: '#ffffff', col2: '#cbcbcb', ga: 100, sh: true }), qPA(k, [[0.735, 0.47], [0.77, 0.53], [0.74, 0.54]], { col: '#ffffff', col2: '#d0d0d0', ga: 100, sh: true }),
+       qPA(k, [[0.4, 0.2], [0.49, 0.24], [0.45, 0.275]], { col: '#ffffff', col2: '#cfcfcf', ga: 140, sh: true })],
+      [qX(k, 'VOTRE TEXTE ICI', 0.5, 0.5, 0.32, 5.4, { f: 'ant', b: false, col: '#ffffff', ls: 3, wm: 'fit' })]
+    ]);
+  };
+  /* r24 — Liste de polices (story) : deux colonnes, noms jaunes sous chaque exemple */
+  NT.ref_fonts_story = function () {
+    var k = K('ig_story'), L = [['ADVENTURE', 'rac', 5.2, 0.208, 0.0, 'Racing Sans One'], ['ALIENS AND COWS', 'sec', 5.4, 0.289, 0.0, 'Saira Extra Condensed'], ['AILERONS', 'ato', 5.4, 0.377, 0.0, 'Antonio'], ['Omegle', 'bag', 6.0, 0.4625, 0.493, 'Bagel Fat One'],
+      ['Notted', 'glk', 6.0, 0.55, 0.0, 'Gloock'], ['Unigeo', 'unb', 5.6, 0.654, 0.681, 'Unbounded'], ['Sceageus', 'sig', 6.0, 0.742, 0.775, 'Sigmar One'], ['RIVER DRIVE', 'rdi', 5.6, 0.844, 0.875, 'Rubik Distressed']],
+      R = [['Taken by vultures', 'mol', 12, 0.207, 0.2417, 'Monsieur La Doulaise'], ['Creattion', 'mdh', 12, 0.2875, 0.321, 'Mr De Haviland'], ['Flatlion', 'her', 12, 0.375, 0.3975, 'Herr Von Muellerhoff'], ['Holiday', 'mea', 13, 0.4625, 0.0, 'Mea Culpa'],
+      ['Jalliya', 'ali', 12, 0.554, 0.586, 'Allison'], ['Signatrue', 'mrs', 12, 0.658, 0.696, 'Mrs Saint Delafield'], ['The Great Wall', 'est', 12, 0.75, 0.784, 'Estonia'], ['Amsterdam', 'ims', 13, 0.848, 0.874, 'Imperial Script']], out = [];
+    L.forEach(function (r) { out.push(qX(k, r[0], 0.25, r[3], 0.36, r[2], { f: r[1], b: false, col: '#ffffff', wm: 'fit' })); if (r[4]) out.push(qX(k, '(' + r[5] + ')', 0.25, r[4], 0.34, 1.4, { f: 'mon', b: false, col: '#e6e64f', wm: 'fit' })); });
+    R.forEach(function (r) { out.push(qX(k, r[0], 0.75, r[3], 0.4, r[2], { f: r[1], b: false, col: '#ffffff', wm: 'fit' })); if (r[4]) out.push(qX(k, '(' + r[5] + ')', 0.75, r[4], 0.34, 1.4, { f: 'mon', b: false, col: '#e6e64f', wm: 'fit' })); });
+    return tpl('ig_story', { k: 'lin', c1: '#8f9496', c2: '#0b0e0c', a: 180 }, [
+      [qR(k, 0.5, 0.75, 1.1, 0.7, { col: '#0b0e0c00', col2: '#0b0e0c', ga: 180, op: 100 })],
+      [qX(k, 'Mes', 0.33, 0.085, 0.12, 7, { f: 'mrd', b: false, col: '#e6e64f', wm: 'fit' }), qX(k, 'Polices', 0.52, 0.085, 0.25, 9, { f: 'pla', b: true, col: '#ffffff', wm: 'fit' }), qO(k, 0.665, 0.09, 0.07, { col: '#b3121f', bw: 3, bc: '#d63a44' }),
+       qX(k, '(partie 3)', 0.5, 0.127, 0.14, 1.6, { f: 'mon', b: false, col: '#e6e64f', wm: 'fit' }), qR(k, 0.5, 0.116, 0.3, 0.0012, { col: '#ffffff' })],
+      out,
+      [qR(k, 0.5, 0.943, 0.2, 0.0012, { col: '#ffffff' }), qX(k, 'archivé par', 0.5, 0.962, 0.15, 1.3, { f: 'mon', b: false, col: '#ffffff', wm: 'fit' }), qX(k, '@votrecompte', 0.5, 0.978, 0.25, 1.8, { f: 'mon', b: true, col: '#ffffff', wm: 'fit' })]
+    ]);
+  };
+  /* r25 — Signature : un nom en écriture manuscrite, trait de soulignement (à remplacer par votre propre nom) */
+  NT.ref_signature = function () {
+    var k = K('ig_sq');
+    return tpl('ig_sq', { k: 'solid', c1: '#ffffff' }, [
+      [qX(k, 'Votre Nom', 0.5, 0.48, 0.86, 22, { f: 'her', b: false, col: '#111111', rot: -6, wm: 'fit' })],
+      [qCurve(k, [0.3, 0.66], [0.55, 0.62], [0.88, 0.63], 0.004, 0.002, { col: '#111111' }), qO(k, 0.24, 0.66, 0.006, { col: '#111111' })]
+    ]);
+  };
+  /* V64 TPL END */
   function buildTpl(id) {
     if (NT[id]) return NT[id]();
     var T = function (key, o) { return newText(Object.assign({ txt: tr(key) }, o)); };
@@ -3222,6 +3478,10 @@
       '.ds-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;-webkit-overflow-scrolling:touch}' +
       '.ds-tabs button{flex:none;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;min-height:38px}' +
       '.ds-tabs button.on{background:#14263f;border-color:#14263f;color:#fff}' +
+      '.ds-hbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.ds-hbar .tb-mini{display:inline-flex;align-items:center;gap:6px}.ds-hbar svg{width:16px;height:16px}' +
+      '.ds-hw{position:relative;min-width:0}.ds-hw>button:first-child{width:100%;height:100%}.ds-hw.is-hid>button:first-child{opacity:.32}' +
+      '.ds-hw .ds-hx{position:absolute;top:3px;right:3px;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid #fff;background:#28374f;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;aspect-ratio:auto!important;box-shadow:0 1px 4px rgba(0,0,0,.35)}' +
+      '.ds-hw.is-hid .ds-hx{background:#1d4f91}.ds-hw .ds-hx svg{width:15px;height:15px}' +
       '.ds-fonts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px;max-height:250px;overflow:auto;-webkit-overflow-scrolling:touch}' +
       '.ds-fonts button{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:10px;padding:9px 8px;font-size:1.02rem;cursor:pointer;min-height:44px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '.ds-fonts button.on{border-color:#14263f;box-shadow:0 0 0 2px #14263f inset}' +
@@ -3350,11 +3610,44 @@
       '<input type="text" class="ds-hex" data-kch="' + k + '" value="' + esc(String(val).toLowerCase()) + '" maxlength="22" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="' + esc(tr('s_hex')) + '" placeholder="#rrggbb">' + pip + '</div>';
   }
   function check(k, lab, on) { return '<label class="tb-chk"><input type="checkbox" data-kb="' + k + '"' + (on ? ' checked' : '') + '> ' + esc(tr(lab)) + '</label>'; }
+  /* V64 MASQUER START — l'administrateur masque (pour tous) les modèles, fonds et polices intégrés qui ne lui plaisent pas.
+     Les éléments masqués ne sont plus proposés ; les affiches déjà créées qui les utilisent s'affichent normalement. */
+  var HID = { tpl: {}, bg: {}, font: {} }, HID_ADMIN = false, HID_CLEAN = false, HID_AT = 0, HID_BGK = {};
+  var HID_PROT = { tpl: { blank: 1 }, bg: {}, font: { mon: 1, ant: 1 } };
+  function hidToSet(a) { var o = {}; (Array.isArray(a) ? a : []).forEach(function (x) { if (typeof x === 'string' && x.length < 49) o[x] = 1; }); return o; }
+  function hidApply(h) { h = h || {}; HID = { tpl: hidToSet(h.tpl), bg: hidToSet(h.bg), font: hidToSet(h.font) }; }
+  function hidList() { return { tpl: Object.keys(HID.tpl), bg: Object.keys(HID.bg), font: Object.keys(HID.font) }; }
+  function hidStore() { try { localStorage.setItem('cn_ds_hidden', JSON.stringify(hidList())); } catch (e) { /* ignore */ } }
+  try { var hs0 = JSON.parse(localStorage.getItem('cn_ds_hidden') || 'null'); if (hs0) hidApply(hs0); } catch (e) { /* ignore */ }
+  function isHid(kind, id) { return !!HID[kind][id]; }
+  /* Visible pour l'utilisateur ? L'administrateur en mode « nettoyage » voit tout (les masqués sont grisés). */
+  function hidShow(kind, id) { return !HID[kind][id] || (HID_ADMIN && HID_CLEAN); }
+  /* Clé stable d'un fond intégré : empreinte de sa définition (ne change pas si on ajoute d'autres fonds avant lui). */
+  function bgKeyOf(it) {
+    var b = bgClean(it), keys = Object.keys(b).sort(), str = keys.map(function (k) { return k + '=' + b[k]; }).join('|'), h = 2166136261, i;
+    if (HID_BGK[str]) return HID_BGK[str];
+    for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return (HID_BGK[str] = 'b' + h.toString(36));
+  }
+  function hidBar(kind) {
+    if (!HID_ADMIN) return '';
+    var n = Object.keys(HID[kind]).length;
+    return '<div class="ds-hbar"><button type="button" data-hidmode="1" class="tb-mini' + (HID_CLEAN ? '' : ' alt') + '" aria-pressed="' + HID_CLEAN + '">' + ic('eyeoff') + esc(tr(HID_CLEAN ? 'hid_on' : 'hid_off')) + '</button>' +
+      (HID_CLEAN && n ? '<button type="button" class="tb-mini alt" data-hidreset="' + kind + '">' + ic('undo') + esc(tr('hid_reset')) + '</button>' : '') + '</div>' +
+      (HID_CLEAN ? '<p class="ds-note">' + esc(tr('hid_note_' + kind)) + ' ' + esc(tr('hid_cnt', n)) + '</p>' : '');
+  }
+  /* En mode nettoyage : entoure l'élément d'un petit bouton « masquer » (ou « remettre » s'il est déjà masqué). */
+  function hidWrap(kind, id, inner) {
+    if (!(HID_ADMIN && HID_CLEAN) || HID_PROT[kind][id]) return inner;
+    var h = isHid(kind, id);
+    return '<div class="ds-hw' + (h ? ' is-hid' : '') + '">' + inner + '<button type="button" class="ds-hx" data-hidx="' + kind + ':' + esc(id) + '" aria-label="' + esc(tr(h ? 'hid_back' : 'hid_hide')) + '" title="' + esc(tr(h ? 'hid_back' : 'hid_hide')) + '">' + ic(h ? 'undo' : 'eyeoff') + '</button></div>';
+  }
+  /* V64 MASQUER END */
   function fontPickerHtml(el, cat) {
-    var list = FONTS.filter(function (f) { return f.c === cat; });
-    return '<div class="tb-seg sm" role="group">' + DXC.map(function (c) { return '<button type="button" data-fcat="' + c + '" class="' + (c === cat ? 'on' : '') + '" aria-pressed="' + (c === cat) + '">' + esc(tr('c_' + c)) + '</button>'; }).join('') + '</div>' +
+    var list = FONTS.filter(function (f) { return f.c === cat && (hidShow('font', f.id) || f.id === el.f); });
+    return hidBar('font') + '<div class="tb-seg sm" role="group">' + DXC.map(function (c) { return '<button type="button" data-fcat="' + c + '" class="' + (c === cat ? 'on' : '') + '" aria-pressed="' + (c === cat) + '">' + esc(tr('c_' + c)) + '</button>'; }).join('') + '</div>' +
       '<div class="ds-fonts" role="listbox" aria-label="' + esc(tr('s_font')) + '">' + list.map(function (f) {
-        return '<button type="button" role="option" data-font="' + f.id + '" class="' + (f.id === el.f ? 'on' : '') + '" aria-selected="' + (f.id === el.f) + '" style="font-family:\'' + f.fam + '\',' + f.fb + ';font-weight:' + fontWeight(f, true) + '">' + esc(f.n) + '</button>';
+        return hidWrap('font', f.id, '<button type="button" role="option" data-font="' + f.id + '" class="' + (f.id === el.f ? 'on' : '') + '" aria-selected="' + (f.id === el.f) + '" style="font-family:\'' + f.fam + '\',' + f.fb + ';font-weight:' + fontWeight(f, true) + '">' + esc(f.n) + '</button>');
       }).join('') + '</div><p class="ds-note" data-fnote hidden>' + esc(tr('s_online')) + '</p>';
   }
   function bgSame(b, item) {
@@ -3370,8 +3663,9 @@
     var chips = '<div class="ds-chips" role="tablist" aria-label="' + esc(tr('s_bgcats')) + '">' + BGCATS.map(function (c) {
       return '<button type="button" role="tab" data-bgcat="' + c + '" class="' + (c === cat ? 'on' : '') + '" aria-selected="' + (c === cat) + '">' + esc(tr('bc_' + c)) + '</button>';
     }).join('') + '</div>';
-    var gal = '<p class="ds-note">' + esc(tr('bg_cnt', list.length)) + '</p><div class="ds-bgs c4">' + list.map(function (it, i) {
-      return '<button type="button" data-bgl="' + cat + ':' + i + '" class="' + (bgSame(b, it) ? 'on' : '') + '" aria-label="' + esc(tr('bc_' + cat) + ' ' + (i + 1)) + '"><canvas width="96" height="120" data-bglt="' + cat + ':' + i + '"></canvas></button>';
+    var vis = list.map(function (it, i) { return { it: it, i: i, k: bgKeyOf(it) }; }).filter(function (o) { return hidShow('bg', o.k) || bgSame(b, o.it); });
+    var gal = hidBar('bg') + '<p class="ds-note">' + esc(tr('bg_cnt', vis.length)) + '</p><div class="ds-bgs c4">' + vis.map(function (o) {
+      return hidWrap('bg', o.k, '<button type="button" data-bgl="' + cat + ':' + o.i + '" class="' + (bgSame(b, o.it) ? 'on' : '') + '" aria-label="' + esc(tr('bc_' + cat) + ' ' + (o.i + 1)) + '"><canvas width="96" height="120" data-bglt="' + cat + ':' + o.i + '"></canvas></button>');
     }).join('') + '</div>';
     var photos = cat !== 'ph' ? '' :
       '<div class="tb-card"><h4>' + esc(tr('s_photos')) + '</h4><p class="ds-note">' + esc(tr('bg_ph_note')) + '</p><div class="tb-add"><input id="ds-phq" class="text-input" type="search" maxlength="60" autocomplete="off" placeholder="' + esc(tr('s_ph_ph')) + '"><button type="button" class="tb-mini" data-ph="go">' + esc(tr('s_ph_go')) + '</button></div>' +
@@ -3417,6 +3711,89 @@
       '<p class="ds-note">' + esc(tr('g_note')) + '</p></div>' +
       '<div class="mp-field"><label>' + esc(tr('s_quality')) + '</label>' + seg(['1', '2'], String(qual || 2), 'data-qual', function (v) { return tr(v === '2' ? 'q_hi' : 'q_std'); }) + '<p class="ds-note">' + esc(tr('q_note')) + '</p></div>';
   }
+  /* V64 TITRES START — « titres prêts » : combinaisons d'écritures (cadres, bandeaux, barres, étiquettes) inspirées de tes images.
+     Chaque titre est un groupe de textes et de formes ; tout reste modifiable (texte, police, couleur, taille). Polices hébergées chez nous. */
+  var TTW = '#ffffff', TTA = '#f6b319', TTD = '#14110a', TTG = '#a9afb8';
+  function ttT(s, x, y, w, a, o) { return ['t', s, x, y, w, a, o || {}]; }
+  function ttR(x, y, w, h, o) { return ['r', x, y, w, h, o || {}]; }
+  function ttF(x, y, w, h, o) { return ['f', x, y, w, h, o || {}]; }
+  function ttCorner(x, y, len, dx, dy, col, th) { return [ttR(x + dx * len / 2, y, len, th, { col: col }), ttR(x, y + dy * len / 2, th, len, { col: col })]; }
+  var TT = {
+    motion: { a: 0.36, it: [ttF(0.5, 0.18, 0.96, 0.3, { col: TTW, bw: 1.4 }), ttT('MOTION', 0.46, 0.18, 0.62, 0.17, { col: TTW, ls: 2 }), ttT('designer', 0.84, 0.3, 0.2, 0.045, { b: false, col: '#b98a3c' }), ttR(0.95, 0.045, 0.02, 0.02, { col: TTW })] },
+    imagination: { a: 0.26, it: [ttT('IMAGINATION', 0.5, 0.1, 0.84, 0.12, { col: TTW, ls: 5 }), ttT('rules the world', 0.5, 0.21, 0.5, 0.045, { b: false, col: TTW, ls: 30 })] },
+    minimal: { a: 0.3, it: [ttT('MINIMAL', 0.5, 0.15, 0.96, 0.26, { col: TTA, ls: 4 }), ttR(0.5, 0.15, 1, 0.055, { col: '#14181f' }), ttT('ANIMATED TITLES', 0.5, 0.15, 0.62, 0.035, { b: false, col: TTW, ls: 30 })] },
+    follow: { a: 0.27, it: [ttT('FOLLOW\nYOUR', 0.27, 0.13, 0.5, 0.12, { i: true, col: TTW, lh: 88 }), ttR(0.5, 0.135, 0.012, 0.24, { col: TTA, rot: 18 }), ttT('HEART', 0.73, 0.18, 0.46, 0.15, { i: true, ho: true, ol: 2, col: TTA })] },
+    modern: { a: 0.3, it: [ttT('MODERN', 0.5, 0.08, 0.66, 0.115, { col: TTW }), ttF(0.5, 0.215, 0.78, 0.09, { col: TTG, bw: 1 }), ttT('DESIGN', 0.5, 0.215, 0.5, 0.06, { b: false, col: TTW, ls: 12 })] },
+    enjoy: { a: 0.4, it: [ttR(0.5, 0.12, 0.74, 0.21, { col: TTA }), ttT('ENJOY', 0.5, 0.12, 0.58, 0.15, { col: TTD }), ttT('EVERY MOMENT', 0.5, 0.31, 0.76, 0.065, { b: false, col: TTW, ls: 12 })] },
+    aspire: { a: 0.56, it: [ttR(0.5, 0.03, 0.5, 0.011, { col: TTW }), ttR(0.25, 0.08, 0.011, 0.1, { col: TTW }), ttR(0.75, 0.08, 0.011, 0.1, { col: TTW }), ttT('ASPIRE', 0.5, 0.26, 0.6, 0.15, { ho: true, ol: 2, col: TTW, ls: 3 }), ttT('TO INSPIRE', 0.5, 0.38, 0.4, 0.05, { b: false, col: TTW, ls: 8 }), ttR(0.5, 0.52, 0.5, 0.011, { col: TTW }), ttR(0.25, 0.47, 0.011, 0.1, { col: TTW }), ttR(0.75, 0.47, 0.011, 0.1, { col: TTW })] },
+    typography: { a: 0.3, it: [ttT('TYPOGRAPHY', 0.5, 0.1, 0.92, 0.14, { col: TTA, b: false, ls: 6 }), ttT('ANIMATION', 0.5, 0.235, 0.5, 0.095, { b: false, col: TTW, ls: 4 })] },
+    never: { a: 0.3, it: [ttR(0.5, 0.1, 0.62, 0.175, { col: TTA }), ttT('NEVER', 0.5, 0.1, 0.5, 0.13, { col: TTD }), ttT('LOOK BACK', 0.5, 0.245, 0.78, 0.12, { b: false, col: TTW, ls: 2 })] },
+    typobox: { a: 0.3, it: [ttF(0.5, 0.12, 0.96, 0.22, { col: TTW, bw: 1.4 }), ttT('TYPOGRAPHY', 0.5, 0.12, 0.84, 0.12, { b: false, col: TTW, ls: 4 }), ttR(0.5, 0.245, 0.34, 0.05, { col: TTA }), ttT('ANIMATION', 0.5, 0.245, 0.28, 0.03, { col: TTD, ls: 8 })] },
+    animtitles: { a: 0.34, it: [ttT('ANIMATION', 0.5, 0.11, 0.92, 0.15, { col: TTW }), ttF(0.5, 0.265, 0.36, 0.08, { col: TTW, bw: 1.2 }), ttT('TITLES', 0.5, 0.265, 0.28, 0.05, { col: TTW, ls: 6 }), ttR(0.5, 0.315, 0.32, 0.012, { col: TTA })] },
+    doit: { a: 0.3, it: [ttT('DO IT', 0.56, 0.15, 0.82, 0.3, { ho: true, ol: 3, col: TTW, ls: 3 }), ttR(0.07, 0.15, 0.012, 0.13, { col: TTW })] },
+    typobr: { a: 0.54, it: [ttCorner(0.04, 0.06, 0.12, 1, 1, TTW, 0.01), ttCorner(0.96, 0.06, 0.12, -1, 1, TTW, 0.01), ttCorner(0.04, 0.48, 0.12, 1, -1, TTW, 0.01), ttCorner(0.96, 0.48, 0.12, -1, -1, TTW, 0.01), ttT('TYPOGRAPHY', 0.5, 0.25, 0.64, 0.105, { b: false, col: TTW, ls: 8 }), ttT('TITLES GRAPHICS ANIMATION', 0.5, 0.37, 0.52, 0.03, { b: false, col: TTG, ls: 10 })] },
+    titleanim: { a: 0.36, it: [ttF(0.5, 0.18, 0.92, 0.3, { col: TTW, bw: 1.2 }), ttF(0.5, 0.18, 0.88, 0.26, { col: TTW, bw: 0.8 }), ttT('TITLE', 0.5, 0.115, 0.6, 0.13, { ho: true, ol: 2, col: TTW, ls: 4 }), ttT('ANIMATION', 0.5, 0.245, 0.56, 0.065, { b: false, col: TTW, ls: 6 })] },
+    dreaming: { a: 0.22, it: [ttR(0.04, 0.1, 0.014, 0.17, { col: TTA }), ttT('NEVER STOP', 0.09, 0.045, 0.34, 0.04, { b: false, col: TTW, al: 'l', ls: 4 }), ttT('DREAMING', 0.09, 0.125, 0.84, 0.1, { col: TTW, al: 'l' })] },
+    love: { a: 0.72, it: [ttT('WE ACCEPT THE', 0.5, 0.035, 0.8, 0.045, { f: 'ant', b: false, col: TTW, ls: 4 }), ttT('LOVE', 0.5, 0.25, 0.95, 0.3, { f: 'ant', b: false, col: TTA }), ttT('WE THINK WE', 0.5, 0.45, 0.7, 0.06, { f: 'ant', b: false, col: TTW, ls: 3 }), ttT('DESERVE', 0.5, 0.55, 0.8, 0.1, { f: 'ant', b: false, col: TTW, ls: 3 })] },
+    massive: { a: 0.24, it: [ttR(0.14, 0.1, 0.012, 0.17, { col: TTW }), ttR(0.86, 0.1, 0.012, 0.17, { col: TTW }), ttT('MASSIVE', 0.5, 0.09, 0.74, 0.14, { f: 'ant', b: false, col: TTW, ls: 2 }), ttT('TITLES', 0.5, 0.185, 0.3, 0.03, { col: TTW, ls: 60 })] },
+    year: { a: 0.5, it: [ttT('2019', 0.5, 0.2, 0.9, 0.28, { f: 'ant', b: false, col: TTA }), ttT('DECEMBER', 0.5, 0.385, 0.9, 0.13, { f: 'ant', b: false, col: TTW, ls: 2 }), ttR(0.5, 0.47, 0.9, 0.012, { col: TTW })] },
+    flat: { a: 0.3, it: [ttT('40%', 0.03, 0.1, 0.62, 0.17, { f: 'ant', b: false, col: TTA, al: 'l' }), ttT('FLAT SALE', 0.03, 0.225, 0.7, 0.085, { f: 'ant', b: false, col: TTW, al: 'l' }), ttR(0.6, 0.15, 0.022, 0.26, { col: TTA })] },
+    mega: { a: 0.48, it: [ttT('MEGA', 0.5, 0.07, 0.4, 0.07, { col: TTA, ls: 40 }), ttT('GRAPHICS', 0.5, 0.2, 0.96, 0.17, { col: TTW }), ttR(0.5, 0.315, 0.92, 0.007, { col: TTA }), ttT('ALL YOU NEED TO DO ARE INSIDE THIS PACK', 0.5, 0.375, 0.92, 0.04, { b: false, col: TTW })] },
+    twenty: { a: 0.92, it: [ttT('20', 0.5, 0.2, 0.62, 0.34, { f: 'ant', b: false, col: TTW }), ttR(0.5, 0.5, 0.7, 0.14, { col: TTA }), ttT('DAY\u2019S', 0.5, 0.5, 0.56, 0.1, { col: TTD }), ttT('LEFT', 0.5, 0.76, 0.9, 0.22, { f: 'ant', b: false, col: TTW })] },
+    keep: { a: 0.74, it: [ttT('KEEP', 0.5, 0.14, 0.82, 0.27, { f: 'ant', b: false, col: TTW }), ttT('CALM AND STAY', 0.5, 0.335, 0.62, 0.07, { b: false, col: TTW }), ttT('BLESSED', 0.5, 0.53, 0.95, 0.19, { f: 'ant', b: false, col: TTA })] },
+    world: { a: 0.8, it: [ttR(0.5, 0.4, 1, 0.8, { col: TTW }), ttT('WORLD', 0.5, 0.15, 0.8, 0.2, { f: 'ant', b: false, col: TTA }), ttT('PREMIERE', 0.5, 0.4, 0.8, 0.17, { f: 'ant', b: false, col: TTD }), ttT('SHOW', 0.5, 0.63, 0.7, 0.24, { f: 'ant', b: false, col: TTA })] },
+    royal: { a: 0.2, it: [ttR(0.5, 0.01, 0.95, 0.006, { col: TTA }), ttT('ROYAL CLUB', 0.5, 0.1, 0.9, 0.115, { f: 'car', b: false, col: TTA, ls: 4 }), ttR(0.5, 0.19, 0.95, 0.006, { col: TTA })] },
+    awesome: { a: 0.22, it: [ttF(0.1, 0.11, 0.13, 0.17, { col: TTA, bw: 2 }), ttT('AWESOME', 0.57, 0.11, 0.78, 0.1, { col: TTW, ls: 8 })] },
+    cashback: { a: 0.26, it: [ttT('20% CASHBACK', 0.5, 0.085, 0.96, 0.13, { f: 'ant', b: false, col: TTA, ls: 2 }), ttT('ON 1ST ORDER', 0.7, 0.2, 0.5, 0.055, { f: 'ant', b: false, col: TTW, ls: 3 })] },
+    play: { a: 0.26, it: [ttT('PLAY', 0.34, 0.11, 0.58, 0.19, { f: 'ant', b: false, col: TTW }), ttR(0.85, 0.07, 0.24, 0.085, { col: TTA }), ttT('THE', 0.85, 0.07, 0.18, 0.055, { col: TTD }), ttT('GAME', 0.85, 0.165, 0.3, 0.075, { f: 'ant', b: false, col: TTW })] },
+    clock: { a: 0.3, it: [ttF(0.5, 0.125, 0.96, 0.25, { col: TTW, bw: 1.2 }), ttT('09:30 PM', 0.5, 0.095, 0.8, 0.12, { col: TTW }), ttT('TONIGHT SHOW', 0.5, 0.2, 0.5, 0.032, { col: TTW, ls: 30 }), ttR(0.5, 0.27, 0.5, 0.01, { col: TTA })] },
+    eat: { a: 0.42, it: [ttR(0.04, 0.21, 0.016, 0.36, { col: TTA }), ttT('EAT\nSLEEP\nDESIGN', 0.1, 0.21, 0.82, 0.1, { f: 'ant', b: false, col: TTW, al: 'l', lh: 108 })] },
+    watching: { a: 0.22, it: [ttT('NOW', 0.5, 0.04, 0.2, 0.045, { col: TTW, ls: 20 }), ttT('WATCHING', 0.5, 0.13, 0.96, 0.1, { col: TTW, ls: 2 })] },
+    happen: { a: 0.3, it: [ttT('MAKE', 0.5, 0.05, 0.4, 0.075, { b: false, col: TTW, ls: 10 }), ttR(0.5, 0.1, 0.34, 0.012, { col: TTA }), ttT('IT HAPPEN', 0.5, 0.2, 0.92, 0.1, { col: TTW })] },
+    dream: { a: 0.3, it: [ttT('DREAM', 0.5, 0.1, 0.9, 0.19, { f: 'ant', b: false, col: TTA }), ttT('ALWAYS HUGE', 0.5, 0.25, 0.7, 0.04, { col: TTW, b: false, ls: 30 }), ttR(0.5, 0.29, 0.9, 0.006, { col: TTW })] },
+    neverback: { a: 0.52, it: [ttT('NEVER', 0.5, 0.05, 0.36, 0.055, { f: 'ant', b: false, col: TTW, ls: 4 }), ttT('BACK', 0.5, 0.21, 0.92, 0.23, { f: 'ant', b: false, col: TTA }), ttT('DOWN', 0.5, 0.39, 0.4, 0.07, { f: 'ant', b: false, col: TTW, ls: 4 })] },
+    duration: { a: 0.28, it: [ttR(0.22, 0.03, 0.44, 0.04, { col: TTA }), ttT('manage animation speed', 0.22, 0.03, 0.4, 0.028, { col: TTD }), ttT('DURATION', 0.04, 0.115, 0.7, 0.1, { col: TTW, al: 'l' }), ttT('CONTROL', 0.04, 0.215, 0.7, 0.1, { col: TTA, al: 'l' })] },
+    smooth: { rot: -4, a: 0.5, it: [ttR(0.5, 0.03, 1, 0.011, { col: TTA }), ttR(0.5, 0.17, 1, 0.25, { col: TTW }), ttT('SMOOTH', 0.5, 0.17, 0.92, 0.22, { i: true, col: TTD }), ttT('AND SIMPLE ANIMATION TITLES', 0.5, 0.345, 0.78, 0.05, { b: false, col: TTW })] },
+    autoresize: { a: 0.5, it: [ttCorner(0.96, 0.02, 0.1, -1, 1, TTA, 0.01), ttCorner(0.04, 0.46, 0.1, 1, -1, TTW, 0.01), ttT('AUTO RESIZE', 0.5, 0.17, 0.92, 0.2, { f: 'ant', b: false, col: TTW, ls: 2 }), ttT('JUST TYPE YOUR TEXT', 0.5, 0.36, 0.6, 0.05, { b: false, col: TTW, ls: 4 })] },
+    stylish: { rot: -4, a: 0.46, it: [ttT('STYLISH', 0.5, 0.12, 0.92, 0.2, { i: true, col: TTW }), ttR(0.5, 0.265, 1, 0.01, { col: TTA }), ttT('CREATIVE ANIMATION TITLES', 0.5, 0.34, 0.72, 0.05, { b: false, col: TTW })] },
+    unique: { a: 0.38, it: [ttR(0.5, 0.01, 0.94, 0.011, { col: TTA }), ttT('UNIQUE', 0.5, 0.14, 0.9, 0.2, { col: TTW }), ttT('PROFESSIONAL MODERN DESIGN', 0.5, 0.295, 0.9, 0.048, { b: false, col: TTW }), ttR(0.5, 0.36, 0.94, 0.011, { col: TTA })] },
+    ltname: { a: 0.2, it: [ttT('MOTION DESIGNER', 0.2, 0.025, 0.32, 0.03, { b: false, col: TTA, al: 'l' }), ttR(0.5, 0.115, 1, 0.14, { col: TTW }), ttT('VIPIN UNIYAL', 0.5, 0.115, 0.92, 0.085, { col: TTD }), ttR(0.5, 0.19, 1, 0.012, { col: TTA })] },
+    ltspeaker: { a: 0.4, it: [ttR(0.17, 0.05, 0.3, 0.07, { col: TTA }), ttT('SPEAKER', 0.17, 0.05, 0.26, 0.042, { col: TTD }), ttR(0.5, 0.2, 1, 0.2, { col: TTW }), ttT('VIPIN UNIYAL', 0.5, 0.2, 0.94, 0.14, { col: TTD }), ttR(0.78, 0.34, 0.42, 0.07, { col: TTA }), ttT('SUNDAY NIGHT', 0.78, 0.34, 0.36, 0.042, { col: TTD })] },
+    ltframe: { a: 0.22, it: [ttF(0.5, 0.075, 0.96, 0.12, { col: TTW, bw: 1.2 }), ttT('KUSH SHARMA', 0.5, 0.075, 0.88, 0.085, { col: TTW }), ttR(0.5, 0.165, 0.7, 0.06, { col: TTA }), ttT('PROJECT MANAGER', 0.5, 0.165, 0.6, 0.04, { col: TTD })] },
+    ltpill: { a: 0.16, it: [ttF(0.5, 0.02, 0.34, 0.04, { col: TTW, bw: 0.8, rad: 100 }), ttT('KUSH SHARMA', 0.5, 0.02, 0.3, 0.026, { b: false, col: TTW }), ttR(0.5, 0.1, 0.8, 0.1, { col: TTA, rad: 100 }), ttT('SPECIAL GUEST', 0.5, 0.1, 0.62, 0.06, { col: TTD })] },
+    ltslash: { a: 0.4, it: [ttT('KUSH', 0.3, 0.1, 0.5, 0.15, { i: true, col: TTW }), ttR(0.5, 0.14, 0.01, 0.2, { col: TTA, rot: 20 }), ttT('SHARMA', 0.66, 0.2, 0.62, 0.17, { i: true, col: TTW }), ttR(0.62, 0.33, 0.56, 0.07, { col: TTA }), ttT('PROJECT MANAGER', 0.62, 0.33, 0.5, 0.045, { i: true, col: TTD })] },
+    ltmotion: { a: 0.32, it: [ttR(0.76, 0.045, 0.44, 0.06, { col: TTA }), ttT('MOTION DESIGNER', 0.76, 0.045, 0.4, 0.038, { col: TTD }), ttR(0.5, 0.18, 1, 0.22, { col: TTW }), ttT('VIPIN UNIYAL', 0.5, 0.18, 0.94, 0.15, { col: TTD })] }
+  };
+  var TT_IDS = Object.keys(TT);
+  /* d = [largeur, hauteur] de la page ; o = { cx, cy, bw } : centre et largeur du titre (fractions de la page). Retourne les éléments (un seul groupe). */
+  function buildTitle(id, d, o) {
+    var def = TT[id]; if (!def) return [];
+    var r = d[0] / d[1], u = Math.max(1, r), g = 'g' + uid().slice(1, 7), bw = o.bw, cx = o.cx, cy = o.cy, th = (def.rot || 0) * Math.PI / 180, out = [];
+    function place(x, y) {
+      var px = cx + (x - 0.5) * bw, py = cy + (y - def.a / 2) * bw * r;
+      if (!th) return [px, py];
+      var dx = px - cx, dy = (py - cy) / r, c = Math.cos(th), s = Math.sin(th);
+      return [cx + dx * c - dy * s, cy + (dx * s + dy * c) * r];
+    }
+    var items = []; (function fl(x) { if (Array.isArray(x[0])) x.forEach(fl); else items.push(x); })(def.it);
+    items.forEach(function (it) {
+      var kind = it[0], o2 = it[it.length - 1] || {}, rot = (o2.rot || 0) + (def.rot || 0), p, el;
+      if (kind === 't') {
+        var tx = it[2], ty = it[3], tw = it[4], ta = it[5], lft = o2.al === 'l';
+        p = place(lft ? tx + tw / 2 : tx, ty);
+        el = newText(Object.assign({ txt: it[1], f: 'mon', b: true, col: TTW, al: 'c', wm: 'fit', gid: g }, o2, { sz: Math.round(ta * bw * 100 * u * 100) / 100, x: p[0], y: p[1], w: tw * bw, rot: rot }));
+        if (el.al !== 'c') el.bx = true;
+      } else {
+        p = place(it[1], it[2]);
+        el = newShape(Object.assign({ kind: kind === 'f' ? 'rframe' : 'rect', col: TTW, gid: g }, o2, { x: p[0], y: p[1], w: it[3] * bw, h: it[4] * bw * r, rot: rot }));
+        if (kind === 'f' && !el.rad) el.rad = 0;
+      }
+      out.push(el);
+    });
+    return out;
+  }
+  function ttLabel(id) { var def = TT[id], t = def && def.it.filter(function (x) { return x[0] === 't'; })[0]; return t ? String(t[1]).replace(/\n/g, ' ') : id; }
+  /* V64 TITRES END */
   var IDEA_CATS = ['mot', 'quo', 'ad', 'slo', 'evt', 'cta'];
   var STICKERS = ['bar', 'badge', 'ticket', 'price', 'qr', 'check', 'glass', 'wave'];
   /* taille à l'ajout : [largeur en fraction de la page, hauteur / largeur] */
@@ -3456,6 +3833,7 @@
   function icoPanelHtml(group) {
     var g = ICON_GROUPS.filter(function (x) { return x[0] === group; })[0] || ICON_GROUPS[0];
     return '<div class="tb-card"><h4>' + esc(tr('s_comp')) + '</h4><div class="ds-stk">' + STICKERS.map(function (k) { return '<button type="button" data-stk="' + k + '" aria-label="' + esc(tr('st_' + k)) + '" title="' + esc(tr('st_' + k)) + '"><canvas width="420" height="252" data-stkt="' + k + '"></canvas></button>'; }).join('') + '</div></div>' +
+      '<div class="tb-card"><h4>' + esc(tr('s_titles')) + '</h4><p class="ds-note">' + esc(tr('s_titles_note')) + '</p><div class="ds-stk">' + TT_IDS.map(function (k) { return '<button type="button" data-tt="' + k + '" aria-label="' + esc(ttLabel(k)) + '" title="' + esc(ttLabel(k)) + '"><canvas width="420" height="252" data-ttt="' + k + '"></canvas></button>'; }).join('') + '</div></div>' +
       '<div class="tb-card"><h4>' + esc(tr('s_icons')) + '</h4>' + '<div class="ds-hs">' + seg(ICON_GROUPS.map(function (x) { return x[0]; }), g[0], 'data-icg', function (v) { return tr('ig_' + v); }) + '</div>' +
       '<div class="ds-icg">' + g[1].map(function (id) { return '<button type="button" data-ico="' + id + '" aria-label="' + esc(tr('ig_' + g[0]) + ' · ' + id) + '">' + iconSvg(id) + '</button>'; }).join('') + '</div></div>';
   }
@@ -3502,7 +3880,7 @@
   /* ---- blocs de réglages réutilisables */
   function shadowCard(el) {
     return '<div class="tb-card"><h4>' + esc(tr('s_shc')) + '</h4>' + check('sh', 's_shadow', el.sh) +
-      (el.sh ? colorInput('shc', 's_sh_col', hexOk(el.shc, '#000000')) + slider('sha', 's_sh_op', 5, 100, 1, el.sha == null ? 45 : el.sha) + slider('shb', 's_sh_blur', 0, 100, 1, el.shb == null ? (el.t === 'text' ? 22 : 4) : el.shb) + slider('shx', 's_sh_x', -50, 50, 1, el.shx || 0) + slider('shy', 's_sh_y', -50, 50, 1, el.shy == null ? (el.t === 'text' ? 7 : 1.2) : el.shy) : '') + '</div>';
+      (el.sh ? colorInput('shc', 's_sh_col', hexOk(el.shc, '#000000')) + slider('sha', 's_sh_op', 5, 100, 1, el.sha == null ? 45 : el.sha) + slider('shb', 's_sh_blur', 0, 100, 1, el.shb == null ? (el.t === 'text' ? 22 : 4) : el.shb) + slider('shx', 's_sh_x', -50, 50, 1, el.shx || 0) + slider('shy', 's_sh_y', -50, 50, 1, el.shy == null ? (el.t === 'text' ? 7 : 1.2) : el.shy) : '') + slider('bl', 's_blur', 0, 40, 1, el.bl || 0) + '</div>';
   }
   function gradBlock(el) {
     return check('grad', 's_grad', !!el.col2) + (el.col2 ? colorInput('col2', 's_col2', el.col2) + check('col3on', 's_col3_on', !!el.col3) + (el.col3 ? colorInput('col3', 's_col3', el.col3) : '') +
@@ -3906,6 +4284,13 @@
       }
       return out;
     }
+    function addTitle(id) {
+      var d = dims(S), def = TT[id]; if (!def) return;
+      var out = buildTitle(id, d, { cx: 0.5, cy: 0.5, bw: Math.min(0.8, 0.5 / (def.a * d[0] / d[1])) });
+      if (!out.length) return;
+      S.els = S.els.concat(out); sel = out[out.length - 1].id; msel = []; if (tab === 'tpl' || tab === 'bg' || tab === 'fmt' || tab === 'prj') tab = 'set';
+      fontsThen(); push(); renderPanel(); redraw();
+    }
     function addSticker(id) {
       var out = buildSticker(id); if (!out.length) return;
       S.els = S.els.concat(out); sel = out[out.length - 1].id; msel = []; if (tab === 'tpl' || tab === 'bg' || tab === 'fmt' || tab === 'prj') tab = 'set';
@@ -3994,11 +4379,11 @@
       }).join('') + '</div>';
     }
     function tplPanelHtml() {
-      var list = TPLS.filter(function (id) { return id === 'blank' || tplCat === 'all' || TPL_META[id] === tplCat; });
+      var list = TPLS.filter(function (id) { return (id === 'blank' || tplCat === 'all' || TPL_META[id] === tplCat) && hidShow('tpl', id); });
       var cats = TPL_CATS.concat((off.cats || []).map(function (c) { return c.id; }));
       return '<div class="ds-chips" role="group" aria-label="' + esc(tr('s_tplcats')) + '">' + cats.map(function (c) { return '<button type="button" data-tcat="' + esc(c) + '" class="' + (c === tplCat ? 'on' : '') + '" aria-pressed="' + (c === tplCat) + '">' + esc(catLabel(c)) + '</button>'; }).join('') + '</div>' +
         offHtml() +
-        '<div class="ds-tpls">' + list.map(function (id) { return '<button type="button" data-tpl="' + id + '"><canvas width="150" height="150" data-tpt="' + (id === 'blank' ? 'hi' : id) + '"' + (id === 'blank' ? ' style="opacity:.25"' : '') + '></canvas>' + esc(tr('tp_' + id)) + '</button>'; }).join('') + '</div>' +
+        hidBar('tpl') + '<div class="ds-tpls">' + list.map(function (id) { return hidWrap('tpl', id, '<button type="button" data-tpl="' + id + '"><canvas width="150" height="150" data-tpt="' + (id === 'blank' ? 'hi' : id) + '"' + (id === 'blank' ? ' style="opacity:.25"' : '') + '></canvas>' + esc(tr('tp_' + id)) + '</button>'); }).join('') + '</div>' +
         '<p class="ds-note">' + esc(tr('s_tpl_note')) + '</p>';
     }
     function admRow(id) {
@@ -4285,6 +4670,12 @@
           drawScene(c.getContext('2d'), c.width, c.height, { bg: bgClean({ k: 'solid', c1: '#2f4261', c2: '#2f4261' }), dc: 'none', dcc: '', els: out }, {}, null);
         } catch (e) { /* ignore */ }
       });
+      qa(panel, 'canvas[data-ttt]').forEach(function (c) {
+        try {
+          var id = c.getAttribute('data-ttt'), def = TT[id], rr = c.width / c.height, out = buildTitle(id, [c.width, c.height], { cx: 0.5, cy: 0.5, bw: Math.min(0.88, 0.8 / (def.a * rr)) });
+          drawScene(c.getContext('2d'), c.width, c.height, { bg: bgClean({ k: 'solid', c1: '#1b2433', c2: '#1b2433' }), dc: 'none', dcc: '', els: out }, {}, null);
+        } catch (e) { /* ignore */ }
+      });
       qa(panel, 'canvas[data-bglt]').forEach(function (c) { try { var pr = c.getAttribute('data-bglt').split(':'); drawBg(c.getContext('2d'), c.width, c.height, bgClean(BGLIB[pr[0]][+pr[1]])); } catch (e) { /* ignore */ } });
       qa(panel, 'canvas[data-bgt]').forEach(function (c) { try { drawBg(c.getContext('2d'), 72, 72, bgClean(PRESETS[+c.getAttribute('data-bgt')])); } catch (e) { /* ignore */ } });
       paintTplThumbs();
@@ -4309,8 +4700,42 @@
       var t = q(host, '.ds-tabs'); if (!t) return;
       t.innerHTML = tabsList().map(function (k) { return '<button type="button" data-tab="' + k + '" class="tb ' + (k === tab ? 'on' : '') + '" aria-pressed="' + (k === tab) + '">' + ic(TAB_IC[k] || 'plus') + '<span>' + esc(tr('t_' + k)) + '</span></button>'; }).join('');
     }
+    /* ---- Éléments intégrés masqués (administrateur) */
+    function loadHidden(force) {
+      if (!offOk()) return;
+      if (!force && Date.now() - HID_AT < 300000) return;
+      HID_AT = Date.now();
+      var pr; try { pr = ctx.call('tpl_lib', { op: 'hidden' }); } catch (e) { return; }
+      pr.then(function (j) {
+        if (!j || !j.hidden) return;
+        HID_ADMIN = !!j.admin; hidApply(j.hidden); hidStore();
+        if (host.isConnected && (tab === 'tpl' || tab === 'bg' || tab === 'set')) renderPanel();
+      }, function () { /* hors ligne : on garde la dernière liste connue */ });
+    }
+    function keepScroll(fn) {
+      var fl = panel && q(panel, '.ds-fonts'), a = panel ? panel.scrollTop : 0, b = fl ? fl.scrollTop : 0;
+      fn();
+      if (panel) { panel.scrollTop = a; var fl2 = q(panel, '.ds-fonts'); if (fl2) fl2.scrollTop = b; }
+    }
+    function hidToggle(spec) {
+      var i = spec.indexOf(':'), kind = spec.slice(0, i), id = spec.slice(i + 1), hide;
+      if (!HID_ADMIN || !HID[kind] || HID_PROT[kind][id]) return;
+      hide = !isHid(kind, id);
+      if (hide) HID[kind][id] = 1; else delete HID[kind][id];
+      hidStore(); keepScroll(renderPanel);
+      var pr; try { pr = ctx.call('tpl_admin', { op: 'hide', kind: kind, id: id, hidden: hide }); } catch (e) { pr = Promise.reject(e); }
+      pr.then(function (j) { if (j && j.hidden) { hidApply(j.hidden); hidStore(); } ctx.toast(tr(hide ? 'hid_done' : 'hid_undone')); keepScroll(renderPanel); },
+        function (e) { if (hide) delete HID[kind][id]; else HID[kind][id] = 1; hidStore(); keepScroll(renderPanel); ctx.toast(errMsg(e)); });
+    }
+    function hidResetKind(kind) {
+      if (!HID_ADMIN || !HID[kind]) return;
+      var go = true; try { go = window.confirm(tr('hid_reset_q')); } catch (e) { go = true; }
+      if (!go) return;
+      var pr; try { pr = ctx.call('tpl_admin', { op: 'hide_reset', kind: kind }); } catch (e2) { pr = Promise.reject(e2); }
+      pr.then(function (j) { if (j && j.hidden) hidApply(j.hidden); hidStore(); ctx.toast(tr('hid_undone')); keepScroll(renderPanel); }, function (e3) { ctx.toast(errMsg(e3)); });
+    }
     function renderPanel() {
-      if (!panel) return; panelDirty = false; renderTabs();
+      if (!panel) return; panelDirty = false; renderTabs(); loadHidden(false);
       var html = '';
       if (tab === 'tpl') { if (off.st === 'idle') startOfficial(false); html = tplPanelHtml(); }
       else if (tab === 'fmt') html = fmtPanelHtml(S, qual);
@@ -4325,7 +4750,7 @@
       panel.innerHTML = html; renderScope(); updBar();
       if (tab === 'pgs') loadFonts(usedFonts(), function () { if (host.isConnected && tab === 'pgs') paintPgThumbs(); });
       if (tab === 'bg' || tab === 'tpl' || tab === 'els' || tab === 'ico' || tab === 'set') paintThumbs();
-      if (tab === 'ico') loadFonts(['mon', 'ant'], function () { if (host.isConnected && tab === 'ico') paintThumbs(); });
+      if (tab === 'ico') loadFonts(['mon', 'ant', 'car'], function () { if (host.isConnected && tab === 'ico') paintThumbs(); });
       if (tab === 'lay' && renId) { var rn = q(panel, 'input.rn'); if (rn) { rn.focus(); rn.select(); } }
       updQt();
       if (tab === 'bg') paintPhotos();
@@ -4805,6 +5230,7 @@
       if ((a = b.getAttribute('data-ico'))) { addIcon(a); return; }
       if ((a = b.getAttribute('data-icset')) && el && el.t === 'icon') { el.ic = a; push(); renderPanel(); redraw(); return; }
       if ((a = b.getAttribute('data-stk'))) { addSticker(a); return; }
+      if ((a = b.getAttribute('data-tt'))) { addTitle(a); return; }
       if ((a = b.getAttribute('data-bcol'))) { brush.c = a; renderPanel(); return; }
       if ((a = b.getAttribute('data-pen'))) { if (a === 'finish') finishPen(); else if (a === 'undo') { penPts.pop(); renderPanel(); redraw(); } else { penPts = []; renderPanel(); redraw(); } return; }
       if ((a = b.getAttribute('data-dr'))) {
@@ -4850,6 +5276,9 @@
       if ((a = b.getAttribute('data-ks')) && el) { el[a] = b.getAttribute('data-v'); push(); renderPanel(); redraw(); return; }
       if ((a = b.getAttribute('data-sw')) && el) { el[a] = b.getAttribute('data-v'); rememberCol(el[a]); if (a === 'hl' && Math.abs(lum(el.col) - lum(el.hl)) < 0.35) el.col = inkFor(el.hl); push(); renderPanel(); redraw(); return; }
       if ((a = b.getAttribute('data-fcat'))) { cat = a; renderPanel(); return; }
+      if (b.hasAttribute('data-hidmode')) { HID_CLEAN = !HID_CLEAN; renderPanel(); return; }
+      if ((a = b.getAttribute('data-hidx'))) { hidToggle(a); return; }
+      if ((a = b.getAttribute('data-hidreset'))) { hidResetKind(a); return; }
       if ((a = b.getAttribute('data-font')) && el) { el.f = a; var f = font(a); loadFont(f, function () { redraw(); }); push(); qa(panel, '.ds-fonts button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-font') === a); }); redraw(); return; }
       if ((a = b.getAttribute('data-prj'))) {
         if (a === 'save') saveProject(); else if (a === 'open') dbGet(b.getAttribute('data-id'), openProject); else if (a === 'del') dbDel(b.getAttribute('data-id'), listProjects);
@@ -5097,6 +5526,7 @@
     s_tsh_zig: "Dentelée|Zigzag|Dentado|Zigzag|Dentado|Gezackt|Meno|Dentelée",
     s_tsh_step: "En escaliers|Stepped|Escalonado|A gradini|Em degraus|Treppenförmig|Ngazi|En escaliers",
     s_tsh_arc: "En arcs|Scalloped|En arcos|Ad archi|Em arcos|Bogenförmig|Matao|En arcs",
+    s_tsh_fine: "Fibreuse|Fibrous|Fibrosa|Fibrosa|Fibrosa|Faserig|Yenye nyuzi|Ya ba fibre",
     s_tsh_rough: "Rugueuse|Rough|Rugoso|Ruvido|Rugoso|Rau|Korofi|Rugueuse",
     x_linen: "Lin|Linen|Lino|Lino|Linho|Leinen|Kitani|Lin",
     x_marble: "Marbre|Marble|Mármol|Marmo|Mármore|Marmor|Marumaru|Marbre",
@@ -5519,6 +5949,15 @@
     tpc_fbpost: "Publications Facebook|Facebook posts|Publicaciones de Facebook|Post Facebook|Posts do Facebook|Facebook-Beiträge|Machapisho ya Facebook|Ba post ya Facebook",
     tpc_ytthumb: "Miniatures YouTube|YouTube thumbnails|Miniaturas de YouTube|Miniature YouTube|Miniaturas do YouTube|YouTube-Vorschaubilder|Vijipicha vya YouTube|Ba miniature ya YouTube",
     tp_mkt_digital: "Marketing digital|Digital marketing|Marketing digital|Marketing digitale|Marketing digital|Digitales Marketing|Masoko ya kidijitali|Marketing ya digital",
+    tp_ref_concert_torn: "Concert sur papier déchiré|Concert on torn paper|Concierto en papel rasgado|Concerto su carta strappata|Show em papel rasgado|Konzert auf zerrissenem Papier|Tamasha kwenye karatasi iliyochanika|Concert sur papier déchiré",
+    tp_ref_savedate: "Réservez la date (calendrier percé)|Save the date (torn calendar)|Reserva la fecha (calendario roto)|Segna la data (calendario bucato)|Reserve a data (calendário rasgado)|Termin vormerken (Kalender mit Loch)|Hifadhi tarehe (kalenda iliyotobolewa)|Réservez la date (calendrier percé)",
+    tp_ref_wa_qr: "Carte QR WhatsApp|WhatsApp QR card|Tarjeta QR de WhatsApp|Scheda QR di WhatsApp|Cartão QR do WhatsApp|WhatsApp-QR-Karte|Kadi ya QR ya WhatsApp|Carte QR WhatsApp",
+    tp_ref_hashtags: "13 hashtags (carte sombre)|13 hashtags (dark card)|13 hashtags (tarjeta oscura)|13 hashtag (scheda scura)|13 hashtags (cartão escuro)|13 Hashtags (dunkle Karte)|Hashtag 13 (kadi nyeusi)|13 hashtags (carte sombre)",
+    tp_ref_headline: "Gros titre avec ombre|Headline with shadow|Titular con sombra|Titolo con ombra|Título com sombra|Schlagzeile mit Schatten|Kichwa chenye kivuli|Gros titre avec ombre",
+    tp_ref_newpost: "Ruban « Nouveau post »|New post tape|Cinta de nueva publicación|Nastro nuovo post|Fita de nova publicação|Band „Neuer Beitrag“|Utepe wa chapisho jipya|Ruban « Nouveau post »",
+    tp_ref_paper_hole: "Papier percé|Torn paper hole|Papel con agujero|Carta bucata|Papel rasgado com buraco|Papier mit Loch|Karatasi iliyotobolewa|Papier percé",
+    tp_ref_fonts_story: "Liste de polices (story)|Font list (story)|Lista de fuentes (story)|Elenco di font (story)|Lista de fontes (story)|Schriftenliste (Story)|Orodha ya fonti (story)|Liste de polices (story)",
+    tp_ref_signature: "Signature manuscrite|Handwritten signature|Firma manuscrita|Firma scritta a mano|Assinatura manuscrita|Handschriftliche Signatur|Sahihi ya mkono|Signature manuscrite",
     ph_mk_web: "Site web|Website|Sitio web|Sito web|Site|Website|Tovuti|Site web",
     ph_mk_ads: "Publicité en ligne|Online ads|Publicidad en línea|Pubblicità online|Publicidade online|Online-Werbung|Matangazo mtandaoni|Pub na internet",
     ph_mk_vis: "Visibilité en ligne|Online visibility|Visibilidad en línea|Visibilità online|Visibilidade online|Online-Sichtbarkeit|Kuonekana mtandaoni|Komonana na internet",
@@ -5608,6 +6047,8 @@
     s_frames: "Cadres photo prêts|Ready photo frames|Marcos de foto listos|Cornici foto pronte|Molduras prontas|Fertige Fotorahmen|Fremu tayari za picha|Ba cadres ya photo esili",
     e_hint: "Touche un élément pour l'ajouter. Il apparaît au centre de l'aperçu : déplace-le avec le doigt.|Tap an element to add it. It appears in the middle of the preview: drag it with your finger.|Toca un elemento para añadirlo. Aparece en el centro de la vista previa: arrástralo con el dedo.|Tocca un elemento per aggiungerlo. Appare al centro dell'anteprima: trascinalo con il dito.|Toque em um elemento para adicioná-lo. Ele aparece no centro da pré-visualização: arraste-o com o dedo.|Tippe ein Element an, um es hinzuzufügen. Es erscheint in der Mitte der Vorschau: Mit dem Finger verschieben.|Gusa kipengele ili kukiongeza. Kinaonekana katikati ya hakiki: kiburute kwa kidole.|Kota na eloko mpo na kotia yango. Ewuti na katikati ya aperçu : tika yango na mosapi.",
     s_icons: "Icônes|Icons|Iconos|Icone|Ícones|Symbole|Aikoni|Ba icônes",
+    s_titles: "Titres prêts|Ready-made titles|Títulos listos|Titoli pronti|Títulos prontos|Fertige Titel|Vichwa tayari|Ba titre esili",
+    s_titles_note: "Touche un titre pour l’ajouter, puis change seulement le texte et les couleurs.|Tap a title to add it, then change only the text and colours.|Toca un título para añadirlo y cambia solo el texto y los colores.|Tocca un titolo per aggiungerlo, poi cambia solo testo e colori.|Toque num título para o adicionar e mude só o texto e as cores.|Tippe auf einen Titel, um ihn hinzuzufügen, und ändere nur Text und Farben.|Gusa kichwa ili kukiongeza, kisha badilisha maandishi na rangi tu.|Fina titre mpo na kobakisa yango, sima bongola kaka maloba na ba couleur.",
     s_comp: "Composants prêts|Ready components|Componentes listos|Componenti pronti|Componentes prontos|Fertige Bausteine|Vipengele tayari|Ba composants esili",
     ig_contact: "Contact|Contact|Contacto|Contatti|Contato|Kontakt|Mawasiliano|Contact",
     ig_biz: "Commerce|Business|Negocios|Commercio|Negócios|Geschäft|Biashara|Commerce",
@@ -5761,6 +6202,9 @@
     c_mi: "Minimalistes|Minimalist|Minimalistas|Minimaliste|Minimalistas|Minimalistisch|Za kiasi|Minimalistes",
     c_hl: "Titres condensés|Condensed headlines|Titulares condensados|Titoli condensati|Títulos condensados|Schmale Titel|Vichwa nyembamba|Ba titres ya molai",
     c_ft: "Futuristes|Futuristic|Futuristas|Futuristici|Futuristas|Futuristisch|Za siku zijazo|Ya mikolo ekoya",
+    c_sg: "Signatures|Signatures|Firmas|Firme|Assinaturas|Signaturen|Sahihi|Ba signature",
+    c_br: "Pinceau|Brush|Pincel|Pennello|Pincel|Pinsel|Brashi|Pinceau",
+    c_af: "Titres et affiches|Titles & posters|Títulos y carteles|Titoli e poster|Títulos e cartazes|Titel & Plakate|Vichwa na mabango|Ba titre na ba affiche",
     c_hw: "À la main|Handwritten|A mano|A mano libera|À mão|Handschrift|Mwandiko wa mkono|Na loboko",
     c_sm: "Petits textes|Small text|Texto pequeño|Testi piccoli|Texto pequeno|Kleiner Text|Maandishi madogo|Ba texte moke",
     bc_ph: "Photographiques|Photographic|Fotográficos|Fotografici|Fotográficos|Fotografisch|Za picha|Ya bafoto",
@@ -5784,6 +6228,18 @@
     sc_facade: "Façade vitrée|Glass facade|Fachada de cristal|Facciata vetrata|Fachada de vidro|Glasfassade|Ukuta wa kioo|Facade ya talatala",
     sc_flow: "Vagues fluides|Flowing waves|Ondas fluidas|Onde fluide|Ondas fluidas|Fließende Wellen|Mawimbi yanayotiririka|Mbonge ya mayi",
     s_bgcats: "Catégories de fonds|Background categories|Categorías de fondos|Categorie di sfondi|Categorias de fundos|Hintergrund-Kategorien|Aina za mandharinyuma|Bitanga ya fond",
+    hid_off: "Nettoyer cette liste (admin)|Clean up this list (admin)|Limpiar esta lista (admin)|Pulisci questo elenco (admin)|Limpar esta lista (admin)|Diese Liste aufräumen (Admin)|Safisha orodha hii (msimamizi)|Longola lisiti oyo (admin)",
+    hid_on: "Nettoyage activé · toucher pour finir|Cleanup on · tap to finish|Limpieza activa · toca para terminar|Pulizia attiva · tocca per finire|Limpeza ativa · toque para terminar|Aufräumen an · tippen zum Beenden|Usafi umewashwa · gusa kumaliza|Longola ezali · fina mpo na kosila",
+    hid_reset: "Tout remettre|Restore all|Restaurar todo|Ripristina tutto|Repor tudo|Alles zurücksetzen|Rudisha vyote|Zongisa nyonso",
+    hid_reset_q: "Remettre tous les éléments masqués de cette liste pour tous les utilisateurs ?|Restore every hidden item of this list for all users?|¿Restaurar todos los elementos ocultos de esta lista para todos?|Ripristinare per tutti gli elementi nascosti di questo elenco?|Repor para todos os itens ocultos desta lista?|Alle ausgeblendeten Einträge dieser Liste für alle wieder anzeigen?|Kurudisha vitu vyote vilivyofichwa kwa watumiaji wote?|Zongisa biloko nyonso ebombami na lisiti oyo mpo na bato nyonso?",
+    hid_note_tpl: "Mode admin : touche l’œil barré sur un modèle pour le masquer pour tous les utilisateurs. La flèche le remet.|Admin mode: tap the crossed eye on a template to hide it for all users. The arrow brings it back.|Modo admin: toca el ojo tachado en una plantilla para ocultarla a todos. La flecha la restaura.|Modalità admin: tocca l’occhio barrato su un modello per nasconderlo a tutti. La freccia lo ripristina.|Modo admin: toque no olho riscado num modelo para o ocultar a todos. A seta repõe-no.|Admin-Modus: Tippe auf das durchgestrichene Auge, um eine Vorlage für alle auszublenden. Der Pfeil bringt sie zurück.|Hali ya msimamizi: gusa jicho lililokatwa kwenye kiolezo ili kukificha kwa wote. Mshale unakirudisha.|Mode admin : fina liso ekatami na modèle mpo na kobomba yango mpo na bato nyonso. Flèche ezongisi yango.",
+    hid_note_bg: "Mode admin : touche l’œil barré sur un fond pour le masquer pour tous. La flèche le remet.|Admin mode: tap the crossed eye on a background to hide it for everyone. The arrow brings it back.|Modo admin: toca el ojo tachado en un fondo para ocultarlo a todos. La flecha lo restaura.|Modalità admin: tocca l’occhio barrato su uno sfondo per nasconderlo a tutti. La freccia lo ripristina.|Modo admin: toque no olho riscado num fundo para o ocultar a todos. A seta repõe-no.|Admin-Modus: Tippe auf das durchgestrichene Auge, um einen Hintergrund für alle auszublenden. Der Pfeil bringt ihn zurück.|Hali ya msimamizi: gusa jicho lililokatwa kwenye mandharinyuma ili kuificha kwa wote. Mshale unairudisha.|Mode admin : fina liso ekatami na fond mpo na kobomba yango mpo na bato nyonso. Flèche ezongisi yango.",
+    hid_note_font: "Mode admin : touche l’œil barré sur une police pour la masquer pour tous. La flèche la remet.|Admin mode: tap the crossed eye on a font to hide it for everyone. The arrow brings it back.|Modo admin: toca el ojo tachado en una fuente para ocultarla a todos. La flecha la restaura.|Modalità admin: tocca l’occhio barrato su un font per nasconderlo a tutti. La freccia lo ripristina.|Modo admin: toque no olho riscado numa fonte para a ocultar a todos. A seta repõe-a.|Admin-Modus: Tippe auf das durchgestrichene Auge, um eine Schrift für alle auszublenden. Der Pfeil bringt sie zurück.|Hali ya msimamizi: gusa jicho lililokatwa kwenye fonti ili kuificha kwa wote. Mshale unairudisha.|Mode admin : fina liso ekatami na police mpo na kobomba yango mpo na bato nyonso. Flèche ezongisi yango.",
+    hid_cnt: "{0} masqué(s) en tout.|{0} hidden in total.|{0} oculto(s) en total.|{0} nascosti in tutto.|{0} oculto(s) no total.|Insgesamt {0} ausgeblendet.|{0} vimefichwa kwa jumla.|{0} ebombami nyonso.",
+    hid_hide: "Masquer pour tous|Hide for everyone|Ocultar para todos|Nascondi a tutti|Ocultar para todos|Für alle ausblenden|Ficha kwa wote|Bomba mpo na bato nyonso",
+    hid_back: "Remettre|Restore|Restaurar|Ripristina|Repor|Wiederherstellen|Rudisha|Zongisa",
+    hid_done: "Masqué pour tous les utilisateurs.|Hidden for all users.|Oculto para todos los usuarios.|Nascosto a tutti gli utenti.|Oculto para todos os utilizadores.|Für alle Nutzer ausgeblendet.|Kimefichwa kwa watumiaji wote.|Ebombami mpo na bato nyonso.",
+    hid_undone: "Remis en place pour tous.|Restored for everyone.|Restaurado para todos.|Ripristinato per tutti.|Reposto para todos.|Für alle wiederhergestellt.|Kimerudishwa kwa wote.|Ezongisami mpo na bato nyonso.",
     bg_cnt: "{0} fonds|{0} backgrounds|{0} fondos|{0} sfondi|{0} fundos|{0} Hintergründe|Mandharinyuma {0}|Fond {0}",
     s_custom_bg: "Personnaliser le fond|Customize the background|Personalizar el fondo|Personalizza lo sfondo|Personalizar o fundo|Hintergrund anpassen|Badilisha mandharinyuma|Bongola fond",
     bg_ph_note: "Les photos ne sont pas fournies par l’application : importez la vôtre ou cherchez une photo libre de droits ci-dessous. Les fonds ci-dessus sont des ambiances dessinées par l’application.|Photos are not bundled with the app: import your own or search a free photo below. The backgrounds above are moods drawn by the app.|Las fotos no vienen con la aplicación: importa la tuya o busca una foto libre abajo. Los fondos de arriba son ambientes dibujados por la aplicación.|Le foto non sono incluse nell’app: importa la tua o cerca una foto libera qui sotto. Gli sfondi sopra sono atmosfere disegnate dall’app.|As fotos não vêm com o aplicativo: importe a sua ou procure uma foto livre abaixo. Os fundos acima são ambientes desenhados pelo aplicativo.|Fotos sind nicht in der App enthalten: Importiere dein eigenes oder suche unten ein freies Foto. Die Hintergründe oben sind von der App gezeichnete Stimmungen.|Picha hazijumuishwi kwenye programu: leta yako au tafuta picha huru hapa chini. Mandharinyuma ya juu ni mandhari zilizochorwa na programu.|Bafoto ezali na application te: kotisa ya yo to luka foto ya ofele awa na nse. Bafond ya likolo ezali bilili ya application.",
@@ -5989,7 +6445,7 @@
   var api = {
     mountStudio: mountStudio,
     mountBio: mountBio,
-    _t: { snapOf: snapOf, fromSnap: fromSnap, pagesClean: pagesClean, pageObj: pageObj, zipStore: zipStore, pdfFromJpegs: pdfFromJpegs, crc32: crc32, DICT: DICT, MISSING: MISSING, LANGS: LANGS, FONTS: FONTS, PRESETS: PRESETS, FORMATS: FORMATS, TPLS: TPLS, PATS: PATS, TEXS: TEXS, FXS: FXS, DECS: DECS, drawBg: drawBg, drawText: drawText, newText: newText, newShape: newShape, newIcon: newIcon, newImg: newImg, newDraw: newDraw, drawEl: drawEl, drawScene: drawScene, ICON_LIB: ICON_LIB, ICON_GROUPS: ICON_GROUPS, SHAPE_KINDS: SHAPE_KINDS, IMG_PRESETS: IMG_PRESETS, MASK_KINDS: MASK_KINDS, applyAdjust: applyAdjust, bgClean: bgClean, TPL_META: TPL_META, TPL_CATS: TPL_CATS, SCENES: SCENES, PALS: PALS, BGLIB: BGLIB, BGCATS: BGCATS, buildTpl: buildTpl, FM: FM, NT: NT, PRESET_N: PRESETS.length, tr: tr, setLang: function (l) { ctx.lang = l; }, setEdit: function (v) { EDIT = v; } }
+    _t: { snapOf: snapOf, fromSnap: fromSnap, pagesClean: pagesClean, pageObj: pageObj, zipStore: zipStore, pdfFromJpegs: pdfFromJpegs, crc32: crc32, DICT: DICT, MISSING: MISSING, LANGS: LANGS, FONTS: FONTS, PRESETS: PRESETS, FORMATS: FORMATS, TPLS: TPLS, PATS: PATS, TEXS: TEXS, FXS: FXS, DECS: DECS, drawBg: drawBg, drawText: drawText, newText: newText, newShape: newShape, newIcon: newIcon, newImg: newImg, newDraw: newDraw, drawEl: drawEl, drawScene: drawScene, ICON_LIB: ICON_LIB, ICON_GROUPS: ICON_GROUPS, SHAPE_KINDS: SHAPE_KINDS, IMG_PRESETS: IMG_PRESETS, MASK_KINDS: MASK_KINDS, applyAdjust: applyAdjust, bgClean: bgClean, TPL_META: TPL_META, TPL_CATS: TPL_CATS, SCENES: SCENES, PALS: PALS, BGLIB: BGLIB, BGCATS: BGCATS, buildTpl: buildTpl, FM: FM, NT: NT, TT: TT, TT_IDS: TT_IDS, buildTitle: buildTitle, loadFonts: loadFonts, PRESET_N: PRESETS.length, tr: tr, setLang: function (l) { ctx.lang = l; }, setEdit: function (v) { EDIT = v; } }
   };
   root.CNDesign = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
