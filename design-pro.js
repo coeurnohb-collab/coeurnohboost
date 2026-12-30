@@ -3517,7 +3517,10 @@
       '.ds-top{position:sticky;top:0;z-index:4;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:6px;margin:0 0 10px;box-shadow:0 6px 10px -8px rgba(20,38,63,.35)}' +
       '.ds-top .ds-bar{flex-wrap:nowrap;overflow-x:auto;margin:0 0 6px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ds-top .ds-bar::-webkit-scrollbar{display:none}' +
       '.ds-ib.ic{padding:0;width:38px;justify-content:center;flex:none}.ds-ib.ic svg{width:18px;height:18px}.ds-bar .ds-ib{flex:none}' +
-      '.ds-sep{width:1px;background:var(--line);margin:4px 3px;flex:none}.ds-zl{font-size:.72rem;font-weight:800;min-width:42px;text-align:center;align-self:center;color:#28374f;flex:none;font-variant-numeric:tabular-nums}' +
+      '.ds-sep{width:1px;background:var(--line);margin:4px 3px;flex:none}.ds-zl{font-size:.72rem;font-weight:800;min-width:48px;min-height:38px;text-align:center;align-self:center;color:#28374f;flex:none;font-variant-numeric:tabular-nums;background:none;border:1px solid transparent;border-radius:10px;padding:0 4px;cursor:pointer}.ds-zl:active{background:#e8edf4}' +
+      '.ds-top.ds-full{position:fixed;left:0;right:0;top:0;height:var(--ds-fh,100vh);z-index:10000;margin:0;border:0;border-radius:0;padding:8px;display:flex;flex-direction:column;box-shadow:none;background:var(--white)}' +
+      '.ds-top.ds-full .ds-stage{flex:1;min-height:0;display:flex}.ds-top.ds-full .ds-vp{flex:1;max-height:none;min-height:0;width:100%}.ds-top.ds-full .ds-vp canvas{margin:auto}.ds-top.ds-full .ds-vp.fit canvas{max-height:calc(var(--ds-fh,100vh) - 138px);max-width:100%}' +
+      '.ds-top.ds-full .ds-qt{margin-top:8px}html.ds-fullpage,html.ds-fullpage body{overflow:hidden}' +
       '.ds-top .ds-stage{position:static;box-shadow:none;border:0;border-radius:0;padding:0;margin:0;background:none;display:block}' +
       '.ds-vp{overflow:auto;max-height:34vh;display:flex;border-radius:8px;background:#e8edf4;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}' +
       '.ds-vp canvas{margin:0 auto;flex:none}.ds-stage canvas{max-height:none}.ds-vp.fit canvas{max-width:100%;max-height:34vh}' +
@@ -3556,7 +3559,7 @@
     pages: '<rect x="8" y="3" width="12" height="15" rx="2"/><path d="M4 7v12a2 2 0 002 2h11"/>', plus: '<path d="M12 5v14M5 12h14"/>', text: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
     shape: '<rect x="4" y="4" width="10" height="10" rx="1"/><circle cx="15" cy="15" r="5"/>', folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
     save: '<path d="M5 3h11l4 4v13a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>', grid: '<path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>',
-    zoomin: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/>', zoomout: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8 11h6"/>', fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    zoomin: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/>', zoomout: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8 11h6"/>', fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', full: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>', unfull: '<path d="M20 10h-6V4M4 14h6v6M14 10l7-7M3 21l7-7"/>',
     hand: '<path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10.5V4.5a1.5 1.5 0 013 0V11M14 11V6.5a1.5 1.5 0 013 0v7c0 4-2.5 6.5-6 6.5-2.6 0-4-1.2-5.3-3.2L4 13.5a1.5 1.5 0 012.5-1.5L8 14"/>', magnet: '<path d="M5 3v8a7 7 0 0014 0V3h-4v8a3 3 0 01-6 0V3z"/><path d="M5 7h4M15 7h4"/>',
     ruler: '<rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>', layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>', wand: '<path d="M5 19L16 8M14 4l1 2.5 2.5 1-2.5 1L14 11l-1-2.5-2.5-1 2.5-1zM19 13l.6 1.4L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6z"/>',
     brush: '<path d="M4 20c2.5 0 4-1 4-3a2.5 2.5 0 00-2.5-2.5C3.5 14.5 3 17 4 20zM8.5 15.5L19 5l1.5 1.5L10 17z"/>', eraser: '<path d="M4 16l8-8 6 6-5 5H8zM11 19h9"/>', pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
@@ -3902,7 +3905,7 @@
     var acts = '<div class="ds-bar">' + [['front', 'up'], ['back', 'down'], ['dup', 'copy'], ['lock', el.lock ? 'lock' : 'unlock'], ['del', 'trash']].map(function (a) { return '<button type="button" class="ds-ib' + (a[0] === 'lock' && el.lock ? ' on' : '') + '" data-act="' + a[0] + '">' + ic(a[1]) + esc(tr('l_' + a[0])) + '</button>'; }).join('') + '</div>';
     var posCard = '<div class="tb-card"><h4>' + esc(tr('s_pos')) + '</h4>' + pos + common + '</div>';
     if (el.t === 'text') {
-      out += '<div class="mp-field"><label for="ds-txt">' + esc(tr('s_text')) + '</label><textarea id="ds-txt" class="text-input" rows="3" maxlength="600" data-ktxt>' + esc(el.txt) + '</textarea></div>' +
+      out += '<div class="mp-field"><label for="ds-txt">' + esc(tr('s_text')) + '</label><textarea id="ds-txt" class="text-input" rows="3" maxlength="600" data-ktxt data-eid="' + esc(el.id) + '">' + esc(el.txt) + '</textarea></div>' +
         '<div class="tb-card"><h4>' + esc(tr('s_font')) + '</h4>' + fontPickerHtml(el, cat) +
         '<div class="tb-seg sm">' + [['b', 's_bold'], ['i', 's_italic'], ['ul', 's_under'], ['up', 's_upper'], ['vert', 's_vert']].map(function (t) { return '<button type="button" data-tg="' + t[0] + '" class="' + (el[t[0]] ? 'on' : '') + '" aria-pressed="' + !!el[t[0]] + '">' + esc(tr(t[1])) + '</button>'; }).join('') + '</div>' +
         slider('sz', 's_size', 1, 60, 0.5, el.sz) + '<div class="mp-field"><label>' + esc(tr('s_align')) + '</label>' + seg(['l', 'c', 'r'], el.al, 'data-ks="al" data-v', function (v) { return tr('a_' + v); }) + '</div>' +
@@ -4016,7 +4019,7 @@
     var S, imgs = {}, srcs = {}, bgImgVer = 0, sel = null, tab = simple ? 'set' : 'tpl', cat = 'se', ideaCat = 'mot', bgCat = 'gr', hist = [], hpos = -1, guides = [], bgCv = null, bgKey = '', raf = 0, saveT = 0, drag = null, touched = false, curPrj = '', projName = '';
     var mc = mkCanvas(2, 2).getContext('2d'), cv, panel, bar, panelDirty = false, W0 = 1080, H0 = 1080;
     var ph = { mode: 'bg', q: '', list: [], msg: '', busy: false };
-    var zoom = 1, handMode = false, snapOn = true, rulOn = false, tool = 'sel', brush = { c: '#e63946', w: 14, o: 100, k: 'brush' }, penPts = [], msel = [], ptrs = {}, pinch = null, wandTol = 30, renId = '', elsSub = 'add', icoGroup = 'contact', penClose = true, vp = null;
+    var zoom = 1, fullOn = false, handMode = false, snapOn = true, rulOn = false, tool = 'sel', brush = { c: '#e63946', w: 14, o: 100, k: 'brush' }, penPts = [], msel = [], ptrs = {}, pinch = null, wandTol = 30, renId = '', elsSub = 'add', icoGroup = 'contact', penClose = true, vp = null;
     var tplCat = 'all', off = { st: 'idle', list: [], admin: false }, curTpl = '', qual = 2, tplTitle = '', tplCatSel = 'pub', admBusy = false, admList = null, admCats = [], admPrem = false, admPrice = '', admDesc = '', admCatNew = '', admPrev = null, admMode = 'draw', admSyncCat = false, dlg = null;
     function newScene() {
       var t = simple ? { fm: 'ig_sq', bgi: 12, dc: 'none', dcc: '', els: [newText({ txt: tr('ph_bio'), f: 'lora', b: true, sz: 7.5, col: '#ffffff', y: 0.5, w: 0.82 })] } : buildTpl('hi');
@@ -4857,6 +4860,27 @@
       var on = { hand: handMode || tool === 'hand', snap: snapOn, grid: S.grid !== 'none', rul: rulOn };
       Object.keys(on).forEach(function (k) { var b = q(bar, '[data-bar="' + k + '"]'); if (b) { b.classList.toggle('on', !!on[k]); b.setAttribute('aria-pressed', on[k] ? 'true' : 'false'); } });
       var zl = q(host, '[data-zl]'); if (zl) zl.textContent = Math.round(zoom * 100) + '%';
+      var fb = q(bar, '[data-bar="full"]'); if (fb) { fb.innerHTML = ic(fullOn ? 'unfull' : 'full'); fb.classList.toggle('on', fullOn); fb.setAttribute('aria-pressed', fullOn ? 'true' : 'false'); fb.title = fb.getAttribute('aria-label') + ''; }
+    }
+    /* Espace de travail agrandi : l'aperçu prend tout l'écran (barre d'outils + zone de texte restent), même quand le clavier est ouvert. */
+    var ZMAX = 8, ZPRE = [1, 1.5, 2, 3, 4, 6, 8], vvBound = false;
+    function fitFull() {
+      var top = q(host, '.ds-top'); if (!top) return;
+      if (!fullOn) { top.style.removeProperty('--ds-fh'); top.style.removeProperty('top'); top.style.removeProperty('height'); return; }
+      var vv = typeof window !== 'undefined' && window.visualViewport, h = vv ? vv.height : window.innerHeight;
+      top.style.setProperty('--ds-fh', Math.round(h) + 'px'); top.style.height = Math.round(h) + 'px'; top.style.top = Math.round(vv ? vv.offsetTop : 0) + 'px';
+    }
+    function setFull(on) {
+      fullOn = !!on; var top = q(host, '.ds-top'); if (!top) return;
+      top.classList.toggle('ds-full', fullOn); if (typeof document !== 'undefined' && document.documentElement) document.documentElement.classList.toggle('ds-fullpage', fullOn);
+      if (!vvBound && typeof window !== 'undefined') {
+        vvBound = true;
+        var onVv = function () { if (!host.isConnected) { if (document.documentElement) document.documentElement.classList.remove('ds-fullpage'); if (window.visualViewport) { window.visualViewport.removeEventListener('resize', onVv); window.visualViewport.removeEventListener('scroll', onVv); } window.removeEventListener('resize', onVv); return; } if (fullOn) { fitFull(); applyZoom(true); } };
+        if (window.visualViewport) { window.visualViewport.addEventListener('resize', onVv); window.visualViewport.addEventListener('scroll', onVv); }
+        window.addEventListener('resize', onVv);
+      }
+      fitFull(); updToggles(); if (fullOn) { try { top.scrollIntoView({ block: 'start' }); } catch (e) { /* ignore */ } } applyZoom(true);
+      ctx.toast(tr(fullOn ? 'm_full_on' : 'm_full_off'));
     }
     function applyZoom(keepCentre) {
       if (!vp || !cv) return;
@@ -4871,21 +4895,25 @@
     }
     function barAct(a) {
       if (a === 'pgs') { tab = 'pgs'; renderPanel(); return; }
-      if (a === 'zin') { zoom = clamp(zoom * 1.3, 1, 6); applyZoom(true); }
-      else if (a === 'zout') { zoom = clamp(zoom / 1.3, 1, 6); applyZoom(true); }
+      if (a === 'zin') { zoom = clamp(zoom * 1.25, 1, ZMAX); applyZoom(true); }
+      else if (a === 'zout') { zoom = clamp(zoom / 1.25, 1, ZMAX); applyZoom(true); }
       else if (a === 'zfit') { zoom = 1; applyZoom(); }
+      else if (a === 'zlab') { var zi = ZPRE.indexOf(zoom); zoom = ZPRE[(zi < 0 ? ZPRE.filter(function (v) { return v <= zoom + 0.001; }).length : zi + 1) % ZPRE.length]; applyZoom(true); }
+      else if (a === 'full') { setFull(!fullOn); }
       else if (a === 'hand') { handMode = !handMode; if (handMode && tool !== 'sel') setTool('sel'); updToggles(); setHint(handMode ? 'h_hand' : ''); }
       else if (a === 'snap') { snapOn = !snapOn; updToggles(); ctx.toast(tr(snapOn ? 'm_snap_on' : 'm_snap_off')); }
       else if (a === 'grid') { S.grid = S.grid === 'none' ? 'thirds' : S.grid === 'thirds' ? 'grid' : 'none'; updToggles(); redraw(); }
       else if (a === 'rul') { rulOn = !rulOn; updToggles(); redraw(); }
     }
     /* ---- zone de texte toujours visible sous l'aperçu */
-    var qt = null, qtx = null, qtc = null;
+    var qt = null, qtx = null, qtc = null, qtId = null;   // qtId : l'élément auquel la zone de texte du bas est liée
     function fitQt() { if (!qtx) return; qtx.style.height = '38px'; qtx.style.height = Math.min(84, Math.max(38, qtx.scrollHeight)) + 'px'; }
     function updQt() {
       if (!qt) return; var el = selEl(), show = !!(el && el.t === 'text' && tool === 'sel');
-      qt.hidden = !show; if (!show) return;
-      if (document.activeElement !== qtx) qtx.value = el.txt;
+      qt.hidden = !show; if (!show) { qtId = null; return; }
+      /* Si la sélection a changé, la zone reprend TOUJOURS le texte du nouvel élément, même quand le clavier est ouvert
+         (avant : elle gardait l'ancien texte et l'écrivait sur l'élément sélectionné). */
+      if (qtId !== el.id || document.activeElement !== qtx) { qtx.value = el.txt; qtId = el.id; }
       qtc.value = hexOk(el.col, '#ffffff'); fitQt();
     }
     function focusQt() { if (qt && !qt.hidden) { try { qtx.focus(); qtx.setSelectionRange(qtx.value.length, qtx.value.length); } catch (e) { /* ignore */ } } }
@@ -4915,11 +4943,16 @@
       if (rulOn) drawRulers(c, w, h, k);
     }
     function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; }
+    /* Toucher précis : on cherche d'abord l'élément réellement sous le doigt (marge de 3 px), seulement ensuite avec une marge de confort de 14 px,
+       pour qu'un élément du dessus ne « vole » plus le toucher destiné à l'élément qui est dessous. */
     function hit(p) {
-      for (var i = S.els.length - 1; i >= 0; i--) {
-        var el = S.els[i]; if (el.hide || el.t === 'draw') continue;
-        var g = geo(el), a = rotPt(p.x - g.cx, p.y - g.cy, -g.rot), pad = 14 * kk();
-        if (Math.abs(a.x) <= g.w / 2 + pad && Math.abs(a.y) <= g.h / 2 + pad) return el;
+      var pads = [3 * kk(), 14 * kk()], k, i;
+      for (k = 0; k < pads.length; k++) {
+        for (i = S.els.length - 1; i >= 0; i--) {
+          var el = S.els[i]; if (el.hide || el.t === 'draw') continue;
+          var g = geo(el), a = rotPt(p.x - g.cx, p.y - g.cy, -g.rot);
+          if (Math.abs(a.x) <= g.w / 2 + pads[k] && Math.abs(a.y) <= g.h / 2 + pads[k]) return el;
+        }
       }
       return null;
     }
@@ -5098,7 +5131,7 @@
     function pMove(e) {
       if (ptrs[e.pointerId]) { ptrs[e.pointerId].x = e.clientX; ptrs[e.pointerId].y = e.clientY; }
       var ids = Object.keys(ptrs);
-      if (pinch && ids.length >= 2) { e.preventDefault(); var a = ptrs[ids[0]], b = ptrs[ids[1]]; zoom = clamp(pinch.z0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d0, 1, 6); applyZoom(true); return; }
+      if (pinch && ids.length >= 2) { e.preventDefault(); var a = ptrs[ids[0]], b = ptrs[ids[1]]; zoom = clamp(pinch.z0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d0, 1, ZMAX); applyZoom(true); return; }
       if (pinch) return;
       onMove(e);
     }
@@ -5118,7 +5151,11 @@
         return;
       }
       if (t.id === 'ds-at') { tplTitle = t.value; return; }
-      if (t.hasAttribute && t.hasAttribute('data-ktxt') && el) { el.txt = t.value; redraw(); return; }
+      if (t.hasAttribute && t.hasAttribute('data-ktxt')) {   // on écrit toujours dans l'élément auquel ce champ appartient, jamais dans « celui qui est sélectionné »
+        var te = t.getAttribute('data-eid') ? getEl(t.getAttribute('data-eid')) : el;
+        if (te && te.t === 'text') { te.txt = t.value; if (qtx && qtId === te.id && document.activeElement !== qtx) qtx.value = te.txt; redraw(); }
+        return;
+      }
       if (k) {
         var sc = +t.getAttribute('data-sc') || 1, v = +t.value / sc, lab = q(host, '[data-vl="' + k + '"]');
         if (lab) lab.textContent = (Math.round(+t.value * 10) / 10) + (t.getAttribute('data-unit') || '');
@@ -5293,7 +5330,7 @@
     function ib(act, icn, lab, extra) { return '<button type="button" class="ds-ib ic" data-bar="' + act + '" title="' + esc(tr(lab)) + '" aria-label="' + esc(tr(lab)) + '"' + (extra || '') + '>' + ic(icn) + '</button>'; }
     host.innerHTML =
       '<div class="ds-wrap"><div class="ds-top"><div class="ds-bar" data-bar-row>' + ib('undo', 'undo', 'b_undo', ' disabled') + ib('redo', 'redo', 'b_redo', ' disabled') + '<i class="ds-sep"></i>' +
-      ib('zout', 'zoomout', 'b_zout') + '<span class="ds-zl" data-zl>100%</span>' + ib('zin', 'zoomin', 'b_zin') + ib('zfit', 'fit', 'b_zfit') + '<i class="ds-sep"></i>' +
+      ib('zout', 'zoomout', 'b_zout') + '<button type="button" class="ds-zl" data-bar="zlab" data-zl title="' + esc(tr('b_zpre')) + '" aria-label="' + esc(tr('b_zpre')) + '">100%</button>' + ib('zin', 'zoomin', 'b_zin') + ib('zfit', 'fit', 'b_zfit') + ib('full', 'full', 'b_full') + '<i class="ds-sep"></i>' +
       ib('hand', 'hand', 'b_hand') + ib('snap', 'magnet', 'b_snap') + ib('grid', 'grid2', 'b_grid') + ib('rul', 'ruler', 'b_rul') + '<i class="ds-sep"></i>' + (simple ? '' : '<button type="button" class="ds-ib" data-bar="pgs" title="' + esc(tr('t_pgs')) + '" aria-label="' + esc(tr('t_pgs')) + '">' + ic('pages') + '<span data-pgl>1/1</span></button><i class="ds-sep"></i>') +
       '<button type="button" class="ds-ib" data-bar="new">' + ic('plus') + esc(tr('b_new')) + '</button></div>' +
       '<div class="ds-stage"><div class="ds-vp fit"><canvas id="ds-cv" role="img" aria-label="' + esc(tr('s_preview')) + '"></canvas></div></div>' +
@@ -5320,6 +5357,7 @@
       if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', place);
       if (typeof setTimeout === 'function') setTimeout(place, 250);
     })();
+    vp.addEventListener('wheel', function (e) { if (!(e.ctrlKey || e.altKey || e.metaKey)) return; e.preventDefault(); zoom = clamp(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), 1, ZMAX); applyZoom(true); }, { passive: false });
     /* glisser-déposer des calques */
     var ldrag = null;
     function layRowAt(x, y) { var n = document.elementFromPoint(x, y), r = n && n.closest ? n.closest('.ds-lay') : null; return r && panel.contains(r) ? r : null; }
@@ -5346,6 +5384,7 @@
     panel.addEventListener('focusout', function (e) { if (e.target && e.target.classList && e.target.classList.contains('rn')) setTimeout(function () { if (renId && host.isConnected) { renId = ''; renderPanel(); } }, 0); });
     /* clavier (ordinateur) : suppr., flèches, annuler/rétablir, dupliquer */
     cv.setAttribute('tabindex', '0');
+    host.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fullOn) { e.preventDefault(); setFull(false); } });
     cv.addEventListener('keydown', function (e) {
       var el = selEl(), mod = e.ctrlKey || e.metaKey, k = e.key;
       if (mod && (k === 'z' || k === 'Z')) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
@@ -5357,7 +5396,10 @@
     });
     cv.addEventListener('pointerdown', pDown); cv.addEventListener('pointermove', pMove); cv.addEventListener('pointerup', pUp); cv.addEventListener('pointercancel', pUp);
     qt = q(host, '.ds-qt'); qtx = q(host, '#ds-qtx'); qtc = q(host, '[data-qt="col"]');
-    qtx.addEventListener('input', function () { var el = selEl(); if (!el || el.t !== 'text') return; el.txt = qtx.value; fitQt(); var pt2 = q(panel, '#ds-txt'); if (pt2) pt2.value = qtx.value; redraw(); });
+    qtx.addEventListener('input', function () {
+      var el = selEl(); if (!el || el.t !== 'text') { updQt(); return; }
+      if (qtId !== el.id) { qtx.value = el.txt; qtId = el.id; fitQt(); return; }   // la sélection a changé entre-temps : on ne touche à aucun texte
+      el.txt = qtx.value; fitQt(); var pt2 = q(panel, '#ds-txt'); if (pt2 && pt2.getAttribute('data-eid') === el.id) pt2.value = qtx.value; redraw(); });
     qtx.addEventListener('change', function () { push(); });
     qtc.addEventListener('input', function () { var el = selEl(); if (!el || el.t !== 'text') return; el.col = qtc.value; redraw(); });
     qtc.addEventListener('change', function () { push(); if (tab === 'set') renderPanel(); });
@@ -6020,6 +6062,10 @@
     t_lay: "Calques|Layers|Capas|Livelli|Camadas|Ebenen|Tabaka|Ba calques",
     b_zout: "Dézoomer|Zoom out|Alejar|Riduci|Reduzir|Verkleinern|Punguza|Kokitisa",
     b_zin: "Zoomer|Zoom in|Acercar|Ingrandisci|Ampliar|Vergrößern|Kuza|Kobakisa",
+    b_full: "Plein écran (grand espace de travail)|Full screen (large workspace)|Pantalla completa (espacio grande)|Schermo intero (area di lavoro grande)|Tela cheia (área de trabalho grande)|Vollbild (großer Arbeitsbereich)|Skrini nzima (nafasi kubwa ya kazi)|Ecran mobimba (esika monene ya mosala)",
+    b_zpre: "Niveaux de zoom (touche pour changer)|Zoom levels (tap to change)|Niveles de zoom (toca para cambiar)|Livelli di zoom (tocca per cambiare)|Níveis de zoom (toque para mudar)|Zoomstufen (tippen zum Wechseln)|Viwango vya kukuza (gusa kubadilisha)|Mitéya ya zoom (kanga mpo na kobongola)",
+    m_full_on: "Plein écran : touche l'icône à nouveau pour revenir|Full screen: tap the icon again to go back|Pantalla completa: toca el icono otra vez para volver|Schermo intero: tocca di nuovo l'icona per tornare|Tela cheia: toque no ícone de novo para voltar|Vollbild: Symbol erneut antippen zum Zurückkehren|Skrini nzima: gusa ikoni tena kurudi|Ecran mobimba: kanga elilingi lisusu mpo na kozonga",
+    m_full_off: "Retour à l'affichage normal|Back to normal view|Vuelta a la vista normal|Ritorno alla vista normale|De volta à vista normal|Zurück zur normalen Ansicht|Rudi kwenye mwonekano wa kawaida|Kozonga na lolenge ya kala",
     b_zfit: "Ajuster à l'écran|Fit to screen|Ajustar a la pantalla|Adatta allo schermo|Ajustar à tela|An Bildschirm anpassen|Rekebisha skrini|Kokokisa na ecran",
     b_hand: "Main : déplacer la vue|Hand: move the view|Mano: mover la vista|Mano: sposta la vista|Mão: mover a vista|Hand: Ansicht verschieben|Mkono: sogeza mwonekano|Loboko : kokende na vue",
     b_snap: "Aimantation|Snapping|Imán|Aggancio|Ímã|Einrasten|Mvuto|Aimantation",

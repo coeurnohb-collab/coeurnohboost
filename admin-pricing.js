@@ -39,6 +39,8 @@
     if ((m = /^pricing\/(.+)$/.exec(a[0])) && a[1] === 'services' && a[3] === 'price') return 'Prix de vente · ' + m[1] + ' · ' + a[2] + ' · ' + (QN[a[4]] || a[4]);
     if ((m = /^service_map\/(.+)$/.exec(a[0]))) return 'ID fournisseur · ' + m[1] + ' · ' + a.slice(1).join(' · ');
     if ((m = /^bundle_pricing\/(.+)$/.exec(a[0]))) return 'Package · ' + m[1] + ' · ' + a.slice(1).join(' · ');
+    if ((m = /^service_costs\/(.+)$/.exec(a[0]))) return 'Coût de référence · ' + m[1] + ' · ' + a.slice(1).join(' · ');
+    if (a[0] === 'app_config/service_manager') return 'Réglages Services & marges · ' + a.slice(1).join(' · ');
     if ((m = /^app_config\/(academy_ai|mockup_ai)$/.exec(a[0]))) return (m[1] === 'academy_ai' ? 'Académie' : 'Maquettes IA') + ' · ' + a.slice(1).join(' · ');
     return p;
   }
@@ -62,7 +64,9 @@
       }).join('');
       return '<div class="admin-row" style="margin-bottom:10px"><div class="admin-row-title">' + esc(r.label) + ' <span class="muted small">(' + nf(r.min, 0) + ' à ' + nf(r.max, 0) + ')</span>' + (r.sharedId ? ' <span class="tm-chip">même ID pour les 3 qualités</span>' : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' + cols + '</div></div>';
     }).join('');
-    return chips + rows + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px"><button type="button" class="btn btn-outline btn-sm" data-px-go="pricing">Modifier les prix de vente</button><button type="button" class="btn btn-outline btn-sm" data-px-go="svcmap">Modifier les ID fournisseur</button></div>' +
+    var pname = (d.platforms.filter(function (p) { return p.id === d.platform; })[0] || { name: d.platform }).name;
+    var brand = window.CNBrand ? window.CNBrand.header(d.platform, pname + ' — tarifs, ID et marges', 'Vue d’ensemble ; la gestion service par service est dans « Services & marges »') : '';
+    return chips + brand + rows + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px"><button type="button" class="btn btn-primary btn-sm" data-px-svc="' + esc(d.platform) + '">Gérer service par service</button><button type="button" class="btn btn-outline btn-sm" data-px-go="pricing">Modifier les prix de vente</button><button type="button" class="btn btn-outline btn-sm" data-px-go="svcmap">Modifier les ID fournisseur</button></div>' +
       '<p class="muted small">Coût et marge : calculés sur les commandes des ' + d.observed.days + ' derniers jours payées au fournisseur en dollars (' + d.observed.ordersRead + ' commandes lues' + (d.observed.truncated ? ', lecture limitée aux plus récentes' : '') + '). Sans commande réelle, aucune marge n’est affichée.</p>';
   }
   function othersHtml(d) {
@@ -125,6 +129,7 @@
     var box = document.getElementById('admin-pricing-center'); if (!box || !box.contains(t)) return;
     var b;
     if ((b = t.closest('[data-px-platform]'))) { S.platform = b.getAttribute('data-px-platform'); loadOverview(S.platform); return; }
+    if ((b = t.closest('[data-px-svc]'))) { if (window.svOpen) window.svOpen(b.getAttribute('data-px-svc')); else if (window.showAdminTab) window.showAdminTab('services'); return; }
     if ((b = t.closest('[data-px-go]'))) {
       var g = b.getAttribute('data-px-go');
       if (g === 'svcmap') { var el = document.getElementById('service-map-editor'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }

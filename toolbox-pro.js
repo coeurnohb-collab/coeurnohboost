@@ -2501,7 +2501,7 @@
   };
 
   /* ---------------------------------------------------------------- studio de design (fichier chargé à la demande) */
-  var DESIGN_SRC = 'design-pro.js?v=20261228';
+  var DESIGN_SRC = 'design-pro.js?v=20261230';
   function loadDesign() { return ensureScript(DESIGN_SRC, function () { return !!(root.CNDesign && root.CNDesign.mountStudio); }); }
   function openDesign(body, kind, fallback) {
     var withToggle = kind === 'bio';

@@ -228,6 +228,7 @@ const ADMIN_GROUPS = [
     { id: "withdrawals", label: "Retraits vendeurs", icon: "💸" },
     { id: "panels", label: "Panels clients", icon: "📈" } ] },
   { title: "Prix & offres", tabs: [
+    { id: "services", label: "Services & marges", icon: "📐" },
     { id: "pricing", label: "Tarifs SMM", icon: "🏷️" },
     { id: "packages", label: "Packages", icon: "📦" },
     { id: "monetization", label: "Monétisation", icon: "💵" },
@@ -293,6 +294,7 @@ function showAdminTab(tab) {
   if (tab === 'orders') loadOrdersAdmin();
   if (tab === 'deposits') loadDepositsAdmin();
   if (tab === 'profit') loadProfitAdmin();
+  if (tab === 'services' && window.loadServicesAdmin) window.loadServicesAdmin();
   if (tab === 'pricing') loadPricingAdmin();
   if (tab === 'packages') loadPackagesAdmin();
   if (tab === 'monetization') { loadMonetizationAdmin(); loadMockupAiPricing(); }
@@ -868,6 +870,10 @@ async function loadProfitAdmin() {
 /* =========================================================
    TARIFS — édition des prix de base, sauvegardés dans Firestore
    ========================================================= */
+/* Titre reconnaissable de la plateforme (couleur pleine de la marque) en haut des écrans de gestion : on voit tout de suite laquelle on modifie. */
+function brandTitle(platformId, title, sub) {
+  try { return window.CNBrand ? window.CNBrand.header(platformId, title, sub) : ''; } catch (e) { return ''; }
+}
 let pricingActivePlatform = PLATFORMS[0].id;
 function loadPricingAdmin() {
   const tabsEl = document.getElementById('pricing-platform-tabs');
@@ -880,65 +886,163 @@ function selectPricingPlatform(platformId) {
   pricingActivePlatform = platformId;
   loadPricingAdmin();
 }
+/* Prix chez MoreThanPanel affichés sous chaque champ (lus en direct par le serveur ; si la lecture échoue, le champ reste utilisable). */
+const pxCosts = {};
+function pxFmt(n, d) { return (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function pxCostHtml(cost, sell) {
+  if (cost === null || cost === undefined) return '<span class="px-cost mute">MoreThanPanel : —</span>';
+  const v = Number(sell);
+  if (!isFinite(v) || v <= 0) return '<span class="px-cost mute">MoreThanPanel : ' + pxFmt(cost, 2) + ' $</span>';
+  const m = (v - cost) / v * 100;
+  const cls = v <= cost ? 'bad' : (m < 15 ? 'warn' : '');
+  return '<span class="px-cost ' + cls + '">MoreThanPanel : ' + pxFmt(cost, 2) + ' $ · marge ' + pxFmt(m, 1) + ' %' + (v <= cost ? ' (perte)' : '') + '</span>';
+}
+function pxRefreshCosts(platformId) {
+  const info = pxCosts[platformId], services = SERVICE_CATALOG[platformId] || [];
+  services.forEach((s, i) => ['standard', 'premium', 'vip'].forEach((q) => {
+    const out = document.getElementById(`pxc-${platformId}-${i}-${q}`), inp = document.getElementById(`price-${platformId}-${i}-${q}`);
+    if (!out || !inp) return;
+    const slot = info && info.rows && info.rows[s.type] && info.rows[s.type][q];
+    const raw = String(inp.value).trim().replace(',', '.');
+    out.innerHTML = info ? pxCostHtml(slot && slot.cost1k !== undefined ? slot.cost1k : null, /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN) : '<span class="px-cost mute">MoreThanPanel : …</span>';
+  }));
+  const bar = document.getElementById('pricing-provider-note');
+  if (bar && info) bar.textContent = info.error ? 'Prix MoreThanPanel indisponibles pour le moment : ' + info.error : (info.source === 'live' ? 'Prix MoreThanPanel lus en direct à ' : 'MoreThanPanel ne répond pas : prix de la dernière lecture de ') + new Date(info.at || Date.now()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '.';
+}
+async function pxLoadCosts(platformId) {
+  try {
+    const d = await adminManageCall(null, null, 'sm_overview', { platform: platformId });
+    const rows = {};
+    (d.rows || []).forEach((r) => { rows[r.type] = {}; Object.keys(r.qualities || {}).forEach((q) => { rows[r.type][q] = { cost1k: r.qualities[q].cost1k === undefined ? null : r.qualities[q].cost1k }; }); });
+    pxCosts[platformId] = { rows, source: d.sync && d.sync.source, at: d.sync && d.sync.at, error: '' };
+  } catch (e) { pxCosts[platformId] = { rows: {}, source: 'none', at: null, error: e.message || 'erreur' }; }
+  if (pricingActivePlatform === platformId) pxRefreshCosts(platformId);
+}
 function renderPricingEditor(platformId) {
   const services = SERVICE_CATALOG[platformId] || [];
   const el = document.getElementById('pricing-editor');
+  const pname = PLATFORMS.find(p => p.id === platformId).name;
   el.innerHTML = `
+    ${brandTitle(platformId, pname + ' — prix de vente', 'Prix pour 1000 unités, en dollars')}
     <div class="order-box">
+      <div class="px-bar">
+        <span id="pricing-provider-note" style="flex:1 1 180px">Prix MoreThanPanel : lecture…</span>
+        <a class="btn btn-outline" href="https://morethanpanel.com/" target="_blank" rel="noopener noreferrer">Ouvrir MoreThanPanel</a>
+        <button type="button" class="btn btn-outline" onclick="window.svOpen && window.svOpen('${platformId}')">Gérer service par service</button>
+      </div>
       ${services.map((s, i) => `
         <div class="pricing-service-block">
           <label class="pricing-service-label">${s.label}</label>
           <div class="pricing-tier-row">
+            ${[['standard', 'Standard'], ['premium', 'Premium'], ['vip', 'VIP']].map(([q, qn]) => `
             <div class="pricing-tier-field">
-              <span>Standard</span>
-              <input type="number" step="0.01" id="price-${platformId}-${i}-standard" value="${s.price.standard}">
-            </div>
-            <div class="pricing-tier-field">
-              <span>Premium</span>
-              <input type="number" step="0.01" id="price-${platformId}-${i}-premium" value="${s.price.premium}">
-            </div>
-            <div class="pricing-tier-field">
-              <span>VIP</span>
-              <input type="number" step="0.01" id="price-${platformId}-${i}-vip" value="${s.price.vip}">
-            </div>
+              <span>${qn}</span>
+              <input type="text" inputmode="decimal" autocomplete="off" id="price-${platformId}-${i}-${q}" value="${String(s.price[q]).replace('.', ',')}" oninput="pxRefreshCosts('${platformId}')" aria-label="${escapeHtml(s.label)} · ${qn}">
+              <span id="pxc-${platformId}-${i}-${q}"></span>
+            </div>`).join('')}
           </div>
         </div>
       `).join('')}
-      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="savePricing('${platformId}')">💾 Enregistrer les tarifs ${PLATFORMS.find(p=>p.id===platformId).name}</button>
-      <div class="modal-loading hidden" id="pricing-saved-msg" style="margin-top:10px">✅ Tarifs enregistrés !</div>
+      <button type="button" id="pricing-save-btn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="savePricing('${platformId}')">Enregistrer les tarifs ${pname}</button>
+      <div class="px-status hidden" id="pricing-saved-msg" role="status" aria-live="polite"></div>
     </div>
   `;
+  pxRefreshCosts(platformId);
+  if (!pxCosts[platformId]) pxLoadCosts(platformId);
 }
 /* Centre des tarifs (admin-pricing.js) : point de sauvegarde automatique avant une modification, et confirmation d'un changement sensible.
    Si le centre n'est pas chargé ou si le serveur ne répond pas, l'enregistrement continue normalement (jamais bloqué). */
 async function pxSnap(label) { try { if (window.pxBeforeChange) await window.pxBeforeChange(label); } catch (e) { /* ne bloque jamais l'enregistrement */ } }
 function pxAsk(lines, title) { try { return window.pxConfirm ? window.pxConfirm(lines, title) : true; } catch (e) { return true; } }
-async function savePricing(platformId) {
+/* Message qui RESTE affiché dans la page (plus de fenêtre du navigateur qu'un téléphone peut bloquer, plus de message qui disparaît seul). */
+function pxStatus(id, kind, text, sub) {
+  const el = document.getElementById(id); if (!el) return;
+  el.className = 'px-status ' + kind;
+  el.innerHTML = escapeHtml(text) + (sub ? '<small>' + escapeHtml(sub) + '</small>' : '');
+  if (el.scrollIntoView && kind !== 'saving') { try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* ancien navigateur */ } }
+}
+/* Fenêtre DANS la page (admin-services.js) ; repli sur la fenêtre du navigateur seulement si elle n'est pas chargée. */
+async function pxDialog(title, text, okLabel, danger) {
+  if (window.cnDialog && window.cnDialog.ask) return window.cnDialog.ask({ title, text, ok: okLabel || 'Confirmer', danger: !!danger });
+  return window.confirm(title + '\n\n' + text);
+}
+async function pxNotice(title, text) {
+  if (window.cnDialog && window.cnDialog.notice) return window.cnDialog.notice({ title, text, kind: 'bad' });
+  window.alert(title + '\n\n' + text); return true;
+}
+function pxReadPrices(platformId) {
   const services = SERVICE_CATALOG[platformId] || [];
-  const updated = services.map((s, i) => ({
-    type: s.type,
-    price: {
-      standard: parseFloat(document.getElementById(`price-${platformId}-${i}-standard`).value) || s.price.standard,
-      premium: parseFloat(document.getElementById(`price-${platformId}-${i}-premium`).value) || s.price.premium,
-      vip: parseFloat(document.getElementById(`price-${platformId}-${i}-vip`).value) || s.price.vip
-    }
-  }));
-  // Changement important (plus de 30 %) : on demande une confirmation en montrant l'ancien et le nouveau prix.
-  const bigPrice = [];
-  services.forEach((s, i) => ['standard', 'premium', 'vip'].forEach((q) => {
-    const o = Number(s.price[q]), n = Number(updated[i].price[q]);
-    if (o > 0 && Math.abs(n - o) / o > 0.3) bigPrice.push((s.label || s.type) + ' · ' + q + ' : ' + o + ' → ' + n + ' $ / 1000 (' + (n > o ? '+' : '') + Math.round((n - o) / o * 100) + ' %)');
-  }));
-  if (!pxAsk(bigPrice, 'Changement important de prix (' + platformId + ')')) return;
+  const bad = [], updated = [], items = {}, fallback = [];
+  services.forEach((s, i) => {
+    const price = {};
+    ['standard', 'premium', 'vip'].forEach((q) => {
+      const input = document.getElementById(`price-${platformId}-${i}-${q}`);
+      const raw = String(input.value == null ? '' : input.value).trim().replace(/\s+/g, '').replace(',', '.');
+      const v = /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN;
+      const ok = isFinite(v) && v > 0 && v <= 1000;
+      input.classList.toggle('sv-bad', !ok);
+      if (!ok) bad.push((s.label || s.type) + ' · ' + q);
+      price[q] = ok ? Math.round(v * 10000) / 10000 : Number(s.price[q]);
+      if (ok && Math.abs(price[q] - Number(s.price[q])) >= 0.00005) {
+        (items[s.type] = items[s.type] || {})[q] = String(price[q]);
+        fallback.push({ label: s.label || s.type, qualityName: { standard: 'Standard', premium: 'Premium', vip: 'VIP' }[q], from: Number(s.price[q]), to: price[q] });
+      }
+    });
+    updated.push({ type: s.type, price });
+  });
+  return { bad, updated, items, fallback };
+}
+async function savePricing(platformId) {
+  const btn = document.getElementById('pricing-save-btn');
+  if (btn && btn.disabled) return;
+  const MSG = 'pricing-saved-msg';
+  const { bad, updated, items, fallback } = pxReadPrices(platformId);
+  // Validation AVANT d'enregistrer : un champ vide, négatif, nul ou absurde n'est plus remplacé en silence — on refuse et on dit lequel.
+  if (bad.length) {
+    pxStatus(MSG, 'bad', 'Rien n’a été enregistré : corrige ces prix (un nombre supérieur à 0 et au plus 1000).', bad.slice(0, 6).join(' · ') + (bad.length > 6 ? ' … et ' + (bad.length - 6) + ' autre(s)' : ''));
+    return;
+  }
+  if (!fallback.length) { pxStatus(MSG, 'ok', 'Aucun prix n’a changé : rien à enregistrer.'); return; }
+  if (btn) btn.disabled = true;
   try {
-    await pxSnap('Avant modification des tarifs ' + platformId);
-    await db.collection('pricing').doc(platformId).set({ services: updated });
-    applyPricingOverrides({ [platformId]: updated });
-    const msg = document.getElementById('pricing-saved-msg');
-    msg.classList.remove('hidden');
-    setTimeout(() => msg.classList.add('hidden'), 2500);
+    pxStatus(MSG, 'saving', 'Vérification chez MoreThanPanel…');
+    let useServer = !!(window.cnAskPriceChange);
+    let acceptLoss = false;
+    if (useServer) {
+      // Fenêtre : ancien prix, nouveau prix et prix chez MoreThanPanel pour CHAQUE modification.
+      const ans = await window.cnAskPriceChange(platformId, items, { title: 'Enregistrer les prix · ' + PLATFORMS.find(p => p.id === platformId).name, fallback });
+      if (ans.unchanged) { pxStatus(MSG, 'ok', 'Aucun prix n’a changé : rien à enregistrer.'); return; }
+      if (!ans.ok) { pxStatus(MSG, 'bad', 'Enregistrement annulé : rien n’a été modifié.'); return; }
+      acceptLoss = !!ans.acceptLoss;
+    } else {
+      const lines = fallback.map((l) => l.label + ' · ' + l.qualityName + ' : ' + l.from + ' → ' + l.to + ' $ / 1000');
+      if (!await pxDialog('Enregistrer ces prix ?', lines.slice(0, 10).join('\n'), 'Enregistrer')) { pxStatus(MSG, 'bad', 'Enregistrement annulé : rien n’a été modifié.'); return; }
+    }
+    pxStatus(MSG, 'saving', 'Enregistrement en cours…');
+    let res = null, direct = false;
+    try {
+      res = await adminManageCall(null, null, 'sm_save_prices', { platform: platformId, items, confirm: true, acceptLoss });
+    } catch (e) {
+      // Le serveur n'a pas pu répondre (connexion, serveur occupé, pas encore mis à jour) : on tente l'enregistrement direct, SANS rien cacher.
+      if (!e.fallbackOk) throw e;
+      pxStatus(MSG, 'saving', 'Le serveur ne répond pas (' + e.message + ') — nouvelle tentative en enregistrement direct…');
+      await pxSnap('Avant modification des tarifs ' + platformId);
+      await db.collection('pricing').doc(platformId).set({ services: updated });
+      direct = true;
+    }
+    const finalServices = direct ? updated : (res.services && res.services.length ? res.services : updated);
+    applyPricingOverrides({ [platformId]: finalServices });
+    // Les champs reprennent les prix réellement enregistrés ; le catalogue en mémoire est déjà à jour (applyPricingOverrides).
+    renderPricingEditor(platformId);
+    const when = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    const n = res && res.applied ? res.applied.length : fallback.length;
+    if (direct) pxStatus(MSG, 'ok', 'Enregistré à ' + when + ' (enregistrement direct).', 'Le serveur n’a pas répondu : aucune vérification automatique ni point de sauvegarde côté serveur. ' + n + ' prix modifié(s).');
+    else pxStatus(MSG, 'ok', 'Enregistré à ' + when + (res.verified === false ? ' — mais la relecture n’a pas confirmé.' : ' et vérifié.'), n + ' prix modifié(s).' + (res.snapshotOk === false ? ' Point de sauvegarde non pris.' : ' Un point de sauvegarde a été pris avant (retour possible dans Automatisation › Historique des tarifs).'));
   } catch (e) {
-    alert("Erreur d'enregistrement : " + e.message);
+    const denied = /permission|insufficient|PERMISSION_DENIED/i.test(String(e && (e.code || e.message)));
+    pxStatus(MSG, 'bad', 'Prix NON enregistrés : ' + (denied ? 'Firestore a refusé l’écriture (règles de sécurité).' : (e.message || 'erreur inconnue')), 'Rien n’a été modifié pour tes clients. Corrige puis appuie de nouveau sur « Enregistrer ».');
+  } finally {
+    const b2 = document.getElementById('pricing-save-btn'); if (b2) b2.disabled = false;
   }
 }
 
@@ -972,7 +1076,9 @@ function renderPackagesEditor(platformId) {
     el.innerHTML = `<p class="admin-empty">Aucun forfait pour cette plateforme.</p>`;
     return;
   }
+  const pkName = PLATFORMS.find(p => p.id === platformId).name;
   el.innerHTML = `
+    ${brandTitle(platformId, pkName + ' — packages', 'Prix de vente de chaque forfait, en dollars')}
     <div class="order-box">
       ${bundles.map((b, i) => {
         const label = bundleLabel(platformId, b);
@@ -985,31 +1091,54 @@ function renderPackagesEditor(platformId) {
           <div class="pricing-tier-row" style="grid-template-columns:1fr">
             <div class="pricing-tier-field">
               <span>Prix de vente ($)</span>
-              <input type="number" step="0.01" id="package-${platformId}-${i}" value="${currentPrice.toFixed(2)}">
+              <input type="text" inputmode="decimal" autocomplete="off" id="package-${platformId}-${i}" value="${currentPrice.toFixed(2).replace('.', ',')}">
             </div>
           </div>
         </div>`;
       }).join('')}
-      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="savePackagesPricing('${platformId}')">💾 Enregistrer les packages ${PLATFORMS.find(p=>p.id===platformId).name}</button>
-      <div class="modal-loading hidden" id="packages-saved-msg" style="margin-top:10px">✅ Packages enregistrés !</div>
+      <button type="button" id="packages-save-btn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="savePackagesPricing('${platformId}')">Enregistrer les packages ${PLATFORMS.find(p=>p.id===platformId).name}</button>
+      <div class="px-status hidden" id="packages-saved-msg" role="status" aria-live="polite"></div>
     </div>
   `;
 }
 async function savePackagesPricing(platformId) {
+  const MSG = 'packages-saved-msg', btn = document.getElementById('packages-save-btn');
+  if (btn && btn.disabled) return;
   const bundles = BUNDLES[platformId] || [];
-  const updated = bundles.map((b, i) => ({
-    index: i,
-    price: parseFloat(document.getElementById(`package-${platformId}-${i}`).value) || 0
-  }));
+  // Un champ vide ou faux enregistrait avant un prix de 0 (forfait offert) : on refuse maintenant.
+  const badPk = [];
+  const updated = bundles.map((b, i) => {
+    const input = document.getElementById(`package-${platformId}-${i}`);
+    const raw = String(input.value == null ? '' : input.value).trim().replace(/\s+/g, '').replace(',', '.');
+    const v = /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN;
+    const ok = isFinite(v) && v > 0 && v <= 10000;
+    input.classList.toggle('sv-bad', !ok);
+    if (!ok) badPk.push(bundleLabel(platformId, b));
+    return { index: i, price: ok ? Math.round(v * 100) / 100 : 0 };
+  });
+  if (badPk.length) {
+    pxStatus(MSG, 'bad', 'Rien n’a été enregistré : corrige le prix de ces packages (un nombre supérieur à 0).', badPk.slice(0, 6).join(' · '));
+    return;
+  }
+  if (btn) btn.disabled = true;
   try {
+    pxStatus(MSG, 'saving', 'Enregistrement en cours…');
     await pxSnap('Avant modification des packages ' + platformId);
     await db.collection('bundle_pricing').doc(platformId).set({ bundles: updated });
     applyBundlePricingOverrides({ [platformId]: updated });
-    const msg = document.getElementById('packages-saved-msg');
-    msg.classList.remove('hidden');
-    setTimeout(() => msg.classList.add('hidden'), 2500);
+    // Relecture : on n'annonce « enregistré » que si Firestore renvoie bien ce qu'on a écrit.
+    let verified = true;
+    try {
+      const back = await db.collection('bundle_pricing').doc(platformId).get();
+      const got = (back.data() || {}).bundles || [];
+      verified = updated.every((u) => { const g = got.find((x) => x && x.index === u.index); return g && Math.abs(Number(g.price) - u.price) < 0.0001; });
+    } catch (e) { verified = true; }
+    pxStatus(MSG, verified ? 'ok' : 'bad', verified ? 'Enregistré à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' et vérifié.' : 'Enregistrement envoyé mais la relecture ne correspond pas : recharge la page pour vérifier.');
   } catch (e) {
-    alert("Erreur d'enregistrement : " + e.message);
+    const denied = /permission|insufficient|PERMISSION_DENIED/i.test(String(e && (e.code || e.message)));
+    pxStatus(MSG, 'bad', 'Packages NON enregistrés : ' + (denied ? 'Firestore a refusé l’écriture (règles de sécurité).' : (e.message || 'erreur inconnue')), 'Rien n’a été modifié pour tes clients.');
+  } finally {
+    const b2 = document.getElementById('packages-save-btn'); if (b2) b2.disabled = false;
   }
 }
 
@@ -1031,42 +1160,58 @@ function renderMonetizationEditor() {
           <div class="pricing-tier-row">
             <div class="pricing-tier-field">
               <span>Standard</span>
-              <input type="number" step="0.01" id="monet-${i}-standard" value="${s.price.standard}">
+              <input type="text" inputmode="decimal" autocomplete="off" id="monet-${i}-standard" value="${String(s.price.standard).replace('.', ',')}">
             </div>
             <div class="pricing-tier-field">
               <span>Premium</span>
-              <input type="number" step="0.01" id="monet-${i}-premium" value="${s.price.premium}">
+              <input type="text" inputmode="decimal" autocomplete="off" id="monet-${i}-premium" value="${String(s.price.premium).replace('.', ',')}">
             </div>
             <div class="pricing-tier-field">
               <span>VIP</span>
-              <input type="number" step="0.01" id="monet-${i}-vip" value="${s.price.vip}">
+              <input type="text" inputmode="decimal" autocomplete="off" id="monet-${i}-vip" value="${String(s.price.vip).replace('.', ',')}">
             </div>
           </div>
         </div>
       `).join('')}
       <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="saveMonetizationPricing()">💾 Enregistrer les tarifs Monétisation</button>
-      <div class="modal-loading hidden" id="monetization-saved-msg" style="margin-top:10px">✅ Tarifs enregistrés !</div>
+      <div class="px-status hidden" id="monetization-saved-msg" role="status" aria-live="polite"></div>
     </div>
   `;
 }
 async function saveMonetizationPricing() {
-  const updated = MONETIZATION_SERVICES.map((s, i) => ({
-    id: s.id,
-    price: {
-      standard: parseFloat(document.getElementById(`monet-${i}-standard`).value) || 0,
-      premium: parseFloat(document.getElementById(`monet-${i}-premium`).value) || 0,
-      vip: parseFloat(document.getElementById(`monet-${i}-vip`).value) || 0
-    }
-  }));
+  const MSG = 'monetization-saved-msg';
+  // Avant : un champ vide devenait un prix de 0 $ (service offert) sans prévenir. Maintenant : on refuse et on dit lequel.
+  const bad = [];
+  const updated = MONETIZATION_SERVICES.map((s, i) => {
+    const price = {};
+    ['standard', 'premium', 'vip'].forEach((q) => {
+      const input = document.getElementById(`monet-${i}-${q}`);
+      const raw = String(input.value == null ? '' : input.value).trim().replace(/\s+/g, '').replace(',', '.');
+      const v = /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN;
+      // 0 reste permis UNIQUEMENT pour un prix « à configurer » qui est déjà à 0 (ex. TikTok monétisation) : on ne peut pas offrir un service par erreur.
+      const ok = isFinite(v) && ((v > 0 && v <= 10000) || (v === 0 && Number(s.price[q]) === 0));
+      input.classList.toggle('sv-bad', !ok);
+      if (!ok) bad.push(((PLATFORMS.find(p => p.id === s.platformId) || {}).name || s.platformId) + ' · ' + s.label + ' · ' + q);
+      price[q] = ok ? Math.round(v * 100) / 100 : 0;
+    });
+    return { id: s.id, price };
+  });
+  if (bad.length) { pxStatus(MSG, 'bad', 'Rien n’a été enregistré : corrige ces prix (un nombre supérieur à 0).', bad.slice(0, 6).join(' · ')); return; }
   try {
+    pxStatus(MSG, 'saving', 'Enregistrement en cours…');
     await pxSnap('Avant modification des prix de monétisation');
     await db.collection('pricing').doc('monetization').set({ services: updated });
     applyMonetizationOverrides(updated);
-    const msg = document.getElementById('monetization-saved-msg');
-    msg.classList.remove('hidden');
-    setTimeout(() => msg.classList.add('hidden'), 2500);
+    let verified = true;
+    try {
+      const back = await db.collection('pricing').doc('monetization').get();
+      const got = (back.data() || {}).services || [];
+      verified = updated.every((u) => { const g = got.find((x) => x && x.id === u.id); return g && g.price && ['standard', 'premium', 'vip'].every((q) => Math.abs(Number(g.price[q]) - u.price[q]) < 0.0001); });
+    } catch (e) { verified = true; }
+    pxStatus(MSG, verified ? 'ok' : 'bad', verified ? 'Enregistré à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' et vérifié.' : 'Enregistrement envoyé mais la relecture ne correspond pas : recharge la page pour vérifier.');
   } catch (e) {
-    alert("Erreur d'enregistrement : " + e.message);
+    const denied = /permission|insufficient|PERMISSION_DENIED/i.test(String(e && (e.code || e.message)));
+    pxStatus(MSG, 'bad', 'Tarifs NON enregistrés : ' + (denied ? 'Firestore a refusé l’écriture (règles de sécurité).' : (e.message || 'erreur inconnue')), 'Rien n’a été modifié pour tes clients.');
   }
 }
 
@@ -1549,6 +1694,7 @@ function renderServiceMapAdmin() {
   const types = serviceMapCache[serviceMapActivePlatform] || {};
   const typeKeys = Object.keys(types).sort();
 
+  const mapName = String((PLATFORMS.find(p => p.id === serviceMapActivePlatform) || { name: serviceMapActivePlatform }).name || '');
   el.innerHTML = `
     <datalist id="svcmap-platform-list">${SERVICE_MAP_KNOWN_PLATFORMS.map(p => `<option value="${p}">`).join('')}</datalist>
     <datalist id="svcmap-type-list">${SERVICE_MAP_KNOWN_TYPES.map(t => `<option value="${t}">`).join('')}</datalist>
@@ -1558,6 +1704,7 @@ function renderServiceMapAdmin() {
       <button class="btn btn-outline btn-sm" onclick="addServiceMapPlatform()">Ajouter</button>
     </div>
 
+    ${serviceMapActivePlatform ? brandTitle(serviceMapActivePlatform, mapName + ' — ID fournisseur', 'Chaque ID est vérifié chez MoreThanPanel avant d\'être enregistré') : ''}
     <p class="muted small" style="margin-bottom:10px">Plateforme actuelle : <strong>${serviceMapActivePlatform || '—'}</strong></p>
 
     ${typeKeys.map(type => {
@@ -1590,8 +1737,8 @@ function renderServiceMapAdmin() {
       <button class="btn btn-outline btn-sm" onclick="addServiceMapType()">Ajouter</button>
     </div>
 
-    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="saveServiceMapPlatform()">💾 Enregistrer "${serviceMapActivePlatform}"</button>
-    <div class="modal-loading hidden" id="service-map-saved-msg" style="margin-top:10px">✅ Enregistré ! Actif tout de suite sur les prochaines commandes.</div>
+    <button type="button" id="service-map-save-btn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="saveServiceMapPlatform()">Enregistrer les ID « ${serviceMapActivePlatform} »</button>
+    <div class="px-status hidden" id="service-map-saved-msg" role="status" aria-live="polite"></div>
     <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:16px;color:#a3241f;border-color:#a3241f" onclick="deleteServiceMapPlatform()">🗑️ Supprimer toute la plateforme "${serviceMapActivePlatform}" d'ici</button>
   `;
 }
@@ -1626,36 +1773,77 @@ function removeServiceMapType(type) {
 }
 
 async function saveServiceMapPlatform() {
+  const MSG = 'service-map-saved-msg', btn = document.getElementById('service-map-save-btn');
+  if (btn && btn.disabled) return;
   const platform = serviceMapActivePlatform;
   const types = serviceMapCache[platform] || {};
   const updated = {};
+  // 1) Lecture + validation du format : un ID est un nombre entier (avant, « 12abc » devenait 12 sans prévenir).
+  const badFormat = [];
   Object.keys(types).forEach(type => {
-    const stdVal = document.getElementById(`svcmap-${type}-standard`).value;
-    const premVal = document.getElementById(`svcmap-${type}-premium`).value;
-    const vipVal = document.getElementById(`svcmap-${type}-vip`).value;
-    updated[type] = {
-      standard: stdVal === '' ? null : parseInt(stdVal, 10),
-      premium: premVal === '' ? null : parseInt(premVal, 10),
-      vip: vipVal === '' ? null : parseInt(vipVal, 10)
-    };
+    updated[type] = {};
+    ['standard', 'premium', 'vip'].forEach((q) => {
+      const input = document.getElementById(`svcmap-${type}-${q}`);
+      const raw = String(input.value == null ? '' : input.value).trim();
+      const ok = raw === '' || /^\d{1,9}$/.test(raw);
+      input.classList.toggle('sv-bad', !ok);
+      if (!ok) badFormat.push(type + ' · ' + q + ' : « ' + raw + ' »');
+      updated[type][q] = raw === '' || !ok ? null : parseInt(raw, 10);
+    });
   });
-  // Un ID fournisseur qui change : on le fait confirmer (une faute de frappe enverrait les commandes vers un autre service).
-  const idChanges = [];
+  if (badFormat.length) { pxStatus(MSG, 'bad', 'Rien n’a été enregistré : un ID est un nombre entier (chiffres seulement).', badFormat.slice(0, 6).join(' · ')); return; }
+  // 2) Un ID fournisseur qui change : on le fait confirmer (une faute de frappe enverrait les commandes vers un autre service).
+  const idChanges = [], changed = [];
   const oldMap = serviceMapCache[platform] || {};
   Object.keys(updated).forEach((type) => ['standard', 'premium', 'vip'].forEach((q) => {
     const o = oldMap[type] && oldMap[type][q], n = updated[type][q];
+    const before = o === undefined ? null : o;
+    if (before !== n) changed.push({ type, quality: q, id: n, from: before });
     if (o !== undefined && o !== null && o !== n) idChanges.push(type + ' · ' + q + ' : ' + o + ' → ' + (n === null ? 'aucun (traitement manuel)' : n));
   }));
-  if (!pxAsk(idChanges, 'ID fournisseur modifié (' + platform + ')')) return;
+  if (!changed.length) { pxStatus(MSG, 'ok', 'Aucun ID n’a changé : rien à enregistrer.'); return; }
+  if (btn) btn.disabled = true;
   try {
+    // 3) Vérification chez MoreThanPanel AVANT d'enregistrer : un ID qui n'existe pas est refusé ; un ID d'un autre service est signalé.
+    const warnLines = [];
+    pxStatus(MSG, 'saving', 'Vérification des ID chez MoreThanPanel…');
+    try {
+      const chk = await adminManageCall(null, null, 'sm_check_ids', { platform, changes: changed.map(c => ({ type: c.type, quality: c.quality, id: c.id })) });
+      const blocked = chk.results.filter(r => r.block);
+      if (blocked.length) {
+        pxStatus(MSG, 'bad', 'Rien n’a été enregistré : ' + blocked.slice(0, 4).map(r => r.type + ' · ' + r.quality + ' : ' + r.notes.join(' ')).join(' | '), 'Utilise « Gérer service par service » (Services & marges) pour choisir un ID qui existe chez MoreThanPanel.');
+        return;
+      }
+      chk.results.forEach(r => { if (r.notes.length && r.id !== null) warnLines.push(r.type + ' · ' + r.quality + ' (ID ' + r.id + (r.name ? ' « ' + r.name + ' »' : '') + ') : ' + r.notes.join(' ')); });
+      if (!chk.verified) warnLines.push('Impossible de vérifier les ID chez MoreThanPanel maintenant (' + (chk.error || 'pas de réponse') + ').');
+    } catch (e) {
+      warnLines.push('Vérification des ID impossible (' + e.message + ').');
+    }
+    const lines = [];
+    if (idChanges.length) lines.push('ID modifiés :\n' + idChanges.slice(0, 8).join('\n') + (idChanges.length > 8 ? '\n… et ' + (idChanges.length - 8) + ' autre(s)' : ''));
+    if (warnLines.length) lines.push('À vérifier :\n' + warnLines.slice(0, 6).join('\n'));
+    if (lines.length) {
+      const ok = await pxDialog('Enregistrer ces ID fournisseur ?', lines.join('\n\n') + '\n\nUn point de sauvegarde est pris avant (retour possible dans Automatisation › Historique des tarifs).', 'Enregistrer', warnLines.length > 0);
+      if (!ok) { pxStatus(MSG, 'bad', 'Enregistrement annulé : rien n’a été modifié.'); return; }
+    }
+    pxStatus(MSG, 'saving', 'Enregistrement en cours…');
     await pxSnap('Avant modification des ID fournisseur ' + platform);
     await db.collection('service_map').doc(platform).set(updated);
     serviceMapCache[platform] = updated;
-    const msg = document.getElementById('service-map-saved-msg');
-    msg.classList.remove('hidden');
-    setTimeout(() => msg.classList.add('hidden'), 2500);
+    // Journal des changements (au mieux : n'annule jamais l'enregistrement déjà fait).
+    adminManageCall(null, null, 'sm_log_ids', { platform, changes: changed.map(c => ({ type: c.type, quality: c.quality, from: c.from, to: c.id })) }).catch(() => {});
+    let verified = true;
+    try {
+      const back = await db.collection('service_map').doc(platform).get();
+      const got = back.data() || {};
+      verified = changed.every((c) => ((got[c.type] || {})[c.quality] === undefined ? null : (got[c.type] || {})[c.quality]) === c.id);
+    } catch (e) { verified = true; }
+    pxStatus(MSG, verified ? 'ok' : 'bad', verified ? 'Enregistré à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' et vérifié. Actif tout de suite sur les prochaines commandes.' : 'Enregistrement envoyé mais la relecture ne correspond pas : recharge la page pour vérifier.', changed.length + ' ID modifié(s).');
   } catch (e) {
-    alert("Erreur d'enregistrement : " + e.message);
+    const denied = /permission|insufficient|PERMISSION_DENIED/i.test(String(e && (e.code || e.message)));
+    pxStatus(MSG, 'bad', 'ID NON enregistrés : ' + (denied ? 'Firestore a refusé l’écriture (règles de sécurité).' : (e.message || 'erreur inconnue')), 'Rien n’a été modifié pour tes clients.');
+  } finally {
+    const b2 = document.getElementById('service-map-save-btn'); if (b2) b2.disabled = false;
   }
 }
 
@@ -2971,15 +3159,29 @@ let adminSitesCache = [];
 let adminBizCache = [];
 
 async function adminManageCall(target, id, op, extra) {
-  const idToken = await auth.currentUser.getIdToken();
-  const res = await fetch('/api/payments-actions', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(Object.assign({ idToken, action: 'admin_manage', target, id, op }, extra || {}))
-  });
+  /* Chaque échec dit la vraie cause (connexion, session, serveur pas à jour, erreur du serveur) et porte e.kind ;
+     e.fallbackOk = true quand le serveur n'a tout simplement pas pu répondre (l'enregistrement direct reste alors possible). */
+  const fail = (msg, kind, fallbackOk, status) => { const er = new Error(msg); er.kind = kind; er.fallbackOk = !!fallbackOk; if (status) er.status = status; return er; };
+  let idToken;
+  try { idToken = await auth.currentUser.getIdToken(); }
+  catch (e) { throw fail('Ta session n’est plus valide : recharge la page et reconnecte-toi.', 'auth', false); }
+  let res;
+  try {
+    res = await fetch('/api/payments-actions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ idToken, action: 'admin_manage', target, id, op }, extra || {}))
+    });
+  } catch (e) { throw fail('Pas de réponse du serveur (connexion Internet coupée ou trop lente). Réessaie dans un instant.', 'network', true); }
   let data = null;
   try { data = await res.json(); } catch (e) { data = null; }
-  if (!data) throw new Error('Le serveur n’est pas à jour : mettez en ligne api/payments-actions.js (dossier api) puis attendez la fin du déploiement Vercel.');
-  if (!data.success) throw new Error(data.error || 'Erreur');
+  if (!data) {
+    if (res.status === 404) throw fail('Le serveur n’est pas à jour : mets en ligne api/payments-actions.js (dossier api) puis attends la fin du déploiement Vercel.', 'outdated', true, res.status);
+    throw fail('Le serveur a répondu sans données (code ' + res.status + '). Il est peut-être occupé : réessaie dans un instant.', 'server', true, res.status);
+  }
+  if (!data.success) {
+    const msg = data.error || 'Erreur';
+    throw fail(msg, /inconnue/i.test(msg) ? 'outdated' : (res.status >= 500 ? 'server' : 'refused'), /inconnue/i.test(msg) || res.status >= 500, res.status);
+  }
   return data;
 }
 

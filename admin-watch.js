@@ -82,7 +82,7 @@
   function problemCard(p) {
     var f = p.fix && p.fix[0];
     return '<div class="pw-card ' + esc(p.severity) + '">' + pill(p.severity) + ' <span class="small">' + esc(p.text) + '</span>' +
-      (f ? '<div style="margin-top:6px"><button type="button" class="btn btn-outline btn-sm" data-pw-fix="' + esc(f.platform + '|' + f.type + '|' + f.quality) + '" data-pw-label="' + esc(String(f.label || '').split(' › ').slice(0, 2).join(' › ')) + '">Choisir un autre ID</button></div>' : '') + '</div>';
+      (f ? '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-outline btn-sm" data-pw-fix="' + esc(f.platform + '|' + f.type + '|' + f.quality) + '" data-pw-label="' + esc(String(f.label || '').split(' › ').slice(0, 2).join(' › ')) + '">Choisir un autre ID</button><button type="button" class="btn btn-outline btn-sm" data-pw-manage="' + esc(f.platform + '|' + f.type) + '">Gérer ce service</button></div>' : '') + '</div>';
   }
   // Les problèmes graves (service introuvable, vente à perte) passent en premier ; le reste se déplie à la demande pour ne pas noyer l'écran.
   function graveHtml(d) {
@@ -110,7 +110,7 @@
       Object.keys(byPlat).map(function (name) {
         return '<div class="pw-card"><b>' + esc(name) + '</b>' + byPlat[name].map(function (r) {
           return '<div class="pw-row"><div><span>' + esc(r.label) + '</span> ' + r.qs.map(function (q) { return '<span class="pw-pill warn">' + esc(QN[q]) + '</span>'; }).join(' ') + '</div>' +
-            '<button type="button" class="btn btn-outline btn-sm" data-pw-fix="' + esc(r.platform + '|' + r.type + '|' + r.qs[0]) + '" data-pw-label="' + esc(r.platformName + ' › ' + r.label) + '">Trouver un ID</button></div>';
+            '<span style="display:inline-flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-outline btn-sm" data-pw-fix="' + esc(r.platform + '|' + r.type + '|' + r.qs[0]) + '" data-pw-label="' + esc(r.platformName + ' › ' + r.label) + '">Trouver un ID</button><button type="button" class="btn btn-outline btn-sm" data-pw-manage="' + esc(r.platform + '|' + r.type) + '">Gérer</button></span></div>';
         }).join('') + '</div>';
       }).join('') + '</div>';
   }
@@ -132,7 +132,7 @@
         (it.fits ? '' : '<div class="small pw-neg">' + esc(it.fitNote) + '</div>') +
         '<div class="small" style="margin:4px 0">Marge avec tes prix : ' + chips + '</div><div class="pw-btns">Utiliser pour : ' + btns + '</div></div>';
     }).join('') + (p.total > p.items.length ? '<p class="muted small">' + p.items.length + ' affichés sur ' + p.total + ' : précise ta recherche pour voir les autres.</p>' : '');
-    return '<div class="pw-picker" id="pw-picker"><div class="pw-head"><b>' + esc(p.title) + '</b><button type="button" class="btn btn-outline btn-sm" data-pw-close="1">Fermer</button></div>' +
+    return (window.CNBrand ? window.CNBrand.header(p.platform, (p.title || '').split(' › ')[0] || p.platform, 'Choisir un ID fournisseur') : '') + '<div class="pw-picker" id="pw-picker"><div class="pw-head"><b>' + esc(p.title) + '</b><button type="button" class="btn btn-outline btn-sm" data-pw-close="1">Fermer</button></div>' +
       '<p class="muted small" style="margin:4px 0 8px">Tes prix de vente pour 1000 : ' + (sell || '—') + '. Les services sont classés du moins cher au plus cher.</p>' +
       '<div style="display:flex;gap:8px;margin-bottom:8px"><input type="search" id="pw-q" class="text-input" style="flex:1" maxlength="60" placeholder="Filtrer (ex : refill, real) ou taper un numéro d’ID" value="' + esc(p.q) + '"><button type="button" class="btn btn-primary btn-sm" data-pw-search="1">Chercher</button></div>' + body + '</div>';
   }
@@ -267,6 +267,7 @@
     if ((b = t.closest('[data-pw-open]'))) { if (window.showAdminTab) window.showAdminTab('automation'); return; }
     var box = document.getElementById('admin-watch-box'); if (!box || !box.contains(t)) return;
     if (t.closest('[data-pw-check]')) { runCheck(true); return; }
+    if ((b = t.closest('[data-pw-manage]'))) { var mg2 = b.getAttribute('data-pw-manage').split('|'); if (window.svOpen) window.svOpen(mg2[0], mg2[1]); return; }
     if ((b = t.closest('[data-pw-fix]'))) { var a = b.getAttribute('data-pw-fix').split('|'); openPicker(a[0], a[1], a[2], b.getAttribute('data-pw-label')); return; }
     if (t.closest('[data-pw-close]')) { S.pick = null; paint(); return; }
     if (t.closest('[data-pw-search]')) { search(); return; }
