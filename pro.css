@@ -1253,3 +1253,14 @@ html[data-theme="dark"] .main-menu-panel .menu-page-header{background:var(--mp-b
 .sfm-draft{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--act-tint);border:1px solid var(--act-line);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:.84rem;line-height:1.45;color:var(--ink-2)}
 .sfm-draft button{background:none;border:0;padding:6px 2px;min-height:36px;font:inherit;font-weight:700;color:#1d4f91;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sfm-draft button:focus-visible{outline:2px solid #1d4f91;outline-offset:2px;border-radius:6px}
+
+/* v66 : barre du bas un peu plus grande — icônes 26 px, étiquettes lisibles, espacement régulier, rien ne dépasse sur petit écran */
+.bottom-nav{padding:8px 4px calc(8px + env(safe-area-inset-bottom));align-items:stretch}
+.bnav-btn{gap:4px;padding:5px 1px 3px;font-size:clamp(.6rem,2.85vw,.7rem);line-height:1.15;justify-content:center;white-space:nowrap;min-height:50px}
+.bnav-btn>span:not(.bnav-icon){display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.bnav-icon .icon-svg{width:26px;height:26px;stroke-width:1.9}
+.bnav-btn.active .bnav-icon .icon-svg{stroke-width:2.1}
+.bnav-btn.active::before{top:-8px;width:28px;margin-left:-14px;height:3px}
+.bnav-icon .notif-badge{top:-5px;right:-12px}
+.dash-wrap{padding-bottom:108px}
+@media (max-width:359px){.bnav-icon .icon-svg{width:24px;height:24px}.bnav-btn{gap:3px;min-height:46px}}

@@ -374,3 +374,5 @@ button.stat-card-link .stat-sub{ display:block; margin-top:3px; font-size:.7rem;
 .pw-kpi.sv-kpi-btn:focus-visible{outline:2px solid #1d4f91;outline-offset:2px}
 .ap-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ap-banner .btn{min-height:36px}
+.ap-num.mr{grid-template-columns:1fr 1fr}
+.ap-num select{width:100%;min-height:42px;border:1px solid var(--ad-line,#c8d1df);border-radius:10px;padding:6px 8px;font-size:.9rem;background:#fff;color:#14263f}

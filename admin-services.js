@@ -19,7 +19,7 @@
     absent: { t: 'ID introuvable', c: 'bad' }, none: { t: 'Sans ID', c: 'bad' }, unchecked: { t: 'Non vérifié', c: 'mute' }
   };
   var DRAFT_KEY = 'cn_sv_drafts_v1', DRAFT_DAYS = 7;
-  var S = { platform: '', data: null, err: '', loading: false, view: 'services', drafts: {}, cardMsg: {}, test: {}, cmp: null, cat: null, stats: null, log: null, msg: '', ind: { s: 'ok', t: '' }, focus: '', filter: '', pilot: { data: null, loading: false, running: false, err: '', msg: '' } };
+  var S = { platform: '', data: null, err: '', loading: false, view: 'services', drafts: {}, cardMsg: {}, test: {}, cmp: null, cat: null, stats: null, log: null, msg: '', ind: { s: 'ok', t: '' }, focus: '', filter: '', pilot: { data: null, loading: false, running: false, err: '', msg: '' }, maint: { data: null, loading: false, busy: false, err: '', msg: '' } };
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function nf(n, d) { return (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -206,7 +206,7 @@
       '<p class="muted small" style="margin:6px 0 0">Les ID et les prix viennent de l’API officielle de MoreThanPanel (<code>' + esc(p.api) + '</code>). Sur le site, connecte-toi puis ouvre « Services » pour voir la même liste.</p></div>';
   }
   function tabsHtml() {
-    var v = S.view, items = [['services', 'Services'], ['pilot', 'Pilote auto'], ['catalog', 'Catalogue fournisseur'], ['stats', 'Rentabilité'], ['log', 'Historique']];
+    var v = S.view, items = [['services', 'Services'], ['pilot', 'Pilote auto'], ['maint', 'Maintenance'], ['catalog', 'Catalogue fournisseur'], ['stats', 'Rentabilité'], ['log', 'Historique']];
     return '<div class="adm-chips" role="group" aria-label="Section">' + items.map(function (x) { return '<button type="button" class="adm-chip' + (v === x[0] ? ' on' : '') + '" data-sv-view="' + x[0] + '" aria-pressed="' + (v === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
   }
   function chipsHtml(d) {
@@ -447,7 +447,7 @@
   function paint() {
     var box = document.getElementById('admin-services-box'); if (!box) return;
     if (!S.data) { box.innerHTML = '<div class="order-box"><h3 style="margin:0 0 6px">Services &amp; marges</h3><p class="admin-empty">' + (S.err ? 'Erreur : ' + esc(S.err) + '</p><button type="button" class="btn btn-primary btn-sm" data-sv-refresh="1">Réessayer</button>' : 'Chargement…</p>') + '</div>'; return; }
-    var d = S.data, view = S.view === 'catalog' ? catalogView() : S.view === 'stats' ? statsView() : S.view === 'log' ? logView() : S.view === 'pilot' ? pilotView() : servicesView(d);
+    var d = S.data, view = S.view === 'catalog' ? catalogView() : S.view === 'stats' ? statsView() : S.view === 'log' ? logView() : S.view === 'pilot' ? pilotView() : S.view === 'maint' ? maintView() : servicesView(d);
     var keep = document.activeElement && document.activeElement.id; var q = keep ? document.activeElement.value : null;
     box.innerHTML = headHtml(d) + tabsHtml() + (S.err ? '<p class="adm-fin-alert" style="border-color:#c0392b">' + esc(S.err) + '</p>' : '') + view;
     if (keep && q !== null) { var el = document.getElementById(keep); if (el && el.focus) { el.focus(); try { el.setSelectionRange(q.length, q.length); } catch (e) { /* type sans sélection */ } } }
@@ -515,18 +515,85 @@
     var opts = '<div class="ap-card"><h4>Ce que le pilote a le droit de faire seul</h4>' +
       '<label class="ap-opt"><input type="checkbox" data-ap-opt="autoHeal"' + (set.autoHeal ? ' checked' : '') + '><div><b>Réparer les ID introuvables</b><span>Si un ID n’existe plus chez MoreThanPanel depuis plus de 30 minutes, le pilote met à la place un service du même type et de la même plateforme, aux bonnes quantités, avec une marge saine. Si rien ne convient sûrement, il te prévient et ne touche à rien.</span></div></label>' +
       '<label class="ap-opt"><input type="checkbox" data-ap-opt="autoMargin"' + (set.autoMargin ? ' checked' : '') + '><div><b>Protéger tes marges</b><span>Si le fournisseur augmente son prix et que ta marge passe sous la marge minimale, le pilote RELÈVE ton prix de vente (jamais il ne le baisse) jusqu’à la marge visée. Les hausses énormes ou suspectes (plus de 3 fois) sont laissées à ta décision.</span></div></label>' +
+      '<label class="ap-opt"><input type="checkbox" data-ap-opt="autoRefund"' + (set.autoRefund !== false ? ' checked' : '') + '><div><b>Rembourser seul les commandes annulées ou partielles</b><span>Quand MoreThanPanel annule une commande, le client est remboursé en entier ; quand il en livre seulement une partie, le client récupère la partie non livrée. Une seule fois par commande, noté dans le journal. Désactivé : tu es prévenu et tu rembourses toi-même.</span></div></label>' +
+      '<label class="ap-opt"><input type="checkbox" data-ap-opt="blockLoss"' + (set.blockLoss !== false ? ' checked' : '') + '><div><b>Refuser les ventes à perte</b><span>Si le fournisseur coûte plus cher que ton prix au moment de la commande, la commande est refusée AVANT paiement (le client ne paie rien et voit « service momentanément suspendu »).</span></div></label>' +
       '<label class="ap-opt"><input type="checkbox" data-ap-opt="autoFill"' + (set.autoFill ? ' checked' : '') + '><div><b>Remplir les cases sans ID</b><span>Désactivé par défaut. Si tu l’actives, le pilote cherche aussi un ID pour les cases restées vides (jamais configurées).</span></div></label>' +
       '<div class="ap-num"><label>Marge minimale (%)<input type="text" inputmode="decimal" id="ap-floor" value="' + esc(fmtIn(set.floorMargin)) + '"></label><label>Marge visée (%)<input type="text" inputmode="decimal" id="ap-target" value="' + esc(fmtIn(set.targetMargin)) + '"></label><label>Alerte solde bas ($)<input type="text" inputmode="decimal" id="ap-low" value="' + esc(fmtIn(set.lowBalance)) + '"></label></div>' +
       '<div class="sv-actions"><button type="button" class="btn btn-primary btn-sm" data-ap-save="1">Enregistrer ces limites</button></div></div>';
+    var rulesCard = rulesCardHtml(set);
     var recent = st.recent || [], todo = recent.filter(function (x) { return x.kind === 'manual'; }).slice(0, 8), done = recent.filter(function (x) { return x.kind !== 'manual'; }).slice(0, 12);
     var wl = wait.length ? '<div class="ap-card"><h4>ID en attente de confirmation</h4><p class="muted small" style="margin:0 0 8px">Ces ID n’apparaissent plus dans la liste de MoreThanPanel. Le pilote attend 30 minutes avant de les remplacer (un fournisseur peut avoir une panne passagère).</p>' + wait.map(function (w) { return '<div class="ap-act manual"><div><b>ID ' + esc(w.id) + '</b><small>absent depuis ' + esc(ago(w.since)) + '</small></div></div>'; }).join('') + '</div>' : '';
     var td = todo.length ? '<div class="ap-card"><h4>À décider par toi</h4>' + todo.map(actItemHtml).join('') + '</div>' : '';
     var dn = '<div class="ap-card"><h4>Dernières actions automatiques</h4>' + (done.length ? done.map(actItemHtml).join('') : '<p class="muted small" style="margin:0">Aucune action pour l’instant : tout était en ordre, ou le pilote n’a pas encore eu à intervenir.</p>') + '</div>';
     return '<div class="order-box"><div class="pw-head"><div><h3 style="margin:0">Pilote automatique</h3><p class="muted small" style="margin:4px 0 0">Ton panneau reste en liaison avec MoreThanPanel et corrige seul ce qui peut l’être, en toute sécurité. Tu reçois une notification (cloche + téléphone) à chaque correction.</p></div></div>' + kp + state +
       '<div class="sv-actions"><button type="button" class="btn btn-primary btn-sm" data-ap-run="1"' + (p.running ? ' disabled' : '') + '>' + (p.running ? 'Contrôle en cours…' : 'Contrôler maintenant') + '</button><a class="btn btn-outline btn-sm" href="' + esc(S.data.provider.url) + '" target="_blank" rel="noopener noreferrer">Ouvrir MoreThanPanel</a></div>' +
-      (p.msg ? '<p class="adm-fin-ok" role="status" style="margin-top:10px">' + esc(p.msg) + '</p>' : '') + '</div>' + opts + wl + td + dn +
+      (p.msg ? '<p class="adm-fin-ok" role="status" style="margin-top:10px">' + esc(p.msg) + '</p>' : '') + '</div>' + opts + rulesCard + wl + td + dn +
       '<p class="muted small">' + esc(d.schedule) + ' Le pilote ne touche jamais à un ID présent chez le fournisseur, ne baisse jamais un prix de vente, et ne fait rien quand MoreThanPanel ne répond pas. Chaque changement est annulable depuis l’historique des tarifs (point de sauvegarde pris avant) et noté dans l’onglet Historique (source « auto »). La connexion à MoreThanPanel se fait par la clé API enregistrée sur Vercel (<code>MTP_API_KEY</code>) : aucun mot de passe n’est utilisé ni stocké.</p>';
   }
+  /* ---------- règles de marge par réseau / par service (pourcentage ou montant fixe) ---------- */
+  /* Le catalogue est déclaré avec « const » : il n'est PAS une propriété de window, d'où le typeof. */
+  function catalogOf(pid) { return (typeof SERVICE_CATALOG !== 'undefined' && SERVICE_CATALOG[pid]) || []; }
+  function ruleLabel(key) {
+    var a = String(key).split('/'), plat = (S.data && S.data.platforms || []).filter(function (p) { return p.id === a[0]; })[0], nm = plat ? plat.name : a[0];
+    if (!a[1]) return nm + ' · tous les services';
+    var svc = (catalogOf(a[0])).filter(function (x) { return x.type === a[1]; })[0];
+    return nm + ' › ' + (svc ? svc.label : a[1]);
+  }
+  function rulesList(set) { var r = set.marginRules || {}; return Object.keys(r).sort().map(function (k) { return { key: k, mode: r[k].mode, value: r[k].value }; }); }
+  function rulesCardHtml(set) {
+    var list = rulesList(set), plats = (S.data && S.data.platforms) || [], f = S.ruleForm || (S.ruleForm = { platform: plats[0] ? plats[0].id : '', type: '', mode: 'pct', value: '' });
+    var types = catalogOf(f.platform);
+    var rows = list.length ? list.map(function (r) { return '<div class="ap-act manual"><div><b>' + esc(ruleLabel(r.key)) + '</b><small>' + (r.mode === 'pct' ? 'Marge visée : ' + esc(nf(r.value, 1)) + ' % du prix de vente' : 'Gain fixe : ' + esc(nf(r.value, 2)) + ' $ pour 1000') + '</small></div><button type="button" class="btn btn-outline btn-sm" data-mr-del="' + esc(r.key) + '">Retirer</button></div>'; }).join('') : '<p class="muted small" style="margin:0">Aucune règle : la marge visée générale (' + esc(nf(set.targetMargin, 0)) + ' %) s’applique partout.</p>';
+    return '<div class="ap-card"><h4>Marges par réseau ou par service</h4><p class="muted small" style="margin:0 0 8px">Choisis une marge différente pour un réseau ou un service précis : en pourcentage, ou en montant fixe gagné pour 1000. La règle du service passe avant celle du réseau, qui passe avant la marge générale. Elle sert au pilote pour relever un prix trop bas ; elle ne touche jamais aux soldes, aux paiements ni aux commandes passées.</p>' + rows +
+      '<div class="ap-num mr" style="margin-top:10px"><label>Réseau<select id="mr-plat" data-mr-f="platform">' + plats.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === f.platform ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Service<select id="mr-type" data-mr-f="type"><option value="">Tout le réseau</option>' + types.map(function (x) { return '<option value="' + esc(x.type) + '"' + (x.type === f.type ? ' selected' : '') + '>' + esc(x.label) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Type de marge<select id="mr-mode" data-mr-f="mode"><option value="pct"' + (f.mode === 'pct' ? ' selected' : '') + '>Pourcentage (%)</option><option value="fixed"' + (f.mode === 'fixed' ? ' selected' : '') + '>Montant fixe ($ pour 1000)</option></select></label>' +
+      '<label>' + (f.mode === 'pct' ? 'Marge visée (5 à 90 %)' : 'Gain pour 1000 ($)') + '<input type="text" inputmode="decimal" id="mr-val" value="' + esc(f.value) + '" placeholder="' + (f.mode === 'pct' ? '40' : '1,50') + '"></label></div>' +
+      '<div class="sv-actions"><button type="button" class="btn btn-primary btn-sm" data-mr-add="1">Enregistrer cette règle</button></div></div>';
+  }
+  function rulesSave(list, okMsg) {
+    return pilotSave({ marginRules: list }, okMsg);
+  }
+
+  /* ---------- Centre de maintenance ---------- */
+  function lvlTag(l) { return l === 'grave' ? 'Grave' : l === 'attention' ? 'Attention' : 'Info'; }
+  function maintView() {
+    var m = S.maint, r = m.data;
+    if (!r) return '<div class="order-box"><h3 style="margin:0 0 6px">Centre de maintenance</h3>' + (m.err ? '<p class="adm-fin-alert" style="border-color:#c0392b">' + esc(m.err) + '</p><button type="button" class="btn btn-primary btn-sm" data-mt-reload="1">Réessayer</button>' : '<p class="admin-empty">Chargement…</p>') + '</div>';
+    var c = r.services.counts, o30 = r.orders.last30, o24 = r.orders.last24h, pf = r.profit;
+    var kp = '<div class="ap-kpis">' +
+      '<div class="ap-kpi' + (r.api.keyConfigured ? '' : ' bad') + '"><span>Liaison MoreThanPanel</span><b>' + (!r.api.keyConfigured ? 'Clé absente' : r.api.source === 'live' ? 'Active' : 'Injoignable') + '</b></div>' +
+      '<div class="ap-kpi' + (r.api.balance !== null && r.api.lowBalance !== null && r.api.balance < r.api.lowBalance ? ' bad' : '') + '"><span>Solde fournisseur</span><b>' + (r.api.balance !== null ? nf(r.api.balance, 2) + ' ' + esc(r.api.currency === 'USD' ? '$' : r.api.currency) : '—') + '</b></div>' +
+      '<div class="ap-kpi"><span>Services en ordre</span><b>' + nf(c.ok + c.thin, 0) + ' / ' + nf(c.total, 0) + '</b></div>' +
+      '<div class="ap-kpi' + (c.absent + c.none ? ' bad' : '') + '"><span>Sans ID valide</span><b>' + nf(c.absent + c.none, 0) + '</b></div>' +
+      '<div class="ap-kpi' + (c.loss ? ' bad' : '') + '"><span>À perte</span><b>' + nf(c.loss, 0) + '</b></div>' +
+      '<div class="ap-kpi' + (r.services.quarantined || r.quarantine.global ? ' warn' : '') + '"><span>En quarantaine</span><b>' + nf(r.services.quarantined + (r.quarantine.global ? 1 : 0), 0) + '</b></div></div>';
+    var al = '<div class="ap-card"><h4>Alertes</h4>' + (r.alerts.length ? r.alerts.map(function (a) { return '<div class="ap-act ' + (a.level === 'grave' ? 'manual' : a.level === 'attention' ? 'price' : 'heal') + '"><div><b>' + esc(lvlTag(a.level)) + '</b><small>' + esc(a.text) + '</small>' + (a.where ? '<small>' + esc(a.where) + '</small>' : '') + '</div></div>'; }).join('') : '<p class="muted small" style="margin:0">Aucune alerte.</p>') + '</div>';
+    var q = r.quarantine, qh = '';
+    if (q.global) qh += '<div class="ap-act manual"><div><b>Toutes les commandes de services</b><small>' + esc(q.global.reason || 'fonds insuffisants chez le fournisseur') + ' · suspendues jusqu’à ' + esc(when(new Date(q.global.until).toISOString())) + '</small></div><button type="button" class="btn btn-outline btn-sm" data-mt-release="global">Libérer</button></div>';
+    q.ids.forEach(function (x) { qh += '<div class="ap-act price"><div><b>ID ' + esc(x.id) + (x.platform ? ' · ' + esc(ruleLabel(x.platform + (x.type ? '/' + x.type : ''))) : '') + (x.quality ? ' · ' + esc(QN[x.quality] || x.quality) : '') + '</b><small>' + esc(x.reason || 'refusé par le fournisseur') + '</small><small>Levée automatique : ' + esc(when(new Date(x.until).toISOString())) + '</small></div><button type="button" class="btn btn-outline btn-sm" data-mt-release="' + esc(x.id) + '">Libérer</button></div>'; });
+    var qc = '<div class="ap-card"><h4>Quarantaine (nouvelles commandes suspendues)</h4><p class="muted small" style="margin:0 0 8px">Un service que le fournisseur refuse est suspendu pour les NOUVELLES commandes : le client est refusé avant paiement, rien n’est débité. Les commandes déjà passées ne sont jamais touchées.</p>' + (qh || '<p class="muted small" style="margin:0">Rien n’est suspendu.</p>') + '</div>';
+    var pr = '<div class="ap-card"><h4>Services à corriger</h4>' + (r.services.problems.length ? r.services.problems.slice(0, 25).map(function (x) { var tag = x.status === 'absent' ? 'ID absent' : x.status === 'none' ? 'Sans ID' : x.status === 'loss' ? 'À perte' : 'Nom douteux'; return '<div class="ap-act ' + (x.status === 'none' ? 'price' : 'manual') + '"><div><b>' + esc(tag) + ' · ' + esc(x.platformName) + ' › ' + esc(x.label) + ' · ' + esc(QN[x.quality] || x.quality) + '</b><small>' + esc(x.text) + '</small></div><button type="button" class="btn btn-outline btn-sm" data-ap-open="' + esc(x.platform + '|' + x.type) + '">Voir le service</button></div>'; }).join('') : '<p class="muted small" style="margin:0">Tous les services ont un ID valide et se vendent avec profit.</p>') + '</div>';
+    var rp = r.repairs.recent || [], rh = '<div class="ap-card"><h4>Réparations et remplacements automatiques</h4>' + (rp.length ? rp.slice(0, 15).map(actItemHtml).join('') : '<p class="muted small" style="margin:0">Aucune réparation pour l’instant : tout était en ordre ou le pilote n’a pas encore eu à intervenir.</p>') + (r.repairs.waitingAbsent ? '<p class="muted small" style="margin:8px 0 0">' + nf(r.repairs.waitingAbsent, 0) + ' ID absent(s) attendent la confirmation de 30 minutes avant remplacement.</p>' : '') + '</div>';
+    var od = '<div class="ap-card"><h4>Commandes</h4><div class="ap-kpis">' +
+      '<div class="ap-kpi"><span>En cours</span><b>' + nf(o30.processing + o30.pending, 0) + '</b></div><div class="ap-kpi"><span>Terminées (30 j)</span><b>' + nf(o30.completed, 0) + '</b></div><div class="ap-kpi' + (o30.pending_review ? ' warn' : '') + '"><span>À vérifier</span><b>' + nf(o30.pending_review, 0) + '</b></div><div class="ap-kpi"><span>Remboursées</span><b>' + nf(o30.refunded, 0) + '</b></div><div class="ap-kpi"><span>Partielles</span><b>' + nf(o30.partial, 0) + '</b></div><div class="ap-kpi"><span>Sur 24 h</span><b>' + nf(o24.total, 0) + '</b></div></div>' +
+      (r.orders.review.length ? '<p class="muted small" style="margin:8px 0 4px"><b>Commandes à vérifier :</b></p>' + r.orders.review.map(function (x) { return '<div class="ap-act manual"><div><b>' + esc(x.platform) + ' — ' + esc(x.service) + ' · ' + esc(nf(x.price, 2)) + ' $</b><small>' + esc(x.why || 'Statut du fournisseur incertain.') + '</small><small>' + esc(when(x.at)) + '</small></div></div>'; }).join('') : '') +
+      (r.orderSync ? '<p class="muted small" style="margin:8px 0 0">Dernier suivi des commandes : ' + esc(ago(r.orderSync.at)) + ' · ' + nf(r.orderSync.checked || 0, 0) + ' lue(s), ' + nf(r.orderSync.completed || 0, 0) + ' terminée(s), ' + nf(r.orderSync.refunded || 0, 0) + ' remboursée(s), ' + nf(r.orderSync.partial || 0, 0) + ' partielle(s)' + (r.orderSync.error ? ' · erreur : ' + esc(r.orderSync.error) : '') + '.</p>' : '<p class="muted small" style="margin:8px 0 0">Le suivi des commandes n’a pas encore tourné.</p>') +
+      '<div class="sv-actions"><button type="button" class="btn btn-outline btn-sm" data-mt-sync="1"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Lecture en cours…' : 'Relire l’état des commandes maintenant') + '</button></div></div>';
+    var pl = pf.byPlatform.length ? pf.byPlatform.slice(0, 8).map(function (x) { return '<div class="ap-act heal"><div><b>' + esc(x.name) + '</b><small>' + nf(x.orders, 0) + ' commande(s) · revenu ' + nf(x.revenue, 2) + ' $ · coût ' + nf(x.cost, 2) + ' $ · bénéfice ' + nf(x.profit, 2) + ' $' + (x.marginPct !== null ? ' (' + nf(x.marginPct, 1) + ' %)' : '') + '</small></div></div>'; }).join('') : '';
+    var pt = '<div class="ap-card"><h4>Bénéfices réels (30 jours)</h4><div class="ap-kpis"><div class="ap-kpi"><span>Revenu</span><b>' + nf(pf.revenue, 2) + ' $</b></div><div class="ap-kpi"><span>Coût fournisseur</span><b>' + nf(pf.cost, 2) + ' $</b></div><div class="ap-kpi' + (pf.profit < 0 ? ' bad' : '') + '"><span>Bénéfice</span><b>' + nf(pf.profit, 2) + ' $</b></div><div class="ap-kpi"><span>Marge réelle</span><b>' + (pf.marginPct !== null ? nf(pf.marginPct, 1) + ' %' : '—') + '</b></div></div>' +
+      '<p class="muted small" style="margin:8px 0">Calculé sur les ' + nf(pf.orders, 0) + ' commande(s) de service dont le coût réel est connu' + (pf.unknownCost ? ' (' + nf(pf.unknownCost, 0) + ' autre(s) sans coût connu ne sont pas comptées : rien n’est deviné)' : '') + '.</p>' + pl +
+      (pf.lossOrders.length ? '<p class="muted small" style="margin:8px 0 4px"><b>Commandes passées à perte :</b></p>' + pf.lossOrders.map(function (x) { return '<div class="ap-act manual"><div><b>' + esc(x.label) + '</b><small>payé ' + nf(x.price, 2) + ' $ · coût ' + nf(x.cost, 2) + ' $ · perte ' + nf(x.loss, 2) + ' $</small></div></div>'; }).join('') : '') + '</div>';
+    var pv = '<div class="ap-card"><h4>Fournisseurs</h4>' + r.providers.map(function (x) { return '<div class="ap-act ' + (x.status === 'actif' ? 'heal' : 'manual') + '"><div><b>' + esc(x.name) + ' · ' + esc(x.role) + '</b><small>' + esc(x.status) + (x.balance !== null && x.balance !== undefined ? ' · solde ' + nf(x.balance, 2) + ' $' : '') + '</small>' + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</div></div>'; }).join('') + '</div>';
+    var gl = r.guardLog.length ? '<div class="ap-card"><h4>Journal des protections</h4>' + r.guardLog.slice(0, 15).map(function (g) { return '<div class="ap-act ' + (g.kind === 'refus' ? 'price' : 'heal') + '"><div><b>' + esc(g.kind === 'refus' ? 'Commande refusée avant paiement' : g.kind === 'suspend' ? 'Service suspendu' : 'Libéré à la main') + '</b><small>' + esc(g.note) + '</small><small>' + esc(when(g.at)) + '</small></div></div>'; }).join('') + '</div>' : '';
+    return '<div class="order-box"><div class="pw-head"><div><h3 style="margin:0">Centre de maintenance</h3><p class="muted small" style="margin:4px 0 0">Ce que le système a détecté, réparé, remplacé ou mis en quarantaine — avec les vrais chiffres de tes commandes. Mis à jour : ' + esc(when(r.at)) + '.</p></div></div>' + kp +
+      '<div class="sv-actions"><button type="button" class="btn btn-primary btn-sm" data-mt-fresh="1"' + (m.loading ? ' disabled' : '') + '>' + (m.loading ? 'Vérification…' : 'Vérifier maintenant chez MoreThanPanel') + '</button></div>' + (m.msg ? '<p class="adm-fin-ok" role="status" style="margin-top:10px">' + esc(m.msg) + '</p>' : '') + (m.err ? '<p class="adm-fin-alert" style="border-color:#c0392b">' + esc(m.err) + '</p>' : '') + '</div>' + al + qc + pr + rh + od + pt + pv + gl;
+  }
+  function maintLoad(fresh) {
+    var m = S.maint; m.loading = true; m.err = ''; paint();
+    return call('sm_maintenance', { fresh: !!fresh }).then(function (r) { m.data = r; }).catch(function (e) { m.err = e.message || 'Erreur'; }).then(function () { m.loading = false; paint(); });
+  }
+
   /* run=true : lance d'abord un contrôle (le serveur applique lui-même le délai minimum de 5 min pour l'ouverture de l'écran). */
   function pilotLoad(run, manual) {
     var p = S.pilot, res = null, runErr = null;
@@ -686,6 +753,8 @@
   }
   function onChange(ev) {
     var t = ev.target; if (!t || !t.closest || !t.closest('#admin-services-box')) return;
+    var mrf = t.getAttribute('data-mr-f');
+    if (mrf) { S.ruleForm = S.ruleForm || {}; S.ruleForm.value = (document.getElementById('mr-val') || {}).value || ''; S.ruleForm[mrf] = t.value; if (mrf === 'platform') S.ruleForm.type = ''; paint(); return; }
     var opt = t.getAttribute('data-ap-opt');
     if (opt) { var patch = {}; patch[opt] = !!t.checked; pilotSave(patch, 'Réglage enregistré : ' + (t.checked ? 'activé' : 'désactivé') + '.'); return; }
     if (t.hasAttribute('data-sv-cmpsort')) { S.cmp.sort = t.value; paint(); return; }
@@ -705,6 +774,35 @@
     if ((b = t.closest('[data-ap-open]'))) { a = b.getAttribute('data-ap-open').split('|'); S.filter = ''; window.svOpen(a[0], a[1]); return; }
     if (t.closest('[data-ap-run]')) { S.pilot.msg = ''; pilotLoad(true, true); return; }
     if (t.closest('[data-ap-reload]')) { pilotLoad(false, false); return; }
+    if (t.closest('[data-mt-reload]')) { maintLoad(false); return; }
+    if (t.closest('[data-mt-fresh]')) { S.maint.msg = ''; maintLoad(true); return; }
+    if ((b = t.closest('[data-mt-release]'))) {
+      var rid = b.getAttribute('data-mt-release');
+      openDlg({ title: 'Libérer la suspension', text: rid === 'global' ? 'Les nouvelles commandes de services reprendront tout de suite. À faire seulement si ton solde MoreThanPanel est rechargé.' : 'Ce service pourra de nouveau être commandé tout de suite. Si le fournisseur le refuse encore, il sera suspendu de nouveau automatiquement.', ok: 'Libérer', cancel: 'Annuler' }).then(function (yes) {
+        if (!yes) return;
+        call('sm_quarantine_release', { id: rid }).then(function () { S.maint.msg = 'Suspension levée.'; maintLoad(false); }).catch(function (e) { noteText('Rien n’a été changé.\n\n' + (e.message || 'Erreur'), 'Action refusée', 'bad'); });
+      });
+      return;
+    }
+    if (t.closest('[data-mt-sync]')) {
+      S.maint.busy = true; paint();
+      call('sm_orders_sync', {}).then(function (r) { S.maint.msg = r.ran === false ? 'Un suivi vient d’avoir lieu : rien à relire pour l’instant.' : 'Suivi terminé : ' + (r.checked || 0) + ' commande(s) lue(s), ' + (r.completed || 0) + ' terminée(s), ' + (r.refunded || 0) + ' remboursée(s), ' + (r.partial || 0) + ' partielle(s).' + (r.error ? ' Erreur : ' + r.error : ''); S.maint.busy = false; return maintLoad(false); }).catch(function (e) { S.maint.busy = false; S.maint.err = e.message || 'Erreur'; paint(); });
+      return;
+    }
+    if (t.closest('[data-mr-add]')) {
+      var rf = S.ruleForm || {}, rv = parseNum(document.getElementById('mr-val').value), cur = rulesList(S.pilot.data ? S.pilot.data.settings : S.data.settings);
+      if (isNaN(rv)) { noteText('Tape un nombre (exemple 40 pour 40 %, ou 1,50 pour 1,50 $).', 'Valeur invalide', 'bad'); return; }
+      var rk = rf.type ? rf.platform + '/' + rf.type : rf.platform;
+      cur = cur.filter(function (x) { return x.key !== rk; }); cur.push({ key: rk, mode: rf.mode, value: String(rv) });
+      S.ruleForm.value = '';
+      rulesSave(cur, 'Règle de marge enregistrée : ' + ruleLabel(rk) + '.');
+      return;
+    }
+    if ((b = t.closest('[data-mr-del]'))) {
+      var dk = b.getAttribute('data-mr-del'), left = rulesList(S.pilot.data ? S.pilot.data.settings : S.data.settings).filter(function (x) { return x.key !== dk; });
+      rulesSave(left, 'Règle retirée : ' + ruleLabel(dk) + '.');
+      return;
+    }
     if (t.closest('[data-ap-save]')) {
       var fl = parseNum(document.getElementById('ap-floor').value), tg = parseNum(document.getElementById('ap-target').value), lw = parseNum(document.getElementById('ap-low').value);
       if (isNaN(fl) || isNaN(tg) || isNaN(lw)) { noteText('Les trois champs doivent être des nombres (exemple 10 ou 12,5).', 'Valeur invalide', 'bad'); return; }
@@ -718,6 +816,7 @@
       else if (S.view === 'catalog') { paint(); if (!S.cat || !S.cat.items) { S.cat = S.cat || { q: '', category: '', sort: 'id', offset: 0, items: null, total: 0, categories: null }; runCat(true); } }
       else if (S.view === 'stats') { paint(); if (!S.stats || !S.stats.data) runStats(); }
       else if (S.view === 'pilot') { paint(); if (!S.pilot.data) pilotLoad(false, false); }
+      else if (S.view === 'maint') { paint(); if (!S.maint.data) maintLoad(false); }
       else paint();
       return;
     }
