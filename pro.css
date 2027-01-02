@@ -1264,3 +1264,241 @@ html[data-theme="dark"] .main-menu-panel .menu-page-header{background:var(--mp-b
 .bnav-icon .notif-badge{top:-5px;right:-12px}
 .dash-wrap{padding-bottom:108px}
 @media (max-width:359px){.bnav-icon .icon-svg{width:24px;height:24px}.bnav-btn{gap:3px;min-height:46px}}
+
+/* =====================================================================
+   v67 : HARMONIE DES SERVICES
+   Un seul style pour tous les écrans (menu, Créer ton site, Entreprise, Réseau, Académie,
+   Concours, Boutique, Portefeuille, Outils, Générateur d'affiche…) : même titre, même bouton
+   Retour rond, même bandeau d'accueil, mêmes onglets, mêmes cartes et mêmes champs.
+   Couleurs pleines (aucun dégradé), bleu nuit pour ce qui est choisi, bleu d'action rare.
+   ===================================================================== */
+:root{--svc-title:1.5rem;--svc-card-r:16px;--svc-hero-r:20px;--svc-ctl-r:12px;--svc-hero:#14263f}
+html[data-theme="dark"]{--svc-hero:#1b2a44}
+
+/* 1. Titre de page : même taille, même graisse, même police partout */
+html body h2.page-title,
+html body #view-shop h2.page-title,
+html body #view-notifications #notif-header-normal h2.page-title,
+html body #view-recharge h2.page-title,
+html body #view-services h2.page-title,
+html body #view-library h2.page-title,
+html body #view-seller h2.page-title,
+html body #dash-tab-orders>div:first-child>h2,
+html body #cn-msg-root .cn-lh h2.page-title,
+html body .fs-title b,
+html body #menu-screen-academy .menu-page-header h2,
+html body .main-menu-panel .menu-page-header h2{
+  font-family:var(--font-head);font-size:var(--svc-title);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--ink)}
+html body h2.page-title .ico{width:22px;height:22px;vertical-align:-3px;color:var(--slate)}
+
+/* 2. Bouton Retour : même rond que dans le menu, titre à côté */
+html body .dash-wrap>button.btn.btn-outline:first-child[data-i18n$="_back"],
+html body .dash-wrap>button.btn.btn-outline:first-child[data-i18n^="st_retour_a_la_boutique"]{
+  width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:var(--white);color:var(--ink);
+  box-shadow:var(--shadow-sm);font-size:0;gap:0;justify-content:center;align-items:center;flex:0 0 auto}
+html body .dash-wrap>button.btn.btn-outline:first-child[data-i18n$="_back"]::before,
+html body .dash-wrap>button.btn.btn-outline:first-child[data-i18n^="st_retour_a_la_boutique"]::before{
+  content:"";display:block;width:20px;height:20px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E") center/contain no-repeat}
+html body .dash-wrap:has(>button.btn-outline:first-child+h2.page-title){display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center}
+html body .dash-wrap:has(>button.btn-outline:first-child+h2.page-title)>*{grid-column:1/-1}
+html body .dash-wrap:has(>button.btn-outline:first-child+h2.page-title)>button.btn-outline:first-child{grid-column:1;grid-row:1;margin:0!important}
+html body .dash-wrap:has(>button.btn-outline:first-child+h2.page-title)>button.btn-outline:first-child+h2.page-title{grid-column:2;grid-row:1;margin:0!important}
+html body .dash-wrap:has(>button.btn-outline:first-child+h2.page-title)>h2.page-title+*{margin-top:12px}
+
+/* 3. Pages plein écran (Créer mon site, aide, API) : même en-tête que le menu */
+html body .fs-bar{background:var(--soft);border-bottom:0;box-shadow:0 1px 0 var(--line);gap:12px}
+html body .fs-back{width:40px;height:40px;border:0;background:var(--white);box-shadow:var(--shadow-sm)}
+html body .fs-title small{font-size:.78rem;color:var(--muted);line-height:1.3}
+
+/* 4. Bandeau d'accueil : même couleur, même rayon, même titre, sans décor */
+html body .sfl-hero,
+html body #menu-screen-academy .cn-acad-hero,
+html body #menu-screen-contests .cnc-hero{
+  position:relative;overflow:hidden;background:var(--svc-hero);color:#fff;border:0;border-radius:var(--svc-hero-r);
+  padding:22px 20px 20px;margin:0 0 18px;box-shadow:none}
+html body .sfl-hero::before,html body .sfl-hero::after,
+html body #menu-screen-contests .cnc-hero::before,html body #menu-screen-contests .cnc-hero::after{content:none;display:none}
+html body #menu-screen-contests .cnc-hero-art{display:none}
+html body .sfl-hero h2,
+html body #menu-screen-academy .cn-acad-hero h3,
+html body #menu-screen-contests .cnc-hero-t{
+  font-family:var(--font-head);font-size:1.45rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#fff;margin:0 0 10px}
+html body .sfl-hero p,
+html body #menu-screen-academy .cn-acad-hero p,
+html body #menu-screen-contests .cnc-hero-s{font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.82);margin:0 0 16px}
+html body #menu-screen-academy .cn-acad-chip,
+html body .sfl-hero .sfl-chip{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid rgba(255,255,255,.26);color:#fff;border-radius:999px;padding:7px 13px;font-size:.78rem;font-weight:600;line-height:1.2}
+
+/* 5. Onglets et filtres : une seule forme (pastille), le choisi en bleu nuit */
+html body #menu-screen-academy .shop-filter-tabs,
+html body .cnc-tabs,
+html body .sg-views{display:flex;gap:8px;background:transparent;border:0;border-radius:0;padding:0;overflow-x:auto;scrollbar-width:none}
+html body #menu-screen-academy .shop-filter-tabs::-webkit-scrollbar,html body .cnc-tabs::-webkit-scrollbar,html body .sg-views::-webkit-scrollbar{display:none}
+html body #menu-screen-academy .shop-filter-tabs button,
+html body .cnc-tabs button,
+html body .sg-view,
+html body .mp-chip,html body .nm-chip,html body .sg-chip,html body .sx-chip,html body .tb-tag,html body .cnh-chip,html body .cnc-chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:36px;padding:0 15px;
+  background:var(--white);border:1.5px solid var(--line);border-radius:999px;color:var(--muted);
+  font:inherit;font-size:.82rem;font-weight:650;line-height:1.1;white-space:nowrap;box-shadow:none;text-transform:none;letter-spacing:0}
+html body #menu-screen-academy .shop-filter-tabs button.active,
+html body .cnc-tabs button.on,html body .cnc-tabs button.active,
+html body .sg-view.on,
+html body .mp-chip.on,html body .nm-chip.on,html body .sg-chip.on,html body .sx-chip.on,html body .tb-tag.on,html body .cnh-chip.on,html body .cnc-chip.on{
+  background:var(--night);border-color:var(--night);color:#fff;box-shadow:none}
+html body #menu-screen-academy .shop-filter-tabs button:hover:not(.active),
+html body .cnc-tabs button:hover:not(.on){background:var(--white);border-color:var(--line-2);color:var(--ink)}
+
+/* 6. Cartes : même rayon, même bord fin, même ombre légère, fond plein */
+html body .order-box,
+html body .cnx-card,html body .it-fb,html body .tb-card,html body .mp-result-card,html body .pp-card,html body .sfl-card,html body .cnc-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--svc-card-r);box-shadow:var(--shadow-sm);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* 7. Champs : même rayon, même bord, fond plein */
+html body .text-input,html body select.text-input,html body textarea.text-input,
+html body .tb-in,html body .tb-sel,html body .nm-in{
+  border-radius:var(--svc-ctl-r);border:1px solid var(--line-2);background:var(--white);color:var(--ink)}
+html body input.text-input,html body select.text-input{min-height:46px}
+
+/* 8. Concours : pastilles de catégories en ardoise (les images ajoutées par l'admin ne sont pas touchées) */
+html body #menu-screen-contests .cnc-ct .i{background:var(--slate);color:#fff;box-shadow:none}
+html body #menu-screen-contests .cnc-ct.on{border-color:var(--night);background:var(--tint-blue);box-shadow:none}
+html body #menu-screen-contests .cnc-ct em{background:var(--soft);color:var(--muted)}
+
+/* 9. Bouton principal : même hauteur dans l'Académie */
+html body #academy-courses-section>.btn.btn-primary,html body #menu-screen-academy .btn.btn-primary{min-height:46px;border-radius:var(--svc-ctl-r);font-size:.92rem;font-weight:650}
+
+/* =====================================================================
+   v67 : CHAQUE SERVICE PREND SA COULEUR
+   La teinte vient de la liste du menu (menu-pro.js, champ « c » de chaque service) en version foncée :
+   texte blanc lisible (contraste 6:1 ou plus), aucun dégradé. Dans un écran de service, les couleurs
+   « bouton d'action » et « bleu nuit » deviennent la couleur du service : boutons pleins, onglet choisi,
+   bandeau, liens et contour de sélection. La Boutique garde sa propre palette (verte et jaune).
+   Pour retirer une couleur : supprimer sa ligne ci-dessous ; l'écran redevient bleu nuit.
+   ===================================================================== */
+[data-svc="pro"],#menu-screen-srequests,[id^="srequest-"][id$="-modal"]{--svc:#a14212}
+[data-svc="site"],#menu-screen-site,#site-form-modal,#site-gate-modal,#site-help-modal{--svc:#1762a8}
+[data-svc="business"],#menu-screen-business,[id^="business-"][id$="-modal"]{--svc:#6741d9}
+[data-svc="invoices"],#menu-screen-invoices,[id^="invoice-"][id$="-modal"]{--svc:#0c6e57}
+[data-svc="domains"],#menu-screen-domains,#ds-sheet{--svc:#086e52}
+[data-svc="jobs"],#menu-screen-jobs,[id^="job-"][id$="-modal"],[id^="jobseeker-"][id$="-modal"]{--svc:#87540f}
+[data-svc="academy"],#menu-screen-academy,[id^="course-"][id$="-modal"]{--svc:#3755cc}
+[data-svc="immo"],#menu-screen-immo,[id^="immo-"][id$="-modal"]{--svc:#ad2c5d}
+[data-svc="travel"],#menu-screen-travel,[id^="travel-"][id$="-modal"]{--svc:#0e687a}
+[data-svc="booking"],#menu-screen-booking,[id^="book-"][id$="-modal"],[id^="booking-"][id$="-modal"]{--svc:#a43863}
+[data-svc="nearby"],#menu-screen-nearby{--svc:#236e38}
+[data-svc="events"],#menu-screen-events,[id^="event-"][id$="-modal"]{--svc:#9136ab}
+[data-svc="contests"],#menu-screen-contests,[id^="contest-"][id$="-modal"]{--svc:#9d4710}
+[data-svc="alerts"],#menu-screen-alerts,[id^="alert-"][id$="-modal"]{--svc:#b52b2e}
+[data-svc="wallet"],#dash-tab-wallet,#view-recharge,#withdraw-modal{--svc:#086e52}
+[data-svc="api"],#reseller-modal{--svc:#0b6a7d}
+[data-svc="network"],#dash-tab-orders,#view-services,#view-order,#view-monetization{--svc:#1862a8}
+[data-svc="shop"]{--svc:#1d4f91}
+[data-svc="referral"]{--svc:#a61e4d}
+[data-svc="saved"]{--svc:#5f3dc4}
+[data-svc="t_qr"]{--svc:#212529}
+[data-svc="t_wa"]{--svc:#236d37}
+[data-svc="t_font"]{--svc:#b32357}
+[data-svc="t_fx"]{--svc:#0b6a7d}
+[data-svc="t_meme"]{--svc:#755d11}
+[data-svc="t_mockup"]{--svc:#4b3fb0}
+[data-svc="t_hash"]{--svc:#5f3dc4}
+[data-svc="t_loc"]{--svc:#b62829}
+
+/* Dans l'écran du service : les couleurs de base prennent la couleur du service */
+[data-svc="pro"],
+#menu-screen-srequests,
+[id^="srequest-"][id$="-modal"],
+[data-svc="site"],
+#menu-screen-site,
+#site-form-modal,
+#site-gate-modal,
+#site-help-modal,
+[data-svc="business"],
+#menu-screen-business,
+[id^="business-"][id$="-modal"],
+[data-svc="invoices"],
+#menu-screen-invoices,
+[id^="invoice-"][id$="-modal"],
+[data-svc="domains"],
+#menu-screen-domains,
+#ds-sheet,
+[data-svc="jobs"],
+#menu-screen-jobs,
+[id^="job-"][id$="-modal"],
+[id^="jobseeker-"][id$="-modal"],
+[data-svc="academy"],
+#menu-screen-academy,
+[id^="course-"][id$="-modal"],
+[data-svc="immo"],
+#menu-screen-immo,
+[id^="immo-"][id$="-modal"],
+[data-svc="travel"],
+#menu-screen-travel,
+[id^="travel-"][id$="-modal"],
+[data-svc="booking"],
+#menu-screen-booking,
+[id^="book-"][id$="-modal"],
+[id^="booking-"][id$="-modal"],
+[data-svc="nearby"],
+#menu-screen-nearby,
+[data-svc="events"],
+#menu-screen-events,
+[id^="event-"][id$="-modal"],
+[data-svc="contests"],
+#menu-screen-contests,
+[id^="contest-"][id$="-modal"],
+[data-svc="alerts"],
+#menu-screen-alerts,
+[id^="alert-"][id$="-modal"],
+[data-svc="wallet"],
+#dash-tab-wallet,
+#view-recharge,
+#withdraw-modal,
+[data-svc="api"],
+#reseller-modal,
+[data-svc="network"],
+#dash-tab-orders,
+#view-services,
+#view-order,
+#view-monetization,
+[data-svc="shop"],
+[data-svc="referral"],
+[data-svc="saved"],
+[data-svc="t_qr"],
+[data-svc="t_wa"],
+[data-svc="t_font"],
+[data-svc="t_fx"],
+[data-svc="t_meme"],
+[data-svc="t_mockup"],
+[data-svc="t_hash"],
+[data-svc="t_loc"]{
+  --svc-soft:color-mix(in srgb,var(--svc) 10%,var(--white));
+  --svc-line:color-mix(in srgb,var(--svc) 32%,var(--line));
+  --action:var(--svc);--action-hover:color-mix(in srgb,var(--svc) 86%,#000);--action-press:color-mix(in srgb,var(--svc) 72%,#000);
+  --action-ring:color-mix(in srgb,var(--svc) 42%,transparent);--action-tint:var(--svc-soft);--action-line:var(--svc-line);
+  --night:var(--svc);--night-text:var(--svc);
+  --tint-blue:var(--svc-soft);--tint-blue-ink:var(--svc);--tint-blue-line:var(--svc-line);
+  --cnh-brand:var(--svc);--cnh-hero:var(--svc);--svc-hero:var(--svc)}
+html[data-theme="dark"] :is([data-svc="pro"],#menu-screen-srequests,[id^="srequest-"][id$="-modal"],[data-svc="site"],#menu-screen-site,#site-form-modal,#site-gate-modal,#site-help-modal,[data-svc="business"],#menu-screen-business,[id^="business-"][id$="-modal"],[data-svc="invoices"],#menu-screen-invoices,[id^="invoice-"][id$="-modal"],[data-svc="domains"],[data-svc="jobs"],#menu-screen-jobs,[id^="job-"][id$="-modal"],[id^="jobseeker-"][id$="-modal"],[data-svc="academy"],#menu-screen-academy,[id^="course-"][id$="-modal"],[data-svc="immo"],#menu-screen-immo,[id^="immo-"][id$="-modal"],[data-svc="travel"],#menu-screen-travel,[id^="travel-"][id$="-modal"],[data-svc="booking"],#menu-screen-booking,[id^="book-"][id$="-modal"],[id^="booking-"][id$="-modal"],[data-svc="nearby"],#menu-screen-nearby,[data-svc="events"],#menu-screen-events,[id^="event-"][id$="-modal"],[data-svc="contests"],#menu-screen-contests,[id^="contest-"][id$="-modal"],[data-svc="alerts"],#menu-screen-alerts,[id^="alert-"][id$="-modal"],[data-svc="wallet"],#dash-tab-wallet,#view-recharge,#withdraw-modal,[data-svc="api"],#reseller-modal,[data-svc="network"],#dash-tab-orders,#view-services,#view-order,#view-monetization,[data-svc="referral"],[data-svc="saved"],[data-svc="t_qr"],[data-svc="t_wa"],[data-svc="t_font"],[data-svc="t_fx"],[data-svc="t_meme"],[data-svc="t_mockup"],[data-svc="t_hash"],[data-svc="t_loc"]){--svc-soft:color-mix(in srgb,var(--svc) 22%,var(--white));--svc-line:color-mix(in srgb,var(--svc) 45%,var(--line))}
+
+/* Icônes du menu : pastille teintée à la couleur du service */
+html body .mp-ico[data-svc]{background:var(--svc-soft,var(--soft-2));color:var(--svc,var(--ink-2));border:1px solid var(--svc-line,var(--line));box-shadow:none}
+html body .mp-ico[data-svc] svg{color:var(--svc,var(--ink-2));stroke-width:2}
+html body .mp-promo .mp-ico{background:rgba(255,255,255,.08)}
+
+/* Trait de couleur devant le titre de l'écran */
+html body #main-menu-modal [data-svc] .menu-page-header h2::before,
+html body #main-menu-modal :is(#menu-screen-srequests,#menu-screen-site,#menu-screen-business,#menu-screen-invoices,#menu-screen-jobs,#menu-screen-academy,#menu-screen-immo,#menu-screen-travel,#menu-screen-booking,#menu-screen-nearby,#menu-screen-events,#menu-screen-contests,#menu-screen-alerts) .menu-page-header h2::before{content:"";display:inline-block;width:5px;height:1.05em;border-radius:3px;background:var(--svc);margin-right:9px;vertical-align:-.14em}
+html body :is(#dash-tab-wallet,#view-recharge,#dash-tab-orders,#view-services,#view-order,#view-monetization) h2.page-title::before,
+html body #reseller-modal .fs-title b::before,
+html body #dash-tab-orders>div:first-child>h2::before{content:"";display:inline-block;width:5px;height:1.05em;border-radius:3px;background:var(--svc);margin-right:9px;vertical-align:-.14em}
+
+/* Générateur d'affiches : les états « choisi » de l'interface (pas les affiches ni leurs modèles) prennent la couleur du service */
+html body [data-svc="t_meme"] :is(.ds-ib.on,.ds-tabs button.on,.ds-chips button.on,.ds-tags button.on,.ds-mini button.on){background:var(--svc);border-color:var(--svc);color:#fff}
+html body [data-svc="t_meme"] :is(.ds-fonts button.on,.ds-shp button.on,.ds-lay.on,.ds-pg.on){border-color:var(--svc);box-shadow:0 0 0 2px var(--svc) inset}
+html body [data-svc="t_meme"] .ds-bgs button.on{border-color:var(--svc)}
+html body [data-svc="t_meme"] .ds-lay .sm.on{color:var(--svc);background:var(--svc-soft)}

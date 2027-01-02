@@ -436,6 +436,27 @@ body.app-mode .nav-right{flex-wrap:nowrap}
 .bundle-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .bundle-label{font-weight:700;font-size:0.85rem}
 .bundle-price{font-weight:800;color:var(--green-dark-text);font-size:1rem;white-space:nowrap}
+/* v67 — forfaits et packs : carte claire, contenu listé élément par élément, liens nommés, note de livraison (couleurs unies, aucun dégradé) */
+.bundle-card{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bundle-head{align-items:flex-start}
+.bundle-kicker{display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bundle-head .bundle-price{display:block;font-size:1.35rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.bundle-save{flex:none;font-size:.74rem;font-weight:700;color:var(--night-text);background:var(--soft-2);border:1px solid var(--line-2);border-radius:999px;padding:5px 11px}
+.bundle-items{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.bundle-items li{display:flex;align-items:baseline;gap:12px;padding:9px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.bundle-items b{min-width:68px;font-variant-numeric:tabular-nums;color:var(--night-text);font-size:.95rem}
+.bundle-items span{flex:1;min-width:0;color:var(--ink-2);font-size:.88rem}
+.bundle-items .ci{flex:none;font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted)}
+.bundle-items .ci.completed{color:#166534}
+.bundle-items .ci.review,.bundle-items .ci.partial{color:#92400e}
+.bundle-items .ci.refused,.bundle-items .ci.canceled{color:var(--ink-2)}
+.bundle-items.order-items{margin-top:8px}
+.bundle-sep{margin:8px 2px 0;font-size:.78rem;color:var(--muted)}
+.bundle-field{margin-top:12px}
+.bundle-flabel{display:block;font-size:.78rem;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.bundle-note{margin:12px 0 0;padding:9px 12px;border-radius:10px;border-left:3px solid var(--line-2);background:var(--soft);font-size:.78rem;line-height:1.45;color:var(--ink-2)}
+.bundle-note.auto{border-left-color:var(--slate)}
+.pack-card .bundle-items li{background:var(--cream)}
 
 /* PARRAINAGE */
 .referral-box{

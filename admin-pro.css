@@ -376,3 +376,12 @@ button.stat-card-link .stat-sub{ display:block; margin-top:3px; font-size:.7rem;
 .ap-banner .btn{min-height:36px}
 .ap-num.mr{grid-template-columns:1fr 1fr}
 .ap-num select{width:100%;min-height:42px;border:1px solid var(--ad-line,#c8d1df);border-radius:10px;padding:6px 8px;font-size:.9rem;background:#fff;color:#14263f}
+
+/* v67 : forfaits et packs — un état par élément dans la liste des commandes */
+.admin-badge.partial{background:#eef1f6;color:#14263f}
+.adm-items{display:grid;gap:6px;margin-top:12px}
+.adm-item{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border:1px solid #dbe2ec;border-left:4px solid #28374f;border-radius:10px;background:#f7f9fc;font-size:.82rem;color:#14263f}
+.adm-item span{color:#4a5a73}
+.adm-item.completed{border-left-color:#1e7a4d}
+.adm-item.review,.adm-item.refused,.adm-item.canceled{border-left-color:#c0392b}
+.adm-item.partial{border-left-color:#a6720a}

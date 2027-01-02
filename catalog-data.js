@@ -254,6 +254,31 @@ function bundleLabel(platformId, bundle) {
   }).join(' + ');
 }
 
+/* =========================================================
+   FORFAITS ET PACKS (v67) — mêmes règles que le serveur (api/_lib/composite-orders.js ; un test vérifie qu'elles donnent
+   exactement les mêmes résultats) :
+   - liens : les ABONNÉS se commandent avec le lien du profil / de la page ; likes, vues, commentaires… avec le lien d'une publication ;
+   - envoi automatique : possible seulement si chaque élément respecte les quantités acceptées par le service correspondant.
+   ========================================================= */
+const PACK_ITEMS = {
+  tiktok:  [{ type: "followers", qty: 10000 }, { type: "views", qty: 100000 }],
+  spotify: [{ type: "views", qty: 5000 }, { type: "followers", qty: 500 }]
+};
+function bundleLinkNeeds(items) {
+  const list = Array.isArray(items) ? items : [];
+  return { profile: list.some(i => i.type === 'followers'), content: list.some(i => i.type !== 'followers') };
+}
+function bundleAutomation(platformId, items) {
+  if (!Array.isArray(items) || !items.length) return { auto: false, reason: 'Aucun élément défini.' };
+  const services = SERVICE_CATALOG[platformId] || [];
+  for (const it of items) {
+    const s = services.find(x => x.type === it.type);
+    if (!s) return { auto: false, reason: 'Service « ' + it.type + ' » absent du catalogue de ce réseau.' };
+    if (!Number.isInteger(it.qty) || it.qty < s.min || it.qty > s.max) return { auto: false, reason: it.qty + ' × « ' + it.type + ' » : le fournisseur accepte de ' + s.min + ' à ' + s.max + ' par commande.' };
+  }
+  return { auto: true, reason: '' };
+}
+
 function platformBadgeHTML(p) {
   const color = p.dark ? 'color:#111' : 'color:#fff';
   return `<div class="p-icon" style="background:${p.bg};${color}">${ICONS[p.id] || p.name[0]}</div>`;
@@ -346,5 +371,5 @@ function planAddMonths(baseMs, months) {
    dont une fonction serveur pourrait avoir besoin pour recalculer un prix
    de maniere fiable (verification anti-fraude). */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { SERVICE_CATALOG, QUALITY_TIERS, PLATFORMS, BUNDLES, applyPricingOverrides, PLAN_MONTHS, PLAN_DEFAULT_DISCOUNTS, cleanPlanDiscounts, planQuote, planQuotes, planAddMonths };
+  module.exports = { SERVICE_CATALOG, QUALITY_TIERS, PLATFORMS, BUNDLES, PACK_ITEMS, bundleLinkNeeds, bundleAutomation, bundleLabel, applyPricingOverrides, PLAN_MONTHS, PLAN_DEFAULT_DISCOUNTS, cleanPlanDiscounts, planQuote, planQuotes, planAddMonths };
 }

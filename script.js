@@ -1241,6 +1241,75 @@ function openOrderForm(platformId, presetTypeIndex, presetQty, presetTier) {
   document.getElementById('view-order').classList.remove('hidden');
 }
 
+/* ===== Forfaits et packs (v67) : ce qui est livré, les liens nécessaires, l'envoi automatique ===== */
+function compositeTypeLabel(platformId, type) {
+  const s = (SERVICE_CATALOG[platformId] || []).find(x => x.type === type);
+  return s ? s.label : type;
+}
+/* Prix des mêmes éléments achetés un par un (tarif « Standard »), pour montrer l'économie seulement quand elle est réelle. */
+function compositeSeparatePrice(platformId, items) {
+  let sum = 0;
+  for (const it of items) {
+    const s = (SERVICE_CATALOG[platformId] || []).find(x => x.type === it.type);
+    if (!s || !s.price) return null;
+    sum += (it.qty / 1000) * s.price.standard;
+  }
+  return Math.round(sum * 100) / 100;
+}
+function compositeItemsHtml(platformId, items) {
+  return `<ul class="bundle-items" aria-label="${escapeHtml(t('bundle_includes'))}">${items.map(it =>
+    `<li><b>${Number(it.qty).toLocaleString('fr-FR')}</b><span>${escapeHtml(compositeTypeLabel(platformId, it.type))}</span></li>`).join('')}</ul>`;
+}
+/* Un seul champ si un seul lien suffit ; deux champs (profil + publication) quand le contenu mélange abonnés et likes/vues/commentaires. */
+function compositeLinkFields(prefix, items) {
+  const need = bundleLinkNeeds(items);
+  const field = (suffix, label) => `<div class="bundle-field"><label class="bundle-flabel" for="${prefix}-${suffix}">${escapeHtml(label)}</label><input type="url" inputmode="url" autocomplete="off" id="${prefix}-${suffix}" class="text-input" placeholder="https://..."></div>`;
+  if (need.profile && need.content) return field('profile', t('bundle_link_profile')) + field('content', t('bundle_link_content'));
+  return field('link', need.profile ? t('bundle_link_profile') : t('bundle_link_content'));
+}
+function readCompositeLinks(prefix, items) {
+  const need = bundleLinkNeeds(items);
+  const val = (suffix) => { const el = document.getElementById(`${prefix}-${suffix}`); return el ? el.value.trim() : ''; };
+  if (need.profile && need.content) {
+    const profile = val('profile'), content = val('content');
+    if (!profile || !content) return { error: t('order_err_link2') };
+    return { link: content, links: { profile, content } };
+  }
+  const one = val('link');
+  return one ? { link: one } : { error: t('order_err_link') };
+}
+function compositeNoteHtml(platformId, items) {
+  const auto = bundleAutomation(platformId, items).auto;
+  return `<p class="bundle-note${auto ? ' auto' : ''}">${escapeHtml(t(auto ? 'bundle_note_auto' : 'bundle_note_manual'))}</p>`;
+}
+function compositeMessage(data) {
+  if (data.refunded) return { ok: false, text: t('bundle_refunded') };
+  let text = t('order_success');
+  if (data.partialRefund > 0) text += ' ' + t('bundle_partial_refund').replace('{p}', Number(data.partialRefund).toFixed(2));
+  else if (data.automated === 'unknown') text += ' ' + t('bundle_check_note');
+  else if (data.automated === false) text += ' ' + t('bundle_manual_sent');
+  return { ok: true, text };
+}
+async function sendCompositeOrder(body, errEl, okEl) {
+  try {
+    const idToken = await auth.currentUser.getIdToken();
+    const resp = await fetch('/api/place-smm-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ idToken }, body)) });
+    const data = await resp.json();
+    if (!data.success) { errEl.textContent = data.error || t('pay_err_generic'); errEl.classList.remove('hidden'); return; }
+    if (typeof data.newBalance === 'number') {
+      currentUser.balance = data.newBalance;
+      const w = document.getElementById('wallet-balance'); if (w) w.textContent = data.newBalance.toFixed(2) + '$';
+    }
+    const r = compositeMessage(data);
+    if (r.ok) { okEl.textContent = r.text; okEl.classList.remove('hidden'); }
+    else { errEl.textContent = r.text; errEl.classList.remove('hidden'); }
+  } catch (e) {
+    console.error("Erreur achat forfait/pack :", e.message);
+    errEl.textContent = t('pay_err_generic');
+    errEl.classList.remove('hidden');
+  }
+}
+
 function renderBundles(platformId) {
   const bundles = BUNDLES[platformId];
   const box = document.getElementById('bundles-box');
@@ -1249,16 +1318,24 @@ function renderBundles(platformId) {
   box.classList.remove('hidden');
   list.innerHTML = bundles.map((b, i) => {
     const price = bundlePrice(platformId, b);
+    const separate = compositeSeparatePrice(platformId, b.items);
+    const saving = separate && separate > price + 0.004 ? Math.round((separate - price) * 100) / 100 : 0;
     return `
     <div class="bundle-card">
       <div class="bundle-head">
-        <span class="bundle-label">${bundleLabel(platformId, b)}</span>
-        <span class="bundle-price">${price.toFixed(2)}$</span>
+        <div>
+          <span class="bundle-kicker">${escapeHtml(t('bundle_title'))} ${i + 1}</span>
+          <span class="bundle-price">${price.toFixed(2)}$</span>
+        </div>
+        ${saving ? `<span class="bundle-save">${escapeHtml(t('bundle_saving').replace('{s}', saving.toFixed(2)))}</span>` : ''}
       </div>
-      <input type="url" id="bundle-link-${platformId}-${i}" class="text-input" data-i18n-placeholder="order_link_ph" placeholder="https://..." style="margin-top:8px">
+      ${compositeItemsHtml(platformId, b.items)}
+      ${saving ? `<p class="bundle-sep">${escapeHtml(t('bundle_sep_price').replace('{p}', separate.toFixed(2)))}</p>` : ''}
+      ${compositeLinkFields(`bundle-link-${platformId}-${i}`, b.items)}
+      ${compositeNoteHtml(platformId, b.items)}
       <div class="modal-error hidden" id="bundle-error-${platformId}-${i}" style="margin-top:8px"></div>
       <div class="modal-loading hidden" id="bundle-success-${platformId}-${i}" style="margin-top:8px"></div>
-      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px" onclick="buyBundle('${platformId}', ${i})">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px" onclick="buyBundle('${platformId}', ${Number(i)})">
         <span data-i18n="pkg_buy">Acheter</span> — ${price.toFixed(2)}$
       </button>
     </div>`;
@@ -1275,44 +1352,18 @@ async function buyBundle(platformId, idx) {
 
   if (!currentUser) { openAuth('register'); return; }
 
-  const link = document.getElementById(`bundle-link-${platformId}-${idx}`).value.trim();
-  if (!link) {
-    errEl.textContent = t('order_err_link');
-    errEl.classList.remove('hidden');
-    return;
-  }
+  const lk = readCompositeLinks(`bundle-link-${platformId}-${idx}`, bundle.items);
+  if (lk.error) { errEl.textContent = lk.error; errEl.classList.remove('hidden'); return; }
   if ((currentUser.balance || 0) < price) {
     errEl.textContent = t('order_err_balance');
     errEl.classList.remove('hidden');
     return;
   }
-
-  try {
-    const idToken = await auth.currentUser.getIdToken();
-    const resp = await fetch('/api/place-smm-order', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        idToken, orderKind: 'bundle', price,
-        platform: platformId, platformName: p.name,
-        service: bundleLabel(platformId, bundle), quality: 'bundle', link
-      })
-    });
-    const data = await resp.json();
-    if (!data.success) {
-      errEl.textContent = data.error || t('pay_err_generic');
-      errEl.classList.remove('hidden');
-      return;
-    }
-    currentUser.balance = data.newBalance;
-    document.getElementById('wallet-balance').textContent = data.newBalance.toFixed(2) + '$';
-    okEl.textContent = t('order_success');
-    okEl.classList.remove('hidden');
-  } catch (e) {
-    console.error("Erreur achat forfait :", e.message);
-    errEl.textContent = t('pay_err_generic');
-    errEl.classList.remove('hidden');
-  }
+  await sendCompositeOrder({
+    orderKind: 'bundle', bundleIndex: idx, price,
+    platform: platformId, platformName: p.name,
+    service: bundleLabel(platformId, bundle), quality: 'bundle', link: lk.link, links: lk.links
+  }, errEl, okEl);
 }
 
 function renderQualityGrid() {
@@ -1431,6 +1482,7 @@ async function submitOrder() {
   }
 }
 
+const ORDER_ITEM_UI = { queued: 'En file', sent: 'En cours', completed: 'Terminé', review: 'En vérification', refused: 'Non livré · remboursé', canceled: 'Annulé · remboursé', partial: 'Partiel · remboursé en partie' };
 const ORDER_STATUS_UI = {
   pending: ['En attente', '#92400e', '#fef3c7'], processing: ['En cours', '#28374f', '#eef1f6'], completed: ['Terminé', '#166534', '#dcfce7'],
   partial: ['Partiel', '#92400e', '#fef3c7'], refunded: ['Remboursé', '#374151', '#e5e7eb'], canceled: ['Annulé', '#374151', '#e5e7eb'],
@@ -1443,12 +1495,20 @@ function ordersRowHtml(o) {
   const when = o.createdAt ? new Date(o.createdAt).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
   const qty = Number(o.quantity) || 0, price = Number(o.price) || 0;
   const link = o.link ? escapeHtml(String(o.link)).slice(0, 80) : '';
+  const isC = o.composite === true && Array.isArray(o.items) && o.items.length;
+  const pid = String(o.platformId || '').replace(/[^a-z0-9_-]/gi, '');
+  const itemsHtml = isC ? `<ul class="bundle-items order-items">${o.items.map(it => {
+    const stt = String(it.state || '').replace(/[^a-z_]/g, '');
+    return `<li><b>${(Number(it.qty) || 0).toLocaleString('fr-FR')}</b><span>${escapeHtml(pid ? compositeTypeLabel(pid, it.type) : String(it.type || ''))}</span><em class="ci ${stt}">${escapeHtml(ORDER_ITEM_UI[stt] || '')}</em></li>`;
+  }).join('')}</ul>` : '';
+  const refundTxt = isC && Number(o.partialRefund) > 0 ? `<p class="muted small" style="margin:6px 0 0">Remboursé sur cette commande : ${Number(o.partialRefund).toFixed(2)}$</p>` : '';
   return `<div class="order-box" style="margin-bottom:10px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
       <strong>${escapeHtml(p ? p.name : (o.platform || ''))} — ${escapeHtml(String(o.service || '').replace(/^.*? — /, ''))}</strong>
       <span style="background:${st[2]};color:${st[1]};border-radius:99px;padding:3px 10px;font-size:.72rem;font-weight:800;white-space:nowrap">${st[0]}</span>
     </div>
-    <p class="muted small" style="margin:0">${escapeHtml(String(o.quality || o.tier || ''))} · Qté ${qty.toLocaleString('fr-FR')} · ${price.toFixed(2)}$${when ? ' · ' + when : ''}</p>
+    <p class="muted small" style="margin:0">${isC ? '' : escapeHtml(String(o.quality || o.tier || '')) + ' · Qté ' + qty.toLocaleString('fr-FR') + ' · '}${price.toFixed(2)}$${when ? ' · ' + when : ''}</p>
+    ${itemsHtml}${refundTxt}
     ${link ? `<p class="muted small" style="margin:4px 0 0;word-break:break-all">${link}</p>` : ''}
     ${o.status === 'processing' ? '<p class="muted small" style="margin:6px 0 0">Livraison en cours — tu peux déjà commander d’autres services (avec un autre lien).</p>' : ''}
     ${o.status === 'pending_review' ? '<p class="muted small" style="margin:6px 0 0">Notre équipe vérifie cette commande ; tu seras remboursé si elle ne peut pas être livrée.</p>' : ''}
@@ -2076,8 +2136,12 @@ function renderMonetizationDetail(platformId) {
         </div>
         <div class="pack-price">${m.pack.price}$</div>
       </div>
-      <label class="field-label" style="margin-top:14px" data-i18n="order_link_label">Lien</label>
-      <input type="url" id="pack-link-${platformId}" class="text-input" data-i18n-placeholder="order_link_ph" placeholder="https://...">
+      ${PACK_ITEMS[platformId] ? compositeItemsHtml(platformId, PACK_ITEMS[platformId]) : ''}
+      ${PACK_ITEMS[platformId]
+        ? compositeLinkFields(`pack-link-${platformId}`, PACK_ITEMS[platformId]) + compositeNoteHtml(platformId, PACK_ITEMS[platformId])
+        : `<label class="field-label" style="margin-top:14px" data-i18n="order_link_label">Lien</label>
+      <input type="url" id="pack-link-${platformId}-link" class="text-input" data-i18n-placeholder="order_link_ph" placeholder="https://...">
+      <p class="bundle-note">${escapeHtml(t('bundle_note_manual'))}</p>`}
       <div class="modal-error hidden" id="pack-error-${platformId}"></div>
       <div class="modal-loading hidden" id="pack-success-${platformId}"></div>
       <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="buyMonetizationPackage('${platformId}')">
@@ -2096,44 +2160,19 @@ async function buyMonetizationPackage(platformId) {
 
   if (!currentUser) { openAuth('register'); return; }
 
-  const link = document.getElementById(`pack-link-${platformId}`).value.trim();
-  if (!link) {
-    errEl.textContent = t('order_err_link');
-    errEl.classList.remove('hidden');
-    return;
-  }
+  const items = PACK_ITEMS[platformId] || [{ type: 'views', qty: 1 }];   // pack « à la main » : un seul lien (aucun élément d'envoi automatique)
+  const lk = PACK_ITEMS[platformId] ? readCompositeLinks(`pack-link-${platformId}`, items) : (() => { const el = document.getElementById(`pack-link-${platformId}-link`); const v = el ? el.value.trim() : ''; return v ? { link: v } : { error: t('order_err_link') }; })();
+  if (lk.error) { errEl.textContent = lk.error; errEl.classList.remove('hidden'); return; }
   if ((currentUser.balance || 0) < m.pack.price) {
     errEl.textContent = t('order_err_balance');
     errEl.classList.remove('hidden');
     return;
   }
-
-  try {
-    const idToken = await auth.currentUser.getIdToken();
-    const resp = await fetch('/api/place-smm-order', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        idToken, orderKind: 'package', price: m.pack.price,
-        platform: platformId, platformName: p.name,
-        service: m.pack.title, quality: 'package', link
-      })
-    });
-    const data = await resp.json();
-    if (!data.success) {
-      errEl.textContent = data.error || t('pay_err_generic');
-      errEl.classList.remove('hidden');
-      return;
-    }
-    currentUser.balance = data.newBalance;
-    document.getElementById('wallet-balance').textContent = data.newBalance.toFixed(2) + '$';
-    okEl.textContent = t('order_success');
-    okEl.classList.remove('hidden');
-  } catch (e) {
-    console.error("Erreur achat pack :", e.message);
-    errEl.textContent = t('pay_err_generic');
-    errEl.classList.remove('hidden');
-  }
+  await sendCompositeOrder({
+    orderKind: 'package', price: m.pack.price,
+    platform: platformId, platformName: p.name,
+    service: m.pack.title, quality: 'package', link: lk.link, links: lk.links
+  }, errEl, okEl);
 }
 function showMonetization() {
   hideAllViews();

@@ -794,7 +794,7 @@ var MOCKUP_AI_ENABLED = false;
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.star) + '</svg>';
   }
   function ico(entry, size) {
-    return '<span class="mp-ico">' + svg(entry.ic, size || 22) + '</span>';
+    return '<span class="mp-ico" data-svc="' + esc(entry.id) + '">' + svg(entry.ic, size || 22) + '</span>';
   }
 
   /* ===================================================================
@@ -1337,6 +1337,7 @@ var MOCKUP_AI_ENABLED = false;
     if (!enhanced) return;
     ensureMenuOpen();
     call('showMenuScreen', 'tool');
+    var toolScreen = $('menu-screen-tool'); if (toolScreen) toolScreen.setAttribute('data-svc', 't_' + id);   // la couleur de l'outil (voir pro.css : « chaque service prend sa couleur »)
     var title = $('mp-tool-title'); if (title) title.textContent = L(TOOL_TITLE[id] || 'tools_title');
     var body = $('mp-tool-body');
     body.innerHTML = '';

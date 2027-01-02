@@ -156,7 +156,7 @@ textarea.text-input { min-height: 0; }
 /* ---------- 16. Coque de l'app : navigation du bas et cartes (v-pro22) ---------- */
 .bottom-nav { background: color-mix(in srgb, var(--white) 92%, transparent); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-top: 1px solid var(--line); padding-top: 6px; box-shadow: 0 -6px 24px rgba(15, 23, 42, .05); }
 .bnav-btn { font-size: .62rem; gap: 3px; position: relative; transition: color .15s ease; }
-.bnav-btn.active::before { content: ""; position: absolute; top: -7px; left: 50%; width: 22px; height: 3px; margin-left: -11px; border-radius: 0 0 3px 3px; background: var(--act, #1d4ed8); }
+.bnav-btn.active::before { content: ""; position: absolute; top: -7px; left: 50%; width: 22px; height: 3px; margin-left: -11px; border-radius: 0 0 3px 3px; background: var(--act, #1d4f91); }
 .bnav-btn.active { font-weight: 800; }
 .card, .post-card, .shop-card, .op-card, .pack-card, .quick-link { border-radius: 14px; }
 .card { box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 18px -10px rgba(15, 23, 42, .12); }

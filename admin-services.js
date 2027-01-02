@@ -19,7 +19,7 @@
     absent: { t: 'ID introuvable', c: 'bad' }, none: { t: 'Sans ID', c: 'bad' }, unchecked: { t: 'Non vérifié', c: 'mute' }
   };
   var DRAFT_KEY = 'cn_sv_drafts_v1', DRAFT_DAYS = 7;
-  var S = { platform: '', data: null, err: '', loading: false, view: 'services', drafts: {}, cardMsg: {}, test: {}, cmp: null, cat: null, stats: null, log: null, msg: '', ind: { s: 'ok', t: '' }, focus: '', filter: '', pilot: { data: null, loading: false, running: false, err: '', msg: '' }, maint: { data: null, loading: false, busy: false, err: '', msg: '' } };
+  var S = { platform: '', data: null, err: '', loading: false, view: 'services', drafts: {}, cardMsg: {}, test: {}, cmp: null, cat: null, stats: null, log: null, msg: '', ind: { s: 'ok', t: '' }, focus: '', filter: '', pilot: { data: null, loading: false, running: false, err: '', msg: '' }, maint: { data: null, loading: false, busy: false, err: '', msg: '' }, care: { data: null, loading: false, busy: false, err: '', msg: '' } };
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function nf(n, d) { return (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -206,7 +206,7 @@
       '<p class="muted small" style="margin:6px 0 0">Les ID et les prix viennent de l’API officielle de MoreThanPanel (<code>' + esc(p.api) + '</code>). Sur le site, connecte-toi puis ouvre « Services » pour voir la même liste.</p></div>';
   }
   function tabsHtml() {
-    var v = S.view, items = [['services', 'Services'], ['pilot', 'Pilote auto'], ['maint', 'Maintenance'], ['catalog', 'Catalogue fournisseur'], ['stats', 'Rentabilité'], ['log', 'Historique']];
+    var v = S.view, items = [['services', 'Services'], ['pilot', 'Pilote auto'], ['maint', 'Maintenance'], ['care', 'Santé des services'], ['catalog', 'Catalogue fournisseur'], ['stats', 'Rentabilité'], ['log', 'Historique']];
     return '<div class="adm-chips" role="group" aria-label="Section">' + items.map(function (x) { return '<button type="button" class="adm-chip' + (v === x[0] ? ' on' : '') + '" data-sv-view="' + x[0] + '" aria-pressed="' + (v === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
   }
   function chipsHtml(d) {
@@ -447,7 +447,7 @@
   function paint() {
     var box = document.getElementById('admin-services-box'); if (!box) return;
     if (!S.data) { box.innerHTML = '<div class="order-box"><h3 style="margin:0 0 6px">Services &amp; marges</h3><p class="admin-empty">' + (S.err ? 'Erreur : ' + esc(S.err) + '</p><button type="button" class="btn btn-primary btn-sm" data-sv-refresh="1">Réessayer</button>' : 'Chargement…</p>') + '</div>'; return; }
-    var d = S.data, view = S.view === 'catalog' ? catalogView() : S.view === 'stats' ? statsView() : S.view === 'log' ? logView() : S.view === 'pilot' ? pilotView() : S.view === 'maint' ? maintView() : servicesView(d);
+    var d = S.data, view = S.view === 'catalog' ? catalogView() : S.view === 'stats' ? statsView() : S.view === 'log' ? logView() : S.view === 'pilot' ? pilotView() : S.view === 'maint' ? maintView() : S.view === 'care' ? careView() : servicesView(d);
     var keep = document.activeElement && document.activeElement.id; var q = keep ? document.activeElement.value : null;
     box.innerHTML = headHtml(d) + tabsHtml() + (S.err ? '<p class="adm-fin-alert" style="border-color:#c0392b">' + esc(S.err) + '</p>' : '') + view;
     if (keep && q !== null) { var el = document.getElementById(keep); if (el && el.focus) { el.focus(); try { el.setSelectionRange(q.length, q.length); } catch (e) { /* type sans sélection */ } } }
@@ -578,8 +578,17 @@
     var od = '<div class="ap-card"><h4>Commandes</h4><div class="ap-kpis">' +
       '<div class="ap-kpi"><span>En cours</span><b>' + nf(o30.processing + o30.pending, 0) + '</b></div><div class="ap-kpi"><span>Terminées (30 j)</span><b>' + nf(o30.completed, 0) + '</b></div><div class="ap-kpi' + (o30.pending_review ? ' warn' : '') + '"><span>À vérifier</span><b>' + nf(o30.pending_review, 0) + '</b></div><div class="ap-kpi"><span>Remboursées</span><b>' + nf(o30.refunded, 0) + '</b></div><div class="ap-kpi"><span>Partielles</span><b>' + nf(o30.partial, 0) + '</b></div><div class="ap-kpi"><span>Sur 24 h</span><b>' + nf(o24.total, 0) + '</b></div></div>' +
       (r.orders.review.length ? '<p class="muted small" style="margin:8px 0 4px"><b>Commandes à vérifier :</b></p>' + r.orders.review.map(function (x) { return '<div class="ap-act manual"><div><b>' + esc(x.platform) + ' — ' + esc(x.service) + ' · ' + esc(nf(x.price, 2)) + ' $</b><small>' + esc(x.why || 'Statut du fournisseur incertain.') + '</small><small>' + esc(when(x.at)) + '</small></div></div>'; }).join('') : '') +
-      (r.orderSync ? '<p class="muted small" style="margin:8px 0 0">Dernier suivi des commandes : ' + esc(ago(r.orderSync.at)) + ' · ' + nf(r.orderSync.checked || 0, 0) + ' lue(s), ' + nf(r.orderSync.completed || 0, 0) + ' terminée(s), ' + nf(r.orderSync.refunded || 0, 0) + ' remboursée(s), ' + nf(r.orderSync.partial || 0, 0) + ' partielle(s)' + (r.orderSync.error ? ' · erreur : ' + esc(r.orderSync.error) : '') + '.</p>' : '<p class="muted small" style="margin:8px 0 0">Le suivi des commandes n’a pas encore tourné.</p>') +
+      (r.orderSync ? '<p class="muted small" style="margin:8px 0 0">Dernier suivi des commandes : ' + esc(ago(r.orderSync.at)) + ' · ' + nf(r.orderSync.checked || 0, 0) + ' commande(s) lue(s)' + (r.orderSync.items ? ' (' + nf(r.orderSync.items, 0) + ' éléments de forfait)' : '') + ', ' + nf(r.orderSync.completed || 0, 0) + ' terminée(s), ' + nf(r.orderSync.refunded || 0, 0) + ' remboursée(s), ' + nf(r.orderSync.partial || 0, 0) + ' partielle(s)' + (r.orderSync.error ? ' · erreur : ' + esc(r.orderSync.error) : '') + '.</p>' : '<p class="muted small" style="margin:8px 0 0">Le suivi des commandes n’a pas encore tourné.</p>') +
       '<div class="sv-actions"><button type="button" class="btn btn-outline btn-sm" data-mt-sync="1"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Lecture en cours…' : 'Relire l’état des commandes maintenant') + '</button></div></div>';
+    var cm = r.composites || { auto: 0, manual: 0, review: 0, manualOrders: [], reviewOrders: [], unautomatable: [] };
+    var cp = '<div class="ap-card"><h4>Forfaits et packs de monétisation</h4><div class="ap-kpis">' +
+      '<div class="ap-kpi"><span>Envoyés automatiquement (30 j)</span><b>' + nf(cm.auto, 0) + '</b></div>' +
+      '<div class="ap-kpi' + (cm.manual ? ' warn' : '') + '"><span>À traiter à la main</span><b>' + nf(cm.manual, 0) + '</b></div>' +
+      '<div class="ap-kpi' + (cm.review ? ' warn' : '') + '"><span>Élément à vérifier</span><b>' + nf(cm.review, 0) + '</b></div></div>' +
+      '<p class="muted small" style="margin:8px 0">Chaque élément d’un forfait part séparément chez le fournisseur et est suivi séparément : si un élément échoue, SA part exacte est remboursée au client (une seule fois), le reste continue. Un doute (coupure, réponse illisible) n’est jamais remboursé tout seul.</p>' +
+      (cm.manualOrders.length ? '<p class="muted small" style="margin:8px 0 4px"><b>Commandes à traiter à la main (le client a payé) :</b></p>' + cm.manualOrders.map(function (x) { return '<div class="ap-act price"><div><b>' + esc(x.platform) + ' — ' + esc(x.service) + ' · ' + nf(x.price, 2) + ' $</b><small>' + esc(x.why || 'Non automatisable.') + '</small><small>' + esc(when(x.at)) + '</small></div></div>'; }).join('') : '') +
+      (cm.reviewOrders.length ? '<p class="muted small" style="margin:8px 0 4px"><b>Éléments à vérifier chez le fournisseur :</b></p>' + cm.reviewOrders.map(function (x) { return '<div class="ap-act manual"><div><b>' + esc(x.platform) + ' — ' + esc(x.service) + ' · ' + nf(x.price, 2) + ' $</b><small>' + esc(x.why || 'À vérifier.') + '</small><small>' + esc(when(x.at)) + '</small></div></div>'; }).join('') : '') +
+      (cm.unautomatable.length ? '<p class="muted small" style="margin:10px 0 4px"><b>Forfaits et packs du catalogue qui ne peuvent pas partir automatiquement (à corriger dans le catalogue ou à traiter à la main) :</b></p>' + cm.unautomatable.map(function (x) { return '<div class="ap-act heal"><div><b>' + esc(x.platformName) + ' · ' + esc(x.kind === 'package' ? 'Pack' : 'Forfait') + ' · ' + esc(x.title) + '</b><small>' + esc(x.reason) + '</small></div></div>'; }).join('') : '<p class="muted small" style="margin:0">Tous les forfaits et packs du catalogue peuvent partir automatiquement.</p>') + '</div>';
     var pl = pf.byPlatform.length ? pf.byPlatform.slice(0, 8).map(function (x) { return '<div class="ap-act heal"><div><b>' + esc(x.name) + '</b><small>' + nf(x.orders, 0) + ' commande(s) · revenu ' + nf(x.revenue, 2) + ' $ · coût ' + nf(x.cost, 2) + ' $ · bénéfice ' + nf(x.profit, 2) + ' $' + (x.marginPct !== null ? ' (' + nf(x.marginPct, 1) + ' %)' : '') + '</small></div></div>'; }).join('') : '';
     var pt = '<div class="ap-card"><h4>Bénéfices réels (30 jours)</h4><div class="ap-kpis"><div class="ap-kpi"><span>Revenu</span><b>' + nf(pf.revenue, 2) + ' $</b></div><div class="ap-kpi"><span>Coût fournisseur</span><b>' + nf(pf.cost, 2) + ' $</b></div><div class="ap-kpi' + (pf.profit < 0 ? ' bad' : '') + '"><span>Bénéfice</span><b>' + nf(pf.profit, 2) + ' $</b></div><div class="ap-kpi"><span>Marge réelle</span><b>' + (pf.marginPct !== null ? nf(pf.marginPct, 1) + ' %' : '—') + '</b></div></div>' +
       '<p class="muted small" style="margin:8px 0">Calculé sur les ' + nf(pf.orders, 0) + ' commande(s) de service dont le coût réel est connu' + (pf.unknownCost ? ' (' + nf(pf.unknownCost, 0) + ' autre(s) sans coût connu ne sont pas comptées : rien n’est deviné)' : '') + '.</p>' + pl +
@@ -587,11 +596,59 @@
     var pv = '<div class="ap-card"><h4>Fournisseurs</h4>' + r.providers.map(function (x) { return '<div class="ap-act ' + (x.status === 'actif' ? 'heal' : 'manual') + '"><div><b>' + esc(x.name) + ' · ' + esc(x.role) + '</b><small>' + esc(x.status) + (x.balance !== null && x.balance !== undefined ? ' · solde ' + nf(x.balance, 2) + ' $' : '') + '</small>' + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</div></div>'; }).join('') + '</div>';
     var gl = r.guardLog.length ? '<div class="ap-card"><h4>Journal des protections</h4>' + r.guardLog.slice(0, 15).map(function (g) { return '<div class="ap-act ' + (g.kind === 'refus' ? 'price' : 'heal') + '"><div><b>' + esc(g.kind === 'refus' ? 'Commande refusée avant paiement' : g.kind === 'suspend' ? 'Service suspendu' : 'Libéré à la main') + '</b><small>' + esc(g.note) + '</small><small>' + esc(when(g.at)) + '</small></div></div>'; }).join('') + '</div>' : '';
     return '<div class="order-box"><div class="pw-head"><div><h3 style="margin:0">Centre de maintenance</h3><p class="muted small" style="margin:4px 0 0">Ce que le système a détecté, réparé, remplacé ou mis en quarantaine — avec les vrais chiffres de tes commandes. Mis à jour : ' + esc(when(r.at)) + '.</p></div></div>' + kp +
-      '<div class="sv-actions"><button type="button" class="btn btn-primary btn-sm" data-mt-fresh="1"' + (m.loading ? ' disabled' : '') + '>' + (m.loading ? 'Vérification…' : 'Vérifier maintenant chez MoreThanPanel') + '</button></div>' + (m.msg ? '<p class="adm-fin-ok" role="status" style="margin-top:10px">' + esc(m.msg) + '</p>' : '') + (m.err ? '<p class="adm-fin-alert" style="border-color:#c0392b">' + esc(m.err) + '</p>' : '') + '</div>' + al + qc + pr + rh + od + pt + pv + gl;
+      '<div class="sv-actions"><button type="button" class="btn btn-primary btn-sm" data-mt-fresh="1"' + (m.loading ? ' disabled' : '') + '>' + (m.loading ? 'Vérification…' : 'Vérifier maintenant chez MoreThanPanel') + '</button></div>' + (m.msg ? '<p class="adm-fin-ok" role="status" style="margin-top:10px">' + esc(m.msg) + '</p>' : '') + (m.err ? '<p class="adm-fin-alert" style="border-color:#c0392b">' + esc(m.err) + '</p>' : '') + '</div>' + al + qc + pr + rh + od + cp + pt + pv + gl;
   }
   function maintLoad(fresh) {
     var m = S.maint; m.loading = true; m.err = ''; paint();
     return call('sm_maintenance', { fresh: !!fresh }).then(function (r) { m.data = r; }).catch(function (e) { m.err = e.message || 'Erreur'; }).then(function () { m.loading = false; paint(); });
+  }
+
+  /* ---------- Santé des services (ménage automatique par service du menu) ---------- */
+  var CARE_TAG = { ok: ['heal', 'En ordre'], attention: ['price', 'À ta décision'], grave: ['manual', 'Urgent'], erreur: ['manual', 'Contrôle en erreur'], 'jamais vérifié': ['price', 'Pas encore vérifié'] };
+  function careView() {
+    var c = S.care, r = c.data;
+    if (!r) return '<div class="order-box"><h3 style="margin:0 0 6px">Santé des services</h3>' + (c.err ? '<p class="adm-fin-alert" style="border-color:#c0392b">' + esc(c.err) + '</p><button type="button" class="btn btn-primary btn-sm" data-care-reload="1">Réessayer</button>' : '<p class="admin-empty">Chargement…</p>') + '</div>';
+    var set = r.settings || {}, list = r.services || [], tot = r.totals || { fixed: 0, notified: 0 };
+    var ok = list.filter(function (x) { return x.status === 'ok'; }).length, wait = list.filter(function (x) { return x.status === 'attention' || x.status === 'grave'; }).length;
+    var kp = '<div class="ap-kpis">' +
+      '<div class="ap-kpi"><span>Services en ordre</span><b>' + nf(ok, 0) + ' / ' + nf(list.length, 0) + '</b></div>' +
+      '<div class="ap-kpi' + (wait ? ' warn' : '') + '"><span>À ta décision</span><b>' + nf(wait, 0) + '</b></div>' +
+      '<div class="ap-kpi"><span>Réparés (dernier passage)</span><b>' + nf(tot.fixed || 0, 0) + '</b></div>' +
+      '<div class="ap-kpi"><span>Rappels envoyés</span><b>' + nf(tot.notified || 0, 0) + '</b></div></div>';
+    var rows = list.map(function (x) {
+      var tg = CARE_TAG[x.status] || CARE_TAG.ok;
+      var lines = (x.checks || []).filter(function (k) { return k.error || k.found > 0 || k.fixed > 0 || k.notified > 0; }).map(function (k) {
+        return '<small>' + esc(k.error ? k.label + ' : ' + k.error : k.text) + (k.fixed ? ' Réparé : ' + nf(k.fixed, 0) + '.' : '') + (k.notified ? ' Prévenus : ' + nf(k.notified, 0) + '.' : '') + (k.truncated ? ' (liste tronquée : le reste au prochain passage)' : '') + '</small>';
+      }).join('');
+      return '<div class="ap-act ' + tg[0] + '"><div><b>' + esc(x.label) + ' · ' + esc(tg[1]) + '</b><small>' + esc(x.modeLabel || '') + ' — ' + esc(x.does || '') + '</small>' + lines + '</div></div>';
+    }).join('');
+    return '<div class="order-box"><div class="pw-head"><div><h3 style="margin:0">Santé des services</h3><p class="muted small" style="margin:4px 0 0">Chaque matin, le ménage automatique vérifie chaque service du menu et répare seul ce qui est sans risque : rappels de la veille, factures impayées, fins de domaine, vieilles demandes. Il ne modifie jamais un solde et ne supprime rien. ' +
+      (r.lastRunAt ? 'Dernier passage : ' + esc(when(r.lastRunAt)) + '.' : 'Aucun passage enregistré pour l’instant : le premier a lieu demain matin, ou lance-le ci-dessous.') + '</p></div></div>' + kp +
+      (c.msg ? '<p class="adm-fin-ok" role="status" style="margin-top:10px">' + esc(c.msg) + '</p>' : '') +
+      '<div class="sv-actions"><button type="button" class="btn btn-outline btn-sm" data-care-run="dry"' + (c.busy ? ' disabled' : '') + '>Vérifier sans rien changer</button>' +
+      '<button type="button" class="btn btn-primary btn-sm" data-care-run="real"' + (c.busy ? ' disabled' : '') + '>' + (c.busy ? 'Vérification…' : 'Vérifier et réparer maintenant') + '</button></div></div>' +
+      '<div class="ap-card"><h4>Réglages</h4><div class="ap-act ' + (set.repairs ? 'heal' : 'price') + '"><div><b>Réparations automatiques : ' + (set.repairs ? 'activées' : 'désactivées') + '</b><small>' + (set.repairs ? 'Les rappels partent et les vieilles demandes sont fermées.' : 'Le ménage compte seulement : aucun rappel, aucune réparation.') + '</small></div><button type="button" class="btn btn-outline btn-sm" data-care-toggle="repairs">' + (set.repairs ? 'Désactiver' : 'Activer') + '</button></div>' +
+      '<div class="ap-num" style="grid-template-columns:1fr"><label>Fermer une demande de professionnel sans activité après (jours)<input type="text" inputmode="numeric" id="care-req" value="' + esc(set.staleRequestDays) + '"></label>' +
+      '<label>Rappel d’une offre d’emploi après (jours)<input type="text" inputmode="numeric" id="care-job" value="' + esc(set.jobDays) + '"></label>' +
+      '<label>Rappel d’une annonce immobilière après (jours)<input type="text" inputmode="numeric" id="care-immo" value="' + esc(set.immoDays) + '"></label></div>' +
+      '<div class="sv-actions"><button type="button" class="btn btn-primary btn-sm" data-care-save="1">Enregistrer ces délais (30 à 365)</button></div></div>' +
+      '<div class="ap-card"><h4>Chaque service</h4><p class="muted small" style="margin:0 0 8px">Les commandes de services (MoreThanPanel) ont leur propre pilote : onglets Pilote auto et Maintenance. Les outils gratuits tournent dans le téléphone : rien ne peut rester bloqué côté serveur.</p>' + rows + '</div>';
+  }
+  function careLoad() {
+    var c = S.care; c.loading = true; c.err = ''; paint();
+    return call('sm_services_health', {}).then(function (r) { c.data = r; }).catch(function (e) { c.err = e.message || 'Erreur'; }).then(function () { c.loading = false; paint(); });
+  }
+  function careRun(dry) {
+    var c = S.care; c.busy = true; c.msg = ''; paint();
+    return call('sm_services_run', { dry: !!dry }).then(function (r) {
+      c.msg = dry ? 'Vérification terminée, rien n’a été changé.' : 'Passage terminé : ' + nf(r.totals.fixed, 0) + ' réparé(s), ' + nf(r.totals.notified, 0) + ' personne(s) prévenue(s).';
+      return call('sm_services_health', {}).then(function (h) { c.data = h; });
+    }).catch(function (e) { c.err = ''; c.msg = ''; return noteText('Rien n’a été changé.\n\n' + (e.message || 'Erreur'), 'Vérification impossible', 'bad'); }).then(function () { c.busy = false; paint(); });
+  }
+  function careSave(patch, okMsg) {
+    var c = S.care;
+    return call('sm_services_settings', { settings: patch }).then(function (r) { if (c.data) c.data.settings = r.settings; c.msg = okMsg; paint(); })
+      .catch(function (e) { return noteText('Rien n’a été enregistré.\n\n' + (e.message || 'Erreur'), 'Enregistrement refusé', 'bad'); });
   }
 
   /* run=true : lance d'abord un contrôle (le serveur applique lui-même le délai minimum de 5 min pour l'ouverture de l'écran). */
@@ -774,6 +831,17 @@
     if ((b = t.closest('[data-ap-open]'))) { a = b.getAttribute('data-ap-open').split('|'); S.filter = ''; window.svOpen(a[0], a[1]); return; }
     if (t.closest('[data-ap-run]')) { S.pilot.msg = ''; pilotLoad(true, true); return; }
     if (t.closest('[data-ap-reload]')) { pilotLoad(false, false); return; }
+    if (t.closest('[data-care-reload]')) { careLoad(); return; }
+    if ((b = t.closest('[data-care-run]'))) { careRun(b.getAttribute('data-care-run') === 'dry'); return; }
+    if (t.closest('[data-care-toggle]')) {
+      var cs = S.care.data && S.care.data.settings; if (!cs) return;
+      careSave({ repairs: !cs.repairs }, cs.repairs ? 'Réparations automatiques désactivées.' : 'Réparations automatiques activées.'); return;
+    }
+    if (t.closest('[data-care-save]')) {
+      var rq = parseNum(document.getElementById('care-req').value), jb = parseNum(document.getElementById('care-job').value), im = parseNum(document.getElementById('care-immo').value);
+      if ([rq, jb, im].some(function (n) { return isNaN(n) || n < 30 || n > 365; })) { noteText('Chaque délai doit être un nombre de jours entre 30 et 365.', 'Valeur invalide', 'bad'); return; }
+      careSave({ staleRequestDays: Math.round(rq), jobDays: Math.round(jb), immoDays: Math.round(im) }, 'Délais enregistrés.'); return;
+    }
     if (t.closest('[data-mt-reload]')) { maintLoad(false); return; }
     if (t.closest('[data-mt-fresh]')) { S.maint.msg = ''; maintLoad(true); return; }
     if ((b = t.closest('[data-mt-release]'))) {
@@ -817,6 +885,7 @@
       else if (S.view === 'stats') { paint(); if (!S.stats || !S.stats.data) runStats(); }
       else if (S.view === 'pilot') { paint(); if (!S.pilot.data) pilotLoad(false, false); }
       else if (S.view === 'maint') { paint(); if (!S.maint.data) maintLoad(false); }
+      else if (S.view === 'care') { paint(); if (!S.care.data) careLoad(); }
       else paint();
       return;
     }

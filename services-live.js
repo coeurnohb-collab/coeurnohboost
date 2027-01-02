@@ -25,13 +25,13 @@
 
   /* ---------- textes (le français est la référence ; le lingála retombe sur le français comme le reste de l'application) ---------- */
   var DICT = {
-    fr: { pause: 'Commandes momentanément suspendues pour vérification', susp: 'Suspendu', live: 'En direct', upd: 'Mis à jour à {t}', refresh: 'Actualiser', nets: 'Réseaux', all: 'Tous les services', search: 'Rechercher un service', every: 'Tous', per: 'pour 1000', qty: 'Quantité', order: 'Commander', na: 'Indisponible', ok: 'Disponible', cnt: '{a} services disponibles sur {n}', off: 'Lecture en direct impossible pour le moment : les prix affichés sont ceux de l’application.', stale: 'Actualisation impossible : dernières données de {t}.', unv: 'Disponibilité non vérifiée pour le moment', login: 'Connecte-toi pour voir les services en direct.', loginBtn: 'Se connecter', none: 'Aucun service trouvé.', note: 'Prix en dollars pour 1000 unités, payés depuis ton solde.', nv: 'non vérifié', load: 'Chargement…', pk: 'Packages à prix fixe', pkn: '{n} packages · dès {p} $', see: 'Voir', mon: 'Monétisation', monSub: 'Services liés à la monétisation de ton compte', open: 'Ouvrir' },
-    en: { pause: 'Orders temporarily paused for checks', susp: 'Paused', live: 'Live', upd: 'Updated at {t}', refresh: 'Refresh', nets: 'Networks', all: 'All services', search: 'Search a service', every: 'All', per: 'per 1,000', qty: 'Quantity', order: 'Order', na: 'Unavailable', ok: 'Available', cnt: '{a} of {n} services available', off: 'Live reading is unavailable right now: the prices shown are the app’s prices.', stale: 'Could not refresh: latest data from {t}.', unv: 'Availability not verified right now', login: 'Sign in to see live services.', loginBtn: 'Sign in', none: 'No service found.', note: 'Prices in US dollars per 1,000 units, paid from your balance.', nv: 'not verified', load: 'Loading…', pk: 'Fixed-price packages', pkn: '{n} packages · from {p} $', see: 'View', mon: 'Monetization', monSub: 'Services related to monetizing your account', open: 'Open' },
-    es: { pause: 'Pedidos suspendidos temporalmente para verificación', susp: 'Suspendido', live: 'En vivo', upd: 'Actualizado a las {t}', refresh: 'Actualizar', nets: 'Redes', all: 'Todos los servicios', search: 'Buscar un servicio', every: 'Todos', per: 'por 1000', qty: 'Cantidad', order: 'Pedir', na: 'No disponible', ok: 'Disponible', cnt: '{a} de {n} servicios disponibles', off: 'La lectura en directo no está disponible ahora: se muestran los precios de la aplicación.', stale: 'No se pudo actualizar: últimos datos de las {t}.', unv: 'Disponibilidad no verificada por ahora', login: 'Inicia sesión para ver los servicios en vivo.', loginBtn: 'Iniciar sesión', none: 'Ningún servicio encontrado.', note: 'Precios en dólares por 1000 unidades, pagados con tu saldo.', nv: 'sin verificar', load: 'Cargando…', pk: 'Paquetes de precio fijo', pkn: '{n} paquetes · desde {p} $', see: 'Ver', mon: 'Monetización', monSub: 'Servicios relacionados con la monetización de tu cuenta', open: 'Abrir' },
-    it: { pause: 'Ordini temporaneamente sospesi per verifica', susp: 'Sospeso', live: 'Dal vivo', upd: 'Aggiornato alle {t}', refresh: 'Aggiorna', nets: 'Social', all: 'Tutti i servizi', search: 'Cerca un servizio', every: 'Tutti', per: 'per 1000', qty: 'Quantità', order: 'Ordina', na: 'Non disponibile', ok: 'Disponibile', cnt: '{a} servizi disponibili su {n}', off: 'Lettura in tempo reale non disponibile al momento: i prezzi mostrati sono quelli dell’app.', stale: 'Aggiornamento impossibile: ultimi dati delle {t}.', unv: 'Disponibilità non verificata al momento', login: 'Accedi per vedere i servizi in tempo reale.', loginBtn: 'Accedi', none: 'Nessun servizio trovato.', note: 'Prezzi in dollari per 1000 unità, pagati con il tuo saldo.', nv: 'non verificato', load: 'Caricamento…', pk: 'Pacchetti a prezzo fisso', pkn: '{n} pacchetti · da {p} $', see: 'Vedi', mon: 'Monetizzazione', monSub: 'Servizi legati alla monetizzazione del tuo account', open: 'Apri' },
-    pt: { pause: 'Pedidos suspensos temporariamente para verificação', susp: 'Suspenso', live: 'Ao vivo', upd: 'Atualizado às {t}', refresh: 'Atualizar', nets: 'Redes', all: 'Todos os serviços', search: 'Pesquisar um serviço', every: 'Todos', per: 'por 1000', qty: 'Quantidade', order: 'Pedir', na: 'Indisponível', ok: 'Disponível', cnt: '{a} de {n} serviços disponíveis', off: 'A leitura em tempo real não está disponível agora: os preços mostrados são os do aplicativo.', stale: 'Não foi possível atualizar: últimos dados das {t}.', unv: 'Disponibilidade não verificada no momento', login: 'Entre para ver os serviços ao vivo.', loginBtn: 'Entrar', none: 'Nenhum serviço encontrado.', note: 'Preços em dólares por 1000 unidades, pagos com o seu saldo.', nv: 'não verificado', load: 'Carregando…', pk: 'Pacotes de preço fixo', pkn: '{n} pacotes · a partir de {p} $', see: 'Ver', mon: 'Monetização', monSub: 'Serviços ligados à monetização da sua conta', open: 'Abrir' },
-    de: { pause: 'Bestellungen vorübergehend zur Prüfung ausgesetzt', susp: 'Ausgesetzt', live: 'Live', upd: 'Aktualisiert um {t}', refresh: 'Aktualisieren', nets: 'Netzwerke', all: 'Alle Dienste', search: 'Dienst suchen', every: 'Alle', per: 'pro 1000', qty: 'Menge', order: 'Bestellen', na: 'Nicht verfügbar', ok: 'Verfügbar', cnt: '{a} von {n} Diensten verfügbar', off: 'Live-Abfrage derzeit nicht möglich: Es werden die Preise der App angezeigt.', stale: 'Aktualisierung nicht möglich: letzte Daten von {t}.', unv: 'Verfügbarkeit derzeit nicht geprüft', login: 'Melde dich an, um die Live-Dienste zu sehen.', loginBtn: 'Anmelden', none: 'Kein Dienst gefunden.', note: 'Preise in US-Dollar pro 1000 Einheiten, bezahlt von deinem Guthaben.', nv: 'nicht geprüft', load: 'Wird geladen…', pk: 'Pakete zum Festpreis', pkn: '{n} Pakete · ab {p} $', see: 'Ansehen', mon: 'Monetarisierung', monSub: 'Dienste rund um die Monetarisierung deines Kontos', open: 'Öffnen' },
-    sw: { pause: 'Oda zimesitishwa kwa muda kwa ukaguzi', susp: 'Imesitishwa', live: 'Moja kwa moja', upd: 'Imesasishwa saa {t}', refresh: 'Sasisha', nets: 'Mitandao', all: 'Huduma zote', search: 'Tafuta huduma', every: 'Zote', per: 'kwa 1000', qty: 'Kiasi', order: 'Agiza', na: 'Haipatikani', ok: 'Inapatikana', cnt: 'Huduma {a} kati ya {n} zinapatikana', off: 'Kusoma moja kwa moja hakuwezekani sasa: bei zinazoonyeshwa ni za programu.', stale: 'Haikuweza kusasisha: data ya mwisho ya saa {t}.', unv: 'Upatikanaji haujathibitishwa kwa sasa', login: 'Ingia ili kuona huduma za moja kwa moja.', loginBtn: 'Ingia', none: 'Hakuna huduma iliyopatikana.', note: 'Bei ni kwa dola za Marekani kwa vitengo 1000, zinalipwa kutoka salio lako.', nv: 'haijathibitishwa', load: 'Inapakia…', pk: 'Vifurushi vya bei maalum', pkn: 'Vifurushi {n} · kuanzia {p} $', see: 'Tazama', mon: 'Uchumaji wa mapato', monSub: 'Huduma zinazohusu kuchuma mapato kwenye akaunti yako', open: 'Fungua' }
+    fr: { pause: 'Commandes momentanément suspendues pour vérification', susp: 'Suspendu', live: 'En direct', upd: 'Mis à jour à {t}', refresh: 'Actualiser', nets: 'Réseaux', all: 'Tous les services', search: 'Rechercher un service', every: 'Tous', per: 'pour 1000', qty: 'Quantité', order: 'Commander', na: 'Indisponible', ok: 'Disponible', cnt: '{a} services disponibles sur {n}', off: 'Lecture en direct impossible pour le moment : les prix affichés sont ceux de l’application.', stale: 'Actualisation impossible : dernières données de {t}.', unv: 'Disponibilité non vérifiée pour le moment', login: 'Connecte-toi pour voir les services en direct.', loginBtn: 'Se connecter', none: 'Aucun service trouvé.', note: 'Prix en dollars pour 1000 unités, payés depuis ton solde.', nv: 'non vérifié', load: 'Chargement…', pk: 'Packages à prix fixe', pkn: '{n} packages · dès {p} $', see: 'Voir', mon: 'Monétisation', monSub: 'Services liés à la monétisation de ton compte', open: 'Ouvrir', det: 'Détails', detT: 'Détails du service', close: 'Fermer', what: 'Ce que fait ce service', d_followers: 'Ajoute des abonnés au profil ou à la page dont tu donnes le lien.', d_likes: 'Ajoute des j’aime à la publication dont tu donnes le lien.', d_views: 'Ajoute des vues à la vidéo ou à la publication dont tu donnes le lien.', d_comments: 'Ajoute des commentaires à la publication dont tu donnes le lien.', d_shares: 'Ajoute des partages à la publication dont tu donnes le lien.', d_watchtime: 'Ajoute des heures de visionnage à la vidéo dont tu donnes le lien.', d_repins: 'Ajoute des repins à l’épingle dont tu donnes le lien.', d_other: 'S’applique au lien que tu indiques.', h_profile: 'Lien du profil ou de la page', h_content: 'Lien de la publication ou de la vidéo', linkT: 'Lien à indiquer', l_profile: 'Indique le lien de ton profil ou de ta page.', l_content: 'Indique le lien de la publication ou de la vidéo concernée.', l_public: 'Le profil ou la publication doit être public, sinon la commande ne peut pas démarrer.', pqT: 'Prix et quantités', tiers: 'Standard, Premium et VIP sont trois catégories : le prix augmente avec la catégorie.', calcT: 'Calcule ton prix', calcQ: 'Quantité', calcOut: 'Prix pour cette quantité', calcBad: 'Quantité possible : de {a} à {b}.', afterT: 'Après la commande', a1: 'Suis ta commande dans l’onglet Commandes : son état se met à jour automatiquement.', a2r: 'Si une partie ne peut pas être livrée, elle est remboursée automatiquement dans ton portefeuille.', a2m: 'Si une partie ne peut pas être livrée, notre équipe la vérifie et te rembourse.', a3: 'Pour éviter les refus, attends la fin d’une commande avant d’en passer une autre sur le même lien.', odet: 'Détails de ce service' },
+    en: { pause: 'Orders temporarily paused for checks', susp: 'Paused', live: 'Live', upd: 'Updated at {t}', refresh: 'Refresh', nets: 'Networks', all: 'All services', search: 'Search a service', every: 'All', per: 'per 1,000', qty: 'Quantity', order: 'Order', na: 'Unavailable', ok: 'Available', cnt: '{a} of {n} services available', off: 'Live reading is unavailable right now: the prices shown are the app’s prices.', stale: 'Could not refresh: latest data from {t}.', unv: 'Availability not verified right now', login: 'Sign in to see live services.', loginBtn: 'Sign in', none: 'No service found.', note: 'Prices in US dollars per 1,000 units, paid from your balance.', nv: 'not verified', load: 'Loading…', pk: 'Fixed-price packages', pkn: '{n} packages · from {p} $', see: 'View', mon: 'Monetization', monSub: 'Services related to monetizing your account', open: 'Open', det: 'Details', detT: 'Service details', close: 'Close', what: 'What this service does', d_followers: 'Adds followers to the profile or page whose link you give.', d_likes: 'Adds likes to the post whose link you give.', d_views: 'Adds views to the video or post whose link you give.', d_comments: 'Adds comments to the post whose link you give.', d_shares: 'Adds shares to the post whose link you give.', d_watchtime: 'Adds watch hours to the video whose link you give.', d_repins: 'Adds repins to the pin whose link you give.', d_other: 'Applies to the link you enter.', h_profile: 'Profile or page link', h_content: 'Post or video link', linkT: 'Link to enter', l_profile: 'Enter the link of your profile or page.', l_content: 'Enter the link of the post or video concerned.', l_public: 'The profile or post must be public, otherwise the order cannot start.', pqT: 'Prices and quantities', tiers: 'Standard, Premium and VIP are three categories: the price increases with the category.', calcT: 'Work out your price', calcQ: 'Quantity', calcOut: 'Price for this quantity', calcBad: 'Possible quantity: from {a} to {b}.', afterT: 'After you order', a1: 'Follow your order in the Orders tab: its status updates automatically.', a2r: 'If part of it cannot be delivered, it is refunded automatically to your wallet.', a2m: 'If part of it cannot be delivered, our team checks it and refunds you.', a3: 'To avoid rejections, wait for an order to finish before placing another on the same link.', odet: 'Details of this service' },
+    es: { pause: 'Pedidos suspendidos temporalmente para verificación', susp: 'Suspendido', live: 'En vivo', upd: 'Actualizado a las {t}', refresh: 'Actualizar', nets: 'Redes', all: 'Todos los servicios', search: 'Buscar un servicio', every: 'Todos', per: 'por 1000', qty: 'Cantidad', order: 'Pedir', na: 'No disponible', ok: 'Disponible', cnt: '{a} de {n} servicios disponibles', off: 'La lectura en directo no está disponible ahora: se muestran los precios de la aplicación.', stale: 'No se pudo actualizar: últimos datos de las {t}.', unv: 'Disponibilidad no verificada por ahora', login: 'Inicia sesión para ver los servicios en vivo.', loginBtn: 'Iniciar sesión', none: 'Ningún servicio encontrado.', note: 'Precios en dólares por 1000 unidades, pagados con tu saldo.', nv: 'sin verificar', load: 'Cargando…', pk: 'Paquetes de precio fijo', pkn: '{n} paquetes · desde {p} $', see: 'Ver', mon: 'Monetización', monSub: 'Servicios relacionados con la monetización de tu cuenta', open: 'Abrir', det: 'Detalles', detT: 'Detalles del servicio', close: 'Cerrar', what: 'Qué hace este servicio', d_followers: 'Añade seguidores al perfil o a la página cuyo enlace indiques.', d_likes: 'Añade «me gusta» a la publicación cuyo enlace indiques.', d_views: 'Añade visualizaciones al vídeo o a la publicación cuyo enlace indiques.', d_comments: 'Añade comentarios a la publicación cuyo enlace indiques.', d_shares: 'Añade compartidos a la publicación cuyo enlace indiques.', d_watchtime: 'Añade horas de reproducción al vídeo cuyo enlace indiques.', d_repins: 'Añade repins al pin cuyo enlace indiques.', d_other: 'Se aplica al enlace que indiques.', h_profile: 'Enlace del perfil o de la página', h_content: 'Enlace de la publicación o del vídeo', linkT: 'Enlace que debes indicar', l_profile: 'Indica el enlace de tu perfil o de tu página.', l_content: 'Indica el enlace de la publicación o del vídeo correspondiente.', l_public: 'El perfil o la publicación debe ser público; si no, el pedido no puede empezar.', pqT: 'Precios y cantidades', tiers: 'Standard, Premium y VIP son tres categorías: el precio aumenta con la categoría.', calcT: 'Calcula tu precio', calcQ: 'Cantidad', calcOut: 'Precio para esta cantidad', calcBad: 'Cantidad posible: de {a} a {b}.', afterT: 'Después del pedido', a1: 'Sigue tu pedido en la pestaña Pedidos: su estado se actualiza automáticamente.', a2r: 'Si una parte no se puede entregar, se reembolsa automáticamente en tu cartera.', a2m: 'Si una parte no se puede entregar, nuestro equipo la revisa y te reembolsa.', a3: 'Para evitar rechazos, espera a que termine un pedido antes de hacer otro con el mismo enlace.', odet: 'Detalles de este servicio' },
+    it: { pause: 'Ordini temporaneamente sospesi per verifica', susp: 'Sospeso', live: 'Dal vivo', upd: 'Aggiornato alle {t}', refresh: 'Aggiorna', nets: 'Social', all: 'Tutti i servizi', search: 'Cerca un servizio', every: 'Tutti', per: 'per 1000', qty: 'Quantità', order: 'Ordina', na: 'Non disponibile', ok: 'Disponibile', cnt: '{a} servizi disponibili su {n}', off: 'Lettura in tempo reale non disponibile al momento: i prezzi mostrati sono quelli dell’app.', stale: 'Aggiornamento impossibile: ultimi dati delle {t}.', unv: 'Disponibilità non verificata al momento', login: 'Accedi per vedere i servizi in tempo reale.', loginBtn: 'Accedi', none: 'Nessun servizio trovato.', note: 'Prezzi in dollari per 1000 unità, pagati con il tuo saldo.', nv: 'non verificato', load: 'Caricamento…', pk: 'Pacchetti a prezzo fisso', pkn: '{n} pacchetti · da {p} $', see: 'Vedi', mon: 'Monetizzazione', monSub: 'Servizi legati alla monetizzazione del tuo account', open: 'Apri', det: 'Dettagli', detT: 'Dettagli del servizio', close: 'Chiudi', what: 'Cosa fa questo servizio', d_followers: 'Aggiunge follower al profilo o alla pagina di cui indichi il link.', d_likes: 'Aggiunge mi piace al post di cui indichi il link.', d_views: 'Aggiunge visualizzazioni al video o al post di cui indichi il link.', d_comments: 'Aggiunge commenti al post di cui indichi il link.', d_shares: 'Aggiunge condivisioni al post di cui indichi il link.', d_watchtime: 'Aggiunge ore di visualizzazione al video di cui indichi il link.', d_repins: 'Aggiunge repin al pin di cui indichi il link.', d_other: 'Si applica al link che indichi.', h_profile: 'Link del profilo o della pagina', h_content: 'Link del post o del video', linkT: 'Link da indicare', l_profile: 'Indica il link del tuo profilo o della tua pagina.', l_content: 'Indica il link del post o del video interessato.', l_public: 'Il profilo o il post deve essere pubblico, altrimenti l’ordine non può partire.', pqT: 'Prezzi e quantità', tiers: 'Standard, Premium e VIP sono tre categorie: il prezzo aumenta con la categoria.', calcT: 'Calcola il tuo prezzo', calcQ: 'Quantità', calcOut: 'Prezzo per questa quantità', calcBad: 'Quantità possibile: da {a} a {b}.', afterT: 'Dopo l’ordine', a1: 'Segui il tuo ordine nella scheda Ordini: lo stato si aggiorna automaticamente.', a2r: 'Se una parte non può essere consegnata, viene rimborsata automaticamente nel tuo portafoglio.', a2m: 'Se una parte non può essere consegnata, il nostro team la verifica e ti rimborsa.', a3: 'Per evitare rifiuti, aspetta la fine di un ordine prima di farne un altro sullo stesso link.', odet: 'Dettagli di questo servizio' },
+    pt: { pause: 'Pedidos suspensos temporariamente para verificação', susp: 'Suspenso', live: 'Ao vivo', upd: 'Atualizado às {t}', refresh: 'Atualizar', nets: 'Redes', all: 'Todos os serviços', search: 'Pesquisar um serviço', every: 'Todos', per: 'por 1000', qty: 'Quantidade', order: 'Pedir', na: 'Indisponível', ok: 'Disponível', cnt: '{a} de {n} serviços disponíveis', off: 'A leitura em tempo real não está disponível agora: os preços mostrados são os do aplicativo.', stale: 'Não foi possível atualizar: últimos dados das {t}.', unv: 'Disponibilidade não verificada no momento', login: 'Entre para ver os serviços ao vivo.', loginBtn: 'Entrar', none: 'Nenhum serviço encontrado.', note: 'Preços em dólares por 1000 unidades, pagos com o seu saldo.', nv: 'não verificado', load: 'Carregando…', pk: 'Pacotes de preço fixo', pkn: '{n} pacotes · a partir de {p} $', see: 'Ver', mon: 'Monetização', monSub: 'Serviços ligados à monetização da sua conta', open: 'Abrir', det: 'Detalhes', detT: 'Detalhes do serviço', close: 'Fechar', what: 'O que faz este serviço', d_followers: 'Adiciona seguidores ao perfil ou à página cujo link indicas.', d_likes: 'Adiciona gostos à publicação cujo link indicas.', d_views: 'Adiciona visualizações ao vídeo ou à publicação cujo link indicas.', d_comments: 'Adiciona comentários à publicação cujo link indicas.', d_shares: 'Adiciona partilhas à publicação cujo link indicas.', d_watchtime: 'Adiciona horas de visualização ao vídeo cujo link indicas.', d_repins: 'Adiciona repins ao pin cujo link indicas.', d_other: 'Aplica-se ao link que indicas.', h_profile: 'Link do perfil ou da página', h_content: 'Link da publicação ou do vídeo', linkT: 'Link a indicar', l_profile: 'Indica o link do teu perfil ou da tua página.', l_content: 'Indica o link da publicação ou do vídeo em causa.', l_public: 'O perfil ou a publicação tem de ser público, senão o pedido não pode começar.', pqT: 'Preços e quantidades', tiers: 'Standard, Premium e VIP são três categorias: o preço aumenta com a categoria.', calcT: 'Calcula o teu preço', calcQ: 'Quantidade', calcOut: 'Preço para esta quantidade', calcBad: 'Quantidade possível: de {a} a {b}.', afterT: 'Depois do pedido', a1: 'Acompanha o teu pedido no separador Pedidos: o estado atualiza-se automaticamente.', a2r: 'Se uma parte não puder ser entregue, é reembolsada automaticamente na tua carteira.', a2m: 'Se uma parte não puder ser entregue, a nossa equipa verifica e reembolsa-te.', a3: 'Para evitar recusas, espera que um pedido termine antes de fazer outro no mesmo link.', odet: 'Detalhes deste serviço' },
+    de: { pause: 'Bestellungen vorübergehend zur Prüfung ausgesetzt', susp: 'Ausgesetzt', live: 'Live', upd: 'Aktualisiert um {t}', refresh: 'Aktualisieren', nets: 'Netzwerke', all: 'Alle Dienste', search: 'Dienst suchen', every: 'Alle', per: 'pro 1000', qty: 'Menge', order: 'Bestellen', na: 'Nicht verfügbar', ok: 'Verfügbar', cnt: '{a} von {n} Diensten verfügbar', off: 'Live-Abfrage derzeit nicht möglich: Es werden die Preise der App angezeigt.', stale: 'Aktualisierung nicht möglich: letzte Daten von {t}.', unv: 'Verfügbarkeit derzeit nicht geprüft', login: 'Melde dich an, um die Live-Dienste zu sehen.', loginBtn: 'Anmelden', none: 'Kein Dienst gefunden.', note: 'Preise in US-Dollar pro 1000 Einheiten, bezahlt von deinem Guthaben.', nv: 'nicht geprüft', load: 'Wird geladen…', pk: 'Pakete zum Festpreis', pkn: '{n} Pakete · ab {p} $', see: 'Ansehen', mon: 'Monetarisierung', monSub: 'Dienste rund um die Monetarisierung deines Kontos', open: 'Öffnen', det: 'Details', detT: 'Details zum Dienst', close: 'Schließen', what: 'Was dieser Dienst tut', d_followers: 'Fügt dem Profil oder der Seite, deren Link du angibst, Follower hinzu.', d_likes: 'Fügt dem Beitrag, dessen Link du angibst, Likes hinzu.', d_views: 'Fügt dem Video oder Beitrag, dessen Link du angibst, Aufrufe hinzu.', d_comments: 'Fügt dem Beitrag, dessen Link du angibst, Kommentare hinzu.', d_shares: 'Fügt dem Beitrag, dessen Link du angibst, Shares hinzu.', d_watchtime: 'Fügt dem Video, dessen Link du angibst, Wiedergabestunden hinzu.', d_repins: 'Fügt dem Pin, dessen Link du angibst, Repins hinzu.', d_other: 'Gilt für den Link, den du angibst.', h_profile: 'Link zum Profil oder zur Seite', h_content: 'Link zum Beitrag oder Video', linkT: 'Anzugebender Link', l_profile: 'Gib den Link zu deinem Profil oder deiner Seite an.', l_content: 'Gib den Link zum betreffenden Beitrag oder Video an.', l_public: 'Profil oder Beitrag müssen öffentlich sein, sonst kann die Bestellung nicht starten.', pqT: 'Preise und Mengen', tiers: 'Standard, Premium und VIP sind drei Kategorien: Der Preis steigt mit der Kategorie.', calcT: 'Preis berechnen', calcQ: 'Menge', calcOut: 'Preis für diese Menge', calcBad: 'Mögliche Menge: von {a} bis {b}.', afterT: 'Nach der Bestellung', a1: 'Verfolge deine Bestellung im Tab Bestellungen: Der Status wird automatisch aktualisiert.', a2r: 'Kann ein Teil nicht geliefert werden, wird er automatisch deinem Guthaben erstattet.', a2m: 'Kann ein Teil nicht geliefert werden, prüft unser Team das und erstattet dir.', a3: 'Um Ablehnungen zu vermeiden, warte das Ende einer Bestellung ab, bevor du eine weitere auf denselben Link aufgibst.', odet: 'Details zu diesem Dienst' },
+    sw: { pause: 'Oda zimesitishwa kwa muda kwa ukaguzi', susp: 'Imesitishwa', live: 'Moja kwa moja', upd: 'Imesasishwa saa {t}', refresh: 'Sasisha', nets: 'Mitandao', all: 'Huduma zote', search: 'Tafuta huduma', every: 'Zote', per: 'kwa 1000', qty: 'Kiasi', order: 'Agiza', na: 'Haipatikani', ok: 'Inapatikana', cnt: 'Huduma {a} kati ya {n} zinapatikana', off: 'Kusoma moja kwa moja hakuwezekani sasa: bei zinazoonyeshwa ni za programu.', stale: 'Haikuweza kusasisha: data ya mwisho ya saa {t}.', unv: 'Upatikanaji haujathibitishwa kwa sasa', login: 'Ingia ili kuona huduma za moja kwa moja.', loginBtn: 'Ingia', none: 'Hakuna huduma iliyopatikana.', note: 'Bei ni kwa dola za Marekani kwa vitengo 1000, zinalipwa kutoka salio lako.', nv: 'haijathibitishwa', load: 'Inapakia…', pk: 'Vifurushi vya bei maalum', pkn: 'Vifurushi {n} · kuanzia {p} $', see: 'Tazama', mon: 'Uchumaji wa mapato', monSub: 'Huduma zinazohusu kuchuma mapato kwenye akaunti yako', open: 'Fungua', det: 'Maelezo', detT: 'Maelezo ya huduma', close: 'Funga', what: 'Huduma hii hufanya nini', d_followers: 'Huongeza wafuasi kwenye wasifu au ukurasa ambao kiungo chake unakitoa.', d_likes: 'Huongeza likes kwenye chapisho ambalo kiungo chake unakitoa.', d_views: 'Huongeza mitazamo kwenye video au chapisho ambalo kiungo chake unakitoa.', d_comments: 'Huongeza maoni kwenye chapisho ambalo kiungo chake unakitoa.', d_shares: 'Huongeza mashiriki kwenye chapisho ambalo kiungo chake unakitoa.', d_watchtime: 'Huongeza saa za kutazama kwenye video ambayo kiungo chake unakitoa.', d_repins: 'Huongeza repins kwenye pin ambayo kiungo chake unakitoa.', d_other: 'Inatumika kwenye kiungo unachotoa.', h_profile: 'Kiungo cha wasifu au ukurasa', h_content: 'Kiungo cha chapisho au video', linkT: 'Kiungo cha kuweka', l_profile: 'Weka kiungo cha wasifu au ukurasa wako.', l_content: 'Weka kiungo cha chapisho au video husika.', l_public: 'Wasifu au chapisho lazima liwe la umma, vinginevyo oda haiwezi kuanza.', pqT: 'Bei na kiasi', tiers: 'Standard, Premium na VIP ni madaraja matatu: bei huongezeka kulingana na daraja.', calcT: 'Hesabu bei yako', calcQ: 'Kiasi', calcOut: 'Bei ya kiasi hiki', calcBad: 'Kiasi kinachowezekana: kuanzia {a} hadi {b}.', afterT: 'Baada ya oda', a1: 'Fuatilia oda yako kwenye kichupo cha Oda: hali yake husasishwa kiotomatiki.', a2r: 'Sehemu ikishindwa kutolewa, hurudishwa kiotomatiki kwenye pochi yako.', a2m: 'Sehemu ikishindwa kutolewa, timu yetu inaikagua na kukurudishia pesa.', a3: 'Ili kuepuka kukataliwa, subiri oda imalize kabla ya kuweka nyingine kwenye kiungo hicho hicho.', odet: 'Maelezo ya huduma hii' }
   };
   function lang() { try { return (typeof currentLang !== 'undefined' && currentLang) || 'fr'; } catch (e) { return 'fr'; } }
   function L() { return DICT[lang()] || DICT.fr; }
@@ -87,6 +87,34 @@
       '.sl-note,.sl-empty{margin:10px 2px;font-size:.78rem;color:var(--muted,#5d6779)}',
       '.sl-login{padding:14px;border:1px solid var(--line,#e2e6ee);border-radius:14px;background:#fff;text-align:center}',
       '.sl-login p{margin:0 0 10px}',
+      '.sl-sh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}',
+      '.sl-hint{margin:0 0 6px;font-size:.74rem;color:var(--muted,#5d6779);line-height:1.35}',
+      '.sl-det{flex:none;appearance:none;-webkit-appearance:none;border:1px solid var(--line-2,#cfd6e2);background:#fff;color:var(--slate,#28374f);border-radius:10px;min-height:36px;padding:0 12px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}',
+      '.sl-det:focus-visible,.sl-x:focus-visible,.sl-odet:focus-visible{outline:2px solid var(--action,#1d4f91);outline-offset:2px}',
+      '.sl-odet{display:inline-block;margin:8px 0 0;appearance:none;-webkit-appearance:none;border:0;background:none;padding:6px 0;font:inherit;font-size:.84rem;font-weight:700;color:var(--action,#1d4f91);text-decoration:underline;cursor:pointer}',
+      '.sl-back{position:fixed;inset:0;z-index:100050;background:rgba(20,38,63,.55)}',
+      '.sl-sheet{position:fixed;left:0;right:0;bottom:0;z-index:100051;max-height:90vh;max-height:90dvh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--cream,#fff);color:var(--ink,#141a26);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(20,38,63,.25);outline:0}',
+      '@media (min-width:720px){.sl-sheet{left:50%;right:auto;bottom:auto;top:50%;width:560px;max-height:86vh;transform:translate(-50%,-50%);border-radius:20px}}',
+      '.sl-sh-head{display:flex;align-items:center;gap:12px;margin:0 0 6px}',
+      '.sl-sh-head>div{flex:1;min-width:0}',
+      '.sl-sh-net{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5d6779)}',
+      '.sl-sh-head h3{margin:0;font-size:1.12rem;color:var(--ink,#141a26);line-height:1.25}',
+      '.sl-x{flex:none;width:40px;height:40px;appearance:none;-webkit-appearance:none;border:1px solid var(--line-2,#cfd6e2);background:#fff;color:var(--slate,#28374f);border-radius:12px;font-size:1.4rem;line-height:1;cursor:pointer}',
+      '.sl-sec{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line,#e2e6ee)}',
+      '.sl-sh-head+.sl-sec{border-top:0;padding-top:0}',
+      '.sl-sec h5{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2,#38435a)}',
+      '.sl-sec p{margin:0 0 6px;font-size:.88rem;line-height:1.5;color:var(--ink-2,#38435a)}',
+      '.sl-sec p.sl-mut{font-size:.78rem;color:var(--muted,#5d6779)}',
+      '.sl-sec .sl-svc{margin:0;padding:0 12px 4px;background:var(--soft,#f3f5f9)}',
+      '.sl-sec .sl-row:first-child{border-top:0}',
+      '.sl-cin{width:100%;min-height:46px;box-sizing:border-box;margin:4px 0 10px}',
+      '.sl-ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 12px;margin:0 0 6px;border-radius:10px;background:var(--soft,#f3f5f9);border:1px solid var(--line,#e2e6ee);font-size:.86rem}',
+      '.sl-ct span{color:var(--ink-2,#38435a);font-weight:600}',
+      '.sl-ct b{font-variant-numeric:tabular-nums;color:var(--night,#14263f)}',
+      '.sl-ct b.bad{font-weight:500;font-size:.74rem;color:#7a4a00;text-align:right}',
+      '.sl-steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}',
+      '.sl-steps li{position:relative;padding:0 0 0 18px;font-size:.86rem;line-height:1.45;color:var(--ink-2,#38435a)}',
+      '.sl-steps li:before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--slate,#28374f)}',
       '@media (prefers-reduced-motion:no-preference){.sl-tab,.sl-chip{transition:background-color .15s ease,color .15s ease,border-color .15s ease}}'
     ].join('');
     document.head.appendChild(st);
@@ -231,7 +259,11 @@
       var pn = platName(p.id, p.name), services = visibleServices(p).filter(function (s) { return !q || (svcLabel(p.id, s) + ' ' + pn).toLowerCase().indexOf(q) >= 0; });
       if (!services.length) return;
       out += '<div class="sl-p"><span class="sl-ico">' + platIcon(p.id) + '</span><h3>' + esc(pn) + '</h3></div>' +
-        services.map(function (s) { return '<div class="sl-svc"><h4>' + esc(svcLabel(p.id, s)) + '</h4>' + QUALITY_TIERS.map(function (t) { return rowHtml(p.id, s, t); }).join('') + '</div>'; }).join('');
+        services.map(function (s) {
+          return '<div class="sl-svc"><div class="sl-sh"><div><h4>' + esc(svcLabel(p.id, s)) + '</h4><p class="sl-hint">' + esc(tx(linkKind(s.type) === 'profile' ? 'h_profile' : 'h_content')) + '</p></div>' +
+            '<button type="button" class="sl-det" data-sl-detail="' + esc(p.id + '|' + s.type) + '" aria-haspopup="dialog">' + esc(tx('det')) + '</button></div>' +
+            QUALITY_TIERS.map(function (t) { return rowHtml(p.id, s, t); }).join('') + '</div>';
+        }).join('');
     });
     list.innerHTML = out || '<p class="sl-empty">' + esc(tx('none')) + '</p>';
     renderMore();
@@ -255,10 +287,112 @@
     }
     el.innerHTML = h;
   }
-  function renderAll() { if (!ensureBox()) return; renderBar(); renderTabs(); renderPanel(); }
+  function renderAll() { if (S.sheet) renderSheet(true); if (!ensureBox()) return; renderBar(); renderTabs(); renderPanel(); }
+
+  /* ---------- fiche détaillée d'un service ---------- */
+  /* Uniquement des informations vraies et vérifiables : ce que fait le service, le lien demandé, les quantités et prix (lecture en direct),
+     un calcul de prix, ce qui se passe après la commande. Jamais le fournisseur, un identifiant, un coût, un délai ou une garantie inventés. */
+  function linkKind(type) { return type === 'followers' ? 'profile' : 'content'; }
+  function findSvc(pid, type) {
+    var d = S.data; if (!d) return null;
+    var p = d.platforms.filter(function (x) { return x.id === pid; })[0]; if (!p) return null;
+    var sv = p.services.filter(function (x) { return x.type === type; })[0];
+    return sv ? { p: p, s: sv } : null;
+  }
+  function tierList(s) { return QUALITY_TIERS.filter(function (t) { var q = s.qualities[t.id]; return q && (q.available || !liveMode()); }); }
+  function money(qty, price) { return Number((qty / 1000 * price).toFixed(2)); }
+  function calcHtml(s, qty) {
+    return tierList(s).map(function (t) {
+      var q = s.qualities[t.id], ok = isFinite(qty) && qty >= q.min && qty <= q.max;
+      return '<div class="sl-ct"><span>' + esc(t.name) + '</span>' + (ok ? '<b>' + num(money(qty, q.price), 2) + ' $</b>' : '<b class="bad">' + esc(tx('calcBad', { a: num(q.min, 0), b: num(q.max, 0) })) + '</b>') + '</div>';
+    }).join('');
+  }
+  function sheetBody(pid, type, qtyKeep) {
+    var f = findSvc(pid, type); if (!f) return '';
+    var s = f.s, tiers = tierList(s), first = tiers.length ? s.qualities[tiers[0].id] : null;
+    var kind = linkKind(type), dk = 'd_' + type, label = svcLabel(pid, s);
+    var qty = qtyKeep != null && qtyKeep !== '' ? Number(qtyKeep) : (first ? Math.min(Math.max(1000, first.min), first.max) : 1000);
+    var refundKey = S.data && S.data.summary && S.data.summary.refund === true ? 'a2r' : 'a2m';
+    return '<div class="sl-sh-head"><span class="sl-ico">' + platIcon(pid) + '</span><div><p class="sl-sh-net">' + esc(platName(pid, f.p.name)) + '</p><h3 id="sl-sheet-t">' + esc(label) + '</h3></div>' +
+      '<button type="button" class="sl-x" data-sl-close="1" aria-label="' + esc(tx('close')) + '">&times;</button></div>' +
+      '<div class="sl-sec"><h5>' + esc(tx('what')) + '</h5><p>' + esc(L()[dk] || DICT.fr[dk] || tx('d_other')) + '</p></div>' +
+      '<div class="sl-sec"><h5>' + esc(tx('linkT')) + '</h5><p>' + esc(tx(kind === 'profile' ? 'l_profile' : 'l_content')) + '</p><p class="sl-mut">' + esc(tx('l_public')) + '</p></div>' +
+      '<div class="sl-sec"><h5>' + esc(tx('pqT')) + '</h5><div class="sl-svc">' + tiers.map(function (t) { return rowHtml(pid, s, t); }).join('') + '</div><p class="sl-mut" style="margin-top:8px">' + esc(tx('tiers')) + '</p></div>' +
+      '<div class="sl-sec"><h5>' + esc(tx('calcT')) + '</h5><label for="sl-calc" class="sl-mut" style="display:block">' + esc(tx('calcQ')) + '</label>' +
+      '<input type="number" inputmode="numeric" id="sl-calc" class="text-input sl-cin" min="' + (first ? first.min : 1) + '" max="' + (first ? first.max : 1000000) + '" step="1" value="' + esc(isFinite(qty) ? String(qty) : '') + '">' +
+      '<div id="sl-calc-out" aria-live="polite">' + calcHtml(s, qty) + '</div></div>' +
+      '<div class="sl-sec"><h5>' + esc(tx('afterT')) + '</h5><ul class="sl-steps"><li>' + esc(tx('a1')) + '</li><li>' + esc(tx(refundKey)) + '</li><li>' + esc(tx('a3')) + '</li></ul></div>';
+  }
+  function sheetEl() { return document.getElementById('sl-sheet'); }
+  function closeSheet() {
+    var el = sheetEl(), bk = document.getElementById('sl-back');
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    if (bk && bk.parentNode) bk.parentNode.removeChild(bk);
+    document.removeEventListener('keydown', onSheetKey, true);
+    try { document.body.style.overflow = S.bodyOv || ''; } catch (e) { /* sans effet */ }
+    var back = S.sheet && S.sheet.from; S.sheet = null;
+    if (back && back.focus && document.contains(back)) { try { back.focus(); } catch (e) { /* ancien navigateur */ } }
+  }
+  function onSheetKey(e) {
+    var el = sheetEl(); if (!el) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.slice.call(el.querySelectorAll('button:not([disabled]),input,[href]')).filter(function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!el.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  }
+  function renderSheet(keep) {
+    var el = sheetEl(); if (!el || !S.sheet) return;
+    var cur = keep ? document.getElementById('sl-calc') : null;
+    el.innerHTML = sheetBody(S.sheet.pid, S.sheet.type, cur ? cur.value : null);
+    if (keep && cur) { var n = document.getElementById('sl-calc'); if (n && document.activeElement !== n) { /* le curseur reste où il était pour l'utilisateur */ } }
+  }
+  function openSheet(pid, type, from) {
+    if (!S.data) { S.data = localData(); S.local = true; refresh(); }
+    if (!findSvc(pid, type)) return;
+    closeSheet();
+    injectCss();
+    S.sheet = { pid: pid, type: type, from: from || null };
+    var bk = document.createElement('div'); bk.id = 'sl-back'; bk.className = 'sl-back'; bk.setAttribute('data-sl-close', '1');
+    var el = document.createElement('div'); el.id = 'sl-sheet'; el.className = 'sl-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'sl-sheet-t'); el.tabIndex = -1;
+    el.innerHTML = sheetBody(pid, type, null);
+    document.body.appendChild(bk); document.body.appendChild(el);
+    try { S.bodyOv = document.body.style.overflow; document.body.style.overflow = 'hidden'; } catch (e) { /* sans effet */ }
+    bk.addEventListener('click', closeSheet);
+    el.addEventListener('click', onClick);
+    el.addEventListener('input', onSheetInput);
+    document.addEventListener('keydown', onSheetKey, true);
+    var x = el.querySelector('.sl-x'); if (x && x.focus) { try { x.focus(); } catch (e) { /* ancien navigateur */ } }
+  }
+  function onSheetInput(e) {
+    if (!e.target || e.target.id !== 'sl-calc' || !S.sheet) return;
+    var f = findSvc(S.sheet.pid, S.sheet.type), out = document.getElementById('sl-calc-out'); if (!f || !out) return;
+    out.innerHTML = calcHtml(f.s, e.target.value === '' ? NaN : Number(e.target.value));
+  }
+  /* Dans le formulaire de commande : un lien « Détails de ce service » sous le choix du service. */
+  function injectOrderDetail() {
+    var sel = document.getElementById('order-service-select'); if (!sel || !sel.parentNode) return;
+    var b = document.getElementById('sl-odet');
+    if (!b) {
+      injectCss();
+      b = document.createElement('button'); b.type = 'button'; b.id = 'sl-odet'; b.className = 'sl-odet'; b.setAttribute('aria-haspopup', 'dialog');
+      sel.parentNode.insertBefore(b, sel.nextSibling);
+      b.addEventListener('click', function () {
+        var pid = typeof selectedPlatformId !== 'undefined' ? selectedPlatformId : '';
+        var list = (typeof SERVICE_CATALOG !== 'undefined' && SERVICE_CATALOG[pid]) || [];
+        var sv = list[parseInt(sel.value || '0', 10)];
+        if (pid && sv) openSheet(pid, sv.type, b);
+      });
+    }
+    b.textContent = tx('odet');
+  }
 
   /* ---------- actions ---------- */
   function order(pid, type, tier) {
+    closeSheet();
     if (guest()) { if (typeof openAuth === 'function') openAuth('register'); return; }
     if (typeof openOrderForm !== 'function') return;
     openOrderForm(pid);
@@ -270,6 +404,8 @@
   }
   function onClick(e) {
     var t = e.target, b;
+    if ((b = t.closest('[data-sl-detail]'))) { var dd = b.getAttribute('data-sl-detail').split('|'); openSheet(dd[0], dd[1], b); return; }
+    if (t.closest('[data-sl-close]')) { closeSheet(); return; }
     if ((b = t.closest('[data-sl-order]'))) { var a = b.getAttribute('data-sl-order').split('|'); order(a[0], a[1], a[2]); return; }
     if ((b = t.closest('[data-sl-tab]'))) { S.mode = b.getAttribute('data-sl-tab'); renderTabs(); renderPanel(); if (S.mode === 'all' && (!S.data || Date.now() - S.at > STALE_MS)) refresh(); return; }
     if ((b = t.closest('[data-sl-plat]'))) { S.plat = b.getAttribute('data-sl-plat'); renderPanel(); return; }
@@ -305,6 +441,15 @@
     w.__sl = true; window.showServices = w;
     return true;
   }
+  /* openOrderForm() est enveloppée, jamais remplacée : le formulaire d'origine s'affiche d'abord, puis on ajoute le lien « Détails de ce service ». */
+  function wrapForm() {
+    if (typeof window.openOrderForm !== 'function' || window.openOrderForm.__sl) return typeof window.openOrderForm === 'function';
+    var orig = window.openOrderForm;
+    var w = function () { var r = orig.apply(this, arguments); try { injectOrderDetail(); } catch (e) { /* le formulaire d'origine reste utilisable */ } return r; };
+    w.__sl = true; window.openOrderForm = w;
+    return true;
+  }
   if (!wrap()) { var n = 0, iv = setInterval(function () { if (wrap() || ++n > 40) clearInterval(iv); }, 300); }
+  if (!wrapForm()) { var n2 = 0, iv2 = setInterval(function () { if (wrapForm() || ++n2 > 40) clearInterval(iv2); }, 300); }
   window.cnServicesLive = { refresh: refresh, state: S };
 })();

@@ -531,17 +531,22 @@ async function loadOrdersAdmin() {
       // "refunded" / "pending_review" viennent de la correction du systeme
       // MoreThanPanel : remboursement automatique securise, et commandes en
       // attente de verification manuelle apres une erreur reseau ambigue.
-      const statusLabels = { pending: 'en attente', processing: 'en cours', completed: 'terminée', refunded: 'remboursée', pending_review: 'à vérifier' };
+      const statusLabels = { pending: 'en attente', processing: 'en cours', completed: 'terminée', refunded: 'remboursée', pending_review: 'à vérifier', partial: 'livrée en partie' };
       const statusLabel = statusLabels[status] || status;
+      // Forfaits et packs envoyés automatiquement : un numéro fournisseur et un état par élément.
+      const itemStates = { queued: 'en file', sent: 'envoyé', review: 'à vérifier', refused: 'refusé', completed: 'terminé', canceled: 'annulé', partial: 'partiel' };
+      const itemsHtml = (d.composite === true && Array.isArray(d.items)) ? `<div class="adm-items">${d.items.map(it => `<div class="adm-item ${escapeHtml(it.state || '')}"><b>${escapeHtml(it.type || '')} × ${escapeHtml(String(it.qty || ''))}</b><span>${escapeHtml(itemStates[it.state] || it.state || '')}${it.mtpOrderId ? ' · n° ' + escapeHtml(String(it.mtpOrderId)) : ''}${it.refunded > 0 ? ' · ' + Number(it.refunded).toFixed(2) + ' $ remboursés' : ''}</span></div>`).join('')}</div>` : '';
+      const linksHtml = (d.links && (d.links.profile || d.links.content)) ? `<br>Profil : ${escapeHtml(d.links.profile || '—')}<br>Publication : ${escapeHtml(d.links.content || '—')}` : '';
       return `
       <div class="admin-row">
         <div class="admin-row-top">
           <div>
             <div class="admin-row-title">${escapeHtml(d.platform || '')} — ${escapeHtml(d.service || '')}</div>
-            <div class="admin-row-meta">${escapeHtml(d.email || '')}<br>${escapeHtml(d.link || '')}<br>${d.quantity ? d.quantity + ' unités · ' : ''}${(d.price || 0).toFixed(2)}$ · ${new Date(d.createdAt).toLocaleString('fr-FR')}${d.debugReason ? `<br><span style="color:var(--red)">⚠️ Automatisation : ${escapeHtml(d.debugReason)}</span>` : ''}</div>
+            <div class="admin-row-meta">${escapeHtml(d.email || '')}<br>${escapeHtml(d.link || '')}${linksHtml}<br>${d.quantity ? d.quantity + ' unités · ' : ''}${(d.price || 0).toFixed(2)}$ · ${new Date(d.createdAt).toLocaleString('fr-FR')}${d.debugReason ? `<br><span style="color:var(--red)">⚠️ Automatisation : ${escapeHtml(d.debugReason)}</span>` : ''}</div>
           </div>
           <span class="admin-badge ${status}">${statusLabel}</span>
         </div>
+        ${itemsHtml}
         <div class="admin-row-actions">
           <button class="btn btn-outline btn-sm" onclick="updateOrderStatus('${doc.id}','processing')">En cours</button>
           <button class="btn btn-primary btn-sm" onclick="updateOrderStatus('${doc.id}','completed')">Terminée</button>
